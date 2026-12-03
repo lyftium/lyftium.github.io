@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Pierre — Data Scientist &amp; AI Engineer</title>
+  <title>Pierre — Measuring, Serving, and Packaging ML Systems</title>
   <meta name="description" content="Pierre — data scientist &amp; AI engineer in Paris. Model and policy evaluation, LLM serving experiments, and testable AI services. FR / EN." />
   <meta name="robots" content="index,follow" />
   <link rel="canonical" href="https://lyftium.github.io/" />
@@ -44,6 +44,12 @@
       color: var(--muted);
       font-size: 0.92rem;
       margin: 0 0 1.1rem;
+    }
+    .kw {
+      font-family: "IBM Plex Sans", "Segoe UI", sans-serif;
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin: 0 0 1.25rem;
     }
     .links {
       display: flex; flex-wrap: wrap; gap: 0.7rem 1.15rem;
@@ -90,62 +96,63 @@
 <body>
   <main>
     <h1>Pierre</h1>
-    <p class="sub">Data scientist &amp; AI engineer · Paris · FR / EN</p>
+    <p class="sub">Measuring, serving, and packaging ML systems · Paris · FR / EN</p>
     <p>
-      I evaluate models and decision policies, then package the services around them.
-      Open to data science, applied ML, and AI integration roles in France.
+      Whether a model or decision policy beats its baseline, and whether another engineer
+      can run the service around it. Open to data science, applied ML, and AI integration roles in France.
     </p>
     <p class="fr">
       Évaluation de modèles et de politiques, puis packaging en services testables.
       Ouvert aux postes data science / ML appliqué / intégration IA (CDI, Paris ou remote FR).
     </p>
+    <p class="kw">Keywords: evaluation · LLM serving · LoRA / PEFT · FastAPI · Docker · Kubernetes (Kind) · off-policy learning</p>
     <div class="links">
-      <a href="https://github.com/lyftium/lyftium#readme">Profile</a>
+      <a href="https://github.com/lyftium/lyftium#readme">Profile paper</a>
       <a href="https://github.com/lyftium">GitHub</a>
       <a href="https://www.kaggle.com/lyftium">Kaggle</a>
     </div>
 
-    <h2>Featured</h2>
+    <h2>Featured results</h2>
     <ul>
       <li>
         <a href="https://github.com/lyftium/drawing-review-service">Drawing review service</a>
         <a class="demo" href="https://github.com/lyftium/drawing-review-service/blob/main/docs/DEMO.md">Demo</a>
-        <span>Noisy stubs can fail business gates while extraction metrics still look fine. Synthetic stubs — not real-model quality.</span>
+        <span>Finding: noisy stubs can fail business gates while extraction metrics still look fine. Synthetic stubs only — not real-model quality.</span>
       </li>
       <li>
         <a href="https://github.com/lyftium/vllm-serving-benchmark-t4">vLLM on 2×T4</a>
         <a class="demo" href="https://github.com/lyftium/vllm-serving-benchmark-t4/blob/main/docs/DEMO.md">Demo</a>
-        <span>AWQ was 1.61× fp16 at one sequence and 0.50× at 128 for the 1.5B model. One run per cell.</span>
+        <span>Finding: for Qwen2.5-1.5B-Instruct, AWQ was 1.61× fp16 at one sequence and 0.50× at 128 (one run per cell).</span>
       </li>
       <li>
         <a href="https://github.com/lyftium/off-policy-bandit-evaluation">Off-policy evaluation</a>
         <a class="demo" href="https://github.com/lyftium/off-policy-bandit-evaluation/blob/main/docs/DEMO.md">Demo</a>
-        <span>A narrow direct-method interval missed the reference CTR; weighted estimators covered it.</span>
+        <span>Finding: a narrow direct-method interval missed the reference CTR; weighted estimators covered it. Offline estimates, not A/B lift.</span>
       </li>
     </ul>
 
-    <h2>Other work</h2>
+    <h2>Additional experiments</h2>
     <ul>
       <li>
         <a href="https://github.com/lyftium/lora-finetune-recipe">LoRA recipe</a>
         <a class="demo" href="https://github.com/lyftium/lora-finetune-recipe/blob/main/docs/DEMO.md">Demo</a>
-        <span>Few-shot exact match 0.80. Adapter 0.97 used a different prompt — not a matched gain.</span>
+        <span>Few-shot exact match 0.80; adapter 0.97 used a different prompt mode (not a matched gain).</span>
       </li>
       <li>
         <a href="https://github.com/lyftium/agent-gateway-stack">AI gateway</a>
         <a class="demo" href="https://github.com/lyftium/agent-gateway-stack/blob/main/docs/DEMO.md">Demo</a>
-        <span>Keys, quotas, and a demo approval on Kind against a mock LLM.</span>
+        <span>Key-hash auth, per-replica quotas, approval-gated tools on Kind (mock LLM).</span>
       </li>
       <li>
         <a href="https://github.com/lyftium/road-damage-yolo-evaluation">Road-damage detection</a>
         <a class="demo" href="https://github.com/lyftium/road-damage-yolo-evaluation/blob/main/BENCHMARK.md">Benchmark</a>
-        <span>Supporting CV probe. mAP@50 0.526; same split also tuned thresholds.</span>
+        <span>Supporting CV probe; mAP@50 0.526 on 402 images (same split also tuned thresholds).</span>
       </li>
     </ul>
 
     <p class="note">Public artefacts only — fashion OBD logs and synthetic drawings, not customer metrics.</p>
 
-    <footer>Portfolio index · not a product catalogue.</footer>
+    <footer>Portfolio index · mirrors the profile paper findings.</footer>
   </main>
 </body>
 </html>
