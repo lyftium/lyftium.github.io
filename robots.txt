@@ -9,7 +9,6 @@ Disallow: /ai-readiness-assessment.html
 Disallow: /enterprise-ai-resilience.html
 Disallow: /integrations.html
 Disallow: /model-agnostic-platform.html
-Disallow: /gollamc.html
 Disallow: /blog.html
 Disallow: /blog/
 Disallow: /use-cases/
