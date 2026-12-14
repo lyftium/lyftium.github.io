@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>VERICAD — AI Engineer Showcase for 2D Drawings &amp; 3D CAD</title>
+  <meta name="description" content="VERICAD: Neuro-symbolic Computer Vision, STEP AP242 / B-Rep 3D alignment, deterministic ASME Y14.5 rules, and closed-loop YOLO + ChatML SFT active learning for CAD." />
+  <meta name="robots" content="index,follow" />
+  <link rel="canonical" href="https://lyftium.github.io/vericad.html" />
+  <style>
+    :root {
+      --bg: #f7f5f0;
+      --fg: #1a1f26;
+      --muted: #5a6570;
+      --line: #d8d2c6;
+      --accent: #1f4d7a;
+      --card: #ffffff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Source Serif 4", "Iowan Old Style", Georgia, serif;
+      background: linear-gradient(180deg, #efeae1 0%, var(--bg) 24%, var(--bg) 100%);
+      color: var(--fg);
+      line-height: 1.6;
+    }
+    main { max-width: 52rem; margin: 0 auto; padding: 6vh 1.4rem 4rem; }
+    .nav {
+      display: flex; flex-wrap: wrap; gap: 0.6rem 1.2rem;
+      font-family: "IBM Plex Sans", "Segoe UI", sans-serif;
+      font-size: 0.9rem; margin-bottom: 1.6rem;
+    }
+    a { color: var(--accent); text-decoration: none; border-bottom: 1px solid transparent; }
+    a:hover { border-bottom-color: var(--accent); }
+    h1 {
+      font-weight: 600;
+      font-size: clamp(1.65rem, 3.6vw, 2.2rem);
+      letter-spacing: -0.015em;
+      margin: 0 0 0.4rem;
+      line-height: 1.2;
+    }
+    .sub {
+      font-family: "IBM Plex Sans", "Segoe UI", sans-serif;
+      color: var(--muted);
+      font-size: 0.96rem;
+      margin: 0 0 1.25rem;
+    }
+    h2 {
+      font-family: "IBM Plex Sans", "Segoe UI", sans-serif;
+      font-size: 0.78rem; font-weight: 600;
+      letter-spacing: 0.06em; text-transform: uppercase;
+      color: var(--muted); margin: 2.1rem 0 0.85rem;
+    }
+    p { margin: 0 0 1rem; }
+    .callout {
+      border-left: 3px solid var(--accent);
+      background: #f1ede4;
+      padding: 0.85rem 1rem;
+      font-family: "IBM Plex Sans", "Segoe UI", sans-serif;
+      font-size: 0.9rem;
+      color: var(--fg);
+      margin: 1.25rem 0;
+    }
+    table {
+      width: 100%; border-collapse: collapse;
+      font-family: "IBM Plex Sans", "Segoe UI", sans-serif;
+      font-size: 0.86rem; background: var(--card);
+      border: 1px solid var(--line);
+    }
+    th, td {
+      text-align: left; padding: 0.6rem 0.75rem;
+      border-bottom: 1px solid var(--line); vertical-align: top;
+    }
+    th { background: #f3efe6; font-weight: 600; color: var(--fg); }
+    figure {
+      margin: 1.4rem 0;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    figure img { display: block; width: 100%; height: auto; }
+    figcaption {
+      padding: 0.75rem 1rem;
+      font-family: "IBM Plex Sans", "Segoe UI", sans-serif;
+      font-size: 0.86rem;
+      color: var(--muted);
+      border-top: 1px solid var(--line);
+      background: #fbfaf7;
+    }
+    figcaption strong { color: var(--fg); }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.85em; background: #ede8dd;
+      padding: 0.12rem 0.35rem; border-radius: 4px;
+    }
+    footer {
+      margin-top: 2.5rem; padding-top: 1rem;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-family: "IBM Plex Sans", "Segoe UI", sans-serif;
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="nav">
+      <a href="index.html">← Portfolio index</a>
+      <a href="https://github.com/lyftium/VERICAD">GitHub (`lyftium/VERICAD`)</a>
+      <a href="https://github.com/lyftium/VERICAD/blob/main/docs/CAD_AI_ARCHITECTURE.md">CAD AI Architecture</a>
+      <a href="https://github.com/lyftium/VERICAD/tree/main/examples">NASA Compiler Samples</a>
+    </div>
+
+    <h1>VERICAD — Applied AI Workbench for 2D CAD &amp; 3D Assemblies</h1>
+    <p class="sub">Neuro-symbolic Computer Vision · STEP AP242 / B-Rep Inspection · ASME Y14.5 &amp; AS9102 FAIR · Active Learning</p>
+
+    <p>
+      Safety-critical aerospace and mechanical drawings fail under naive LLM/VLM wrappers: dense tolerance callouts vanish at 1024×1024 resolution, multi-sheet balloon pointers decouple from BOM tables, and fabricated compliance values cannot pass inspection gates.
+    </p>
+    <p>
+      <strong>VERICAD</strong> combines local CAD perception (<code>YOLO v27</code> symbol detection, vector <code>PyMuPDF</code>/<code>DXF</code> extraction, <code>STEP AP242</code> &amp; Rust <code>SolidCraft</code> 3D B-Rep analysis) with <strong>600+ deterministic ASME Y14.5 / ISO rules</strong> and a <strong>closed-loop active-learning compiler</strong> that turns engineer interactions into leak-free YOLO + ChatML SFT training data.
+    </p>
+
+    <div class="callout">
+      <strong>IP &amp; Data Privacy Note:</strong> The aerospace production codebase (<code>LYFTIUM-INC/GOLLAMC</code>) remains private to protect partner industrial rulebooks and proprietary drawings. All screenshots and compiled dataset artifacts below come exclusively from public <strong>NASA GSFC-X-673</strong> and <strong>NIST STEP AP242</strong> benchmarks.
+    </div>
+
+    <h2>Measured Evaluation &amp; Fail-Closed Release Gates</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Component</th>
+          <th>Evaluated Setup</th>
+          <th>Measured Baseline</th>
+          <th>Governance Posture</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>YOLO Symbol Detector</strong></td>
+          <td><code>yolo_v27</code> (incumbent <code>KEEP_V27</code>)</td>
+          <td>Train peak <code>mAP@50 ≈ 0.686</code>; real-PDF headline (<code>n=14</code>) <code>≈ 0.80</code>; synthetic CADSy mix non-promote</td>
+          <td>Target <code>0.82</code> on locked contract (<code>FAIL_CLOSED</code> — assistive localization only)</td>
+        </tr>
+        <tr>
+          <td><strong>Multimodal VLM</strong></td>
+          <td><code>LLaVA v6</code> LoRA (<code>rank=64</code>)</td>
+          <td>Post-train eval (<code>n=181</code>): aggregate <code>F1 = 0.5827</code></td>
+          <td>Target <code>&gt;= 0.70</code> (<code>pilot</code> — excluded from safety verdicts)</td>
+        </tr>
+        <tr>
+          <td><strong>End-to-End Document VLM</strong></td>
+          <td><code>Donut R-ARX-4</code></td>
+          <td>Stopped (<code>donut_go = false</code>)</td>
+          <td>Replaced by deterministic <code>PyMuPDF</code> vectors + classical OCR</td>
+        </tr>
+        <tr>
+          <td><strong>Workbench + Active Learning</strong></td>
+          <td>600+ rules · 82 MCP tools · Rust B-Rep</td>
+          <td><code>NASA GSFC-X-673</code> sample: <code>97</code> YOLO boxes, <code>14</code> BOM lines, <code>2</code> ChatML SFT pairs, <code>1</code> TP</td>
+          <td><strong>Production</strong> — strict <code>Insufficient proof</code> escalation &amp; engineer sign-off</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>5-Step Visual Walkthrough (Public NASA &amp; NIST Benchmarks)</h2>
+
+    <figure>
+      <img src="https://raw.githubusercontent.com/lyftium/VERICAD/main/docs/screenshots/01-workspace-upload.png" alt="VERICAD Step 1 Drawing Pre-Check" loading="lazy" />
+      <figcaption><strong>1. Multi-Modal Ingestion &amp; Capability Strip:</strong> Accepts 2D <code>.pdf</code> / <code>.dxf</code> / raster drawings with optional <code>.step</code> / <code>.catpart</code> / SmarTeam inputs while checking local YOLO, SolidCraft MCP, and rulebook availability.</figcaption>
+    </figure>
+
+    <figure>
+      <img src="https://raw.githubusercontent.com/lyftium/VERICAD/main/docs/screenshots/02-annotated-drawing.png" alt="VERICAD Step 2 Annotated Drawing and Evidence Inspector" loading="lazy" />
+      <figcaption><strong>2. Evidence-Grounded Detections:</strong> Every extracted finding links to sheet coordinates (<code>zone F4</code>) and a live raster crop on <code>NASA GSFC-X-673</code> with inline <code>Right zone</code> / <code>Wrong zone</code> spatial verdicts.</figcaption>
+    </figure>
+
+    <figure>
+      <img src="https://raw.githubusercontent.com/lyftium/VERICAD/main/docs/screenshots/03-checklist-review.png" alt="VERICAD Step 3 Checklist Speed-Review and Inline Zone Verdict" loading="lazy" />
+      <figcaption><strong>3. Keyboard-First Checklist Speed-Review:</strong> Reviewers navigate 600+ rules with <code>J/K</code>, verify &amp; advance with <code>V</code>, tag zone TP/FP with <code>G/B</code>, and attach observations (<code>R</code>) synced directly into fine-tuning pairs.</figcaption>
+    </figure>
+
+    <figure>
+      <img src="https://raw.githubusercontent.com/lyftium/VERICAD/main/docs/screenshots/04-engineering-3d-suite.png" alt="VERICAD 2D-3D Comparison and SolidCraft B-Rep Studio" loading="lazy" />
+      <figcaption><strong>4. 2D ↔ 3D STEP AP242 &amp; SolidCraft B-Rep Studio:</strong> Cross-checks 2D BOM/envelopes/PMI against <code>nist_ctc_02_asme1_ap242-e2.stp</code> with live Rust GPU rendering, orthogonal/section slicing, and exact B-Rep face/edge topology.</figcaption>
+    </figure>
+
+    <figure>
+      <img src="https://raw.githubusercontent.com/lyftium/VERICAD/main/docs/screenshots/05-export-active-learning.png" alt="VERICAD Step 5 AS9102 FAIR and AI Dataset Export" loading="lazy" />
+      <figcaption><strong>5. AS9102 FAIR &amp; Active-Learning Compiler:</strong> Produces Excel/JSON/ballooned-PDF deliverables alongside SHA-256 leak-free YOLO + ChatML SFT training packs, hard negatives, and P/N anonymization.</figcaption>
+    </figure>
+
+    <footer>
+      Pierre Hegelen · AI Engineer (CAD / Computer Vision / Industrial ML) · Paris · <a href="index.html">Back to portfolio index</a>
+    </footer>
+  </main>
+</body>
+</html>
