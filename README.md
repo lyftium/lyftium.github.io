@@ -1,14 +1,15 @@
 # lyftium.github.io
 
-Hiring portfolio index for Pierre (lyftium). Paper-style write-up: [profile README](https://github.com/lyftium/lyftium#readme).
+Hiring portfolio index for `lyftium` — Applied AI Engineer & Data Scientist (CAD, 2D/3D Computer Vision & Industrial ML). Paper-style write-up: [profile README](https://github.com/lyftium/lyftium#readme).
 
-**Live:** [lyftium.github.io](https://lyftium.github.io/)
+**Live:** [lyftium.github.io](https://lyftium.github.io/) · [vericad.html](https://lyftium.github.io/vericad.html)
 
 ## Featured results
 
-- [drawing-review-service](https://github.com/lyftium/drawing-review-service) — Finding: noisy stubs can fail business gates while extraction metrics still look fine. [Demo](https://github.com/lyftium/drawing-review-service/blob/main/docs/DEMO.md)
-- [vllm-serving-benchmark-t4](https://github.com/lyftium/vllm-serving-benchmark-t4) — Finding: AWQ was 1.61× fp16 at one sequence and 0.50× at 128 (one run per cell). [Demo](https://github.com/lyftium/vllm-serving-benchmark-t4/blob/main/docs/DEMO.md)
-- [off-policy-bandit-evaluation](https://github.com/lyftium/off-policy-bandit-evaluation) — Finding: narrow DM interval missed reference CTR; weighted estimators covered it. [Demo](https://github.com/lyftium/off-policy-bandit-evaluation/blob/main/docs/DEMO.md)
+- [**VERICAD**](https://github.com/lyftium/VERICAD) — Neuro-symbolic CAD & 2D/3D drawing review workbench (`YOLO v27`, `STEP AP242` / Rust `SolidCraft` B-Rep, 600+ ASME/ISO rules, leak-free active learning). [Showcase](https://lyftium.github.io/vericad.html)
+- [drawing-review-service](https://github.com/lyftium/drawing-review-service) — Decoupled FastAPI + Kubernetes (Kind) eval harness proving extraction vs business-defect gates. [Demo](https://github.com/lyftium/drawing-review-service/blob/main/docs/DEMO.md)
+- [vllm-serving-benchmark-t4](https://github.com/lyftium/vllm-serving-benchmark-t4) — AWQ vs fp16 quantization & batching study on `2×T4`. [Demo](https://github.com/lyftium/vllm-serving-benchmark-t4/blob/main/docs/DEMO.md)
+- [off-policy-bandit-evaluation](https://github.com/lyftium/off-policy-bandit-evaluation) — `IPW` / `DR` / `DM` causal estimators on `1.37M` logs. [Demo](https://github.com/lyftium/off-policy-bandit-evaluation/blob/main/docs/DEMO.md)
 
 ## Additional experiments
 
