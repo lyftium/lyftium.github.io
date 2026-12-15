@@ -3,9 +3,14 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Pierre — Measuring, Serving, and Packaging ML Systems</title>
-  <meta name="description" content="Pierre — Data Scientist &amp; AI Engineer (CAD / Computer Vision / LLM Serving) in Paris. FR / EN." />
+  <title>Pierre Hegelen — AI Engineer (CAD, Computer Vision &amp; Industrial ML)</title>
+  <meta name="description" content="Pierre Hegelen — AI Engineer for CAD, 2D/3D Computer Vision, Active Learning &amp; Industrial ML in Paris (FR / EN). Open to France, Europe &amp; Remote." />
   <meta name="robots" content="index,follow" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Pierre Hegelen — AI Engineer (CAD, Computer Vision &amp; Industrial ML)" />
+  <meta property="og:description" content="VERICAD neuro-symbolic 2D/3D CAD workbench, fail-closed ML evaluation, vLLM serving benchmarks, and Kubernetes-tested AI APIs." />
+  <meta property="og:image" content="https://raw.githubusercontent.com/lyftium/VERICAD/main/docs/screenshots/04-engineering-3d-suite.png" />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="canonical" href="https://lyftium.github.io/" />
   <style>
     :root {
@@ -123,15 +128,14 @@
 </head>
 <body>
   <main>
-    <h1>Pierre</h1>
-    <p class="sub">Measuring, serving, and packaging ML systems · Paris · FR / EN</p>
+    <h1>Pierre Hegelen</h1>
+    <p class="sub">AI Engineer · CAD, 2D/3D Computer Vision &amp; Applied ML · Paris · France / Europe / Remote</p>
     <p>
-      Whether a model or decision policy beats its baseline, and whether another engineer
-      can run the service around it. Open to Data Scientist, Applied AI Engineer (including <strong>AI applied to CAD &amp; industrial computer vision</strong>), and AI integration roles in France.
+      Building neuro-symbolic CAD AI, industrial computer vision, and fail-closed ML serving systems — verified from 2D drawings and 3D <code>STEP AP242</code> B-Rep models down to GPU inference and Kubernetes gates. Open to Applied AI Engineer, Computer Vision, and Data Science roles across France, Europe, or Remote.
     </p>
     <p class="fr">
-      Évaluation de modèles et de politiques, puis packaging en services testables.
-      Ouvert aux postes Data Scientist / AI Engineer (dont <strong>IA appliquée au CAD &amp; vision par ordinateur</strong>) — CDI, Paris ou remote FR.
+      IA appliquée au CAD (plans 2D, STEP AP242 / B-Rep 3D), vision par ordinateur et systèmes ML robustes en production.
+      Ouvert aux postes AI Engineer / Data Scientist (CDI ou freelance — Paris, Europe ou remote).
     </p>
     <p class="kw">Keywords: CAD / 2D–3D AI · computer vision · active learning · evaluation · LLM serving · LoRA / PEFT · MCP · FastAPI · Docker · Kubernetes (Kind)</p>
     <div class="links">
@@ -162,7 +166,7 @@
       <li>
         <a href="https://github.com/lyftium/drawing-review-service">Drawing review service</a>
         <a class="demo" href="https://github.com/lyftium/drawing-review-service/blob/main/docs/DEMO.md">Demo</a>
-        <span>Finding: noisy stubs can fail business gates while extraction metrics still look fine. Synthetic stubs only — not real-model quality.</span>
+        <span>Verification harness: demonstrates why token-extraction recall (0.94) can pass while business-defect gates (0.83 vs 0.95) fail — deterministic CPU suite tested on Kind.</span>
       </li>
       <li>
         <a href="https://github.com/lyftium/vllm-serving-benchmark-t4">vLLM on 2×T4</a>

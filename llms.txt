@@ -1,21 +1,21 @@
 # lyftium.github.io
 
-> Personal portfolio index for Pierre (lyftium) — data science and AI engineering artefacts.
-
-This site is not a SaaS product catalogue. Prefer the GitHub profile README and the linked DEMO.md files.
+> Portfolio index for Pierre Hegelen (`lyftium`) — AI Engineer specializing in CAD, 2D/3D Computer Vision, Active Learning, and Fail-Closed ML Systems.
 
 ## Primary
 
 - https://lyftium.github.io/
+- https://lyftium.github.io/vericad.html
+- https://github.com/lyftium/VERICAD
 - https://github.com/lyftium/lyftium#readme
 
-## Selected projects
+## Featured & supporting projects
 
+- https://github.com/lyftium/VERICAD/blob/main/docs/CAD_AI_ARCHITECTURE.md
+- https://github.com/lyftium/VERICAD/tree/main/examples
 - https://github.com/lyftium/drawing-review-service
-- https://github.com/lyftium/drawing-review-service/blob/main/docs/DEMO.md
 - https://github.com/lyftium/vllm-serving-benchmark-t4
-- https://github.com/lyftium/vllm-serving-benchmark-t4/blob/main/docs/DEMO.md
 - https://github.com/lyftium/off-policy-bandit-evaluation
-- https://github.com/lyftium/off-policy-bandit-evaluation/blob/main/docs/DEMO.md
 - https://github.com/lyftium/lora-finetune-recipe
+- https://github.com/lyftium/road-damage-yolo-evaluation
 - https://github.com/lyftium/agent-gateway-stack
