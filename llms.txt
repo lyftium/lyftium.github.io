@@ -1,6 +1,6 @@
 # lyftium.github.io
 
-> Portfolio index for `lyftium` — Applied AI Engineer & Data Scientist specializing in CAD, 2D/3D Computer Vision, Active Learning, and Fail-Closed ML Systems.
+> Portfolio index for `lyftium` — Applied AI Engineer & Data Scientist specializing in CAD, 2D/3D Computer Vision, Active Learning, and Reproducible ML Systems.
 
 ## Primary
 

@@ -8,7 +8,7 @@
   <meta name="robots" content="index,follow" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="lyftium — Applied AI Engineer &amp; Data Scientist (CAD, Computer Vision &amp; Industrial ML)" />
-  <meta property="og:description" content="VERICAD neuro-symbolic 2D/3D CAD workbench, fail-closed ML evaluation, vLLM serving benchmarks, and Kubernetes-tested AI APIs." />
+  <meta property="og:description" content="VERICAD neuro-symbolic 2D/3D CAD workbench, measured ML evaluation, vLLM serving benchmarks, and Kubernetes-tested AI APIs." />
   <meta property="og:image" content="https://raw.githubusercontent.com/lyftium/VERICAD/main/docs/screenshots/04-engineering-3d-suite.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="canonical" href="https://lyftium.github.io/" />
@@ -113,6 +113,35 @@
       border-top: 1px solid var(--line);
       background: #fbfaf7;
     }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.85em;
+      background: #ede8dd;
+      padding: 0.1rem 0.32rem;
+      border-radius: 4px;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #070b14;
+        --fg: #e2e8f0;
+        --muted: #94a3b8;
+        --line: #1e293b;
+        --accent: #00f0ff;
+      }
+      body {
+        background: radial-gradient(circle at top right, #0b162c 0%, #070b14 55%);
+      }
+      .vericad-shots a {
+        background: #0d1117;
+      }
+      .vericad-shots em {
+        background: #0a1020;
+      }
+      code {
+        background: #111c2e;
+        color: #7dd3fc;
+      }
+    }
     .note {
       font-family: "IBM Plex Sans", "Segoe UI", sans-serif;
       color: var(--muted); font-size: 0.88rem; margin-top: 1.4rem;
@@ -131,7 +160,7 @@
     <h1>lyftium</h1>
     <p class="sub">Applied AI Engineer &amp; Data Scientist · CAD, 2D/3D Computer Vision &amp; ML Systems · Paris · France / Europe / Remote</p>
     <p>
-      Building neuro-symbolic CAD AI, industrial computer vision, and fail-closed ML serving systems — verified from 2D drawings and 3D <code>STEP AP242</code> B-Rep models down to GPU inference and Kubernetes gates. Open to Applied AI Engineer, Computer Vision, and Data Science roles across France, Europe, or Remote.
+      Building 2D/3D CAD vision tools, GPU inference benchmarks, and Kubernetes-tested ML services. Open to Applied AI, Computer Vision / CAD, and Data Science roles (CDI or freelance, Europe / remote).
     </p>
     <p class="fr">
       IA appliquée au CAD (plans 2D, STEP AP242 / B-Rep 3D), vision par ordinateur et systèmes ML robustes en production.
@@ -151,7 +180,7 @@
         <a href="vericad.html">VERICAD — 2D Drawing &amp; 3D CAD AI Workbench</a>
         <a class="demo" href="https://github.com/lyftium/VERICAD">GitHub</a>
         <a class="demo" href="https://github.com/lyftium/VERICAD/tree/main/examples">NASA Samples</a>
-        <span>Neuro-symbolic CAD review combining YOLO v27, PyMuPDF vectors, STEP AP242 / Rust SolidCraft 3D B-Rep, 600+ ASME Y14.5 / AS9102 checks, and a leak-free SHA-256 YOLO + ChatML SFT active-learning compiler (fail-closed honesty floors kept strict).</span>
+        <span>Neuro-symbolic CAD review combining YOLO v27, PyMuPDF vectors, STEP AP242 / Rust SolidCraft 3D B-Rep, 600+ ASME Y14.5 / AS9102 checks, and a leak-free SHA-256 YOLO + ChatML SFT active-learning compiler (with explicit Insufficient proof abstention).</span>
         <div class="vericad-shots">
           <a href="vericad.html">
             <img src="https://raw.githubusercontent.com/lyftium/VERICAD/main/docs/screenshots/02-annotated-drawing.png" alt="VERICAD 2D NASA Annotated Drawing and Evidence Inspector" loading="lazy" />
