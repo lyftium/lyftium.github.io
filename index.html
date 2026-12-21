@@ -50,18 +50,51 @@
       font-size: 0.92rem;
       margin: 0 0 1.1rem;
     }
-    .kw {
-      font-family: "IBM Plex Sans", "Segoe UI", sans-serif;
-      color: var(--muted);
-      font-size: 0.85rem;
+    .tags {
+      display: flex; flex-wrap: wrap; gap: 0.35rem 0.45rem;
       margin: 0 0 1.25rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.76rem;
+    }
+    .tags span {
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      padding: 0.16rem 0.46rem;
+      color: var(--muted);
+      background: rgba(255, 255, 255, 0.55);
     }
     .links {
-      display: flex; flex-wrap: wrap; gap: 0.7rem 1.15rem;
-      margin: 0 0 1.75rem;
+      display: flex; flex-wrap: wrap; gap: 0.55rem 0.75rem;
+      margin: 0 0 1.6rem;
       font-family: "IBM Plex Sans", "Segoe UI", sans-serif;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
     }
+    .links a {
+      border: 1px solid var(--line);
+      border-radius: 5px;
+      padding: 0.28rem 0.7rem;
+      background: rgba(255, 255, 255, 0.65);
+    }
+    .links a:hover {
+      border-color: var(--accent);
+    }
+    .cap-table {
+      width: 100%; border-collapse: collapse;
+      margin: 0 0 1.5rem;
+      font-family: "IBM Plex Sans", "Segoe UI", sans-serif;
+      font-size: 0.84rem;
+      border: 1px solid var(--line);
+      background: #ffffff;
+    }
+    .cap-table th, .cap-table td {
+      text-align: left; padding: 0.5rem 0.68rem;
+      border-bottom: 1px solid var(--line); vertical-align: top;
+    }
+    .cap-table th {
+      background: #f3efe6; font-weight: 600; color: var(--fg);
+      width: 31%;
+    }
+    .cap-table td { color: var(--muted); }
     a { color: var(--accent); text-decoration: none; border-bottom: 1px solid transparent; }
     a:hover { border-bottom-color: var(--accent); }
     h2 {
@@ -137,6 +170,19 @@
       .vericad-shots em {
         background: #0a1020;
       }
+      .tags span {
+        background: #0d1117;
+        color: #94a3b8;
+      }
+      .links a {
+        background: #0d1117;
+      }
+      .cap-table {
+        background: #0d1117;
+      }
+      .cap-table th {
+        background: #0a1020;
+      }
       code {
         background: #111c2e;
         color: #7dd3fc;
@@ -166,13 +212,48 @@
       Outils IA internes bout en bout, vision par ordinateur classique + deep learning (curation &amp; inspection visuelle), intégration PLM/API &amp; CAD aéro (CATIA V5 R21, SmarTeam, STEP AP242, .3dxml), quantization GPU et MLOps conteneurisé.
       Ouvert aux postes AI Automation, Computer Vision / Applied AI, MLOps Engineer et Data Scientist en Aérospatiale, Défense, Robotique &amp; CAD (CDI ou freelance — Europe ou remote).
     </p>
-    <p class="kw">Keywords: AI Automation · Classical + Deep Computer Vision · PyTorch · YOLO · OpenCV · Dataset Curation &amp; Visual Inspection · Internal AI Tooling · PLM/API Integration · CATIA V5 R21 · ENOVIA SmarTeam · STEP AP242 · .3dxml · Quantization (AWQ) · vLLM · Docker · Kubernetes (Kind) · MLOps · 82 MCP tools · Data Science</p>
+    <div class="tags" aria-label="Core stack">
+      <span>PyTorch</span>
+      <span>YOLO / OpenCV</span>
+      <span>AI Automation</span>
+      <span>HITL / MCP (82)</span>
+      <span>CATIA V5 R21</span>
+      <span>ENOVIA SmarTeam</span>
+      <span>STEP AP242 / .3dxml</span>
+      <span>SolidCraft Rust B-Rep</span>
+      <span>vLLM (AWQ)</span>
+      <span>FastAPI</span>
+      <span>Docker / K8s (Kind)</span>
+      <span>MLOps</span>
+    </div>
     <div class="links">
-      <a href="vericad.html">VERICAD (CAD AI)</a>
-      <a href="https://github.com/lyftium/lyftium#readme">Profile paper</a>
+      <a href="vericad.html">VERICAD Case Study</a>
+      <a href="https://github.com/lyftium/lyftium#readme">Profile Paper</a>
       <a href="https://github.com/lyftium">GitHub</a>
       <a href="https://www.kaggle.com/lyftium">Kaggle</a>
     </div>
+
+    <h2>Core capabilities</h2>
+    <table class="cap-table">
+      <tbody>
+        <tr>
+          <th>Classical + Deep CV</th>
+          <td><code>PyTorch</code>, <code>YOLO</code> (<code>v27</code>, <code>YOLO11n</code>), <code>OpenCV</code> &amp; vector geometry fusion, visual inspection UIs, dataset curation, <code>hard_negatives.jsonl</code>, per-class AP diagnostics.</td>
+        </tr>
+        <tr>
+          <th>AI Agents &amp; PLM/APIs</th>
+          <td><code>82</code> MCP tools, approval-gated agent gateway (<code>agent-gateway-stack</code>), live <code>CATIA V5 R21</code> COM &amp; <code>ENOVIA SmarTeam</code> part-number-only BOM sync, zero-cloud internal tools.</td>
+        </tr>
+        <tr>
+          <th>Aerospace CAD &amp; 3D</th>
+          <td><code>STEP AP242</code>, <code>.3dxml</code>, <code>.CATScript</code> skeletons, Rust <code>SolidCraft</code> B-Rep, <code>CadQuery</code>, <code>600+</code> <code>ASME Y14.5 / AS9102 Rev C</code> checks (Forms 1–3, Delta FAIR, redline PDF).</td>
+        </tr>
+        <tr>
+          <th>MLOps &amp; Serving</th>
+          <td><code>vLLM</code> (<code>AWQ</code> 4-bit quantization / <code>TP</code> regimes), <code>LoRA / PEFT</code> artifact lineage &amp; checkpoint resume, <code>FastAPI</code>, <code>Docker</code>, <code>Kubernetes (Kind)</code>, leak-free <code>SHA-256</code> splits, CI contract gates.</td>
+        </tr>
+      </tbody>
+    </table>
 
     <h2>Featured results</h2>
     <ul>
@@ -203,9 +284,9 @@
         <span>Finding: for Qwen2.5-1.5B-Instruct, AWQ was 1.61× fp16 at one sequence and 0.50× at 128 (one run per cell).</span>
       </li>
       <li>
-        <a href="https://github.com/lyftium/off-policy-bandit-evaluation">Off-policy evaluation</a>
-        <a class="demo" href="https://github.com/lyftium/off-policy-bandit-evaluation/blob/main/docs/DEMO.md">Demo</a>
-        <span>Finding: a narrow direct-method interval missed the reference CTR; weighted estimators covered it. Offline estimates, not A/B lift.</span>
+        <a href="https://github.com/lyftium/agent-gateway-stack">AI Automation &amp; MCP Tool Gateway</a>
+        <a class="demo" href="https://github.com/lyftium/agent-gateway-stack/blob/main/docs/DEMO.md">Demo</a>
+        <span>OpenAI-compatible FastAPI gateway tested on Kubernetes (Kind) with key-hash auth, per-replica quotas, failover, and an approval-gated HITL MCP tool loop (mock LLM backend).</span>
       </li>
     </ul>
 
@@ -217,9 +298,9 @@
         <span>Few-shot exact match 0.80; adapter 0.97 used a different prompt mode (not a matched gain).</span>
       </li>
       <li>
-        <a href="https://github.com/lyftium/agent-gateway-stack">AI gateway</a>
-        <a class="demo" href="https://github.com/lyftium/agent-gateway-stack/blob/main/docs/DEMO.md">Demo</a>
-        <span>Key-hash auth, per-replica quotas, approval-gated tools on Kind (mock LLM).</span>
+        <a href="https://github.com/lyftium/off-policy-bandit-evaluation">Off-policy evaluation</a>
+        <a class="demo" href="https://github.com/lyftium/off-policy-bandit-evaluation/blob/main/docs/DEMO.md">Demo</a>
+        <span>DM vs. IPW/SNIPW/DR across 1.37M Open Bandit logs with chronological holdout and bootstrap CIs (offline estimates, not A/B lift).</span>
       </li>
       <li>
         <a href="https://github.com/lyftium/road-damage-yolo-evaluation">Road-damage detection</a>
