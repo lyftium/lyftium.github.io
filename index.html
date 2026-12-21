@@ -224,6 +224,7 @@
     <div class="tags" aria-label="Core stack">
       <span>PyTorch</span>
       <span>YOLO / OpenCV</span>
+      <span>ONNX Runtime / INT8</span>
       <span>AI Automation</span>
       <span>HITL / MCP (82)</span>
       <span>CATIA V5 R21</span>
@@ -259,7 +260,7 @@
         </tr>
         <tr>
           <th>MLOps &amp; Serving</th>
-          <td><code>vLLM</code> (<code>AWQ</code> 4-bit quantization / <code>TP</code> regimes), <code>LoRA / PEFT</code> artifact lineage &amp; checkpoint resume, <code>FastAPI</code>, <code>Docker</code>, <code>Kubernetes (Kind)</code>, leak-free <code>SHA-256</code> splits, CI contract gates.</td>
+          <td><code>ONNX Runtime</code> (<code>FP32 / INT8 PTQ / CoreML</code>, <code>4.55×</code> / <code>170 FPS</code> + box-IoU parity), <code>vLLM</code> (<code>AWQ / TP</code>), <code>LoRA / PEFT</code> lineage, <code>FastAPI</code>, <code>Docker</code>, <code>Kubernetes (Kind)</code>, CI contract gates.</td>
         </tr>
       </tbody>
     </table>
@@ -293,9 +294,14 @@
         <span>Finding: for Qwen2.5-1.5B-Instruct, AWQ was 1.61× fp16 at one sequence and 0.50× at 128 (one run per cell).</span>
       </li>
       <li>
+        <a href="https://github.com/lyftium/yolo-onnx-edge-benchmark">YOLO11n ONNX Edge Inference &amp; INT8 Quantization Benchmark</a>
+        <a class="demo" href="https://github.com/lyftium/yolo-onnx-edge-benchmark/blob/main/results/edge_benchmark.json">Results</a>
+        <span>Measured PyTorch vs. ONNX Runtime (CPU FP32, Dynamic INT8 PTQ, CoreML) at 640² &amp; 320²: CoreML reaches 4.55× speedup (170.3 FPS at 320², mean IoU 0.9966); dynamic INT8 shrinks size 3.5× (2.89 MB) without ARM CPU latency gains.</span>
+      </li>
+      <li>
         <a href="https://github.com/lyftium/agent-gateway-stack">AI Automation &amp; MCP Tool Gateway</a>
         <a class="demo" href="https://github.com/lyftium/agent-gateway-stack/blob/main/docs/DEMO.md">Demo</a>
-        <span>OpenAI-compatible FastAPI gateway tested on Kubernetes (Kind) with key-hash auth, per-replica quotas, failover, and an approval-gated HITL MCP tool loop (mock LLM backend).</span>
+        <span>Hardened Kubernetes (Kind) gateway (non-root, read-only rootfs, seccomp) with approval-gated MCP tool loop (ISA atmosphere &amp; tolerance stack-ups): +1.65 ms p50 at c=1, and SSE relay fix cut c=8 overhead +16.1 ms → +7.78 ms (401 req/s, mock LLM).</span>
       </li>
     </ul>
 
