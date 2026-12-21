@@ -13,6 +13,7 @@
 
 - https://github.com/lyftium/VERICAD/blob/main/docs/CAD_AI_ARCHITECTURE.md
 - https://github.com/lyftium/VERICAD/tree/main/examples
+- https://github.com/lyftium/yolo-onnx-edge-benchmark
 - https://github.com/lyftium/drawing-review-service
 - https://github.com/lyftium/vllm-serving-benchmark-t4
 - https://github.com/lyftium/off-policy-bandit-evaluation
