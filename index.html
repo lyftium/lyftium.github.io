@@ -259,8 +259,8 @@
           <td><code>STEP AP242</code>, <code>.3dxml</code>, <code>.CATScript</code> skeletons, Rust <code>SolidCraft</code> B-Rep, <code>CadQuery</code>, <code>600+</code> <code>ASME Y14.5 / AS9102 Rev C</code> checks (Forms 1–3, Delta FAIR, redline PDF).</td>
         </tr>
         <tr>
-          <th>MLOps &amp; Serving</th>
-          <td><code>ONNX Runtime</code> (Mixed Static <code>INT8 QDQ</code> FP32-head recovery, <code>CoreML</code> <code>233 FPS</code> + <code>0.19 ms</code> Kalman tracker), <code>vLLM</code> (<code>AWQ / TP</code>), <code>LoRA / PEFT</code> lineage, <code>FastAPI</code>, <code>Docker</code>, <code>Kubernetes (Kind)</code>, CI contract gates.</td>
+          <th>MLOps, Registry &amp; Serving</th>
+          <td>Model lifecycle registry (<code>sandbox_rejected</code> → <code>candidate_verified</code>, <code>config_sha256</code> CI drift check), <code>ONNX Runtime</code> (Mixed <code>INT8 QDQ</code> FP32 head, <code>CoreML</code> <code>233 FPS</code> + <code>0.19 ms</code> Kalman tracker), <code>vLLM</code> (<code>AWQ / TP</code>), <code>LoRA</code> lineage, <code>Docker</code> / <code>K8s (Kind)</code>.</td>
         </tr>
       </tbody>
     </table>
@@ -296,7 +296,8 @@
       <li>
         <a href="https://github.com/lyftium/yolo-onnx-edge-benchmark">YOLO11n Edge Quantization (INT8 QDQ) &amp; Kalman Tracking Benchmark</a>
         <a class="demo" href="https://github.com/lyftium/yolo-onnx-edge-benchmark/blob/main/results/edge_benchmark.json">Results</a>
-        <span>Full-graph Static INT8 QDQ collapsed to 0/5 boxes at 640² despite cos=0.9984; keeping the 84 Detect/DFL head nodes in FP32 recovered 5/5 boxes (IoU 0.971) at 2.46×–3.11× CPU speedup. CoreML hits 232.9 FPS at 320², plus 0.191 ms/frame Kalman+IoU tracker with 0 ID switches across 3-frame occlusion.</span>
+        <a class="demo" href="https://github.com/lyftium/yolo-onnx-edge-benchmark/blob/main/results/model_registry.json">Registry</a>
+        <span>Full-graph Static INT8 QDQ collapsed to 0/5 boxes at 640² despite cos=0.9984; keeping the 84 Detect/DFL head nodes in FP32 recovered 5/5 boxes (IoU 0.971) at 2.46×–3.11× CPU speedup. CoreML hits 232.9 FPS at 320², plus 0.191 ms/frame Kalman+IoU tracker (0 ID switches) and CI model-registry promotion gate (yolo-edge-gate).</span>
         <div class="vericad-shots">
           <a href="https://github.com/lyftium/yolo-onnx-edge-benchmark">
             <img src="https://raw.githubusercontent.com/lyftium/yolo-onnx-edge-benchmark/main/assets/edge-benchmark-chart.svg" alt="YOLO11n Edge Latency and Mixed-Precision INT8 QDQ Recovery Chart" loading="lazy" />
