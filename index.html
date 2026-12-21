@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>lyftium — Applied AI &amp; Computer Vision Engineer · Data Scientist (Aerospace, Robotics &amp; CAD)</title>
-  <meta name="description" content="lyftium — Applied AI &amp; Computer Vision Engineer &amp; Data Scientist: PyTorch, YOLO, AI Automation, HITL, CATIA V5 R21, STEP AP242, vLLM, Docker, Kubernetes &amp; MLOps (FR / EN)." />
+  <meta name="description" content="lyftium — Applied AI &amp; Computer Vision Engineer &amp; Data Scientist: Python, TypeScript, C++17, PyTorch, YOLO, ONNX INT8, AI Automation, CATIA V5 R21, STEP AP242, vLLM, Docker, Kubernetes &amp; MLOps (FR / EN)." />
   <meta name="robots" content="index,follow" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="lyftium — Applied AI &amp; Computer Vision Engineer · Data Scientist (Aerospace, Robotics &amp; CAD)" />
@@ -222,7 +222,7 @@
       Ouvert aux postes AI Automation, Computer Vision / Applied AI, MLOps Engineer et Data Scientist en Aérospatiale, Défense, Robotique &amp; CAD (CDI ou freelance — Europe ou remote).
     </p>
     <div class="tags" aria-label="Core stack">
-      <span>Python / C++17</span>
+      <span>Python / TypeScript / C++17</span>
       <span>PyTorch</span>
       <span>YOLO / OpenCV</span>
       <span>ONNX Runtime / INT8</span>
@@ -253,7 +253,7 @@
         </tr>
         <tr>
           <th>AI Agents &amp; PLM/APIs</th>
-          <td><code>82</code> MCP tools, approval-gated agent gateway (<code>agent-gateway-stack</code>), live <code>CATIA V5 R21</code> COM &amp; <code>ENOVIA SmarTeam</code> part-number-only BOM sync, zero-cloud internal tools.</td>
+          <td><code>Python</code> + strict <code>TypeScript</code> SDKs, <code>82</code> MCP tools, approval-gated agent gateway (<code>agent-gateway-stack</code>), live <code>CATIA V5 R21</code> COM &amp; <code>ENOVIA SmarTeam</code> part-number-only BOM sync, zero-cloud internal tools.</td>
         </tr>
         <tr>
           <th>Aerospace CAD &amp; 3D</th>
@@ -307,9 +307,10 @@
         </div>
       </li>
       <li>
-        <a href="https://github.com/lyftium/agent-gateway-stack">AI Automation &amp; MCP Tool Gateway</a>
+        <a href="https://github.com/lyftium/agent-gateway-stack">AI Automation, TypeScript SDK &amp; MCP Tool Gateway</a>
         <a class="demo" href="https://github.com/lyftium/agent-gateway-stack/blob/main/docs/DEMO.md">Demo</a>
-        <span>Hardened Kubernetes (Kind) gateway (non-root, read-only rootfs, seccomp) with approval-gated MCP tool loop (ISA atmosphere &amp; tolerance stack-ups): +1.65 ms p50 at c=1, and SSE relay fix cut c=8 overhead +16.1 ms → +7.78 ms (401 req/s, mock LLM).</span>
+        <a class="demo" href="https://github.com/lyftium/agent-gateway-stack/tree/main/ts-client">TS SDK</a>
+        <span>Hardened Kubernetes (Kind) gateway (non-root, read-only rootfs, seccomp) with approval-gated MCP tool loop (ISA atmosphere &amp; tolerance stack-ups) and a zero-runtime-dependency strict TypeScript client SDK (SSE streaming, bounded retries, Python-parity SHA-256 approval fingerprinting, Node 22 CI): +1.65 ms p50 at c=1, and SSE relay fix cut c=8 overhead +16.1 ms → +7.78 ms (401 req/s, mock LLM).</span>
       </li>
     </ul>
 
