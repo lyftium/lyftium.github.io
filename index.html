@@ -222,6 +222,7 @@
       Ouvert aux postes AI Automation, Computer Vision / Applied AI, MLOps Engineer et Data Scientist en Aérospatiale, Défense, Robotique &amp; CAD (CDI ou freelance — Europe ou remote).
     </p>
     <div class="tags" aria-label="Core stack">
+      <span>Python / C++17</span>
       <span>PyTorch</span>
       <span>YOLO / OpenCV</span>
       <span>ONNX Runtime / INT8</span>
@@ -260,7 +261,7 @@
         </tr>
         <tr>
           <th>MLOps, Registry &amp; Serving</th>
-          <td>Model lifecycle registry (<code>sandbox_rejected</code> → <code>candidate_verified</code>, <code>config_sha256</code> CI drift check), <code>ONNX Runtime</code> (Mixed <code>INT8 QDQ</code> FP32 head, <code>CoreML</code> <code>233 FPS</code> + <code>0.19 ms</code> Kalman tracker), <code>vLLM</code> (<code>AWQ / TP</code>), <code>LoRA</code> lineage, <code>Docker</code> / <code>K8s (Kind)</code>.</td>
+          <td>Model lifecycle registry (<code>sandbox_rejected</code> → <code>candidate_verified</code>, <code>config_sha256</code> CI drift check), <code>ONNX Runtime</code> (Mixed <code>INT8 QDQ</code> FP32 head, <code>CoreML</code> <code>233 FPS</code>), <code>C++17</code> Kalman tracker (<code>0.88 µs/frame</code>, <code>218×</code> vs Python), <code>vLLM</code> (<code>AWQ / TP</code>), <code>Docker</code> / <code>K8s</code>.</td>
         </tr>
       </tbody>
     </table>
@@ -297,7 +298,7 @@
         <a href="https://github.com/lyftium/yolo-onnx-edge-benchmark">YOLO11n Edge Quantization (INT8 QDQ) &amp; Kalman Tracking Benchmark</a>
         <a class="demo" href="https://github.com/lyftium/yolo-onnx-edge-benchmark/blob/main/results/edge_benchmark.json">Results</a>
         <a class="demo" href="https://github.com/lyftium/yolo-onnx-edge-benchmark/blob/main/results/model_registry.json">Registry</a>
-        <span>Full-graph Static INT8 QDQ collapsed to 0/5 boxes at 640² despite cos=0.9984; keeping the 84 Detect/DFL head nodes in FP32 recovered 5/5 boxes (IoU 0.971) at 2.46×–3.11× CPU speedup. CoreML hits 232.9 FPS at 320², plus 0.191 ms/frame Kalman+IoU tracker (0 ID switches) and CI model-registry promotion gate (yolo-edge-gate).</span>
+        <span>Full-graph Static INT8 QDQ collapsed to 0/5 boxes at 640² despite cos=0.9984; keeping the 84 Detect/DFL head nodes in FP32 recovered 5/5 boxes (IoU 0.971) at 2.46×–3.11× CPU speedup. CoreML hits 232.9 FPS at 320², paired with a header-only C++17 (-O3) Kalman+IoU tracker at 0.875 µs/frame (218× faster than Python/NumPy, 0 ID switches) and a CI model-registry promotion gate (yolo-edge-gate).</span>
         <div class="vericad-shots">
           <a href="https://github.com/lyftium/yolo-onnx-edge-benchmark">
             <img src="https://raw.githubusercontent.com/lyftium/yolo-onnx-edge-benchmark/main/assets/edge-benchmark-chart.svg" alt="YOLO11n Edge Latency and Mixed-Precision INT8 QDQ Recovery Chart" loading="lazy" />
