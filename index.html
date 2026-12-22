@@ -4,11 +4,11 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>lyftium — Data scientist &amp; AI engineer</title>
-  <meta name="description" content="lyftium — Data scientist &amp; Applied AI engineer · Paris · FR/EN · open to CDI. Road-damage YOLO11n mAP@50 0.526 with split caveat; independent test mAP@50 0.512 on 302 images. Off-policy evaluation, agent gateway &amp; hybrid RAG eval, LoRA, vLLM on 2×T4, edge CV &amp; CAD." />
+  <meta name="description" content="lyftium — Data scientist &amp; AI engineer · Paris · FR/EN · open to CDI. On 12 synthetic drawings, noisy CPU stubs fail business-defect recall at 0.8333 versus the 0.95 gate. YOLO11n mAP@50 0.526 on 402 held-out images; independent test mAP@50 0.512 on 302 images." />
   <meta name="robots" content="index,follow" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="lyftium — Data scientist &amp; AI engineer" />
-  <meta property="og:description" content="Data scientist &amp; AI engineer · Paris · FR/EN · open to CDI. Road-damage YOLO11n mAP@50 0.526 with split caveat; independent test mAP@50 0.512 and mAP@50-95 0.219 on 302 images. Off-policy evaluation, agent gateway, LoRA, vLLM AWQ on 2×T4, and drawing-review eval gates." />
+  <meta property="og:description" content="Data scientist &amp; AI engineer · Paris · FR/EN · open to CDI. Drawing-review stubs fail defect recall at 0.8333 versus 0.95. YOLO11n mAP@50 0.526 on 402 held-out images; independent test mAP@50 0.512 and mAP@50-95 0.219 on 302 images." />
   <meta property="og:image" content="https://raw.githubusercontent.com/lyftium/lyftium/main/assets/cyber-arxiv-header.svg" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="canonical" href="https://lyftium.github.io/" />
@@ -181,17 +181,17 @@
 <body>
   <main>
     <h1>lyftium</h1>
-    <p class="sub">Data scientist &amp; Applied AI engineer · Paris · FR/EN · open to CDI</p>
+    <p class="sub">Data scientist &amp; AI engineer · Paris · FR/EN · open to CDI</p>
     <p>
-      On public road-damage images, YOLO11n scored mAP@50 0.526 on 402 held-out images; the split is random by image and the same split tunes thresholds, so those threshold results are optimistic. An independent 70/15/15 test scored mAP@50 0.512 and mAP@50-95 0.219 on 302 images, with thresholds frozen from validation.
+      On 12 synthetic drawings, noisy CPU stubs in drawing-review-service fail business-defect recall at 0.8333 versus the 0.95 gate. The same stubs still pass detection recall at 0.9419. These are stub-backend harness results on synthetic pages, not real-model quality.
     </p>
     <p>
-      Public work on LLM/agentic gateways, hybrid RAG evaluation, fine-tuning, GPU serving, MLOps/Kubernetes/MLflow, and edge/industrial computer vision. Each finding below is copied from the named repository with its stated limits.
+      YOLO11n scored mAP@50 0.526 on 402 held-out road-damage images. The 80/20 split is random by image, and the same split tunes thresholds, so those threshold results are optimistic. An independent 70/15/15 test scored mAP@50 0.512 and mAP@50-95 0.219 on 302 images, with thresholds chosen on val only. The gateway six-task real-model tool eval scored 6/6; that is not a production tool-calling score.
     </p>
     <p class="fr">
-      Data scientist &amp; ingénieur IA · Paris · FR/EN · ouvert à un CDI.
-      Sur des images publiques de dommages routiers, YOLO11n atteint mAP@50 0.526 sur 402 images retenues ; le découpage est aléatoire par image et le même split règle les seuils, donc ces résultats de seuil sont optimistes. Un test indépendant 70/15/15 a obtenu mAP@50 0.512 et mAP@50-95 0.219 sur 302 images, avec des seuils figés à partir de la validation.
-      Travaux publics : passerelles LLM &amp; RAG hybride, fine-tuning LoRA, serving vLLM, MLOps (Kubernetes, Helm, Argo CD, MLflow), vision edge et portes d’évaluation.
+      Data scientist et ingénieur IA · Paris · FR/EN · ouvert à un CDI.
+      Sur 12 dessins synthétiques, les stubs CPU bruités échouent le rappel des défauts métier à 0.8333 contre le seuil 0.95.
+      YOLO11n : mAP@50 0.526 sur 402 images de test. Le split 80/20 est aléatoire par image, et le même split règle les seuils, donc ces résultats de seuil sont optimistes. Test indépendant 70/15/15 : mAP@50 0.512 et mAP@50-95 0.219 sur 302 images, seuils choisis sur la validation seulement.
     </p>
     <div class="tags" aria-label="Core stack">
       <span>Python / TypeScript</span>
@@ -206,22 +206,28 @@
     </div>
     <div class="links">
       <a href="https://github.com/lyftium">GitHub</a>
-      <a href="https://github.com/lyftium/lyftium#readme">Profile paper</a>
+      <a href="https://github.com/lyftium/lyftium#readme">Profile README</a>
       <a href="https://www.kaggle.com/lyftium">Kaggle</a>
     </div>
 
-    <h2>Featured findings</h2>
+    <h2>Selected work</h2>
     <ul>
+      <li>
+        <a href="https://github.com/lyftium/drawing-review-service">drawing-review-service</a>
+        <a class="demo" href="https://github.com/lyftium/drawing-review-service/blob/main/docs/DEMO.md">Demo</a>
+        <a class="demo" href="https://github.com/lyftium/drawing-review-service/blob/main/docs/evidence/README.md">Evidence</a>
+        <span>On 12 synthetic drawings, noisy CPU stubs fail business-defect recall at 0.8333 versus the 0.95 gate. The same stubs still pass detection recall (0.9419 ≥ 0.9) and OCR CER (0.0233 ≤ 0.05), and they fail the clean-drawing false-alarm gate (0.75, threshold 0.1). Stub-backend harness results on synthetic pages, not real-model quality. Local Kind transcripts, not a production cluster.</span>
+      </li>
       <li>
         <a href="https://github.com/lyftium/road-damage-yolo-evaluation">road-damage-yolo-evaluation</a>
         <a class="demo" href="https://github.com/lyftium/road-damage-yolo-evaluation/blob/main/BENCHMARK.md">Benchmark</a>
         <a class="demo" href="https://github.com/lyftium/road-damage-yolo-evaluation/blob/main/results/independent_test_summary.json">Independent test</a>
-        <span>YOLO11n mAP@50 0.526 and mAP@50–95 0.222 on 402 held-out images; manhole AP@50 0.731, pothole 0.476, crack 0.371. Random image split; the same split tunes thresholds, so threshold results are optimistic. Independent 70/15/15 test: mAP@50 0.512 and mAP@50-95 0.219 on 302 images, thresholds frozen from validation.</span>
+        <span>YOLO11n scored mAP@50 0.526 and mAP@50–95 0.222 on 402 held-out images. Manhole AP@50 0.731, pothole 0.476, crack 0.371. The 80/20 split is random by image, and the same split tunes thresholds, so threshold results are optimistic. Independent 70/15/15 test: mAP@50 0.512 and mAP@50-95 0.219 on 302 images, thresholds chosen on val only.</span>
       </li>
       <li>
         <a href="https://github.com/lyftium/off-policy-bandit-evaluation">off-policy-bandit-evaluation</a>
         <a class="demo" href="https://github.com/lyftium/off-policy-bandit-evaluation/blob/main/docs/DEMO.md">Demo</a>
-        <span>On 1,374,327 uniform-random rounds, DM produced a narrow 95% bootstrap interval that missed the independently logged BTS click-through rate; IPW, SNIPW, and DR intervals covered that logged rate. Offline estimates on fashion logs, not observed A/B lift.</span>
+        <span>On 1,374,327 uniform-random rounds, DM produced a narrow 95% bootstrap interval that missed the independently logged BTS click-through rate. IPW, SNIPW, and DR intervals covered that logged rate. Offline estimates only, not observed A/B lift. Fashion logs.</span>
       </li>
       <li>
         <a href="https://github.com/lyftium/agent-gateway-stack">agent-gateway-stack</a>
@@ -230,23 +236,18 @@
         <a class="demo" href="https://github.com/lyftium/agent-gateway-stack/blob/main/results/tool-eval-qwen25-1.5b-q4.json">Tool eval</a>
         <a class="demo" href="https://github.com/lyftium/agent-gateway-stack/tree/main/ts-client">TS SDK</a>
         <a class="demo" href="https://github.com/lyftium/agent-gateway-stack/tree/main/deploy/charts/agent-gateway-stack">Helm</a>
-        <span>Gateway added +1.65 ms p50 at c=1 (non-stream) and SSE byte forwarding hit 401 req/s (+7.78 ms) at c=8 over an instant mock. A separate six-task real-model tool eval on Qwen2.5-1.5B-Instruct Q4_K_M scored 6/6: 3/3 typed tool successes, 1/1 approval stop, and 2/2 refuses. That set is small, one CPU run, temperature 0, and is not a production tool-calling score. Allowlisted MCP tool loop with approval stop, zero-dep strict TypeScript SDK, hardened Helm/Argo CD GitOps, and a lexical hybrid BM25+TF-IDF RAG eval (1.00 R@1/R@3, 1.00 OOS refusal, 215 µs p50 over 24 passages / 20 queries). Limits: mock overhead, six-task eval n=6, lexical retrieval.</span>
+        <span>Measured on one Apple M1 Pro against an instant mock: +1.65 ms p50 at concurrency 1 (non-stream). SSE byte forwarding cut concurrency-8 overhead from +16.1 ms to +7.78 ms (401 req/s). Mock overhead is a separate measurement. A six-task real-model tool eval on Qwen2.5-1.5B-Instruct Q4_K_M scored 6/6: 3/3 typed tool successes, 1/1 approval stop, 2/2 refuses. That set is n=6, one CPU run, temperature 0. It is not a production tool-calling score. A bounded MCP tool-calling agent with an approval stop, a zero-dep TypeScript SDK, and a Helm / Argo CD chart. Hybrid BM25 + TF-IDF RAG eval: 1.00 R@1/R@3, 1.00 out-of-scope refusal, 215 µs p50 over 24 passages and 20 queries. Lexical retrieval, not neural.</span>
       </li>
       <li>
         <a href="https://github.com/lyftium/lora-finetune-recipe">lora-finetune-recipe</a>
         <a class="demo" href="https://github.com/lyftium/lora-finetune-recipe/blob/main/docs/DEMO.md">Demo</a>
-        <span>On the synthetic annotation task (100 held-out examples), prompt-matched exact match for Qwen2.5-0.5B-Instruct: unprompted base 0.0 vs adapter 0.97; schema base 0.03 vs adapter 0.04; schema plus three-shot base 0.8 vs adapter 0.96. Synthetic; adapter weights not published.</span>
+        <span>On a synthetic annotation-to-JSON task with 100 held-out examples, greedy decoding, and at most 48 new tokens, prompt-matched exact match for Qwen2.5-0.5B-Instruct was: unprompted base 0.0 versus adapter 0.97; schema base 0.03 versus adapter 0.04; schema plus three-shot base 0.8 versus adapter 0.96. Synthetic task; adapter weights from this run are not published. QLoRA 7B was not run.</span>
       </li>
       <li>
         <a href="https://github.com/lyftium/vllm-serving-benchmark-t4">vllm-serving-benchmark-t4</a>
         <a class="demo" href="https://github.com/lyftium/vllm-serving-benchmark-t4/blob/main/docs/DEMO.md">Demo</a>
         <a class="demo" href="https://github.com/lyftium/vllm-serving-benchmark-t4/blob/main/repeats/kaggle-gpu-awq-headline/awq_headline_repeats.json">Kaggle repeats</a>
-        <span>Original campaign on 2×T4: Qwen2.5-1.5B-Instruct AWQ throughput was 1.61× fp16 at one sequence and 0.50× at 128. A 50-prompt exact-match probe scored 0.94 for AWQ and 0.98 for fp16. One run per cell. A later Kaggle GPU repeat campaign remeasured the four 1.5B AWQ/fp16 cells three times: 1.45×–1.52× at one sequence and 0.50×–0.51× at 128. Those repeats are a separate campaign and do not replace the original 1.61× / 0.50× figures.</span>
-      </li>
-      <li>
-        <a href="https://github.com/lyftium/drawing-review-service">drawing-review-service</a>
-        <a class="demo" href="https://github.com/lyftium/drawing-review-service/blob/main/docs/DEMO.md">Demo</a>
-        <span>On 12 synthetic drawings, noisy CPU stubs still passed detection recall (0.9419 ≥ 0.9) and failed business-defect recall (0.8333, threshold 0.95). Stub-backend harness results, not a real-model quality number. Local Kind packaging.</span>
+        <span>Original campaign on 2×T4. For Qwen2.5-1.5B-Instruct, AWQ throughput was 1.61× fp16 at one sequence (85.0 vs 52.7 tok/s) and 0.50× at 128 (1,237.3 vs 2,485.1). A 50-prompt exact-match check at 128 sequences scored 0.94 for AWQ and 0.98 for fp16. One run per cell. A later Kaggle GPU campaign remeasured the four 1.5B AWQ/fp16 cells three times: 1.45× to 1.52× at one sequence and 0.50× to 0.51× at 128. Those repeats are a separate campaign and do not replace the original 1.61× and 0.50× figures. Not a cluster SLO.</span>
       </li>
       <li>
         <a href="https://github.com/lyftium/yolo-onnx-edge-benchmark">yolo-onnx-edge-benchmark</a>
@@ -254,39 +255,39 @@
         <a class="demo" href="https://github.com/lyftium/yolo-onnx-edge-benchmark/blob/main/results/distillation_benchmark.json">KD Ablation</a>
         <a class="demo" href="https://github.com/lyftium/yolo-onnx-edge-benchmark/blob/main/results/mlflow_runs_export.json">MLflow</a>
         <a class="demo" href="https://github.com/lyftium/yolo-onnx-edge-benchmark/blob/main/results/model_registry.json">Registry</a>
-        <span>Mixed INT8 QDQ (FP32 head) recovered 5/5 boxes (IoU 0.971, 2.46×–3.11× CPU) after full QDQ collapsed (0/5, cos=0.9984). CoreML 232.9 FPS at 320², VHR 1920² overlapping tiling +25 pp small-object recall, C++17 (0.875 µs) &amp; Rust (0.916 µs, forbid(unsafe_code)) Kalman trackers (0 ID switches), Teacher→Student KD (70.3× compression, +0.17 pp capacity-gap finding), 17-run MLflow export &amp; config_sha256 CI registry.</span>
+        <span>Full-graph INT8 QDQ scored cosine similarity 0.9984 at 640×640 and still dropped to 0/5 detections. Keeping the Detect/DFL head in FP32 recovered 5/5 boxes (IoU 0.971) at 2.46× CPU speedup, and 3.11× at 320². CoreML ran at 232.9 FPS. Overlapping VHR 1920² tiling raised small-object recall from 75% to 100% (+25 pp, FP32). C++17 tracking took 0.875 µs/frame; Rust with forbid(unsafe_code) took 0.916 µs/frame; both had 0 ID switches. Teacher→Student KD, 70.3× compression, +0.17 pp versus scratch (capacity-gap null result). Single-image calibration. CI exports 17 MLflow runs and a config_sha256 registry.</span>
         <div class="vericad-shots">
           <a href="https://github.com/lyftium/yolo-onnx-edge-benchmark">
-            <img src="https://raw.githubusercontent.com/lyftium/yolo-onnx-edge-benchmark/main/assets/edge-benchmark-chart.svg" alt="YOLO11n Edge Latency and Mixed-Precision INT8 QDQ Recovery Chart" loading="lazy" />
-            <em>Detect + Track Edge Latency &amp; Mixed-Precision INT8 QDQ Recovery</em>
+            <img src="https://raw.githubusercontent.com/lyftium/yolo-onnx-edge-benchmark/main/assets/edge-benchmark-chart.svg" alt="YOLO11n latency for CPU FP32, mixed INT8 QDQ, CoreML, and Kalman tracking" loading="lazy" />
+            <em>YOLO11n latency: CPU FP32, mixed INT8 QDQ, CoreML, and tracking</em>
           </a>
         </div>
       </li>
     </ul>
 
-    <h2>CAD / VERICAD catalogue</h2>
+    <h2>CAD</h2>
     <ul>
       <li>
-        <a href="vericad.html">VERICAD — 2D Drawing &amp; 3D CAD AI Workbench</a>
+        <a href="vericad.html">VERICAD — 2D/3D CAD, PLM and drawing checks</a>
         <a class="demo" href="https://github.com/lyftium/VERICAD">GitHub</a>
         <a class="demo" href="https://github.com/lyftium/VERICAD/tree/main/examples">NASA Samples</a>
-        <span>Neuro-symbolic CAD review combining YOLO v27, PyMuPDF vectors, STEP AP242 / .3dxml / Rust SolidCraft 3D B-Rep, live CATIA V5 R21 COM &amp; part-number-only ENOVIA SmarTeam reconciliation, 600+ ASME Y14.5 / AS9102 Rev C checks (Forms 1–3, Delta FAIR, .CATScript skeletons), and a leak-free SHA-256 YOLO + ChatML SFT compiler.</span>
+        <span>YOLO v27, STEP AP242, CATIA V5 R21, SmarTeam part-number-only BOM, 600+ ASME Y14.5 / AS9102 checks. YOLO v27 real-PDF mAP@50 ≈ 0.80 (n=14), held below the 0.82 gate. Train peak mAP@50 ≈ 0.686. LLaVA v6 F1=0.5827 (n=181, below 0.70). Donut was stopped in favor of vector + OCR extraction. Public NASA and NIST fixtures.</span>
         <div class="vericad-shots">
           <a href="vericad.html">
-            <img src="https://raw.githubusercontent.com/lyftium/VERICAD/main/docs/screenshots/02-annotated-drawing.png" alt="VERICAD 2D NASA Annotated Drawing and Evidence Inspector" loading="lazy" />
-            <em>2D Evidence Grounding — NASA GSFC-X-673</em>
+            <img src="https://raw.githubusercontent.com/lyftium/VERICAD/main/docs/screenshots/02-annotated-drawing.png" alt="VERICAD annotated drawing on NASA GSFC-X-673" loading="lazy" />
+            <em>Annotated drawing — NASA GSFC-X-673</em>
           </a>
           <a href="vericad.html">
-            <img src="https://raw.githubusercontent.com/lyftium/VERICAD/main/docs/screenshots/04-engineering-3d-suite.png" alt="VERICAD 2D-3D Comparison and SolidCraft B-Rep Studio" loading="lazy" />
-            <em>2D ↔ 3D STEP AP242 Studio — NIST CAD</em>
+            <img src="https://raw.githubusercontent.com/lyftium/VERICAD/main/docs/screenshots/04-engineering-3d-suite.png" alt="VERICAD 2D and 3D STEP AP242 comparison on NIST CAD" loading="lazy" />
+            <em>2D and 3D STEP AP242 — NIST CAD</em>
           </a>
         </div>
       </li>
     </ul>
 
-    <p class="note">Public artefacts only — synthetic tasks, mock and stub backends, public NASA/NIST CAD fixtures, public road-damage images, and fashion OBD logs. Not customer metrics.</p>
+    <p class="note">Public fixtures only: synthetic harnesses, NASA GSFC, NIST STEP AP242, Open Bandit logs, and public road-damage images.</p>
 
-    <footer>Hiring index · <a href="https://lyftium.github.io/">lyftium.github.io</a> · FR/EN</footer>
+    <footer><a href="https://lyftium.github.io/">lyftium.github.io</a> · FR/EN</footer>
   </main>
 </body>
 </html>

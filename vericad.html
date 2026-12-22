@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>VERICAD — AI Engineer Showcase for 2D Drawings &amp; 3D CAD</title>
-  <meta name="description" content="VERICAD: Classical + Deep Computer Vision, CATIA V5 R21 / ENOVIA SmarTeam PLM sync, STEP AP242 / .3dxml / Rust SolidCraft B-Rep, AS9102 Rev C FAIR, and leak-free YOLO + ChatML SFT active learning." />
+  <title>VERICAD — 2D/3D CAD, PLM and drawing checks</title>
+  <meta name="description" content="VERICAD: YOLO v27 real-PDF mAP@50 ≈ 0.80 on n=14, held below the 0.82 gate. LLaVA v6 F1=0.5827 on n=181, below 0.70. Public NASA GSFC-X-673 and NIST STEP AP242 fixtures." />
   <meta name="robots" content="index,follow" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="VERICAD — AI Engineer Workbench for 2D CAD &amp; 3D Assemblies" />
-  <meta property="og:description" content="Evidence-grounded YOLO + PyMuPDF + STEP AP242 B-Rep + AS9102 FAIR + leak-free active learning compiled from public NASA and NIST benchmarks." />
+  <meta property="og:title" content="VERICAD — 2D/3D CAD, PLM and drawing checks" />
+  <meta property="og:description" content="2D drawing and 3D CAD checks on public NASA GSFC-X-673 and NIST STEP AP242 fixtures. YOLO v27 real-PDF mAP@50 ≈ 0.80 on n=14, held below 0.82. LLaVA v6 F1 0.5827 on n=181." />
   <meta property="og:image" content="https://raw.githubusercontent.com/lyftium/VERICAD/main/docs/screenshots/04-engineering-3d-suite.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="canonical" href="https://lyftium.github.io/vericad.html" />
@@ -140,91 +140,91 @@
     <div class="nav">
       <a href="index.html">← Portfolio index</a>
       <a href="https://github.com/lyftium/VERICAD">GitHub (<code>lyftium/VERICAD</code>)</a>
-      <a href="https://github.com/lyftium/VERICAD/blob/main/docs/CAD_AI_ARCHITECTURE.md">CAD AI Architecture</a>
-      <a href="https://github.com/lyftium/VERICAD/tree/main/examples">NASA Compiler Samples</a>
+      <a href="https://github.com/lyftium/VERICAD/blob/main/docs/CAD_AI_ARCHITECTURE.md">CAD architecture</a>
+      <a href="https://github.com/lyftium/VERICAD/tree/main/examples">NASA samples</a>
     </div>
 
-    <h1>VERICAD — Applied AI Workbench for 2D CAD &amp; 3D Assemblies</h1>
-    <p class="sub">Classical + Deep CV · CATIA V5 R21 &amp; SmarTeam PLM · STEP AP242 / .3dxml / Rust B-Rep · AS9102 Rev C · Active Learning</p>
+    <h1>VERICAD: 2D drawings, 3D CAD, and PLM checks</h1>
+    <p class="sub">YOLO v27, CATIA V5 R21, SmarTeam, STEP AP242, AS9102 Rev C. Public NASA and NIST fixtures.</p>
 
     <p>
-      Safety-critical aerospace and mechanical drawings fail under naive LLM/VLM wrappers: dense tolerance callouts vanish at 1024×1024 resolution, multi-sheet balloon pointers decouple from BOM tables, and fabricated compliance values cannot pass inspection gates.
+      On evaluated cohorts, YOLO v27 reaches train peak mAP@50 ≈ 0.686 and ≈ 0.80 on frozen real PDFs (n=14, held below the 0.82 gate). LLaVA v6 scored F1=0.5827 (n=181, below 0.70). Donut was stopped in favor of vector + OCR extraction.
     </p>
     <p>
-      <strong>VERICAD</strong> fuses classical/geometric vision (<code>OpenCV</code>, vector <code>PyMuPDF</code>/<code>DXF</code>) with trained detection (<code>YOLO v27</code>), live <code>CATIA V5 R21</code> COM &amp; part-number-only <code>ENOVIA SmarTeam</code> BOM reconciliation (flattening internal CATIA Components), and <code>STEP AP242</code> / <code>.3dxml</code> / Rust <code>SolidCraft</code> 3D B-Rep analysis — backed by <strong>600+ deterministic ASME Y14.5 / AS9102 Rev C rules</strong>, <strong>82 MCP tools</strong>, and a <strong>leak-free active-learning compiler</strong>.
+      The workbench pairs YOLO v27, vector extraction, classical OCR, and STEP AP242 / .3dxml / SolidCraft B-Rep with 600+ ASME Y14.5 / AS9102 Rev C checks, live CATIA V5 R21 COM, and SmarTeam part-number-only BOM reconciliation. It also exposes 82 MCP tools.
     </p>
 
     <div class="callout">
-      <strong>Public Benchmarks &amp; Fixtures:</strong> All screenshots, inspection workflows, and compiled active-learning dataset artifacts below come exclusively from public <strong>NASA GSFC-X-673</strong> and <strong>NIST STEP AP242</strong> fixtures.
+      Public fixtures only: NASA GSFC-X-673 and NIST STEP AP242.
     </div>
 
-    <h2>Measured Evaluation &amp; Release Thresholds</h2>
+    <h2>Measured results</h2>
     <table>
       <thead>
         <tr>
           <th>Component</th>
-          <th>Evaluated Setup</th>
-          <th>Measured Baseline</th>
-          <th>Governance Posture</th>
+          <th>Setup</th>
+          <th>Result</th>
+          <th>Limit</th>
         </tr>
       </thead>
       <tbody>
         <tr>
-          <td><strong>YOLO Symbol Detector</strong></td>
+          <td><strong>YOLO symbol detector</strong></td>
           <td><code>yolo_v27</code></td>
-          <td>Train peak <code>mAP@50 ≈ 0.686</code>; real-PDF headline (<code>n=14</code>) <code>≈ 0.80</code>; synthetic CADSy mix non-promote</td>
-          <td>Target <code>0.82</code> on locked contract (assistive localization only)</td>
+          <td>Train peak <code>mAP@50 ≈ 0.686</code>. Real-PDF score (<code>n=14</code>) <code>≈ 0.80</code>. Synthetic CADSy mix was not promoted.</td>
+          <td>Held below the 0.82 gate (n=14). Assistive localization only.</td>
         </tr>
         <tr>
           <td><strong>Multimodal VLM</strong></td>
           <td><code>LLaVA v6</code> LoRA (<code>rank=64</code>)</td>
           <td>Post-train eval (<code>n=181</code>): aggregate <code>F1 = 0.5827</code></td>
-          <td>Target <code>&gt;= 0.70</code> (<code>pilot</code> — excluded from safety verdicts)</td>
+          <td>F1=0.5827, n=181, below 0.70. Pilot only; excluded from safety verdicts.</td>
         </tr>
         <tr>
-          <td><strong>End-to-End Document VLM</strong></td>
+          <td><strong>End-to-end document VLM</strong></td>
           <td><code>Donut R-ARX-4</code></td>
           <td>Stopped (<code>donut_go = false</code>)</td>
-          <td>Replaced by deterministic <code>PyMuPDF</code> vectors + classical OCR</td>
+          <td>Replaced by <code>PyMuPDF</code> vectors and classical OCR.</td>
         </tr>
         <tr>
-          <td><strong>Workbench + Active Learning</strong></td>
+          <td><strong>Workbench and active learning</strong></td>
           <td>600+ rules · 82 MCP tools · CATIA R21 / SmarTeam / Rust B-Rep</td>
           <td><code>NASA GSFC-X-673</code> sample: <code>97</code> YOLO boxes, <code>14</code> BOM lines, <code>2</code> ChatML SFT pairs, <code>1</code> TP</td>
-          <td><strong>Production</strong> — strict <code>Insufficient proof</code> escalation &amp; engineer sign-off</td>
+          <td>NASA GSFC-X-673 sample only. Detector held below the 0.82 gate. Engineer sign-off.</td>
         </tr>
       </tbody>
     </table>
 
-    <h2>5-Step Visual Walkthrough (Public NASA &amp; NIST Benchmarks)</h2>
+    <h2>Public NASA and NIST screenshots</h2>
 
     <figure>
-      <img src="https://raw.githubusercontent.com/lyftium/VERICAD/main/docs/screenshots/01-workspace-upload.png" alt="VERICAD Step 1 Drawing Pre-Check" loading="lazy" />
-      <figcaption><strong>1. Multi-Modal Ingestion &amp; Capability Strip:</strong> Accepts 2D <code>.pdf</code> / <code>.dxf</code> / raster drawings with live <code>CATIA V5 R21</code> <code>.CATDrawing</code> auto-preview and optional <code>.step</code> / <code>.3dxml</code> / <code>.CATProduct</code> / SmarTeam inputs while checking local detector, SolidCraft MCP, and rulebook availability.</figcaption>
+      <img src="https://raw.githubusercontent.com/lyftium/VERICAD/main/docs/screenshots/01-workspace-upload.png" alt="VERICAD drawing upload and local capability check" loading="lazy" />
+      <figcaption><strong>1. Upload.</strong> Accepts 2D <code>.pdf</code>, <code>.dxf</code>, and raster drawings. CATIA V5 R21 <code>.CATDrawing</code> files get a live preview. Optional inputs: <code>.step</code>, <code>.3dxml</code>, <code>.CATProduct</code>, and SmarTeam. The page also checks whether the local detector, SolidCraft MCP, and rulebook are available.</figcaption>
     </figure>
 
     <figure>
-      <img src="https://raw.githubusercontent.com/lyftium/VERICAD/main/docs/screenshots/02-annotated-drawing.png" alt="VERICAD Step 2 Annotated Drawing and Evidence Inspector" loading="lazy" />
-      <figcaption><strong>2. Evidence-Grounded Detections:</strong> Every extracted finding links to sheet coordinates (<code>zone F4</code>) and a live raster crop on <code>NASA GSFC-X-673</code> with inline <code>Right zone</code> / <code>Wrong zone</code> spatial verdicts.</figcaption>
+      <img src="https://raw.githubusercontent.com/lyftium/VERICAD/main/docs/screenshots/02-annotated-drawing.png" alt="VERICAD annotated drawing on NASA GSFC-X-673" loading="lazy" />
+      <figcaption><strong>2. Detections on the sheet.</strong> Each finding links to sheet coordinates (<code>zone F4</code>) and a raster crop on <code>NASA GSFC-X-673</code>. Reviewers mark <code>Right zone</code> or <code>Wrong zone</code>.</figcaption>
     </figure>
 
     <figure>
-      <img src="https://raw.githubusercontent.com/lyftium/VERICAD/main/docs/screenshots/03-checklist-review.png" alt="VERICAD Step 3 Checklist Speed-Review and Inline Zone Verdict" loading="lazy" />
-      <figcaption><strong>3. Keyboard-First Checklist Speed-Review:</strong> Reviewers navigate 600+ rules with <code>J/K</code>, verify &amp; advance with <code>V</code>, tag zone TP/FP with <code>G/B</code>, run <code>B14-NL-MM</code> notes, typo &amp; missing-dim quality audits plus multi-sheet <code>Drawing Set Search</code>, and attach observations (<code>R</code>) synced into fine-tuning pairs.</figcaption>
+      <img src="https://raw.githubusercontent.com/lyftium/VERICAD/main/docs/screenshots/03-checklist-review.png" alt="VERICAD checklist review with zone verdicts" loading="lazy" />
+      <figcaption><strong>3. Checklist review.</strong> Reviewers move through 600+ rules with <code>J</code>/<code>K</code>, verify and advance with <code>V</code>, and tag zone TP/FP with <code>G</code>/<code>B</code>. The same view runs <code>B14-NL-MM</code> notes, typo and missing-dimension checks, and multi-sheet Drawing Set Search. Observations attached with <code>R</code> go into fine-tuning pairs.</figcaption>
     </figure>
 
     <figure>
-      <img src="https://raw.githubusercontent.com/lyftium/VERICAD/main/docs/screenshots/04-engineering-3d-suite.png" alt="VERICAD 2D-3D Comparison and SolidCraft B-Rep Studio" loading="lazy" />
-      <figcaption><strong>4. 2D ↔ 3D STEP AP242 &amp; SolidCraft B-Rep Studio:</strong> Cross-checks 2D BOM/envelopes/PMI against <code>nist_ctc_02_asme1_ap242-e2.stp</code> and <code>.3dxml</code> / <code>CATIA V5</code> assemblies with part-number-only SmarTeam reconciliation, live Rust GPU rendering, section slicing, and exact B-Rep face/edge topology.</figcaption>
+      <img src="https://raw.githubusercontent.com/lyftium/VERICAD/main/docs/screenshots/04-engineering-3d-suite.png" alt="VERICAD 2D and 3D comparison on NIST STEP AP242" loading="lazy" />
+      <figcaption><strong>4. 2D and 3D STEP AP242 check.</strong> Cross-checks 2D BOM, envelopes, and PMI against <code>nist_ctc_02_asme1_ap242-e2.stp</code> and <code>.3dxml</code> / CATIA V5 assemblies. SmarTeam reconciliation is part-number only. The view includes Rust GPU rendering, section slicing, and B-Rep face and edge topology.</figcaption>
     </figure>
 
     <figure>
-      <img src="https://raw.githubusercontent.com/lyftium/VERICAD/main/docs/screenshots/05-export-active-learning.png" alt="VERICAD Step 5 AS9102 FAIR and AI Dataset Export" loading="lazy" />
-      <figcaption><strong>5. AS9102 FAIR &amp; Active-Learning Compiler:</strong> Produces <code>AS9102 Rev C</code> Forms 1–3 (<code>.xlsx</code>), <code>Delta FAIR</code>, vector ballooned &amp; SmartBox Redline PDFs, and <code>.CATScript</code> / <code>SolidCraft</code> 3D skeletons alongside <code>document_sha256</code> leak-free YOLO + ChatML SFT training packs, <code>hard_negatives.jsonl</code>, and P/N anonymization.</figcaption>
+      <img src="https://raw.githubusercontent.com/lyftium/VERICAD/main/docs/screenshots/05-export-active-learning.png" alt="VERICAD AS9102 FAIR export and training-pack compiler" loading="lazy" />
+      <figcaption><strong>5. AS9102 export and training packs.</strong> Writes AS9102 Rev C Forms 1–3 (<code>.xlsx</code>), Delta FAIR, ballooned and SmartBox Redline PDFs, and <code>.CATScript</code> / SolidCraft 3D skeletons. The compiler also writes YOLO and ChatML SFT packs keyed by <code>document_sha256</code>, plus <code>hard_negatives.jsonl</code> and anonymized part numbers.</figcaption>
     </figure>
 
     <footer>
-      lyftium · Applied AI Engineer (CAD) &amp; Data Scientist · FR / EN · <a href="index.html">Back to portfolio index</a>
+      Data scientist &amp; AI engineer · Paris · FR/EN · open to CDI · <a href="index.html">Back to portfolio index</a>
     </footer>
   </main>
 </body>
