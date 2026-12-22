@@ -3,290 +3,570 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>lyftium — Data scientist &amp; AI engineer</title>
-  <meta name="description" content="lyftium — Data scientist &amp; Applied AI engineer · Paris · FR/EN · open to CDI. Road-damage YOLO11n mAP@50 0.526 with split caveat; independent test mAP@50 0.512 on 302 images. Off-policy evaluation, agent gateway &amp; hybrid RAG eval, LoRA, vLLM on 2×T4, edge CV &amp; CAD." />
+  <title>lyftium — measured notes on public ML experiments</title>
+  <meta name="description" content="Public notes by lyftium. Road-damage YOLO11n mAP@50 0.526 on 402 images (optimistic random split); independent test mAP@50 0.512 and mAP@50-95 0.219 on 302 images. Drawing-review noisy stubs fail defect recall 0.8333 vs 0.95 on 12 synthetic drawings. LoRA, vLLM, gateway, and CAD figures with their limits." />
   <meta name="robots" content="index,follow" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="lyftium — Data scientist &amp; AI engineer" />
-  <meta property="og:description" content="Data scientist &amp; AI engineer · Paris · FR/EN · open to CDI. Road-damage YOLO11n mAP@50 0.526 with split caveat; independent test mAP@50 0.512 and mAP@50-95 0.219 on 302 images. Off-policy evaluation, agent gateway, LoRA, vLLM AWQ on 2×T4, and drawing-review eval gates." />
-  <meta property="og:image" content="https://raw.githubusercontent.com/lyftium/lyftium/main/assets/cyber-arxiv-header.svg" />
-  <meta name="twitter:card" content="summary_large_image" />
+  <meta property="og:title" content="lyftium — measured notes on public ML experiments" />
+  <meta property="og:description" content="Public experiments with the split, sample size, and limit copied from each repository. Paris · FR/EN · open to CDI." />
+  <meta name="twitter:card" content="summary" />
   <link rel="canonical" href="https://lyftium.github.io/" />
   <style>
     :root {
-      --bg: #f7f5f0;
-      --fg: #1a1f26;
-      --muted: #5a6570;
-      --line: #d8d2c6;
-      --accent: #1f4d7a;
+      color-scheme: light dark;
+      --bg: #fff;
+      --fg: #111;
+      --muted: #444;
+      --line: #bbb;
+      --link: #0645ad;
+      --visited: #0b0080;
+      --rule: #111;
+      --code-bg: #f4f4f4;
+      --table-head: #f3f3f3;
     }
     * { box-sizing: border-box; }
+    html { font-size: 100%; }
     body {
       margin: 0;
-      min-height: 100vh;
-      font-family: "Source Serif 4", "Iowan Old Style", Georgia, serif;
-      background: linear-gradient(180deg, #efeae1 0%, var(--bg) 30%, var(--bg) 100%);
+      background: var(--bg);
       color: var(--fg);
+      font-family: "Palatino Linotype", Palatino, "Book Antiqua", "Times New Roman", Times, serif;
+      font-size: 1.05rem;
       line-height: 1.55;
     }
-    main { max-width: 48rem; margin: 0 auto; padding: 5.5vh 1.4rem 3.5rem; }
-    h1 {
-      font-weight: 600;
-      font-size: clamp(1.55rem, 3.5vw, 2rem);
-      letter-spacing: -0.015em;
-      margin: 0 0 0.35rem;
-      line-height: 1.25;
+    a { color: var(--link); text-decoration: underline; text-underline-offset: 0.12em; }
+    a:visited { color: var(--visited); }
+    a:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+    .skip {
+      position: absolute;
+      left: 0.75rem;
+      top: -3rem;
+      background: var(--bg);
+      color: var(--fg);
+      padding: 0.35rem 0.6rem;
+      z-index: 2;
     }
-    .sub {
-      font-family: "IBM Plex Sans", "Segoe UI", sans-serif;
+    .skip:focus { top: 0.5rem; }
+    header, main, footer {
+      max-width: 42rem;
+      margin-inline: auto;
+      padding-inline: 1.1rem;
+    }
+    header { padding-block: 1.6rem 0.4rem; }
+    .kicker {
+      font-family: "Times New Roman", Times, serif;
+      font-size: 0.92rem;
       color: var(--muted);
+      margin: 0 0 0.85rem;
+    }
+    h1 {
+      font-size: clamp(1.35rem, 1.15rem + 0.8vw, 1.7rem);
+      font-weight: 700;
+      line-height: 1.25;
+      margin: 0 0 0.45rem;
+      text-align: center;
+    }
+    .byline {
+      text-align: center;
+      margin: 0 0 0.2rem;
+    }
+    .meta {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.95rem;
       margin: 0 0 1.1rem;
+    }
+    nav.toc {
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      padding: 0.55rem 0;
+      margin: 0 0 1.2rem;
       font-size: 0.95rem;
     }
-    p { margin: 0 0 1rem; }
+    nav.toc ol {
+      margin: 0;
+      padding-left: 1.3rem;
+    }
+    nav.toc li { margin: 0.15rem 0; }
+    h2 {
+      font-size: 1.12rem;
+      font-weight: 700;
+      margin: 1.55rem 0 0.55rem;
+      line-height: 1.3;
+    }
+    h3 {
+      font-size: 1.02rem;
+      font-weight: 700;
+      margin: 1.15rem 0 0.4rem;
+    }
+    p { margin: 0 0 0.85rem; }
+    .abstract {
+      margin: 0 0 1rem;
+    }
+    .abstract h2 {
+      text-align: center;
+      font-size: 1.05rem;
+      margin-top: 0.4rem;
+    }
+    .keywords { font-size: 0.98rem; }
     .fr {
-      font-family: "IBM Plex Sans", "Segoe UI", sans-serif;
       color: var(--muted);
-      font-size: 0.92rem;
-      margin: 0 0 1.1rem;
-    }
-    .tags {
-      display: flex; flex-wrap: wrap; gap: 0.35rem 0.45rem;
-      margin: 0 0 1.25rem;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.76rem;
-    }
-    .tags span {
-      border: 1px solid var(--line);
-      border-radius: 4px;
-      padding: 0.16rem 0.46rem;
-      color: var(--muted);
-      background: rgba(255, 255, 255, 0.55);
+      font-size: 0.98rem;
     }
     .links {
-      display: flex; flex-wrap: wrap; gap: 0.55rem 0.75rem;
-      margin: 0 0 1.6rem;
-      font-family: "IBM Plex Sans", "Segoe UI", sans-serif;
-      font-size: 0.9rem;
+      margin: 0 0 0.4rem;
+      font-size: 0.95rem;
     }
-    .links a {
-      border: 1px solid var(--line);
-      border-radius: 5px;
-      padding: 0.28rem 0.7rem;
-      background: rgba(255, 255, 255, 0.65);
+    .table-wrap {
+      overflow-x: auto;
+      margin: 0.4rem 0 1rem;
+      max-inline-size: 100%;
     }
-    .links a:hover {
-      border-color: var(--accent);
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+      line-height: 1.4;
     }
-    a { color: var(--accent); text-decoration: none; border-bottom: 1px solid transparent; }
-    a:hover { border-bottom-color: var(--accent); }
-    h2 {
-      font-family: "IBM Plex Sans", "Segoe UI", sans-serif;
-      font-size: 0.75rem; font-weight: 600;
-      letter-spacing: 0.06em; text-transform: uppercase;
-      color: var(--muted); margin: 1.6rem 0 0.7rem;
+    caption {
+      caption-side: top;
+      text-align: left;
+      font-weight: 700;
+      margin: 0 0 0.35rem;
     }
-    ul { margin: 0; padding-left: 1.15rem; }
-    li { margin: 0.65rem 0; }
-    li span {
-      display: block;
-      font-family: "IBM Plex Sans", "Segoe UI", sans-serif;
-      color: var(--muted);
-      font-size: 0.9rem;
-      margin-top: 0.15rem;
+    th, td {
+      border-bottom: 1px solid var(--line);
+      padding: 0.35rem 0.45rem;
+      text-align: left;
+      vertical-align: top;
     }
-    .demo {
-      font-family: "IBM Plex Sans", "Segoe UI", sans-serif;
-      font-size: 0.85rem;
-      margin-left: 0.45rem;
+    th { background: var(--table-head); font-weight: 700; }
+    td.num, th.num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
       white-space: nowrap;
     }
-    .vericad-shots {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 0.8rem;
-      margin: 0.7rem 0 0.35rem;
+    code {
+      font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+      font-size: 0.86em;
+      background: var(--code-bg);
+      padding: 0.05em 0.25em;
     }
-    .vericad-shots a {
-      display: block;
-      border: 1px solid var(--line);
-      border-radius: 6px;
-      overflow: hidden;
-      background: #ffffff;
+    figure {
+      margin: 0.8rem 0 1.1rem;
     }
-    .vericad-shots img {
+    figure img {
       display: block;
       width: 100%;
       height: auto;
+      border: 1px solid var(--line);
     }
-    .vericad-shots em {
-      display: block;
-      padding: 0.4rem 0.6rem;
-      font-style: normal;
-      font-family: "IBM Plex Sans", "Segoe UI", sans-serif;
-      font-size: 0.78rem;
+    figcaption {
+      font-size: 0.9rem;
       color: var(--muted);
-      border-top: 1px solid var(--line);
-      background: #fbfaf7;
+      margin-top: 0.35rem;
     }
-    code {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.85em;
-      background: #ede8dd;
-      padding: 0.1rem 0.32rem;
-      border-radius: 4px;
+    ol.refs { padding-left: 1.4rem; }
+    ol.refs li { margin: 0.35rem 0; }
+    footer {
+      margin-top: 1.8rem;
+      padding-block: 0.9rem 2rem;
+      border-top: 1px solid var(--rule);
+      color: var(--muted);
+      font-size: 0.9rem;
     }
     @media (prefers-color-scheme: dark) {
       :root {
-        --bg: #070b14;
-        --fg: #e2e8f0;
-        --muted: #94a3b8;
-        --line: #1e293b;
-        --accent: #00f0ff;
-      }
-      body {
-        background: radial-gradient(circle at top right, #0b162c 0%, #070b14 55%);
-      }
-      .vericad-shots a {
-        background: #0d1117;
-      }
-      .vericad-shots em {
-        background: #0a1020;
-      }
-      .tags span {
-        background: #0d1117;
-        color: #94a3b8;
-      }
-      .links a {
-        background: #0d1117;
-      }
-      code {
-        background: #111c2e;
-        color: #7dd3fc;
+        --bg: #111;
+        --fg: #e8e6e1;
+        --muted: #b7b3aa;
+        --line: #555;
+        --link: #8cb4ff;
+        --visited: #c9b6ff;
+        --rule: #e8e6e1;
+        --code-bg: #1c1c1c;
+        --table-head: #1a1a1a;
       }
     }
-    .note {
-      font-family: "IBM Plex Sans", "Segoe UI", sans-serif;
-      color: var(--muted); font-size: 0.88rem; margin-top: 1.4rem;
-    }
-    footer {
-      margin-top: 2.25rem; padding-top: 1rem;
-      border-top: 1px solid var(--line);
-      color: var(--muted);
-      font-family: "IBM Plex Sans", "Segoe UI", sans-serif;
-      font-size: 0.85rem;
+    @media (pointer: coarse) {
+      nav.toc a, .links a, footer a { padding-block: 0.2rem; }
     }
   </style>
 </head>
 <body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header>
+    <p class="kicker">Public notes · lyftium.github.io</p>
+    <h1 id="content" tabindex="-1">Measured public experiments in detection, evaluation, serving, and drawing review</h1>
+    <p class="byline">lyftium</p>
+    <p class="meta">Data scientist and AI engineer · Paris · FR/EN · open to CDI</p>
+  </header>
   <main>
-    <h1>lyftium</h1>
-    <p class="sub">Data scientist &amp; Applied AI engineer · Paris · FR/EN · open to CDI</p>
-    <p>
-      On public road-damage images, YOLO11n scored mAP@50 0.526 on 402 held-out images; the split is random by image and the same split tunes thresholds, so those threshold results are optimistic. An independent 70/15/15 test scored mAP@50 0.512 and mAP@50-95 0.219 on 302 images, with thresholds frozen from validation.
-    </p>
-    <p>
-      Public work on LLM/agentic gateways, hybrid RAG evaluation, fine-tuning, GPU serving, MLOps/Kubernetes/MLflow, and edge/industrial computer vision. Each finding below is copied from the named repository with its stated limits.
-    </p>
-    <p class="fr">
-      Data scientist &amp; ingénieur IA · Paris · FR/EN · ouvert à un CDI.
-      Sur des images publiques de dommages routiers, YOLO11n atteint mAP@50 0.526 sur 402 images retenues ; le découpage est aléatoire par image et le même split règle les seuils, donc ces résultats de seuil sont optimistes. Un test indépendant 70/15/15 a obtenu mAP@50 0.512 et mAP@50-95 0.219 sur 302 images, avec des seuils figés à partir de la validation.
-      Travaux publics : passerelles LLM &amp; RAG hybride, fine-tuning LoRA, serving vLLM, MLOps (Kubernetes, Helm, Argo CD, MLflow), vision edge et portes d’évaluation.
-    </p>
-    <div class="tags" aria-label="Core stack">
-      <span>Python / TypeScript</span>
-      <span>C++17 / Rust</span>
-      <span>PyTorch / LoRA</span>
-      <span>RAG / MCP (82)</span>
-      <span>vLLM (AWQ)</span>
-      <span>ONNX INT8 / YOLO</span>
-      <span>FastAPI</span>
-      <span>Docker / K8s / Helm / Argo CD</span>
-      <span>MLflow</span>
-    </div>
-    <div class="links">
-      <a href="https://github.com/lyftium">GitHub</a>
-      <a href="https://github.com/lyftium/lyftium#readme">Profile paper</a>
-      <a href="https://www.kaggle.com/lyftium">Kaggle</a>
-    </div>
+    <nav class="toc" aria-label="Contents">
+      <ol>
+        <li><a href="#abstract">Abstract</a></li>
+        <li><a href="#drawings">Drawing-review gates</a></li>
+        <li><a href="#roads">Road-damage detection</a></li>
+        <li><a href="#ope">Off-policy evaluation</a></li>
+        <li><a href="#gateway">Gateway and tool calling</a></li>
+        <li><a href="#lora">LoRA with a prompted baseline</a></li>
+        <li><a href="#vllm">vLLM on two T4 GPUs</a></li>
+        <li><a href="#edge">Edge quantization and tracking</a></li>
+        <li><a href="#cad">CAD catalogue</a></li>
+        <li><a href="#limits">Limits</a></li>
+        <li><a href="#refs">Repositories</a></li>
+      </ol>
+    </nav>
 
-    <h2>Featured findings</h2>
-    <ul>
-      <li>
-        <a href="https://github.com/lyftium/road-damage-yolo-evaluation">road-damage-yolo-evaluation</a>
-        <a class="demo" href="https://github.com/lyftium/road-damage-yolo-evaluation/blob/main/BENCHMARK.md">Benchmark</a>
-        <a class="demo" href="https://github.com/lyftium/road-damage-yolo-evaluation/blob/main/results/independent_test_summary.json">Independent test</a>
-        <span>YOLO11n mAP@50 0.526 and mAP@50–95 0.222 on 402 held-out images; manhole AP@50 0.731, pothole 0.476, crack 0.371. Random image split; the same split tunes thresholds, so threshold results are optimistic. Independent 70/15/15 test: mAP@50 0.512 and mAP@50-95 0.219 on 302 images, thresholds frozen from validation.</span>
-      </li>
-      <li>
-        <a href="https://github.com/lyftium/off-policy-bandit-evaluation">off-policy-bandit-evaluation</a>
-        <a class="demo" href="https://github.com/lyftium/off-policy-bandit-evaluation/blob/main/docs/DEMO.md">Demo</a>
-        <span>On 1,374,327 uniform-random rounds, DM produced a narrow 95% bootstrap interval that missed the independently logged BTS click-through rate; IPW, SNIPW, and DR intervals covered that logged rate. Offline estimates on fashion logs, not observed A/B lift.</span>
-      </li>
-      <li>
-        <a href="https://github.com/lyftium/agent-gateway-stack">agent-gateway-stack</a>
-        <a class="demo" href="https://github.com/lyftium/agent-gateway-stack/blob/main/docs/DEMO.md">Demo</a>
-        <a class="demo" href="https://github.com/lyftium/agent-gateway-stack/blob/main/results/rag-eval.json">RAG Eval</a>
-        <a class="demo" href="https://github.com/lyftium/agent-gateway-stack/blob/main/results/tool-eval-qwen25-1.5b-q4.json">Tool eval</a>
-        <a class="demo" href="https://github.com/lyftium/agent-gateway-stack/tree/main/ts-client">TS SDK</a>
-        <a class="demo" href="https://github.com/lyftium/agent-gateway-stack/tree/main/deploy/charts/agent-gateway-stack">Helm</a>
-        <span>Gateway added +1.65 ms p50 at c=1 (non-stream) and SSE byte forwarding hit 401 req/s (+7.78 ms) at c=8 over an instant mock. A separate six-task real-model tool eval on Qwen2.5-1.5B-Instruct Q4_K_M scored 6/6: 3/3 typed tool successes, 1/1 approval stop, and 2/2 refuses. That set is small, one CPU run, temperature 0, and is not a production tool-calling score. Allowlisted MCP tool loop with approval stop, zero-dep strict TypeScript SDK, hardened Helm/Argo CD GitOps, and a lexical hybrid BM25+TF-IDF RAG eval (1.00 R@1/R@3, 1.00 OOS refusal, 215 µs p50 over 24 passages / 20 queries). Limits: mock overhead, six-task eval n=6, lexical retrieval.</span>
-      </li>
-      <li>
-        <a href="https://github.com/lyftium/lora-finetune-recipe">lora-finetune-recipe</a>
-        <a class="demo" href="https://github.com/lyftium/lora-finetune-recipe/blob/main/docs/DEMO.md">Demo</a>
-        <span>On the synthetic annotation task (100 held-out examples), prompt-matched exact match for Qwen2.5-0.5B-Instruct: unprompted base 0.0 vs adapter 0.97; schema base 0.03 vs adapter 0.04; schema plus three-shot base 0.8 vs adapter 0.96. Synthetic; adapter weights not published.</span>
-      </li>
-      <li>
-        <a href="https://github.com/lyftium/vllm-serving-benchmark-t4">vllm-serving-benchmark-t4</a>
-        <a class="demo" href="https://github.com/lyftium/vllm-serving-benchmark-t4/blob/main/docs/DEMO.md">Demo</a>
-        <a class="demo" href="https://github.com/lyftium/vllm-serving-benchmark-t4/blob/main/repeats/kaggle-gpu-awq-headline/awq_headline_repeats.json">Kaggle repeats</a>
-        <span>Original campaign on 2×T4: Qwen2.5-1.5B-Instruct AWQ throughput was 1.61× fp16 at one sequence and 0.50× at 128. A 50-prompt exact-match probe scored 0.94 for AWQ and 0.98 for fp16. One run per cell. A later Kaggle GPU repeat campaign remeasured the four 1.5B AWQ/fp16 cells three times: 1.45×–1.52× at one sequence and 0.50×–0.51× at 128. Those repeats are a separate campaign and do not replace the original 1.61× / 0.50× figures.</span>
-      </li>
-      <li>
+    <section class="abstract" id="abstract">
+      <h2>Abstract</h2>
+      <p>
+        I keep a small set of public repositories. Each one records a measurement and the condition that produced it. On 12 synthetic drawings, noisy CPU stubs still pass detection recall at 0.9419 and fail business-defect recall at 0.8333 against a 0.95 gate. A YOLO11n road-damage run scores mAP@50 0.526 on 402 held-out images; that split is random by image and also tunes thresholds, so the threshold numbers are optimistic. A later independent 70/15/15 test, seed 0, scores mAP@50 0.512 and mAP@50-95 0.219 on 302 images. The rest of the notes cover off-policy estimates on fashion logs, a six-task gateway tool eval, a prompt-matched LoRA comparison, two separate vLLM campaigns on 2×T4, an INT8 edge probe, and a CAD workbench whose real-PDF detector score sits below its 0.82 gate. These are public fixtures and synthetic tasks. They are not customer results.
+      </p>
+      <p class="fr">
+        Data scientist et ingénieur IA · Paris · FR/EN · ouvert à un CDI.
+        Sur 12 plans synthétiques, des stubs CPU bruités échouent le rappel de défauts métier à 0.8333 contre le seuil 0.95.
+        YOLO11n atteint mAP@50 0.526 sur 402 images (découpage aléatoire, donc optimiste) ; un test indépendant 70/15/15 donne mAP@50 0.512 et mAP@50-95 0.219 sur 302 images.
+      </p>
+      <p class="keywords"><strong>Keywords:</strong> drawing review, object detection, off-policy evaluation, tool calling, LoRA, vLLM, ONNX INT8, CAD inspection</p>
+      <p class="links">
+        <a href="https://github.com/lyftium">GitHub</a>
+        · <a href="https://github.com/lyftium/lyftium#readme">Profile notes</a>
+        · <a href="https://www.kaggle.com/lyftium">Kaggle</a>
+        · <a href="vericad.html">CAD note</a>
+      </p>
+    </section>
+
+    <section id="drawings">
+      <h2>1. Drawing-review gates</h2>
+      <p>
         <a href="https://github.com/lyftium/drawing-review-service">drawing-review-service</a>
-        <a class="demo" href="https://github.com/lyftium/drawing-review-service/blob/main/docs/DEMO.md">Demo</a>
-        <span>On 12 synthetic drawings, noisy CPU stubs still passed detection recall (0.9419 ≥ 0.9) and failed business-defect recall (0.8333, threshold 0.95). Stub-backend harness results, not a real-model quality number. Local Kind packaging.</span>
-      </li>
-      <li>
+        is a FastAPI harness with stub detector, OCR, and interpreter backends. The public set is 12 synthetic drawings.
+        Clean stubs pass the recorded gates. Noisy stubs (drop rate 0.05, 4&nbsp;px jitter, character error rate 0.03) still pass detection recall and OCR CER, and fail the two business gates.
+        <a href="https://github.com/lyftium/drawing-review-service/blob/main/docs/DEMO.md">Demo</a>
+        · <a href="https://github.com/lyftium/drawing-review-service/blob/main/docs/evidence/README.md">Evidence</a>
+        · <a href="https://github.com/lyftium/drawing-review-service/blob/main/reports/eval-noisy.md">Noisy report</a>
+      </p>
+      <div class="table-wrap" tabindex="0" role="region" aria-labelledby="tbl-draw-cap">
+        <table>
+          <caption id="tbl-draw-cap">Table 1. Noisy stub evaluation on 12 synthetic drawings. Source: <code>reports/eval-noisy.md</code>.</caption>
+          <thead>
+            <tr>
+              <th scope="col">Metric</th>
+              <th scope="col" class="num">Value</th>
+              <th scope="col">Gate</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Detection recall @ IoU 0.5</th>
+              <td class="num">0.9419</td>
+              <td>Pass (≥ 0.9)</td>
+            </tr>
+            <tr>
+              <th scope="row">OCR character error rate</th>
+              <td class="num">0.0233</td>
+              <td>Pass (≤ 0.05)</td>
+            </tr>
+            <tr>
+              <th scope="row">Business-defect recall</th>
+              <td class="num">0.8333</td>
+              <td>Fail (≥ 0.95)</td>
+            </tr>
+            <tr>
+              <th scope="row">Clean-drawing false-alarm rate</th>
+              <td class="num">0.75</td>
+              <td>Fail (≤ 0.1)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>These figures test the harness. The repository records no YOLO, Tesseract, or LLaVA quality number. Cluster evidence is local Kind.</p>
+    </section>
+
+    <section id="roads">
+      <h2>2. Road-damage detection</h2>
+      <p>
+        <a href="https://github.com/lyftium/road-damage-yolo-evaluation">road-damage-yolo-evaluation</a>
+        is a methods exercise on public road-damage images, not a drawing benchmark.
+        The published 0.526 run uses a random 80/20 image split. The same held-out images select the model and tune thresholds.
+        A later independent run uses a 70/15/15 split, seed 0, chooses thresholds on validation only, and scores the test split once.
+        <a href="https://github.com/lyftium/road-damage-yolo-evaluation/blob/main/BENCHMARK.md">Benchmark</a>
+        · <a href="https://github.com/lyftium/road-damage-yolo-evaluation/blob/main/results/independent_test_summary.json">Independent test</a>
+      </p>
+      <div class="table-wrap" tabindex="0" role="region" aria-labelledby="tbl-road-cap">
+        <table>
+          <caption id="tbl-road-cap">Table 2. YOLO11n on public road-damage images. The two runs are not interchangeable.</caption>
+          <thead>
+            <tr>
+              <th scope="col">Run</th>
+              <th scope="col" class="num">Images</th>
+              <th scope="col" class="num">mAP@50</th>
+              <th scope="col" class="num">mAP@50-95</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Original held-out, random 80/20</th>
+              <td class="num">402</td>
+              <td class="num">0.526</td>
+              <td class="num">0.222</td>
+            </tr>
+            <tr>
+              <th scope="row">Independent test, 70/15/15 seed 0</th>
+              <td class="num">302</td>
+              <td class="num">0.512</td>
+              <td class="num">0.219</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        On the original 402-image split, manhole AP@50 was 0.731, pothole 0.476, and crack 0.371.
+        Both splits are random by image, so neither tests location or date shift. Each training run is short and time-capped.
+      </p>
+    </section>
+
+    <section id="ope">
+      <h2>3. Off-policy evaluation</h2>
+      <p>
+        <a href="https://github.com/lyftium/off-policy-bandit-evaluation">off-policy-bandit-evaluation</a>
+        scores recommendation estimators on the public Open Bandit Dataset.
+        On 1,374,327 uniform-random rounds, the direct method produced a narrow 95% bootstrap interval that missed the independently logged Bernoulli Thompson Sampling click-through rate.
+        IPW, SNIPW, and DR intervals covered that logged rate.
+        These are offline estimates on fashion logs, not observed A/B lift.
+        <a href="https://github.com/lyftium/off-policy-bandit-evaluation/blob/main/docs/DEMO.md">Demo</a>
+        · <a href="https://github.com/lyftium/off-policy-bandit-evaluation/blob/main/BENCHMARK.md">Benchmark</a>
+      </p>
+    </section>
+
+    <section id="gateway">
+      <h2>4. Gateway and tool calling</h2>
+      <p>
+        <a href="https://github.com/lyftium/agent-gateway-stack">agent-gateway-stack</a>
+        is an OpenAI-compatible gateway plus a bounded tool-calling loop with an approval stop.
+        Overhead was measured on one Apple M1 Pro against an instant mock.
+        A separate six-task check sent the same agent through the gateway to Qwen2.5-1.5B-Instruct Q4_K_M at temperature 0.
+        That set is small, one CPU run, and is not a production tool-calling score.
+        <a href="https://github.com/lyftium/agent-gateway-stack/blob/main/docs/DEMO.md">Demo</a>
+        · <a href="https://github.com/lyftium/agent-gateway-stack/blob/main/results/tool-eval-qwen25-1.5b-q4.json">Tool eval</a>
+        · <a href="https://github.com/lyftium/agent-gateway-stack/blob/main/results/rag-eval.json">RAG eval</a>
+        · <a href="https://github.com/lyftium/agent-gateway-stack/tree/main/ts-client">TS SDK</a>
+        · <a href="https://github.com/lyftium/agent-gateway-stack/tree/main/deploy/charts/agent-gateway-stack">Helm</a>
+      </p>
+      <div class="table-wrap" tabindex="0" role="region" aria-labelledby="tbl-gw-cap">
+        <table>
+          <caption id="tbl-gw-cap">Table 3. Gateway measurements kept separate: mock overhead, then the six-task real-model check.</caption>
+          <thead>
+            <tr>
+              <th scope="col">Check</th>
+              <th scope="col">Condition</th>
+              <th scope="col">Result</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Mock overhead</th>
+              <td>Non-stream, concurrency 1, instant mock</td>
+              <td>+1.65 ms p50</td>
+            </tr>
+            <tr>
+              <th scope="row">SSE forwarding</th>
+              <td>Stream, concurrency 8, after byte relay</td>
+              <td>401 req/s, +7.78 ms p50</td>
+            </tr>
+            <tr>
+              <th scope="row">Tool eval</th>
+              <td>Six tasks, Qwen2.5-1.5B Q4_K_M, one CPU run</td>
+              <td>6/6 (3/3 tools, 1/1 approval stop, 2/2 refuses)</td>
+            </tr>
+            <tr>
+              <th scope="row">Hybrid RAG</th>
+              <td>24 passages, 20 queries, lexical BM25+TF-IDF</td>
+              <td>1.00 R@1/R@3, 1.00 out-of-scope refusal, 215 µs p50</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Mock overhead is not inference latency. Retrieval scores are not end-to-end answer faithfulness. Kind transcripts are local.</p>
+    </section>
+
+    <section id="lora">
+      <h2>5. LoRA with a prompted baseline</h2>
+      <p>
+        <a href="https://github.com/lyftium/lora-finetune-recipe">lora-finetune-recipe</a>
+        scores a base model and a LoRA adapter on the same 100 held-out examples, with the same prompt mode, greedy decoding, and a 48-token cap.
+        The task is synthetic annotation-to-JSON. Adapter weights from this run are not published.
+        <a href="https://github.com/lyftium/lora-finetune-recipe/blob/main/docs/DEMO.md">Demo</a>
+        · <a href="https://github.com/lyftium/lora-finetune-recipe/blob/main/docs/prompted-baseline.md">Prompted baseline</a>
+      </p>
+      <div class="table-wrap" tabindex="0" role="region" aria-labelledby="tbl-lora-cap">
+        <table>
+          <caption id="tbl-lora-cap">Table 4. Prompt-matched exact match, Qwen2.5-0.5B-Instruct, 100 held-out examples.</caption>
+          <thead>
+            <tr>
+              <th scope="col">Prompt mode</th>
+              <th scope="col" class="num">Base</th>
+              <th scope="col" class="num">Adapter</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Unprompted</th>
+              <td class="num">0.0</td>
+              <td class="num">0.97</td>
+            </tr>
+            <tr>
+              <th scope="row">Schema</th>
+              <td class="num">0.03</td>
+              <td class="num">0.04</td>
+            </tr>
+            <tr>
+              <th scope="row">Schema + three-shot</th>
+              <td class="num">0.8</td>
+              <td class="num">0.96</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>The adapter was trained on the unprompted instruction, so the schema-only adapter score is a prompt-shift measurement. The QLoRA 7B config has not been run.</p>
+    </section>
+
+    <section id="vllm">
+      <h2>6. vLLM on two T4 GPUs</h2>
+      <p>
+        <a href="https://github.com/lyftium/vllm-serving-benchmark-t4">vllm-serving-benchmark-t4</a>
+        records one original campaign and a later Kaggle repeat campaign. I keep the two sets of ratios separate.
+        Original headline cells are one run each. The repeats remeasured the four 1.5B AWQ/fp16 cells three times and do not replace the original figures.
+        <a href="https://github.com/lyftium/vllm-serving-benchmark-t4/blob/main/docs/DEMO.md">Demo</a>
+        · <a href="https://github.com/lyftium/vllm-serving-benchmark-t4/blob/main/repeats/kaggle-gpu-awq-headline/awq_headline_repeats.json">Kaggle repeats</a>
+      </p>
+      <div class="table-wrap" tabindex="0" role="region" aria-labelledby="tbl-vllm-cap">
+        <table>
+          <caption id="tbl-vllm-cap">Table 5. Qwen2.5-1.5B-Instruct AWQ throughput relative to fp16 on 2×T4.</caption>
+          <thead>
+            <tr>
+              <th scope="col">Campaign</th>
+              <th scope="col">1 sequence</th>
+              <th scope="col">128 sequences</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Original, one run per cell</th>
+              <td>1.61× (85.0 vs 52.7 tok/s)</td>
+              <td>0.50× (1,237.3 vs 2,485.1 tok/s)</td>
+            </tr>
+            <tr>
+              <th scope="row">Later Kaggle repeats, three runs</th>
+              <td>1.45×–1.52×</td>
+              <td>0.50×–0.51×</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>A 50-prompt exact-match probe at 128 sequences scored 0.94 for AWQ and 0.98 for fp16 in the original campaign. These cells are not a cluster capacity plan.</p>
+    </section>
+
+    <section id="edge">
+      <h2>7. Edge quantization and tracking</h2>
+      <p>
         <a href="https://github.com/lyftium/yolo-onnx-edge-benchmark">yolo-onnx-edge-benchmark</a>
-        <a class="demo" href="https://github.com/lyftium/yolo-onnx-edge-benchmark/blob/main/results/edge_benchmark.json">Results</a>
-        <a class="demo" href="https://github.com/lyftium/yolo-onnx-edge-benchmark/blob/main/results/distillation_benchmark.json">KD Ablation</a>
-        <a class="demo" href="https://github.com/lyftium/yolo-onnx-edge-benchmark/blob/main/results/mlflow_runs_export.json">MLflow</a>
-        <a class="demo" href="https://github.com/lyftium/yolo-onnx-edge-benchmark/blob/main/results/model_registry.json">Registry</a>
-        <span>Mixed INT8 QDQ (FP32 head) recovered 5/5 boxes (IoU 0.971, 2.46×–3.11× CPU) after full QDQ collapsed (0/5, cos=0.9984). CoreML 232.9 FPS at 320², VHR 1920² overlapping tiling +25 pp small-object recall, C++17 (0.875 µs) &amp; Rust (0.916 µs, forbid(unsafe_code)) Kalman trackers (0 ID switches), Teacher→Student KD (70.3× compression, +0.17 pp capacity-gap finding), 17-run MLflow export &amp; config_sha256 CI registry.</span>
-        <div class="vericad-shots">
-          <a href="https://github.com/lyftium/yolo-onnx-edge-benchmark">
-            <img src="https://raw.githubusercontent.com/lyftium/yolo-onnx-edge-benchmark/main/assets/edge-benchmark-chart.svg" alt="YOLO11n Edge Latency and Mixed-Precision INT8 QDQ Recovery Chart" loading="lazy" />
-            <em>Detect + Track Edge Latency &amp; Mixed-Precision INT8 QDQ Recovery</em>
-          </a>
-        </div>
-      </li>
-    </ul>
+        compares YOLO11n backends on one Apple M1 Pro. Calibration used augmentations of a single image, so these figures are a parity check, not a dataset mAP.
+        <a href="https://github.com/lyftium/yolo-onnx-edge-benchmark/blob/main/results/edge_benchmark.json">Results</a>
+        · <a href="https://github.com/lyftium/yolo-onnx-edge-benchmark/blob/main/results/distillation_benchmark.json">KD ablation</a>
+        · <a href="https://github.com/lyftium/yolo-onnx-edge-benchmark/blob/main/results/mlflow_runs_export.json">MLflow</a>
+        · <a href="https://github.com/lyftium/yolo-onnx-edge-benchmark/blob/main/results/model_registry.json">Registry</a>
+      </p>
+      <div class="table-wrap" tabindex="0" role="region" aria-labelledby="tbl-edge-cap">
+        <table>
+          <caption id="tbl-edge-cap">Table 6. Edge figures copied from the benchmark README.</caption>
+          <thead>
+            <tr>
+              <th scope="col">Check</th>
+              <th scope="col">Result</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Full-graph INT8 QDQ, 640×640</th>
+              <td>Cosine 0.9984, 0/5 boxes</td>
+            </tr>
+            <tr>
+              <th scope="row">Mixed INT8 QDQ, FP32 head</th>
+              <td>5/5 boxes, mean IoU 0.9707, 2.46× CPU; 3.11× at 320²</td>
+            </tr>
+            <tr>
+              <th scope="row">CoreML FP32, 320²</th>
+              <td>232.9 FPS</td>
+            </tr>
+            <tr>
+              <th scope="row">1920² overlapping tiles</th>
+              <td>+25 pp small-object recall (15/20 to 20/20)</td>
+            </tr>
+            <tr>
+              <th scope="row">Kalman trackers</th>
+              <td>C++17 0.875 µs, Rust 0.916 µs, 0 ID switches</td>
+            </tr>
+            <tr>
+              <th scope="row">Distillation, 70.3× compression</th>
+              <td>+0.17 pp vs training the student from scratch</td>
+            </tr>
+            <tr>
+              <th scope="row">MLflow export</th>
+              <td>17 runs checked in CI</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <figure>
+        <img src="https://raw.githubusercontent.com/lyftium/yolo-onnx-edge-benchmark/main/assets/edge-benchmark-chart.svg" alt="YOLO11n latency and mixed-precision INT8 recovery chart" width="800" height="420" loading="lazy" />
+        <figcaption>Figure 1. Latency and mixed-precision INT8 recovery from the edge benchmark repository. Calibration used augmentations of a single image.</figcaption>
+      </figure>
+    </section>
 
-    <h2>CAD / VERICAD catalogue</h2>
-    <ul>
-      <li>
-        <a href="vericad.html">VERICAD — 2D Drawing &amp; 3D CAD AI Workbench</a>
-        <a class="demo" href="https://github.com/lyftium/VERICAD">GitHub</a>
-        <a class="demo" href="https://github.com/lyftium/VERICAD/tree/main/examples">NASA Samples</a>
-        <span>Neuro-symbolic CAD review combining YOLO v27, PyMuPDF vectors, STEP AP242 / .3dxml / Rust SolidCraft 3D B-Rep, live CATIA V5 R21 COM &amp; part-number-only ENOVIA SmarTeam reconciliation, 600+ ASME Y14.5 / AS9102 Rev C checks (Forms 1–3, Delta FAIR, .CATScript skeletons), and a leak-free SHA-256 YOLO + ChatML SFT compiler.</span>
-        <div class="vericad-shots">
-          <a href="vericad.html">
-            <img src="https://raw.githubusercontent.com/lyftium/VERICAD/main/docs/screenshots/02-annotated-drawing.png" alt="VERICAD 2D NASA Annotated Drawing and Evidence Inspector" loading="lazy" />
-            <em>2D Evidence Grounding — NASA GSFC-X-673</em>
-          </a>
-          <a href="vericad.html">
-            <img src="https://raw.githubusercontent.com/lyftium/VERICAD/main/docs/screenshots/04-engineering-3d-suite.png" alt="VERICAD 2D-3D Comparison and SolidCraft B-Rep Studio" loading="lazy" />
-            <em>2D ↔ 3D STEP AP242 Studio — NIST CAD</em>
-          </a>
-        </div>
-      </li>
-    </ul>
+    <section id="cad">
+      <h2>8. CAD catalogue</h2>
+      <p>
+        <a href="vericad.html">VERICAD</a>
+        is a local workbench for 2D drawings and 3D CAD on public NASA and NIST fixtures.
+        YOLO v27 reaches train-peak mAP@50 ≈ 0.686 and ≈ 0.80 on a frozen real-PDF cohort of 14 sheets, below the 0.82 promotion gate.
+        LLaVA v6 scored F1 0.5827 on 181 images, below a 0.70 pilot target.
+        The longer note is on the <a href="vericad.html">CAD page</a>.
+        <a href="https://github.com/lyftium/VERICAD">GitHub</a>
+        · <a href="https://github.com/lyftium/VERICAD/tree/main/examples">NASA samples</a>
+      </p>
+      <figure>
+        <img src="https://raw.githubusercontent.com/lyftium/VERICAD/main/docs/screenshots/02-annotated-drawing.png" alt="VERICAD annotated drawing on public NASA GSFC-X-673 fixture" width="1200" height="750" loading="lazy" />
+        <figcaption>Figure 2. Sheet localization on the public NASA GSFC-X-673 drawing. Screenshot from the VERICAD repository.</figcaption>
+      </figure>
+    </section>
 
-    <p class="note">Public artefacts only — synthetic tasks, mock and stub backends, public NASA/NIST CAD fixtures, public road-damage images, and fashion OBD logs. Not customer metrics.</p>
+    <section id="limits">
+      <h2>9. Limits</h2>
+      <p>
+        Public artefacts only: synthetic drawings, stub and mock backends, public NASA and NIST CAD fixtures, public road-damage images, and fashion click logs.
+        The LoRA adapter from the matched run is not published. The six-task tool eval is not a production score. Retrieval is lexical. Kind transcripts are local.
+        I do not report customer metrics here.
+      </p>
+    </section>
 
-    <footer>Hiring index · <a href="https://lyftium.github.io/">lyftium.github.io</a> · FR/EN</footer>
+    <section id="refs">
+      <h2>Repositories</h2>
+      <ol class="refs">
+        <li><a href="https://github.com/lyftium/drawing-review-service">lyftium/drawing-review-service</a></li>
+        <li><a href="https://github.com/lyftium/road-damage-yolo-evaluation">lyftium/road-damage-yolo-evaluation</a></li>
+        <li><a href="https://github.com/lyftium/off-policy-bandit-evaluation">lyftium/off-policy-bandit-evaluation</a></li>
+        <li><a href="https://github.com/lyftium/agent-gateway-stack">lyftium/agent-gateway-stack</a></li>
+        <li><a href="https://github.com/lyftium/lora-finetune-recipe">lyftium/lora-finetune-recipe</a></li>
+        <li><a href="https://github.com/lyftium/vllm-serving-benchmark-t4">lyftium/vllm-serving-benchmark-t4</a></li>
+        <li><a href="https://github.com/lyftium/yolo-onnx-edge-benchmark">lyftium/yolo-onnx-edge-benchmark</a></li>
+        <li><a href="https://github.com/lyftium/VERICAD">lyftium/VERICAD</a></li>
+      </ol>
+    </section>
   </main>
+  <footer>
+    Hiring notes · <a href="https://lyftium.github.io/">lyftium.github.io</a> · FR/EN
+  </footer>
 </body>
 </html>

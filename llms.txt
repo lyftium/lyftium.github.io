@@ -1,6 +1,6 @@
 # lyftium.github.io
 
-> Hiring index for `lyftium` — Data scientist & Applied AI engineer · Paris · FR/EN · open to CDI. First-screen CV finding: road-damage YOLO11n mAP@50 0.526 on 402 held-out images, with the random-split / same-split threshold caveat; independent 70/15/15 test mAP@50 0.512 and mAP@50-95 0.219 on 302 images, thresholds frozen from validation. Featured public findings: road-damage-yolo-evaluation, off-policy-bandit-evaluation, agent gateway six-task tool eval 6/6 (not a production score) & hybrid RAG eval, LoRA prompt-matched three-shot exact match 0.8 base vs 0.96 adapter, vLLM original 1.61× / 0.50× plus a separate Kaggle repeat campaign 1.45×–1.52× / 0.50×–0.51×, drawing-review eval harness, and edge CV (ONNX INT8 QDQ, VHR tiling, C++17/Rust Kalman tracking, KD ablation, MLflow export). CAD/VERICAD catalogue follows.
+> Public hiring notes for lyftium — data scientist and AI engineer, Paris, FR/EN, open to CDI. Drawing-review noisy stubs fail business-defect recall 0.8333 vs 0.95 on 12 synthetic drawings. Road-damage YOLO11n mAP@50 0.526 on 402 held-out images, with a random-split caveat; independent 70/15/15 test mAP@50 0.512 and mAP@50-95 0.219 on 302 images, seed 0, thresholds frozen from validation. Gateway six-task tool eval 6/6 is not a production score; mock overhead +1.65 ms p50 is a separate measurement. LoRA prompt-matched three-shot exact match 0.8 vs 0.96 on 100 held-out examples. vLLM original AWQ 1.61× / 0.50× and later Kaggle repeats 1.45×–1.52× / 0.50×–0.51× stay separate campaigns. VERICAD real-PDF mAP@50 ≈ 0.80 on n=14, below 0.82; LLaVA F1 0.5827.
 
 ## Primary
 
@@ -10,6 +10,7 @@
 
 ## Featured findings
 
+- https://github.com/lyftium/drawing-review-service
 - https://github.com/lyftium/road-damage-yolo-evaluation
 - https://github.com/lyftium/road-damage-yolo-evaluation/blob/main/results/independent_test_summary.json
 - https://github.com/lyftium/off-policy-bandit-evaluation
@@ -19,7 +20,6 @@
 - https://github.com/lyftium/lora-finetune-recipe
 - https://github.com/lyftium/vllm-serving-benchmark-t4
 - https://github.com/lyftium/vllm-serving-benchmark-t4/blob/main/repeats/kaggle-gpu-awq-headline/awq_headline_repeats.json
-- https://github.com/lyftium/drawing-review-service
 - https://github.com/lyftium/yolo-onnx-edge-benchmark
 - https://github.com/lyftium/yolo-onnx-edge-benchmark/blob/main/results/mlflow_runs_export.json
 
@@ -29,4 +29,3 @@
 - https://github.com/lyftium/VERICAD
 - https://github.com/lyftium/VERICAD/blob/main/docs/CAD_AI_ARCHITECTURE.md
 - https://github.com/lyftium/VERICAD/tree/main/examples
-
