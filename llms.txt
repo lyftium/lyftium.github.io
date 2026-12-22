@@ -1,6 +1,6 @@
 # lyftium.github.io
 
-> Hiring index for `lyftium` — Data scientist & Applied AI engineer · Europe / Remote · FR/EN · open to CDI. Featured public findings: agent gateway & hybrid RAG eval, strict TypeScript SDK, Helm/Argo CD GitOps, LoRA recipe, vLLM on 2×T4, drawing-review eval harness, and edge CV (ONNX INT8 QDQ, VHR tiling, C++17/Rust Kalman tracking, KD ablation, MLflow export). CAD/VERICAD catalogue follows.
+> Hiring index for `lyftium` — Data scientist & Applied AI engineer · Paris · FR/EN · open to CDI. First-screen CV finding: road-damage YOLO11n mAP@50 0.526 on 402 held-out images, with the random-split / same-split threshold caveat. Featured public findings: road-damage-yolo-evaluation, off-policy-bandit-evaluation, agent gateway & hybrid RAG eval, strict TypeScript SDK, Helm/Argo CD GitOps, LoRA recipe, vLLM on 2×T4, drawing-review eval harness, and edge CV (ONNX INT8 QDQ, VHR tiling, C++17/Rust Kalman tracking, KD ablation, MLflow export). CAD/VERICAD catalogue follows.
 
 ## Primary
 
@@ -10,6 +10,8 @@
 
 ## Featured findings
 
+- https://github.com/lyftium/road-damage-yolo-evaluation
+- https://github.com/lyftium/off-policy-bandit-evaluation
 - https://github.com/lyftium/agent-gateway-stack
 - https://github.com/lyftium/agent-gateway-stack/blob/main/results/rag-eval.json
 - https://github.com/lyftium/lora-finetune-recipe
@@ -25,7 +27,3 @@
 - https://github.com/lyftium/VERICAD/blob/main/docs/CAD_AI_ARCHITECTURE.md
 - https://github.com/lyftium/VERICAD/tree/main/examples
 
-## Additional experiments
-
-- https://github.com/lyftium/off-policy-bandit-evaluation
-- https://github.com/lyftium/road-damage-yolo-evaluation
