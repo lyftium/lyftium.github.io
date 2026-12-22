@@ -1,6 +1,6 @@
 # lyftium.github.io
 
-> Hiring index for `lyftium` — Data scientist & AI engineer · Paris · FR/EN · open to CDI. Featured public findings: agent gateway, LoRA recipe, vLLM on 2×T4, drawing-review eval harness. CAD/VERICAD catalogue is listed after those four repos.
+> Hiring index for `lyftium` — Data scientist & Applied AI engineer · Europe / Remote · FR/EN · open to CDI. Featured public findings: agent gateway & hybrid RAG eval, strict TypeScript SDK, Helm/Argo CD GitOps, LoRA recipe, vLLM on 2×T4, drawing-review eval harness, and edge CV (ONNX INT8 QDQ, VHR tiling, C++17/Rust Kalman tracking, KD ablation, MLflow export). CAD/VERICAD catalogue follows.
 
 ## Primary
 
@@ -11,9 +11,12 @@
 ## Featured findings
 
 - https://github.com/lyftium/agent-gateway-stack
+- https://github.com/lyftium/agent-gateway-stack/blob/main/results/rag-eval.json
 - https://github.com/lyftium/lora-finetune-recipe
 - https://github.com/lyftium/vllm-serving-benchmark-t4
 - https://github.com/lyftium/drawing-review-service
+- https://github.com/lyftium/yolo-onnx-edge-benchmark
+- https://github.com/lyftium/yolo-onnx-edge-benchmark/blob/main/results/mlflow_runs_export.json
 
 ## CAD / VERICAD catalogue
 
@@ -26,4 +29,3 @@
 
 - https://github.com/lyftium/off-policy-bandit-evaluation
 - https://github.com/lyftium/road-damage-yolo-evaluation
-- https://github.com/lyftium/yolo-onnx-edge-benchmark

@@ -4,11 +4,11 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>lyftium — Data scientist &amp; AI engineer</title>
-  <meta name="description" content="lyftium — Data scientist &amp; AI engineer · Paris · FR/EN · open to CDI. Agent gateway, LoRA fine-tuning, vLLM serving on 2×T4, and a FastAPI drawing-review eval harness." />
+  <meta name="description" content="lyftium — Data scientist &amp; Applied AI engineer · Europe / Remote · FR/EN · open to CDI. Agent gateway &amp; hybrid RAG eval, TypeScript SDK, LoRA fine-tuning, vLLM on 2×T4, FastAPI/K8s/Helm/MLflow, edge CV (C++17/Rust) &amp; CAD." />
   <meta name="robots" content="index,follow" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="lyftium — Data scientist &amp; AI engineer" />
-  <meta property="og:description" content="Data scientist &amp; AI engineer · Paris · FR/EN · open to CDI. Public findings: agent gateway overhead, LoRA vs prompted baseline, vLLM AWQ on 2×T4, and drawing-review eval gates." />
+  <meta property="og:description" content="Data scientist &amp; AI engineer · Europe / Remote · FR/EN · open to CDI. Agent gateway &amp; hybrid RAG eval, LoRA vs prompted baseline, vLLM AWQ on 2×T4, MLflow/ONNX INT8, and drawing-review eval gates." />
   <meta property="og:image" content="https://raw.githubusercontent.com/lyftium/lyftium/main/assets/cyber-arxiv-header.svg" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="canonical" href="https://lyftium.github.io/" />
@@ -181,22 +181,24 @@
 <body>
   <main>
     <h1>lyftium</h1>
-    <p class="sub">Data scientist &amp; AI engineer · Paris · FR/EN · open to CDI</p>
+    <p class="sub">Data scientist &amp; Applied AI engineer · Europe / Remote · FR/EN · open to CDI</p>
     <p>
-      Public work on agents, fine-tuning, LLM serving, and evaluation gates. Each finding below is copied from the named repository. Limits stay on those pages: mock LLM, unmatched prompts, one run per cell, and stub backends.
+      Public work on LLM/agentic gateways, hybrid RAG evaluation, fine-tuning, GPU serving, MLOps/Kubernetes/MLflow, and edge/industrial computer vision. Each finding below is copied from the named repository with its stated limits.
     </p>
     <p class="fr">
-      Data scientist &amp; ingénieur IA · Paris · FR/EN · ouvert à un CDI.
-      Travaux publics : agents, fine-tuning, serving LLM et portes d’évaluation. Chaque résultat ci-dessous est déjà publié sur le dépôt nommé.
+      Data scientist &amp; ingénieur IA · Europe / Remote · FR/EN · ouvert à un CDI.
+      Travaux publics : passerelles LLM &amp; RAG hybride, fine-tuning LoRA, serving vLLM, MLOps (Kubernetes, Helm, Argo CD, MLflow), vision edge et portes d’évaluation.
     </p>
     <div class="tags" aria-label="Core stack">
-      <span>Python</span>
-      <span>TypeScript</span>
-      <span>FastAPI</span>
-      <span>LoRA / PEFT</span>
+      <span>Python / TypeScript</span>
+      <span>C++17 / Rust</span>
+      <span>PyTorch / LoRA</span>
+      <span>RAG / MCP (82)</span>
       <span>vLLM (AWQ)</span>
-      <span>Docker / Kind / Helm</span>
-      <span>GitHub Actions CI</span>
+      <span>ONNX INT8 / YOLO</span>
+      <span>FastAPI</span>
+      <span>Docker / K8s / Helm / Argo CD</span>
+      <span>MLflow</span>
     </div>
     <div class="links">
       <a href="https://github.com/lyftium">GitHub</a>
@@ -209,7 +211,10 @@
       <li>
         <a href="https://github.com/lyftium/agent-gateway-stack">agent-gateway-stack</a>
         <a class="demo" href="https://github.com/lyftium/agent-gateway-stack/blob/main/docs/DEMO.md">Demo</a>
-        <span>At concurrency 1 the gateway added 1.65 ms p50 over an instant mock (non-stream). The agent is limited to typed, allowlisted tools and stops on an approval-required call. Overhead is not inference latency or real-model tool accuracy.</span>
+        <a class="demo" href="https://github.com/lyftium/agent-gateway-stack/blob/main/results/rag-eval.json">RAG Eval</a>
+        <a class="demo" href="https://github.com/lyftium/agent-gateway-stack/tree/main/ts-client">TS SDK</a>
+        <a class="demo" href="https://github.com/lyftium/agent-gateway-stack/tree/main/deploy/charts/agent-gateway-stack">Helm</a>
+        <span>Gateway added +1.65 ms p50 at c=1 (non-stream) and SSE byte forwarding hit 401 req/s (+7.78 ms) at c=8 over an instant mock. Allowlisted MCP tool loop with approval stop, zero-dep strict TypeScript SDK, hardened Helm/Argo CD GitOps, and a lexical hybrid BM25+TF-IDF RAG eval (1.00 R@1/R@3, 1.00 OOS refusal, 215 µs p50 over 24 passages / 20 queries). Limits: mock LLM, lexical retrieval.</span>
       </li>
       <li>
         <a href="https://github.com/lyftium/lora-finetune-recipe">lora-finetune-recipe</a>
@@ -225,6 +230,20 @@
         <a href="https://github.com/lyftium/drawing-review-service">drawing-review-service</a>
         <a class="demo" href="https://github.com/lyftium/drawing-review-service/blob/main/docs/DEMO.md">Demo</a>
         <span>On 12 synthetic drawings, noisy CPU stubs still passed detection recall (0.9419 ≥ 0.9) and failed business-defect recall (0.8333, threshold 0.95). Stub-backend harness results, not a real-model quality number. Local Kind packaging.</span>
+      </li>
+      <li>
+        <a href="https://github.com/lyftium/yolo-onnx-edge-benchmark">yolo-onnx-edge-benchmark</a>
+        <a class="demo" href="https://github.com/lyftium/yolo-onnx-edge-benchmark/blob/main/results/edge_benchmark.json">Results</a>
+        <a class="demo" href="https://github.com/lyftium/yolo-onnx-edge-benchmark/blob/main/results/distillation_benchmark.json">KD Ablation</a>
+        <a class="demo" href="https://github.com/lyftium/yolo-onnx-edge-benchmark/blob/main/results/mlflow_runs_export.json">MLflow</a>
+        <a class="demo" href="https://github.com/lyftium/yolo-onnx-edge-benchmark/blob/main/results/model_registry.json">Registry</a>
+        <span>Mixed INT8 QDQ (FP32 head) recovered 5/5 boxes (IoU 0.971, 2.46×–3.11× CPU) after full QDQ collapsed (0/5, cos=0.9984). CoreML 232.9 FPS at 320², VHR 1920² overlapping tiling +25 pp small-object recall, C++17 (0.875 µs) &amp; Rust (0.916 µs, forbid(unsafe_code)) Kalman trackers (0 ID switches), Teacher→Student KD (70.3× compression, +0.17 pp capacity-gap finding), 17-run MLflow export &amp; config_sha256 CI registry.</span>
+        <div class="vericad-shots">
+          <a href="https://github.com/lyftium/yolo-onnx-edge-benchmark">
+            <img src="https://raw.githubusercontent.com/lyftium/yolo-onnx-edge-benchmark/main/assets/edge-benchmark-chart.svg" alt="YOLO11n Edge Latency and Mixed-Precision INT8 QDQ Recovery Chart" loading="lazy" />
+            <em>Detect + Track Edge Latency &amp; Mixed-Precision INT8 QDQ Recovery</em>
+          </a>
+        </div>
       </li>
     </ul>
 
@@ -259,11 +278,6 @@
         <a href="https://github.com/lyftium/road-damage-yolo-evaluation">Road-damage detection</a>
         <a class="demo" href="https://github.com/lyftium/road-damage-yolo-evaluation/blob/main/BENCHMARK.md">Benchmark</a>
         <span>Supporting CV probe; mAP@50 0.526 on 402 images (same split also tuned thresholds).</span>
-      </li>
-      <li>
-        <a href="https://github.com/lyftium/yolo-onnx-edge-benchmark">YOLO11n edge quantization</a>
-        <a class="demo" href="https://github.com/lyftium/yolo-onnx-edge-benchmark/blob/main/results/edge_benchmark.json">Results</a>
-        <span>Full-graph Static INT8 QDQ collapsed to 0/5 boxes at 640² despite cos=0.9984; keeping the 84 Detect/DFL head nodes in FP32 recovered 5/5 boxes (IoU 0.971) at 2.46×–3.11× CPU speedup.</span>
       </li>
     </ul>
 
