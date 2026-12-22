@@ -226,19 +226,21 @@
         <a href="https://github.com/lyftium/agent-gateway-stack">agent-gateway-stack</a>
         <a class="demo" href="https://github.com/lyftium/agent-gateway-stack/blob/main/docs/DEMO.md">Demo</a>
         <a class="demo" href="https://github.com/lyftium/agent-gateway-stack/blob/main/results/rag-eval.json">RAG Eval</a>
+        <a class="demo" href="https://github.com/lyftium/agent-gateway-stack/blob/main/results/tool-eval-qwen25-1.5b-q4.json">Tool eval</a>
         <a class="demo" href="https://github.com/lyftium/agent-gateway-stack/tree/main/ts-client">TS SDK</a>
         <a class="demo" href="https://github.com/lyftium/agent-gateway-stack/tree/main/deploy/charts/agent-gateway-stack">Helm</a>
-        <span>Gateway added +1.65 ms p50 at c=1 (non-stream) and SSE byte forwarding hit 401 req/s (+7.78 ms) at c=8 over an instant mock. Allowlisted MCP tool loop with approval stop, zero-dep strict TypeScript SDK, hardened Helm/Argo CD GitOps, and a lexical hybrid BM25+TF-IDF RAG eval (1.00 R@1/R@3, 1.00 OOS refusal, 215 µs p50 over 24 passages / 20 queries). Limits: mock LLM, lexical retrieval.</span>
+        <span>Gateway added +1.65 ms p50 at c=1 (non-stream) and SSE byte forwarding hit 401 req/s (+7.78 ms) at c=8 over an instant mock. A separate six-task real-model tool eval on Qwen2.5-1.5B-Instruct Q4_K_M scored 6/6: 3/3 typed tool successes, 1/1 approval stop, and 2/2 refuses. That set is small, one CPU run, temperature 0, and is not a production tool-calling score. Allowlisted MCP tool loop with approval stop, zero-dep strict TypeScript SDK, hardened Helm/Argo CD GitOps, and a lexical hybrid BM25+TF-IDF RAG eval (1.00 R@1/R@3, 1.00 OOS refusal, 215 µs p50 over 24 passages / 20 queries). Limits: mock overhead, six-task eval n=6, lexical retrieval.</span>
       </li>
       <li>
         <a href="https://github.com/lyftium/lora-finetune-recipe">lora-finetune-recipe</a>
         <a class="demo" href="https://github.com/lyftium/lora-finetune-recipe/blob/main/docs/DEMO.md">Demo</a>
-        <span>Few-shot prompting of Qwen2.5-0.5B-Instruct reached exact match 0.80 on 100 held-out examples. A LoRA adapter reached exact match 0.97, scored unprompted. The two scores do not share a prompt, so they are not a matched adapter gain.</span>
+        <span>On the synthetic annotation task (100 held-out examples), prompt-matched exact match for Qwen2.5-0.5B-Instruct: unprompted base 0.0 vs adapter 0.97; schema base 0.03 vs adapter 0.04; schema plus three-shot base 0.8 vs adapter 0.96. Synthetic; adapter weights not published.</span>
       </li>
       <li>
         <a href="https://github.com/lyftium/vllm-serving-benchmark-t4">vllm-serving-benchmark-t4</a>
         <a class="demo" href="https://github.com/lyftium/vllm-serving-benchmark-t4/blob/main/docs/DEMO.md">Demo</a>
-        <span>On 2×T4, Qwen2.5-1.5B-Instruct AWQ throughput was 1.61× fp16 at one sequence and 0.50× at 128. A 50-prompt exact-match probe scored 0.94 for AWQ and 0.98 for fp16. One run per cell.</span>
+        <a class="demo" href="https://github.com/lyftium/vllm-serving-benchmark-t4/blob/main/repeats/kaggle-gpu-awq-headline/awq_headline_repeats.json">Kaggle repeats</a>
+        <span>Original campaign on 2×T4: Qwen2.5-1.5B-Instruct AWQ throughput was 1.61× fp16 at one sequence and 0.50× at 128. A 50-prompt exact-match probe scored 0.94 for AWQ and 0.98 for fp16. One run per cell. A later Kaggle GPU repeat campaign remeasured the four 1.5B AWQ/fp16 cells three times: 1.45×–1.52× at one sequence and 0.50×–0.51× at 128. Those repeats are a separate campaign and do not replace the original 1.61× / 0.50× figures.</span>
       </li>
       <li>
         <a href="https://github.com/lyftium/drawing-review-service">drawing-review-service</a>

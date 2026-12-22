@@ -1,6 +1,6 @@
 # lyftium.github.io
 
-> Hiring index for `lyftium` — Data scientist & Applied AI engineer · Paris · FR/EN · open to CDI. First-screen CV finding: road-damage YOLO11n mAP@50 0.526 on 402 held-out images, with the random-split / same-split threshold caveat. Featured public findings: road-damage-yolo-evaluation, off-policy-bandit-evaluation, agent gateway & hybrid RAG eval, strict TypeScript SDK, Helm/Argo CD GitOps, LoRA recipe, vLLM on 2×T4, drawing-review eval harness, and edge CV (ONNX INT8 QDQ, VHR tiling, C++17/Rust Kalman tracking, KD ablation, MLflow export). CAD/VERICAD catalogue follows.
+> Hiring index for `lyftium` — Data scientist & Applied AI engineer · Paris · FR/EN · open to CDI. First-screen CV finding: road-damage YOLO11n mAP@50 0.526 on 402 held-out images, with the random-split / same-split threshold caveat. Featured public findings: road-damage-yolo-evaluation, off-policy-bandit-evaluation, agent gateway six-task tool eval 6/6 (not a production score) & hybrid RAG eval, LoRA prompt-matched three-shot exact match 0.8 base vs 0.96 adapter, vLLM original 1.61× / 0.50× plus a separate Kaggle repeat campaign 1.45×–1.52× / 0.50×–0.51×, drawing-review eval harness, and edge CV (ONNX INT8 QDQ, VHR tiling, C++17/Rust Kalman tracking, KD ablation, MLflow export). CAD/VERICAD catalogue follows.
 
 ## Primary
 
@@ -14,8 +14,10 @@
 - https://github.com/lyftium/off-policy-bandit-evaluation
 - https://github.com/lyftium/agent-gateway-stack
 - https://github.com/lyftium/agent-gateway-stack/blob/main/results/rag-eval.json
+- https://github.com/lyftium/agent-gateway-stack/blob/main/results/tool-eval-qwen25-1.5b-q4.json
 - https://github.com/lyftium/lora-finetune-recipe
 - https://github.com/lyftium/vllm-serving-benchmark-t4
+- https://github.com/lyftium/vllm-serving-benchmark-t4/blob/main/repeats/kaggle-gpu-awq-headline/awq_headline_repeats.json
 - https://github.com/lyftium/drawing-review-service
 - https://github.com/lyftium/yolo-onnx-edge-benchmark
 - https://github.com/lyftium/yolo-onnx-edge-benchmark/blob/main/results/mlflow_runs_export.json
