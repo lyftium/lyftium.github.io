@@ -1,6 +1,6 @@
 # lyftium.github.io
 
-> Portfolio index for `lyftium` — Applied AI & Computer Vision Engineer · Data Scientist specializing in AI Automation (Python / TypeScript), Classical + Deep CV (PyTorch / ONNX INT8 / C++17), Aerospace CAD/PLM (CATIA V5 R21, STEP AP242, .3dxml, ENOVIA SmarTeam), and MLOps.
+> Portfolio index for `lyftium` — Applied AI & Computer Vision Engineer · Data Scientist specializing in AI Automation (Python / TypeScript), Classical + Deep CV (PyTorch / ONNX INT8 / C++17 / Rust), Aerospace CAD/PLM (CATIA V5 R21, STEP AP242, .3dxml, ENOVIA SmarTeam), and MLOps (Kubernetes / Helm / Argo CD).
 
 ## Primary
 
