@@ -4,11 +4,11 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>lyftium — Data scientist &amp; AI engineer</title>
-  <meta name="description" content="lyftium — Data scientist &amp; Applied AI engineer · Paris · FR/EN · open to CDI. Road-damage YOLO11n mAP@50 0.526, off-policy evaluation, agent gateway &amp; hybrid RAG eval, LoRA, vLLM on 2×T4, edge CV &amp; CAD." />
+  <meta name="description" content="lyftium — Data scientist &amp; Applied AI engineer · Paris · FR/EN · open to CDI. Road-damage YOLO11n mAP@50 0.526 with split caveat; independent test mAP@50 0.512 on 302 images. Off-policy evaluation, agent gateway &amp; hybrid RAG eval, LoRA, vLLM on 2×T4, edge CV &amp; CAD." />
   <meta name="robots" content="index,follow" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="lyftium — Data scientist &amp; AI engineer" />
-  <meta property="og:description" content="Data scientist &amp; AI engineer · Paris · FR/EN · open to CDI. Road-damage YOLO11n mAP@50 0.526 with split caveat, off-policy evaluation, agent gateway, LoRA, vLLM AWQ on 2×T4, and drawing-review eval gates." />
+  <meta property="og:description" content="Data scientist &amp; AI engineer · Paris · FR/EN · open to CDI. Road-damage YOLO11n mAP@50 0.526 with split caveat; independent test mAP@50 0.512 and mAP@50-95 0.219 on 302 images. Off-policy evaluation, agent gateway, LoRA, vLLM AWQ on 2×T4, and drawing-review eval gates." />
   <meta property="og:image" content="https://raw.githubusercontent.com/lyftium/lyftium/main/assets/cyber-arxiv-header.svg" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="canonical" href="https://lyftium.github.io/" />
@@ -183,14 +183,14 @@
     <h1>lyftium</h1>
     <p class="sub">Data scientist &amp; Applied AI engineer · Paris · FR/EN · open to CDI</p>
     <p>
-      On public road-damage images, YOLO11n scored mAP@50 0.526 on 402 held-out images; the split is random by image and the same split tunes thresholds, so those threshold results are optimistic.
+      On public road-damage images, YOLO11n scored mAP@50 0.526 on 402 held-out images; the split is random by image and the same split tunes thresholds, so those threshold results are optimistic. An independent 70/15/15 test scored mAP@50 0.512 and mAP@50-95 0.219 on 302 images, with thresholds frozen from validation.
     </p>
     <p>
       Public work on LLM/agentic gateways, hybrid RAG evaluation, fine-tuning, GPU serving, MLOps/Kubernetes/MLflow, and edge/industrial computer vision. Each finding below is copied from the named repository with its stated limits.
     </p>
     <p class="fr">
       Data scientist &amp; ingénieur IA · Paris · FR/EN · ouvert à un CDI.
-      Sur des images publiques de dommages routiers, YOLO11n atteint mAP@50 0.526 sur 402 images retenues ; le découpage est aléatoire par image et le même split règle les seuils, donc ces résultats de seuil sont optimistes.
+      Sur des images publiques de dommages routiers, YOLO11n atteint mAP@50 0.526 sur 402 images retenues ; le découpage est aléatoire par image et le même split règle les seuils, donc ces résultats de seuil sont optimistes. Un test indépendant 70/15/15 a obtenu mAP@50 0.512 et mAP@50-95 0.219 sur 302 images, avec des seuils figés à partir de la validation.
       Travaux publics : passerelles LLM &amp; RAG hybride, fine-tuning LoRA, serving vLLM, MLOps (Kubernetes, Helm, Argo CD, MLflow), vision edge et portes d’évaluation.
     </p>
     <div class="tags" aria-label="Core stack">
@@ -215,7 +215,8 @@
       <li>
         <a href="https://github.com/lyftium/road-damage-yolo-evaluation">road-damage-yolo-evaluation</a>
         <a class="demo" href="https://github.com/lyftium/road-damage-yolo-evaluation/blob/main/BENCHMARK.md">Benchmark</a>
-        <span>YOLO11n mAP@50 0.526 and mAP@50–95 0.222 on 402 held-out images; manhole AP@50 0.731, pothole 0.476, crack 0.371. Random image split; the same split tunes thresholds, so threshold results are optimistic, and there is no independent test set.</span>
+        <a class="demo" href="https://github.com/lyftium/road-damage-yolo-evaluation/blob/main/results/independent_test_summary.json">Independent test</a>
+        <span>YOLO11n mAP@50 0.526 and mAP@50–95 0.222 on 402 held-out images; manhole AP@50 0.731, pothole 0.476, crack 0.371. Random image split; the same split tunes thresholds, so threshold results are optimistic. Independent 70/15/15 test: mAP@50 0.512 and mAP@50-95 0.219 on 302 images, thresholds frozen from validation.</span>
       </li>
       <li>
         <a href="https://github.com/lyftium/off-policy-bandit-evaluation">off-policy-bandit-evaluation</a>
