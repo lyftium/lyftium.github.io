@@ -4,11 +4,11 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>lyftium — Data scientist &amp; AI engineer</title>
-  <meta name="description" content="lyftium — Data scientist &amp; Applied AI engineer · Europe / Remote · FR/EN · open to CDI. Agent gateway &amp; hybrid RAG eval, TypeScript SDK, LoRA fine-tuning, vLLM on 2×T4, FastAPI/K8s/Helm/MLflow, edge CV (C++17/Rust) &amp; CAD." />
+  <meta name="description" content="lyftium — Data scientist &amp; Applied AI engineer · Paris · FR/EN · open to CDI. Road-damage YOLO11n mAP@50 0.526, off-policy evaluation, agent gateway &amp; hybrid RAG eval, LoRA, vLLM on 2×T4, edge CV &amp; CAD." />
   <meta name="robots" content="index,follow" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="lyftium — Data scientist &amp; AI engineer" />
-  <meta property="og:description" content="Data scientist &amp; AI engineer · Europe / Remote · FR/EN · open to CDI. Agent gateway &amp; hybrid RAG eval, LoRA vs prompted baseline, vLLM AWQ on 2×T4, MLflow/ONNX INT8, and drawing-review eval gates." />
+  <meta property="og:description" content="Data scientist &amp; AI engineer · Paris · FR/EN · open to CDI. Road-damage YOLO11n mAP@50 0.526 with split caveat, off-policy evaluation, agent gateway, LoRA, vLLM AWQ on 2×T4, and drawing-review eval gates." />
   <meta property="og:image" content="https://raw.githubusercontent.com/lyftium/lyftium/main/assets/cyber-arxiv-header.svg" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="canonical" href="https://lyftium.github.io/" />
@@ -181,12 +181,16 @@
 <body>
   <main>
     <h1>lyftium</h1>
-    <p class="sub">Data scientist &amp; Applied AI engineer · Europe / Remote · FR/EN · open to CDI</p>
+    <p class="sub">Data scientist &amp; Applied AI engineer · Paris · FR/EN · open to CDI</p>
+    <p>
+      On public road-damage images, YOLO11n scored mAP@50 0.526 on 402 held-out images; the split is random by image and the same split tunes thresholds, so those threshold results are optimistic.
+    </p>
     <p>
       Public work on LLM/agentic gateways, hybrid RAG evaluation, fine-tuning, GPU serving, MLOps/Kubernetes/MLflow, and edge/industrial computer vision. Each finding below is copied from the named repository with its stated limits.
     </p>
     <p class="fr">
-      Data scientist &amp; ingénieur IA · Europe / Remote · FR/EN · ouvert à un CDI.
+      Data scientist &amp; ingénieur IA · Paris · FR/EN · ouvert à un CDI.
+      Sur des images publiques de dommages routiers, YOLO11n atteint mAP@50 0.526 sur 402 images retenues ; le découpage est aléatoire par image et le même split règle les seuils, donc ces résultats de seuil sont optimistes.
       Travaux publics : passerelles LLM &amp; RAG hybride, fine-tuning LoRA, serving vLLM, MLOps (Kubernetes, Helm, Argo CD, MLflow), vision edge et portes d’évaluation.
     </p>
     <div class="tags" aria-label="Core stack">
@@ -208,6 +212,16 @@
 
     <h2>Featured findings</h2>
     <ul>
+      <li>
+        <a href="https://github.com/lyftium/road-damage-yolo-evaluation">road-damage-yolo-evaluation</a>
+        <a class="demo" href="https://github.com/lyftium/road-damage-yolo-evaluation/blob/main/BENCHMARK.md">Benchmark</a>
+        <span>YOLO11n mAP@50 0.526 and mAP@50–95 0.222 on 402 held-out images; manhole AP@50 0.731, pothole 0.476, crack 0.371. Random image split; the same split tunes thresholds, so threshold results are optimistic, and there is no independent test set.</span>
+      </li>
+      <li>
+        <a href="https://github.com/lyftium/off-policy-bandit-evaluation">off-policy-bandit-evaluation</a>
+        <a class="demo" href="https://github.com/lyftium/off-policy-bandit-evaluation/blob/main/docs/DEMO.md">Demo</a>
+        <span>On 1,374,327 uniform-random rounds, DM produced a narrow 95% bootstrap interval that missed the independently logged BTS click-through rate; IPW, SNIPW, and DR intervals covered that logged rate. Offline estimates on fashion logs, not observed A/B lift.</span>
+      </li>
       <li>
         <a href="https://github.com/lyftium/agent-gateway-stack">agent-gateway-stack</a>
         <a class="demo" href="https://github.com/lyftium/agent-gateway-stack/blob/main/docs/DEMO.md">Demo</a>
@@ -267,21 +281,7 @@
       </li>
     </ul>
 
-    <h2>Additional experiments</h2>
-    <ul>
-      <li>
-        <a href="https://github.com/lyftium/off-policy-bandit-evaluation">Off-policy evaluation</a>
-        <a class="demo" href="https://github.com/lyftium/off-policy-bandit-evaluation/blob/main/docs/DEMO.md">Demo</a>
-        <span>DM vs. IPW/SNIPW/DR across 1.37M Open Bandit logs with chronological holdout and bootstrap CIs (offline estimates, not A/B lift).</span>
-      </li>
-      <li>
-        <a href="https://github.com/lyftium/road-damage-yolo-evaluation">Road-damage detection</a>
-        <a class="demo" href="https://github.com/lyftium/road-damage-yolo-evaluation/blob/main/BENCHMARK.md">Benchmark</a>
-        <span>Supporting CV probe; mAP@50 0.526 on 402 images (same split also tuned thresholds).</span>
-      </li>
-    </ul>
-
-    <p class="note">Public artefacts only — synthetic tasks, mock and stub backends, public NASA/NIST CAD fixtures, and fashion OBD logs. Not customer metrics.</p>
+    <p class="note">Public artefacts only — synthetic tasks, mock and stub backends, public NASA/NIST CAD fixtures, public road-damage images, and fashion OBD logs. Not customer metrics.</p>
 
     <footer>Hiring index · <a href="https://lyftium.github.io/">lyftium.github.io</a> · FR/EN</footer>
   </main>
