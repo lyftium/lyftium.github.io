@@ -1,22 +1,29 @@
 # lyftium.github.io
 
-> Portfolio index for `lyftium` — Applied AI & Computer Vision Engineer · Data Scientist specializing in AI Automation (Python / TypeScript), Classical + Deep CV (PyTorch / ONNX INT8 / C++17 / Rust), Aerospace CAD/PLM (CATIA V5 R21, STEP AP242, .3dxml, ENOVIA SmarTeam), and MLOps (Kubernetes / Helm / Argo CD).
+> Hiring index for `lyftium` — Data scientist & AI engineer · Paris · FR/EN · open to CDI. Featured public findings: agent gateway, LoRA recipe, vLLM on 2×T4, drawing-review eval harness. CAD/VERICAD catalogue is listed after those four repos.
 
 ## Primary
 
 - https://lyftium.github.io/
+- https://github.com/lyftium/lyftium#readme
+- https://github.com/lyftium
+
+## Featured findings
+
+- https://github.com/lyftium/agent-gateway-stack
+- https://github.com/lyftium/lora-finetune-recipe
+- https://github.com/lyftium/vllm-serving-benchmark-t4
+- https://github.com/lyftium/drawing-review-service
+
+## CAD / VERICAD catalogue
+
 - https://lyftium.github.io/vericad.html
 - https://github.com/lyftium/VERICAD
-- https://github.com/lyftium/lyftium#readme
-
-## Featured & supporting projects
-
 - https://github.com/lyftium/VERICAD/blob/main/docs/CAD_AI_ARCHITECTURE.md
 - https://github.com/lyftium/VERICAD/tree/main/examples
-- https://github.com/lyftium/yolo-onnx-edge-benchmark
-- https://github.com/lyftium/drawing-review-service
-- https://github.com/lyftium/vllm-serving-benchmark-t4
+
+## Additional experiments
+
 - https://github.com/lyftium/off-policy-bandit-evaluation
-- https://github.com/lyftium/lora-finetune-recipe
 - https://github.com/lyftium/road-damage-yolo-evaluation
-- https://github.com/lyftium/agent-gateway-stack
+- https://github.com/lyftium/yolo-onnx-edge-benchmark
