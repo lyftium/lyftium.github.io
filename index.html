@@ -295,10 +295,11 @@
         <span>Finding: for Qwen2.5-1.5B-Instruct, AWQ was 1.61× fp16 at one sequence and 0.50× at 128 (one run per cell).</span>
       </li>
       <li>
-        <a href="https://github.com/lyftium/yolo-onnx-edge-benchmark">YOLO11n Edge Quantization (INT8 QDQ) &amp; Kalman Tracking Benchmark</a>
+        <a href="https://github.com/lyftium/yolo-onnx-edge-benchmark">YOLO11n Edge Quantization (INT8 QDQ), Distillation &amp; Kalman Tracking Benchmark</a>
         <a class="demo" href="https://github.com/lyftium/yolo-onnx-edge-benchmark/blob/main/results/edge_benchmark.json">Results</a>
+        <a class="demo" href="https://github.com/lyftium/yolo-onnx-edge-benchmark/blob/main/results/distillation_benchmark.json">KD Ablation</a>
         <a class="demo" href="https://github.com/lyftium/yolo-onnx-edge-benchmark/blob/main/results/model_registry.json">Registry</a>
-        <span>Full-graph Static INT8 QDQ collapsed to 0/5 boxes at 640² despite cos=0.9984; keeping the 84 Detect/DFL head nodes in FP32 recovered 5/5 boxes (IoU 0.971) at 2.46×–3.11× CPU speedup. CoreML hits 232.9 FPS at 320², paired with header-only C++17 (-O3, 0.875 µs/frame, 218×) and memory-safe Rust (forbid(unsafe_code), 0.916 µs/frame, 209×) Kalman+IoU trackers (0 ID switches) and a CI model-registry promotion gate (yolo-edge-gate).</span>
+        <span>Full-graph Static INT8 QDQ collapsed to 0/5 boxes at 640² despite cos=0.9984; keeping the 84 Detect/DFL head nodes in FP32 recovered 5/5 boxes (IoU 0.971) at 2.46×–3.11× CPU speedup. CoreML hits 232.9 FPS at 320², paired with header-only C++17 (-O3, 0.875 µs/frame, 218×) and memory-safe Rust (forbid(unsafe_code), 0.916 µs/frame, 209×) Kalman+IoU trackers (0 ID switches), a controlled Teacher→Student KD ablation (70.3× compression, 46.2× ORT speedup, capacity-gap null result +0.17 pp), and a CI model-registry promotion gate.</span>
         <div class="vericad-shots">
           <a href="https://github.com/lyftium/yolo-onnx-edge-benchmark">
             <img src="https://raw.githubusercontent.com/lyftium/yolo-onnx-edge-benchmark/main/assets/edge-benchmark-chart.svg" alt="YOLO11n Edge Latency and Mixed-Precision INT8 QDQ Recovery Chart" loading="lazy" />
