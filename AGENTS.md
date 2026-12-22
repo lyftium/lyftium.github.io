@@ -6,7 +6,7 @@ Static portfolio website (`index.html`, `vericad.html`, `llms.txt`, `sitemap.xml
 
 | File | Role |
 |---|---|
-| `index.html` | Primary Applied AI Engineer / Data Scientist portfolio index (light + dark mode) |
+| `index.html` | Hiring index: Data scientist & AI engineer first screen (light + dark mode) |
 | `vericad.html` | VERICAD 2D/3D CAD walkthrough anchored to public NASA & NIST fixtures |
 | `gollamc.html` | `noindex` redirect page preserving legacy URL compatibility |
 | `sitemap.xml` / `robots.txt` / `llms.txt` | Crawler & LLM discovery indexes |
