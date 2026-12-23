@@ -347,6 +347,21 @@
     @media(prefers-color-scheme:dark){:root{--ink:#76e1cb;--accent:#76e1cb}}
     @media(max-width:740px){.feature {grid-template-columns:1fr;gap:1rem}.site-header{position:static;padding:.9rem 1rem}main{padding:1.5rem 1rem}.sheet{max-width:19rem}.feature h2{margin-top:0}.parts{gap:.22rem}}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+    .routes {display:flex;flex-wrap:wrap;gap:.5rem 1.4rem;font-weight:600;font-size:.95rem}
+    .routes a {padding:.4rem 0;border-bottom:1px solid var(--ink)}
+    .track {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:2.5rem;padding:2rem 0;border-top:1px solid var(--line);scroll-margin-top:5rem}
+    .track:target {border-color:var(--ink)}
+    .track h3 {font-size:clamp(1.55rem,3vw,2.2rem);line-height:1.15;margin:.7rem 0 1rem;letter-spacing:-.035em;font-weight:500}
+    .track p {margin:0 0 1rem}
+    .track .chart {background:var(--card);border:1px solid var(--line);padding:1.35rem;border-radius:10px;align-self:center}
+    .track .chart p:last-child {margin-bottom:0}
+    .track .bar {display:block;background:var(--line);height:.55rem;border-radius:.2rem;margin:.35rem 0 .85rem}
+    .track .bar span {display:block;width:var(--value);background:var(--ink);height:100%;border-radius:inherit}
+    .track .measure {display:flex;justify-content:space-between;gap:.6rem;font-size:.93rem}
+    .track .measure b {font-variant-numeric:tabular-nums;white-space:nowrap}
+    summary {cursor:pointer;color:var(--ink);font-weight:600}
+    @media(max-width:740px){.track{grid-template-columns:1fr;gap:1.2rem}.routes{gap:.5rem 1rem}.track .chart{padding:1rem}}
   </style>
 </head>
 <body>
@@ -365,6 +380,11 @@
     <div class="eyebrow" id="about">Paris · FR / EN · Open to CDI</div>
     <h1>Data scientist &amp; AI engineer</h1>
     <p class="finding">As an aircraft designer, I build computer vision tools that help engineers review drawings.</p>
+    <nav class="routes" aria-label="Explore by engineering role">
+      <a href="#applied-ai">Applied AI ↘</a>
+      <a href="#vision">Computer vision ↘</a>
+      <a href="#ml-platform">ML platforms ↘</a>
+    </nav>
     <section class="feature" id="vericad" aria-labelledby="vericad-heading">
       <div id="cad">
         <div class="eyebrow">Featured project / VERICAD</div>
@@ -381,7 +401,61 @@
       </div></a>
     </section>
 
-    <h2 id="work">More projects</h2>
+    <h2 id="work">Engineering decisions</h2>
+    <section class="track" id="applied-ai">
+      <div>
+        <div class="eyebrow">01 / Applied AI</div>
+        <h3>When should an agent stop?</h3>
+        <p>I built a FastAPI gateway and a tool-calling assistant. The model proposes an action. A typed tool checks its arguments and pauses sensitive requests for human approval.</p>
+        <a class="action" href="https://github.com/lyftium/agent-gateway-stack">Run the gateway</a>
+        <a href="https://github.com/lyftium/agent-gateway-stack/blob/main/docs/evidence/tool-eval-2026-12-22.md">Inspect tool tests</a>
+      </div>
+      <div class="chart">
+        <div class="eyebrow">Qwen2.5 · Six recorded cases</div>
+        <p class="measure">Valid tool calls <b>3 succeeded</b></p>
+        <p class="measure">Invalid arguments <b>2 rejected</b></p>
+        <p class="measure">Sensitive action <b>1 paused</b></p>
+        <p class="hint">One CPU run. The tool layer caught both errors. The approval endpoint records intent only.</p>
+        <a href="https://github.com/lyftium/agent-gateway-stack/blob/main/results/scifact-rag-eval.json">Compare retrieval on 300 queries →</a>
+      </div>
+    </section>
+    <section class="track" id="vision">
+      <div>
+        <div class="eyebrow">02 / Computer vision</div>
+        <h3>What did the faster model miss?</h3>
+        <p>On a single test image, full INT8 quantization of YOLO11n lost every reference detection. Keeping the detection head in FP32 restored all five and added two boxes. I added a stricter check for unexpected detections.</p>
+        <a class="action" href="https://github.com/lyftium/yolo-onnx-edge-benchmark">Replay the benchmark</a>
+        <a href="https://github.com/lyftium/yolo-onnx-edge-benchmark/blob/main/tests/test_registry.py">See the tests</a>
+      </div>
+      <div class="chart">
+        <div class="eyebrow">640 × 640 · CPU median latency</div>
+        <div class="measure">Full INT8 · 0/5 matched <b>24.4 ms</b></div>
+        <span class="bar"><span style="--value:61%"></span></span>
+        <div class="measure">Mixed · 5/5 matched <b>31.0 ms</b></div>
+        <span class="bar"><span style="--value:77.5%"></span></span>
+        <p class="hint">Scale 0–40 ms. Matches compare against PyTorch FP32 on a fixed input. Human labels would be needed to classify the extra boxes as errors.</p>
+        <a href="https://github.com/lyftium/road-damage-yolo-evaluation/blob/main/BENCHMARK.md">View a labelled image evaluation →</a>
+      </div>
+    </section>
+    <section class="track" id="ml-platform">
+      <div>
+        <div class="eyebrow">03 / ML platforms</div>
+        <h3>What makes a model ready to ship?</h3>
+        <p>For VERICAD, I built a dataset compiler that keeps pages from a drawing together and turns rejected regions into hard negatives. In a separate serving study I measured how GPU throughput changes under load.</p>
+        <a class="action" href="https://github.com/lyftium/VERICAD#open-source-compiler">Run the compiler</a>
+        <a href="https://github.com/lyftium/yolo-onnx-edge-benchmark/blob/main/results/model_registry_strict.json">Model registry</a>
+      </div>
+      <div class="chart">
+        <div class="eyebrow">vLLM · AWQ throughput vs FP16</div>
+        <div class="measure">1 sequence <b>1.61×</b></div>
+        <span class="bar"><span style="--value:80.5%"></span></span>
+        <div class="measure">128 sequences <b>0.50×</b></div>
+        <span class="bar"><span style="--value:25%"></span></span>
+        <p class="hint">Scale 0–2×. One run per setting on Qwen2.5-1.5B, Tesla T4. Three subsequent runs confirmed the direction of the change.</p>
+        <a href="https://github.com/lyftium/vllm-serving-benchmark-t4">Read the serving study →</a>
+      </div>
+    </section>
+    <h2>More projects</h2>
     <p><a href="https://github.com/lyftium/drawing-review-service">Drawing review API</a> · <a href="https://github.com/lyftium/agent-gateway-stack">LLM gateway</a> · <a href="https://github.com/lyftium/lora-finetune-recipe">LoRA fine-tuning</a> · <a href="https://github.com/lyftium/vllm-serving-benchmark-t4">GPU inference</a></p>
     <details><summary>Explore project methods and results</summary>
     <ul>
@@ -459,7 +533,8 @@
 
     </details>
     <h2 id="scores">Published scores</h2>
-    <p class="section-lead">Each experiment links to its setup. The scope column explains what the result can support.</p>
+    <details><summary>Compare benchmark protocols and limits</summary>
+    <p class="section-lead">Each result is tied to a specific dataset and evaluation method.</p>
     <div class="table-wrap">
       <table>
         <thead>
@@ -547,6 +622,7 @@
     <p class="fr">Data scientist et ingénieur IA · Paris · FR/EN · ouvert à un CDI.</p>
     <p class="stack">Python / TypeScript · C++17 / Rust · PyTorch / LoRA · RAG / MCP · vLLM (AWQ) · ONNX INT8 / YOLO · FastAPI · Docker / K8s / Helm / Argo CD · MLflow</p>
 
+    </details>
     <footer>Paris · French &amp; English · Liora / Mines Paris - PSL · <a href="https://github.com/lyftium">GitHub profile</a></footer>
   </main>
 </body>
