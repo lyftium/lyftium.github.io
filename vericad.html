@@ -10,7 +10,7 @@
   <meta property="og:type" content="website" />
   <meta property="og:title" content="VERICAD | Explore an aerospace drawing with computer vision" />
   <meta property="og:description" content="Explore 14 parts on a public assembly drawing. See how I connect callouts to quantities, review visual evidence and turn engineer feedback into training data." />
-  <meta property="og:image" content="https://lyftium.github.io/assets/vericad-checklist.png" />
+  <meta property="og:image" content="https://lyftium.github.io/assets/vericad-evidence.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="canonical" href="https://lyftium.github.io/vericad.html" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -220,6 +220,10 @@
       .parts,.readout {margin:0}
       .sheet {max-width:17rem}
     }
+    p a,footer a,figcaption a,.context a {text-decoration:underline;text-underline-offset:.2em}
+    :focus-visible {outline:3px solid var(--ink);outline-offset:4px}
+    #interface,figure[id] {scroll-margin-top:6rem}
+    figure a img {cursor:zoom-in}
   </style>
 </head>
 <body>
@@ -274,33 +278,32 @@
     <h2>What I built</h2>
     <p>I built a local workbench for engineers who check drawings before release. It combines PDF geometry, object detection and optical character recognition. Engineers can compare the parts list with CATIA V5 and SmarTeam exports, inspect uncertain readings and record corrections.</p>
     <p>The <a href="https://github.com/lyftium/VERICAD#open-source-compiler">public Python compiler</a> turns those corrections into training examples. It keeps pages from the same document together during dataset splitting and records rejected regions as hard negatives. The full workbench and connectors remain private.</p>
-    <h2>How a review runs</h2>
-
-    <figure>
-      <img src="assets/vericad-precheck.png" alt="VERICAD drawing pre-check for aerospace and mechanical sheets" />
-      <figcaption><strong>1. Pre-check.</strong> Choose aerospace or mechanical, drop a PDF, PNG, JPEG, WebP, or DXF drawing, and confirm local detector, CATIA V5 JSON import, and 3D STEP readiness before the review starts.</figcaption>
+    <h2 id="interface">Inside the local workbench</h2>
+    <p>These screenshots show the French interface running on public examples. Start with the <a href="#evidence">annotated drawing</a>, inspect <a href="#checklist">item 13</a> or open the <a href="#model">3D viewer</a>.</p>
+    <figure id="evidence">
+      <a href="assets/vericad-evidence.png"><img loading="lazy" width="2175" height="1215" src="assets/vericad-evidence.png" alt="VERICAD highlights a parts list entry and shows the source crop alongside the drawing." /></a>
+      <figcaption><strong>Annotations.</strong> An engineer can check the proposed thread reading against the original and flag a misplaced highlight. The finding is still open. <a href="assets/vericad-evidence.png">Open full-size annotations</a></figcaption>
     </figure>
-
-    <figure class="narrow">
-      <img src="assets/vericad-evidence.png" alt="VERICAD selected evidence with right-zone and wrong-zone verdicts" />
-      <figcaption><strong>2. Zone evidence.</strong> Each finding links to sheet coordinates and a cropped proof. Reviewers mark Right zone or Wrong zone. The status stays read in the right drawing zone until a checker confirms it.</figcaption>
+    <figure id="checklist">
+      <a href="assets/vericad-checklist.png"><img loading="lazy" width="1680" height="1056" src="assets/vericad-checklist.png" alt="Item 13 selected with two drawing labels and a required quantity of four." /></a>
+      <figcaption><strong>Parts list.</strong> The two cropped labels both say 13. The parts list specifies four nuts. Keeping these counts separate prevents a quantity error. <a href="assets/vericad-checklist.png">Open full-size parts list</a></figcaption>
     </figure>
-
-    <figure>
-      <img src="assets/vericad-checklist.png" alt="VERICAD checklist review with zone verdicts" />
-      <figcaption><strong>3. Checklist review.</strong> Reviewers move through checks with J/K, verify and advance, and tag zone verdicts. The self-and-verify rule keeps checkboxes locked for export; the tool never ticks them for you.</figcaption>
+    <figure id="model">
+      <a href="assets/vericad-3d.png"><img loading="lazy" width="1680" height="1155" src="assets/vericad-3d.png" alt="SolidCraft inside VERICAD displays a STEP housing and its surface and volume measurements." /></a>
+      <figcaption><strong>3D model.</strong> I loaded a separate public STEP model to inspect the solid, open surfaces and face count. This housing is independent of the assembly drawing. <a href="assets/vericad-3d.png">Open full-size 3d model</a></figcaption>
     </figure>
-
-    <figure>
-      <img src="assets/vericad-3d.png" alt="VERICAD 2D and 3D CAD comparison with B-Rep view" />
-      <figcaption><strong>4. 2D and 3D comparison.</strong> Cross-check the 2D parts list against the STEP model. The B-Rep studio shows volume, surface area, and body, face, and edge topology.</figcaption>
+    <figure id="geometry">
+      <a href="assets/vericad-geometry.png"><img loading="lazy" width="1680" height="1110" src="assets/vericad-geometry.png" alt="Wireframe of the housing with circular features marked in green." /></a>
+      <figcaption><strong>Geometry.</strong> The geometry view highlights circular features and reports the overall dimensions of the housing. <a href="assets/vericad-geometry.png">Open full-size geometry</a></figcaption>
     </figure>
-
-    <figure>
-      <img src="assets/vericad-export.png" alt="VERICAD export of the pre-check dossier and first-article draft" />
-      <figcaption><strong>5. Export.</strong> Write the pre-check dossier, first-article draft, marked PDF, and a local training pack. Findings stay in the local corpus unless the reviewer chooses otherwise.</figcaption>
+    <figure id="precheck">
+      <a href="assets/vericad-precheck.png"><img loading="lazy" width="1950" height="1173" src="assets/vericad-precheck.png" alt="Drawing selection and preview of a public assembly sheet." /></a>
+      <figcaption><strong>Drawing library.</strong> The reviewer chooses a sheet, checks the preview and starts the analysis locally. <a href="assets/vericad-precheck.png">Open full-size drawing library</a></figcaption>
     </figure>
-
+    <figure id="export">
+      <a href="assets/vericad-export.png"><img loading="lazy" width="1920" height="912" src="assets/vericad-export.png" alt="Review export options for the marked PDF, spreadsheet and structured records." /></a>
+      <figcaption><strong>Export.</strong> The reviewer chooses what to send back to the designer. The first article inspection report remains a draft. <a href="assets/vericad-export.png">Open full-size export</a></figcaption>
+    </figure>
     <h2>What failed in the vision model?</h2>
     <p>On the same manual page, I tested whether Qwen2-VL-2B could first locate the table and then read part numbers. In the <a href="https://github.com/lyftium/VERICAD/tree/main/results">first trial</a>, pixel coordinates failed the normalized coordinate check. In the <a href="https://github.com/lyftium/VERICAD/tree/main/results">rerun</a>, the model returned item numbers 1 to 14 instead of the part numbers. Each trial scored 0/1 on its own rule.</p>
     <p>The interactive example above uses known column positions and the same text layer as the reference. Its 14 matches demonstrate how the fields relate on this sheet. A test of new layouts or scans would require independent labels.</p>

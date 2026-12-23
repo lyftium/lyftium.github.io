@@ -10,7 +10,7 @@
   <meta property="og:type" content="website" />
   <meta property="og:title" content="lyftium | Applied AI & computer vision engineer in Paris" />
   <meta property="og:description" content="Data scientist and AI engineer in Paris. Explore VERICAD, my local drawing review workbench, and reproduce my computer vision and ML experiments." />
-  <meta property="og:image" content="https://lyftium.github.io/assets/vericad-checklist.png" />
+  <meta property="og:image" content="https://lyftium.github.io/assets/vericad-evidence.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="canonical" href="https://lyftium.github.io/" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -327,13 +327,19 @@
     :root {--ink:#006658;--accent:#006658}
     main {padding-top:2.1rem}
     .eyebrow {font:600 .78rem/1.5 ui-monospace,monospace;letter-spacing:.09em;text-transform:uppercase;color:var(--ink);margin-bottom:1rem}
-    .feature {display:grid;grid-template-columns:1.18fr 1fr;align-items:center;gap:clamp(1rem,4vw,4rem);margin:1.6rem 0 3rem;scroll-margin-top:6rem}
-    .feature h2 {font-size:clamp(1.8rem,3vw,2.6rem);letter-spacing:-.04em;line-height:1.14;margin:.6rem 0 1rem}
-    .feature p {margin:0 0 1rem}
-    .sheet {position:relative;background:white;border:1px solid #b8c8c7;border-radius:10px;overflow:hidden;width:100%;max-width:24rem;margin:auto}
-    .sheet img {display:block;width:100%;height:auto;margin:0;border:0}
-    .mark {position:absolute;transform:translate(-50%,-50%);width:9%;aspect-ratio:1;border:3px solid #c34404;background:#ffa20035;border-radius:50%;box-shadow:0 0 0 2px white;pointer-events:none}
-    .sheet-label {display:flex;justify-content:space-between;padding:.7rem 1rem;font:600 .75rem ui-monospace,monospace;background:#113e3b;color:white}
+    #vericad {margin:2rem 0 3rem;scroll-margin-top:6rem;border-top:1px solid var(--line)}
+    .show-head,.views {display:flex;align-items:center;flex-wrap:wrap;gap:.55rem}
+    .show-head {justify-content:space-between;margin:1.2rem 0 .8rem;font-weight:600}
+    .show-head h2 {margin:0;font-size:1.45rem;letter-spacing:-.03em}
+    .show-head span {font-size:1.1rem;color:var(--muted);font-weight:400;margin-left:.4rem;letter-spacing:0}
+    .views a,.views button {border:1px solid var(--line);border-radius:6px;font-family:inherit;font-weight:600;font-size:.92rem;color:inherit;background:transparent;padding:.65rem .9rem;min-height:44px;cursor:pointer}
+    .views button[aria-pressed=true] {background:#006356;color:white;border-color:#006356}
+    .views button:hover {text-decoration:underline}
+    .screen {margin:.9rem 0 1rem}
+    .screen img {display:block;width:100%;height:auto;border-radius:10px;box-shadow:0 6px 22px #071d3118}
+    .full-view {display:inline-block;padding:.5rem 0;font-weight:600}
+    .screen figcaption {margin-top:1rem;max-width:52rem}
+    @media(max-width:600px){.show-head span{display:block;margin:0}.views{display:grid;grid-template-columns:repeat(3,1fr);gap:.3rem}.views button,.views a{padding:.3rem;font-size:.82rem}}
     .action {display:inline-block;background:#006356;color:white;padding:.72rem 1rem;border-radius:6px;font-weight:600;margin:0 1rem .6rem 0}
     .action:hover {background:#06483e;color:white}
     .parts {display:grid;grid-template-columns:repeat(7,1fr);gap:.34rem;margin-bottom:1rem}
@@ -366,6 +372,19 @@
     .metrics button {border:1px solid var(--line);background:var(--card);color:var(--fg);padding:.55rem .7rem;cursor:pointer;font:inherit;font-size:.9rem;border-radius:.4rem}
     .metrics button[aria-pressed=true]{background:#006356;color:white}
     .metrics button:hover{border-color:var(--ink)}
+    p a,footer a,figcaption a,.context a {text-decoration:underline;text-underline-offset:.2em}
+    :focus-visible {outline:3px solid var(--ink);outline-offset:4px}
+    #interface,figure[id] {scroll-margin-top:6rem}
+    figure a img {cursor:zoom-in}
+    @media(max-width:600px){
+      .site-header nav a[href="#scores"],.site-header nav a[href*="kaggle"] {display:none}
+      .routes {font-size:.85rem;gap:.35rem .7rem}
+      .finding {font-size:1.12rem}
+      #vericad {margin-top:1rem}
+      .show-head {margin-top:.6rem}
+      .show-head span {display:inline;margin-left:.3rem;font-size:.88rem}
+      main {padding-top:1rem}
+    }
   </style>
 </head>
 <body>
@@ -384,27 +403,34 @@
   <main id="content">
     <div class="eyebrow" id="about">Paris · FR / EN · Open to CDI</div>
     <h1>Data scientist &amp; AI engineer</h1>
-    <p class="finding">As an aircraft designer, I build computer vision tools that help engineers review drawings.</p>
+    <p class="finding">I’m an aircraft designer building computer vision tools and AI agents for engineering teams.</p>
     <nav class="routes" aria-label="Explore by engineering role">
       <a href="#applied-ai">Applied AI ↘</a>
       <a href="#vision">Computer vision ↘</a>
       <a href="#ml-platform">ML platforms ↘</a>
     </nav>
-    <section class="feature" id="vericad" aria-labelledby="vericad-heading">
-      <div id="cad">
-        <div class="eyebrow">Featured project / VERICAD</div>
-        <h2 id="vericad-heading">VERICAD checks aerospace drawings</h2>
-        <p><strong>Two callouts, four nuts.</strong> Item 13 appears twice in this view. The assembly needs four of those nuts. A model that can read both labels can still get the quantity wrong.</p>
-        <p>I built VERICAD to connect each finding to the drawing, the parts list and the engineer’s review. It runs locally and keeps the source evidence visible.</p>
-        <p class="hint">Python · PyTorch · OpenCV · OCR · CATIA V5 · STEP</p>
-        <a class="action" href="vericad.html">Explore the drawing →</a><a href="https://github.com/lyftium/VERICAD">Public code</a>
+    <section id="vericad" aria-labelledby="vericad-heading">
+      <div class="show-head">
+        <h2 id="vericad-heading">VERICAD <span>Drawing review workbench</span></h2>
+        <a href="vericad.html">Try the drawing example →</a>
       </div>
-      <a href="vericad.html" aria-label="Explore item 13 on the assembly drawing"><div class="sheet">
-        <div style="position:relative"><img src="assets/assembly-section.png" width="900" height="1140" alt="Example assembly, section A–A, with numbered part callouts" />
-        <div id="markers" aria-hidden="true"><span class="mark" style="left:86.41%;top:67.98%"></span><span class="mark" style="left:8.13%;top:71.26%"></span></div></div>
-        <div class="sheet-label"><span>FIG. 34</span><span>SECTION A–A</span></div>
-      </div></a>
+      <nav class="views" aria-label="VERICAD screenshots">
+          <a href="assets/vericad-evidence.png" data-alt="VERICAD highlights a parts list entry and shows the source crop alongside the drawing." data-caption="An engineer can check the proposed thread reading against the original and flag a misplaced highlight. The finding is still open.">Annotations</a>
+          <a href="assets/vericad-checklist.png" data-alt="Item 13 selected with two drawing labels and a required quantity of four." data-caption="The two cropped labels both say 13. The parts list specifies four nuts. Keeping these counts separate prevents a quantity error.">Parts list</a>
+          <a href="assets/vericad-3d.png" data-alt="SolidCraft inside VERICAD displays a STEP housing and its surface and volume measurements." data-caption="I loaded a separate public STEP model to inspect the solid, open surfaces and face count. This housing is independent of the assembly drawing.">3D model</a>
+          <a href="assets/vericad-geometry.png" data-alt="Wireframe of the housing with circular features marked in green." data-caption="The geometry view highlights circular features and reports the overall dimensions of the housing.">Geometry</a>
+          <a href="assets/vericad-precheck.png" data-alt="Drawing selection and preview of a public assembly sheet." data-caption="The reviewer chooses a sheet, checks the preview and starts the analysis locally.">Drawing library</a>
+          <a href="assets/vericad-export.png" data-alt="Review export options for the marked PDF, spreadsheet and structured records." data-caption="The reviewer chooses what to send back to the designer. The first article inspection report remains a draft.">Export</a>
+      </nav>
+      <figure class="screen">
+        <a href="assets/vericad-evidence.png"><img width="2175" height="1215" fetchpriority="high" src="assets/vericad-evidence.png" alt="VERICAD highlights a parts list entry and shows the source crop alongside the drawing." /></a>
+        <figcaption aria-live="polite">An engineer can check the proposed thread reading against the original and flag a misplaced highlight. The finding is still open.</figcaption>
+        <a class="full-view" href="assets/vericad-evidence.png">Open full-size screenshot ↗</a>
+      </figure>
+      <a class="action" href="vericad.html#interface">Explore the interface →</a>
+      <a href="https://github.com/lyftium/VERICAD">Code and sample files ↗</a>
     </section>
+    <script src="screens.js" defer></script>
 
     <h2 id="work">Engineering decisions</h2>
     <section class="track" id="applied-ai">
