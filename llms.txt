@@ -1,6 +1,6 @@
 # lyftium.github.io
 
-> Portfolio for `lyftium` — Data Scientist and Applied AI Engineer (Liora / Mines Paris - PSL) · Paris · FR/EN · open to CDI. Based in Paris, working in French and English, and open to CDI. Public work covers road-damage detection, off-policy evaluation, an LLM gateway with retrieval, LoRA fine-tuning against a prompted baseline, vLLM serving on 2×T4, drawing review, edge quantization, and VERICAD CAD checks on public NASA and NIST fixtures. Published scores with limits stay on the site. Independent road-damage 70/15/15 test: mAP@50 0.512 and mAP@50-95 0.219 on 302 images, thresholds chosen on val only. LoRA prompt-matched three-shot exact match 0.8 base versus 0.96 adapter; synthetic task, adapter weights not published. vLLM original 1.61× / 0.50×; separate Kaggle repeats 1.45×–1.52× / 0.50×–0.51×. SciFact n=300 hybrid_rrf R@1 0.5267 and nDCG@10 0.6561; the 24-passage lexical 1.00 set is tiny. YOLO11n mAP@50 0.526 on 402 held-out road-damage images; the 80/20 split is random by image and the same split tunes thresholds, so those threshold results are optimistic. Gateway six-task tool eval 6/6, not a production tool-calling score. The gateway README says to open http://localhost:8000/ to review a run. Vanilla HTML/CSS/JS. Compose uses a keyword mock. Approval records an intent and does not execute a job. SQL on the same Open Bandit logs: random/all CTR 0.0034693344 and bts/all CTR 0.0049532256. VERICAD YOLO v27 real-PDF mAP@50 ≈ 0.80 (n=14), held below 0.82; LLaVA v6 F1=0.5827 (n=181, below 0.70). Drawing-review noisy CPU stubs on 12 synthetic drawings fail business-defect recall at 0.8333 versus the 0.95 gate; stub-backend harness, not real-model quality. A held-out re-run scored 12/12 on n=12 synthetic drawings, seed 22. The model retrieved each drawing and called apply_published_rules, which returns the checker rule ids. Evidence was generator region text. That 12/12 is not a vision score or a production agent score. Tesseract 5.3.4 OCR CER 0.2045 and business-defect recall 0.5, release gate Fail, stub localization not YOLO. NASA page-92 agent loop n=1, pass 0/1. Turn-1 box [454, 234, 545, 319] failed the frozen [0, 1] parser. A later rerun scored n=1, pass 0/1. Turn 1 copied {"bbox":[0.10,0.20,0.40,0.55]}; the parser accepted that box; turn 2 returned item numbers 1–14, not the 14 gold part numbers. The rerun does not rewrite the first 0/1.
+> Portfolio for `lyftium` — Data Scientist and Applied AI Engineer (Liora / Mines Paris - PSL) · Paris · FR/EN · open to CDI. Based in Paris, working in French and English, and open to CDI. Public work covers VERICAD CAD checks on public NASA and NIST fixtures, drawing review, an LLM gateway with retrieval, LoRA fine-tuning against a prompted baseline, vLLM serving on 2×T4, edge quantization, off-policy evaluation, and road-damage detection. VERICAD is 2D/3D CAD, PLM, and drawing checks on public NASA GSFC-X-673 and NIST STEP AP242 fixtures. Published scores with limits stay on the site. VERICAD YOLO v27 real-PDF mAP@50 ≈ 0.80 (n=14), held below 0.82; LLaVA v6 F1=0.5827 (n=181, below 0.70). NASA page-92 agent loop n=1, pass 0/1. Turn-1 box [454, 234, 545, 319] failed the frozen [0, 1] parser. A later rerun scored n=1, pass 0/1. Turn 1 copied {"bbox":[0.10,0.20,0.40,0.55]}; the parser accepted that box; turn 2 returned item numbers 1–14, not the 14 gold part numbers. The rerun does not rewrite the first 0/1. LoRA prompt-matched three-shot exact match 0.8 base versus 0.96 adapter; synthetic task, adapter weights not published. vLLM original 1.61× / 0.50×; separate Kaggle repeats 1.45×–1.52× / 0.50×–0.51×. SciFact n=300 hybrid_rrf R@1 0.5267 and nDCG@10 0.6561; the 24-passage lexical 1.00 set is tiny. Gateway six-task tool eval 6/6, not a production tool-calling score. The gateway README says to open http://localhost:8000/ to review a run. Vanilla HTML/CSS/JS. Compose uses a keyword mock. Approval records an intent and does not execute a job. SQL on the same Open Bandit logs: random/all CTR 0.0034693344 and bts/all CTR 0.0049532256. Drawing-review noisy CPU stubs on 12 synthetic drawings fail business-defect recall at 0.8333 versus the 0.95 gate; stub-backend harness, not real-model quality. A held-out re-run scored 12/12 on n=12 synthetic drawings, seed 22. The model retrieved each drawing and called apply_published_rules, which returns the checker rule ids. Evidence was generator region text. That 12/12 is not a vision score or a production agent score. Tesseract 5.3.4 OCR CER 0.2045 and business-defect recall 0.5, release gate Fail, stub localization not YOLO. Independent road-damage 70/15/15 test: mAP@50 0.512 and mAP@50-95 0.219 on 302 images, thresholds chosen on val only. YOLO11n mAP@50 0.526 on 402 held-out road-damage images; the 80/20 split is random by image and the same split tunes thresholds, so those threshold results are optimistic.
 
 ## Primary
 
@@ -8,10 +8,17 @@
 - https://github.com/lyftium/lyftium#readme
 - https://github.com/lyftium
 
+## CAD
+
+- https://lyftium.github.io/vericad.html
+- https://github.com/lyftium/VERICAD
+- https://github.com/lyftium/VERICAD/blob/main/docs/CAD_AI_ARCHITECTURE.md
+- https://github.com/lyftium/VERICAD/tree/main/examples
+- https://github.com/lyftium/VERICAD/blob/main/results/nasa-p092-qwen2vl-2b-q4.json
+- https://github.com/lyftium/VERICAD/blob/main/results/nasa-p092-qwen2vl-2b-q4-rerun.json
+
 ## Selected work
 
-- https://github.com/lyftium/road-damage-yolo-evaluation
-- https://github.com/lyftium/road-damage-yolo-evaluation/blob/main/results/independent_test_summary.json
 - https://github.com/lyftium/off-policy-bandit-evaluation
 - https://github.com/lyftium/off-policy-bandit-evaluation/blob/main/sql/RESULTS.md
 - https://github.com/lyftium/agent-gateway-stack
@@ -28,12 +35,5 @@
 - https://github.com/lyftium/drawing-review-service/blob/main/docs/evidence/README.md
 - https://github.com/lyftium/drawing-review-service/blob/main/results/heldout-agent-eval-qwen25-1.5b-q4.json
 - https://github.com/lyftium/drawing-review-service/blob/main/results/eval-tesseract-golden.json
-
-## CAD
-
-- https://lyftium.github.io/vericad.html
-- https://github.com/lyftium/VERICAD
-- https://github.com/lyftium/VERICAD/blob/main/docs/CAD_AI_ARCHITECTURE.md
-- https://github.com/lyftium/VERICAD/tree/main/examples
-- https://github.com/lyftium/VERICAD/blob/main/results/nasa-p092-qwen2vl-2b-q4.json
-- https://github.com/lyftium/VERICAD/blob/main/results/nasa-p092-qwen2vl-2b-q4-rerun.json
+- https://github.com/lyftium/road-damage-yolo-evaluation
+- https://github.com/lyftium/road-damage-yolo-evaluation/blob/main/results/independent_test_summary.json

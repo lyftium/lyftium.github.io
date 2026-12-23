@@ -71,6 +71,12 @@
     }
     a { color: var(--accent); text-decoration: none; }
     a:hover { text-decoration: underline; text-underline-offset: 0.18em; }
+    .vericad-logo {
+      display: block;
+      height: 3.15rem;
+      width: auto;
+      margin: 0 0 1.2rem;
+    }
     h1 {
       font-weight: 500;
       font-size: clamp(2.1rem, 1.2rem + 3.4vw, 3.6rem);
@@ -156,6 +162,7 @@
     @media (max-width: 40rem) {
       main { padding: 2.6rem 1.15rem 3rem; }
       .site-header { padding: 0.9rem 1.15rem; }
+      .vericad-logo { height: 2.55rem; }
     }
   </style>
 </head>
@@ -170,6 +177,7 @@
     </nav>
   </header>
   <main>
+    <img class="vericad-logo" src="assets/vericad-logo.svg" alt="VERICAD" width="380" height="80" />
     <h1>VERICAD: 2D drawings, 3D CAD, and PLM checks</h1>
     <p class="sub">YOLO v27, CATIA V5 R21, SmarTeam, STEP AP242, AS9102 Rev C. Public NASA and NIST fixtures.</p>
 
