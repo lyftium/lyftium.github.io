@@ -174,7 +174,7 @@
     <p class="sub">YOLO v27, CATIA V5 R21, SmarTeam, STEP AP242, AS9102 Rev C. Public NASA and NIST fixtures.</p>
 
     <p>
-      On evaluated cohorts, YOLO v27 reaches train peak mAP@50 ≈ 0.686 and ≈ 0.80 on frozen real PDFs (n=14, held below the 0.82 gate). LLaVA v6 scored F1=0.5827 (n=181, below 0.70). Donut was stopped in favor of vector + OCR extraction. A NASA page-92 agent loop on Qwen2-VL-2B-Instruct Q4_K_M scored n=1, pass 0/1. That loop is not a YOLO or LLaVA score, not a NIST STEP score, and not a production CAD-agent score.
+      On evaluated cohorts, YOLO v27 reaches train peak mAP@50 ≈ 0.686 and ≈ 0.80 on frozen real PDFs (n=14, held below the 0.82 gate). LLaVA v6 scored F1=0.5827 (n=181, below 0.70). Donut was stopped in favor of vector + OCR extraction. A NASA page-92 agent loop on Qwen2-VL-2B-Instruct Q4_K_M scored n=1, pass 0/1. A rerun on the same Qwen2-VL-2B-Instruct Q4_K_M, CPU, and page 92, with a new frozen rule, also scored n=1, pass 0/1 and does not rewrite the first 0/1. Neither loop is a YOLO or LLaVA score, not a NIST STEP score, and not a production CAD-agent score.
     </p>
     <p>
       The workbench pairs YOLO v27, vector extraction, classical OCR, and STEP AP242 / .3dxml / SolidCraft B-Rep with 600+ ASME Y14.5 / AS9102 Rev C checks, live CATIA V5 R21 COM, and SmarTeam part-number-only BOM reconciliation. It also exposes 82 MCP tools.
@@ -225,6 +225,12 @@
           <td><code>Qwen2-VL-2B-Instruct</code> Q4_K_M, CPU, page 92 of <code>NASA_GSFC-X-673-64-1F.pdf</code></td>
           <td><code>n=1</code>, pass <code>0/1</code>. Turn-1 box <code>[454, 234, 545, 319]</code> failed the frozen <code>[0, 1]</code> parser, so part-number turn 2 never ran.</td>
           <td>Not a YOLO or LLaVA score, not a NIST STEP score, not a production CAD-agent score.</td>
+        </tr>
+        <tr>
+          <td><strong>NASA sheet agent loop rerun</strong></td>
+          <td>Same <code>Qwen2-VL-2B-Instruct</code> Q4_K_M, CPU, page 92. New frozen rule. Prompt asked for normalized <code>[0, 1]</code> boxes. Parser unchanged.</td>
+          <td><code>n=1</code>, pass <code>0/1</code>. Turn 1 copied the prompt example <code>{"bbox":[0.10,0.20,0.40,0.55]}</code>. The parser accepted that box. Turn 2 returned item numbers <code>1</code>–<code>14</code>, not the 14 gold part numbers.</td>
+          <td>Not a YOLO or LLaVA score, not a NIST STEP score, not a production CAD-agent score. Does not rewrite the first <code>0/1</code>.</td>
         </tr>
       </tbody>
     </table>
