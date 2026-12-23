@@ -6,7 +6,7 @@ Portfolio for `lyftium` — Data scientist & AI engineer · Paris · FR/EN · op
 
 ## About me
 
-Data Scientist and Applied AI Engineer (Liora / Mines Paris - PSL). Based in Paris and open to CDI. French and English.
+Data Scientist and Applied AI Engineer (Liora / Mines Paris - PSL). Based in Paris, working in French and English, and open to CDI. Public work covers road-damage detection, off-policy evaluation, an LLM gateway with retrieval, LoRA fine-tuning against a prompted baseline, vLLM serving on 2×T4, drawing review, edge quantization, and VERICAD CAD checks on public NASA and NIST fixtures.
 
 ## Selected work
 

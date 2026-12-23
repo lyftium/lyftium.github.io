@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="color-scheme" content="light dark" />
   <title>lyftium — Data scientist &amp; AI engineer</title>
-  <meta name="description" content="lyftium — Data Scientist and Applied AI Engineer (Liora / Mines Paris - PSL) · Paris · FR/EN · open to CDI. Published scores with limits stay on the page." />
+  <meta name="description" content="lyftium — Data Scientist and Applied AI Engineer (Liora / Mines Paris - PSL) · Paris · FR/EN · open to CDI. Public work in vision, evaluation, gateways, LoRA, vLLM, and CAD." />
   <meta name="robots" content="index,follow" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="lyftium — Data scientist &amp; AI engineer" />
-  <meta property="og:description" content="Data Scientist and Applied AI Engineer (Liora / Mines Paris - PSL). Open to CDI in Paris. Published scores with limits stay on the page." />
+  <meta property="og:description" content="Data Scientist and Applied AI Engineer (Liora / Mines Paris - PSL). Open to CDI in Paris. Public work in vision, evaluation, gateways, LoRA, vLLM, and CAD." />
   <meta property="og:image" content="https://raw.githubusercontent.com/lyftium/lyftium/main/assets/cyber-arxiv-header.svg" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="canonical" href="https://lyftium.github.io/" />
@@ -98,7 +98,7 @@
     }
     .finding {
       margin: 0 0 0.85rem;
-      max-width: 38rem;
+      max-width: 42rem;
       font-size: clamp(1.28rem, 1.05rem + 1.1vw, 1.7rem);
       font-weight: 500;
       letter-spacing: -0.03em;
@@ -107,7 +107,7 @@
     }
     .limit {
       margin: 0 0 2.3rem;
-      max-width: 42rem;
+      max-width: 46rem;
       color: var(--muted);
       font-size: 1.02rem;
     }
@@ -306,7 +306,7 @@
       Data Scientist and Applied AI Engineer (Liora / Mines Paris - PSL).
     </p>
     <p class="limit">
-      Based in Paris and open to CDI. French and English.
+      Based in Paris, working in French and English, and open to CDI. Public work covers road-damage detection, off-policy evaluation, an LLM gateway with retrieval, LoRA fine-tuning against a prompted baseline, vLLM serving on 2×T4, drawing review, edge quantization, and VERICAD CAD checks on public NASA and NIST fixtures.
     </p>
 
     <h2 id="scores">Published scores</h2>
@@ -322,24 +322,29 @@
         </thead>
         <tbody>
           <tr>
-            <td data-label="Work"><a href="https://github.com/lyftium/drawing-review-service">drawing-review-service</a></td>
-            <td class="score" data-label="Measured">Noisy stubs: defect recall 0.8333; detection recall 0.9419; OCR CER 0.0233; false-alarm 0.75</td>
-            <td class="limit-cell" data-label="Limit">Release gate Fail. Detection recall passes ≥ 0.9; OCR CER passes ≤ 0.05; defect recall fails ≥ 0.95; false-alarm fails ≤ 0.1. Stub harness on 12 synthetic drawings.</td>
+            <td data-label="Work"><a href="https://github.com/lyftium/road-damage-yolo-evaluation/blob/main/results/independent_test_summary.json">Independent road-damage test</a></td>
+            <td class="score" data-label="Measured">mAP@50 0.512 and mAP@50-95 0.219 on 302 images</td>
+            <td class="limit-cell" data-label="Limit">70/15/15 split; thresholds chosen on val only. Still random by image. Not a drawing or production benchmark.</td>
           </tr>
           <tr>
-            <td data-label="Work"><a href="https://github.com/lyftium/drawing-review-service/blob/main/results/heldout-agent-eval-qwen25-1.5b-q4.json">Held-out drawing agent</a></td>
-            <td class="score" data-label="Measured">12/12 on n=12, seed 22</td>
-            <td class="limit-cell" data-label="Limit">Retrieved each drawing and called apply_published_rules. Evidence was generator region text. Not a vision score or a production agent score.</td>
+            <td data-label="Work"><a href="https://github.com/lyftium/lora-finetune-recipe">lora-finetune-recipe</a></td>
+            <td class="score" data-label="Measured">Three-shot exact match 0.8 base vs 0.96 adapter</td>
+            <td class="limit-cell" data-label="Limit">Synthetic annotation-to-JSON, 100 held-out examples. Adapter weights from this run are not published. QLoRA 7B was not run.</td>
           </tr>
           <tr>
-            <td data-label="Work"><a href="https://github.com/lyftium/drawing-review-service/blob/main/results/eval-tesseract-golden.json">Tesseract 5.3.4</a></td>
-            <td class="score" data-label="Measured">OCR CER 0.2045; defect recall 0.5</td>
-            <td class="limit-cell" data-label="Limit">Release gate Fail (CER ≤ 0.05, defect recall ≥ 0.95). Detection recall 1.0 is stub localization, not YOLO. Not a LLaVA score.</td>
+            <td data-label="Work"><a href="https://github.com/lyftium/vllm-serving-benchmark-t4">vllm-serving-benchmark-t4</a></td>
+            <td class="score" data-label="Measured">1.5B AWQ 1.61× fp16 at one sequence; 0.50× at 128</td>
+            <td class="limit-cell" data-label="Limit">Original campaign, one run per cell. Later Kaggle repeats 1.45× to 1.52× and 0.50× to 0.51× do not replace those figures. Not a cluster SLO.</td>
+          </tr>
+          <tr>
+            <td data-label="Work"><a href="https://github.com/lyftium/agent-gateway-stack/blob/main/results/scifact-rag-eval.json">SciFact retrieval</a></td>
+            <td class="score" data-label="Measured">hybrid_rrf R@1 0.5267; nDCG@10 0.6561; n=300</td>
+            <td class="limit-cell" data-label="Limit">Ranking metrics on a public claim-retrieval set. Not the 24-passage product corpus, not LLM answer faithfulness, not a production RAG score. The 24-passage lexical 1.00 R@1 set is tiny.</td>
           </tr>
           <tr>
             <td data-label="Work"><a href="https://github.com/lyftium/road-damage-yolo-evaluation">road-damage-yolo-evaluation</a></td>
-            <td class="score" data-label="Measured">mAP@50 0.526 on 402; independent test 0.512 on 302</td>
-            <td class="limit-cell" data-label="Limit">80/20 split is random by image and also tunes thresholds, so those results are optimistic. Independent 70/15/15 chose thresholds on val only. Not a drawing or production benchmark.</td>
+            <td class="score" data-label="Measured">YOLO11n mAP@50 0.526 on 402 held-out images</td>
+            <td class="limit-cell" data-label="Limit">80/20 split is random by image and also tunes thresholds, so those results are optimistic. Not a drawing or production benchmark.</td>
           </tr>
           <tr>
             <td data-label="Work"><a href="https://github.com/lyftium/off-policy-bandit-evaluation">off-policy-bandit-evaluation</a></td>
@@ -357,21 +362,6 @@
             <td class="limit-cell" data-label="Limit">n=6, one CPU run, temperature 0. Not a production tool-calling score. Overhead is an instant mock on one Apple M1 Pro, not inference latency.</td>
           </tr>
           <tr>
-            <td data-label="Work"><a href="https://github.com/lyftium/agent-gateway-stack/blob/main/results/scifact-rag-eval.json">SciFact retrieval</a></td>
-            <td class="score" data-label="Measured">hybrid_rrf R@1 0.5267; nDCG@10 0.6561; n=300</td>
-            <td class="limit-cell" data-label="Limit">Ranking metrics on a public claim-retrieval set. Not the 24-passage product corpus, not LLM answer faithfulness, not a production RAG score. The 24-passage lexical 1.00 R@1 set is tiny.</td>
-          </tr>
-          <tr>
-            <td data-label="Work"><a href="https://github.com/lyftium/lora-finetune-recipe">lora-finetune-recipe</a></td>
-            <td class="score" data-label="Measured">Three-shot exact match 0.8 base vs 0.96 adapter</td>
-            <td class="limit-cell" data-label="Limit">Synthetic annotation-to-JSON, 100 held-out examples. Adapter weights from this run are not published. QLoRA 7B was not run.</td>
-          </tr>
-          <tr>
-            <td data-label="Work"><a href="https://github.com/lyftium/vllm-serving-benchmark-t4">vllm-serving-benchmark-t4</a></td>
-            <td class="score" data-label="Measured">1.5B AWQ 1.61× fp16 at one sequence; 0.50× at 128</td>
-            <td class="limit-cell" data-label="Limit">Original campaign, one run per cell. Later Kaggle repeats 1.45× to 1.52× and 0.50× to 0.51× do not replace those figures. Not a cluster SLO.</td>
-          </tr>
-          <tr>
             <td data-label="Work"><a href="https://github.com/lyftium/yolo-onnx-edge-benchmark">yolo-onnx-edge-benchmark</a></td>
             <td class="score" data-label="Measured">Full-graph INT8 QDQ: cosine 0.9984, 0/5 detections; FP32 head recovered 5/5</td>
             <td class="limit-cell" data-label="Limit">Single-image calibration on bus.jpg. Mixed INT8 at 2.46× CPU speedup, IoU 0.971. Not a production INT8 release.</td>
@@ -380,6 +370,21 @@
             <td data-label="Work"><a href="vericad.html">VERICAD YOLO / LLaVA</a></td>
             <td class="score" data-label="Measured">YOLO v27 real-PDF mAP@50 ≈ 0.80 (n=14); LLaVA v6 F1=0.5827 (n=181)</td>
             <td class="limit-cell" data-label="Limit">YOLO held below the 0.82 gate. LLaVA below 0.70. Train peak mAP@50 ≈ 0.686. Public NASA and NIST fixtures.</td>
+          </tr>
+          <tr>
+            <td data-label="Work"><a href="https://github.com/lyftium/drawing-review-service">drawing-review-service</a></td>
+            <td class="score" data-label="Measured">Noisy stubs: defect recall 0.8333; detection recall 0.9419; OCR CER 0.0233; false-alarm 0.75</td>
+            <td class="limit-cell" data-label="Limit">Release gate Fail. Detection recall passes ≥ 0.9; OCR CER passes ≤ 0.05; defect recall fails ≥ 0.95; false-alarm fails ≤ 0.1. Stub harness on 12 synthetic drawings.</td>
+          </tr>
+          <tr>
+            <td data-label="Work"><a href="https://github.com/lyftium/drawing-review-service/blob/main/results/heldout-agent-eval-qwen25-1.5b-q4.json">Held-out drawing agent</a></td>
+            <td class="score" data-label="Measured">12/12 on n=12, seed 22</td>
+            <td class="limit-cell" data-label="Limit">Retrieved each drawing and called apply_published_rules. Evidence was generator region text. Not a vision score or a production agent score.</td>
+          </tr>
+          <tr>
+            <td data-label="Work"><a href="https://github.com/lyftium/drawing-review-service/blob/main/results/eval-tesseract-golden.json">Tesseract 5.3.4</a></td>
+            <td class="score" data-label="Measured">OCR CER 0.2045; defect recall 0.5</td>
+            <td class="limit-cell" data-label="Limit">Release gate Fail (CER ≤ 0.05, defect recall ≥ 0.95). Detection recall 1.0 is stub localization, not YOLO. Not a LLaVA score.</td>
           </tr>
           <tr>
             <td data-label="Work"><a href="https://github.com/lyftium/VERICAD/blob/main/results/nasa-p092-qwen2vl-2b-q4.json">NASA page-92 loop</a></td>
