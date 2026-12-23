@@ -1,0 +1,75 @@
+/* Portfolio overview and workbench gallery */
+:root {--night:#0c2135;--mint:#79e1c4}
+.site-header {padding:.95rem max(4vw,calc((100% - 74rem)/2))}
+.site-header nav {align-items:center;gap:1.4rem;font-weight:500}
+.brand {font-size:1.3rem;letter-spacing:-.05em}
+.brand::before {content:"";display:inline-block;vertical-align:1px;width:.66rem;height:.66rem;border:3px solid var(--ink);transform:rotate(45deg);margin-right:.7rem}
+.site-header nav .contact {font-weight:600;color:var(--ink)}
+main {max-width:77rem}
+#about {display:grid;grid-template-columns:1.26fr 1fr;align-items:end;gap:2rem;padding:1rem 0 2.1rem}
+#about h1 {font-size:clamp(3rem,5.35vw,4.65rem);line-height:1.02;font-weight:600;letter-spacing:-.059em;margin:0}
+#about .eyebrow {margin-bottom:.9rem}
+#about .finding {max-width:34rem;font-size:clamp(1.18rem,1.63vw,1.42rem);line-height:1.4;letter-spacing:-.025em;font-weight:400}
+.brief {font-size:1rem;font-weight:600;text-decoration:underline;text-underline-offset:.28rem}
+.routes {display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-block:1px solid var(--line)}
+.routes a {border:0;display:grid;padding:.95rem 0;gap:.16rem}
+.routes a+a {padding-left:2rem;border-left:1px solid var(--line)}
+.routes b {font-size:1rem;font-weight:600}
+.routes span {font-size:.93rem;font-weight:400;color:var(--muted)}
+#vericad {margin:2rem 0 3rem;scroll-margin-top:6rem;background:var(--night);color:white;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.3fr);gap:clamp(1.5rem,3vw,3rem);padding:clamp(1rem,2.8vw,2.4rem);border-radius:16px;align-items:center}
+#vericad .eyebrow,#vericad a {color:var(--mint)}
+#vericad :focus-visible {outline-color:var(--mint)}
+#vericad h2 {margin:0 0 1rem;letter-spacing:-.045em;font-size:clamp(2rem,3.5vw,3rem);color:white;line-height:1.15;font-weight:600}
+.project-intro p {font-size:1.08rem;color:#e1ebf3}
+.project-intro .tools {font:500 .86rem/1.55 ui-monospace,monospace;color:#bed2db;margin-bottom:1.7rem}
+#vericad .action {display:block;width:fit-content;background:var(--mint);color:var(--night);margin:0 0 .9rem}
+#vericad a {font-size:.96rem;font-weight:600}
+.views {display:flex;gap:.2rem 1rem;flex-wrap:wrap;margin-bottom:.75rem}
+.views a,.views button {font-weight:500;line-height:1.25;font-family:inherit;font-size:.89rem;color:#d2dfeb;background:none;padding:0;min-height:38px;cursor:pointer;border:0;border-bottom:2px solid transparent}
+.views button[aria-pressed=true],.views button:hover {color:var(--mint);border-bottom-color:currentColor}
+.screen {margin:0;display:grid;grid-template-columns:1fr auto;gap:.9rem 1.5rem}
+.screen a:first-child {grid-column:1/-1;display:grid;place-items:center;aspect-ratio:1.8;background:#081829;border-radius:7px;overflow:hidden}
+.screen img {display:block;object-fit:contain;width:100%;height:100%;min-height:0;max-height:100%;cursor:zoom-in}
+.screen figcaption {font-size:.91rem;color:#d3e0ea;line-height:1.45;min-height:4.35em}
+#vericad .full-view {font-size:.88rem}
+#handoff,.connect {margin:2rem 0 0;border-top:1px solid var(--line);padding:2rem 0 0}
+#handoff h2,.connect h2 {margin:0 0 1rem}
+#handoff p {max-width:76ch}
+#handoff a {display:inline-block;margin:0 1.2rem .65rem 0;font-weight:600}
+@media(max-width:980px) {
+  #vericad {grid-template-columns:1fr}
+  .project-intro .tools {display:none}
+  #vericad .action {display:inline-block;margin:0 1rem .4rem 0}
+  .routes a+a {padding-left:1rem}
+  .routes a {padding-right:.5rem}
+}
+@media(max-width:740px) {
+  .site-header {padding:1rem;gap:.55rem}
+  .site-header nav {gap:1rem;font-size:.87rem}
+  .site-header nav a[href="#scores"],.site-header .pdf {display:none}
+  #about {grid-template-columns:1fr;gap:1rem;padding:.25rem 0 1.5rem}
+  #about h1 {font-size:clamp(2.15rem,11vw,3.75rem)}
+  #about .finding {font-size:1.1rem}
+  .routes {display:flex;justify-content:space-between;gap:.3rem}
+  .routes a,.routes a+a {border:none;padding:.75rem 0}
+  .routes b {font-size:clamp(.72rem,3.3vw,.96rem)}
+  .routes span {display:none}
+  #vericad {margin:1rem -.45rem 2rem;padding:1rem;gap:1rem;border-radius:10px}
+  #vericad h2 {margin:0 0 .5rem}
+  .project-intro p {font-size:1rem;margin-bottom:.8rem}
+  .views {display:grid;grid-template-columns:repeat(3,1fr);gap:.1rem .5rem}
+  .views button {font-size:.84rem;min-height:42px}
+  .screen {grid-template-columns:1fr;gap:.65rem}
+  .screen figcaption {min-height:0}
+}
+.screen a:first-child {grid-template:minmax(0,1fr)/minmax(0,1fr)}
+#vericad .project-intro a {white-space:nowrap;display:inline-block}
+@media(max-width:740px){
+  #about .eyebrow {font-size:.69rem;letter-spacing:.055em}
+  .site-header {align-items:center}
+  .site-header nav a[href="#vericad"] {display:none}
+  #vericad .project-intro a {font-size:.88rem}
+  #vericad .action {padding:.65rem .7rem;margin:0 .7rem .35rem 0}
+  .project-intro .eyebrow {margin-bottom:.5rem}
+  #vericad .project-intro p {font-size:.96rem}
+}

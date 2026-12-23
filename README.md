@@ -2,15 +2,17 @@
 
 Portfolio for `lyftium` — Data scientist & AI engineer · Paris · FR/EN · open to CDI.
 
-**Live:** [lyftium.github.io](https://lyftium.github.io/) · [profile README](https://github.com/lyftium/lyftium#readme)
+[Portfolio](https://lyftium.github.io/) · [One-page PDF](lyftium.pdf) · [GitHub profile](https://github.com/lyftium/lyftium#readme)
 
-## About me
+## Selected demonstrations
 
-Data Scientist and Applied AI Engineer (Liora / Mines Paris - PSL). Based in Paris, working in French and English, and open to CDI. Public work covers VERICAD local on-prem drawing checks for aerospace and mechanical drawings, drawing review, an LLM gateway with retrieval, LoRA fine-tuning against a prompted baseline, vLLM serving on 2×T4, edge quantization, off-policy evaluation, and road-damage detection.
+- [Review a drawing](https://lyftium.github.io/vericad.html). Compare two visible labels with the four nuts required by the parts list. The example uses precomputed PDF regions on a single public sheet.
+- [Replay an approval request](https://lyftium.github.io/agent.html#approval-cfd). Inspect model output, tool validation and the point where a person must decide.
+- [Compare detector exports](https://lyftium.github.io/#vision). Switch between latency, recall and precision for three models tested on the same 512 images.
 
-## CAD
+## Portfolio PDF
 
-- [VERICAD](https://github.com/lyftium/VERICAD) — Runs drawing checks on aerospace and mechanical drawings, locally, on premise. Drawing-sheet agent loop n=1, pass 0/1. Turn-1 box [454, 234, 545, 319] failed the frozen [0, 1] parser. A later rerun scored n=1, pass 0/1. Turn 1 copied {"bbox":[0.10,0.20,0.40,0.55]}; the parser accepted that box; turn 2 returned item numbers 1–14, not the 14 gold part numbers. The rerun does not rewrite the first 0/1. Not a YOLO or LLaVA score, not a production CAD-agent score. [Walkthrough](https://lyftium.github.io/vericad.html)
+The [print source](scripts/portfolio.html) uses the public parts list screenshot. Print it in Chromium at A4 size with backgrounds enabled, no margins or browser headers. Verify that the PDF has one page and the contact and project links are clickable.
 
 ## Selected work
 

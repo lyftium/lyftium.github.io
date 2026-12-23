@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>lyftium | Applied AI and computer vision | Selected work</title>
+<style>
+@page {size:A4;margin:0}
+*{box-sizing:border-box}
+body{margin:0;padding:13mm 15mm;font:11pt/1.38 Arial,sans-serif;color:#102439;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+a{color:#006258;text-underline-offset:3px;font-weight:bold}
+header,footer,.pair{display:flex;justify-content:space-between;align-items:baseline;gap:18px}
+header{border-bottom:2px solid #133646;padding-bottom:10px}
+header b{font-size:17pt;letter-spacing:-1px}
+small,.label{font: bold 9pt/1.3 monospace;letter-spacing:1px;color:#09675c;text-transform:uppercase}
+h1{font-size:31pt;line-height:1.1;letter-spacing:-1.7px;margin:23px 0 8px}
+p{margin:6px 0 10px}
+.intro{font-size:13pt;line-height:1.35;margin-bottom:20px}
+section{border-top:1px solid #a3b8b6;padding:16px 0}
+h2{font-size:16pt;margin:5px 0;letter-spacing:-.7px}
+img{width:63%;border:1px solid #b4c2cc;border-radius:5px}
+.pair{align-items:center}
+p.links{font-size:10.5pt;margin:9px 0 0}
+footer{padding-top:13px;border-top:2px solid #133646}
+.chart{background:#eef5f4;padding:10px 14px;margin:10px 0;display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;font-size:10pt}
+.chart b{display:block;font-size:15pt;letter-spacing:-.4px}
+</style>
+<header><b>lyftium</b><small>Paris · French / English · Open to CDI</small></header>
+<h1>Applied AI &amp; computer vision</h1>
+<p class="intro">I design aircraft components and build software for engineering teams. I use computer vision to read drawings and test where AI systems need a human decision.</p>
+<section>
+<div class="label">01 / VERICAD · Python · PDF geometry · OCR</div>
+<h2>How many nuts does the assembly need?</h2>
+<div class="pair">
+<img src="../assets/vericad-checklist.png" alt="The selected row for item 13 shows quantity four and two visible labels.">
+<div><p>Item 13 appears twice in the drawing. The parts list calls for <b>four nuts</b>. I built a local workbench that shows both sources side by side.</p>
+<p>My public extractor matched all 14 part numbers on one sheet with fixed regions. New layouts need independent tests.</p></div>
+</div>
+<p class="links"><a href="https://lyftium.github.io/vericad.html">Explore the drawing</a> &nbsp;·&nbsp; <a href="https://github.com/lyftium/VERICAD#reproduce-the-example">Reproduce the extraction</a> &nbsp;·&nbsp; <a href="https://github.com/lyftium/VERICAD#open-source-compiler">Run the dataset compiler</a></p>
+</section>
+<section>
+<div class="label">02 / AI agents · FastAPI · TypeScript · Qwen2.5</div>
+<h2>Where should an agent stop?</h2>
+<p>I built a gateway and a tool service that checks arguments before execution. In six recorded CPU cases, three calls succeeded, two failed validation and one paused for approval. The approval endpoint records intent only. It cannot launch the simulation.</p>
+<p class="links"><a href="https://lyftium.github.io/agent.html#approval-cfd">Replay an approval request</a> &nbsp;·&nbsp; <a href="https://github.com/lyftium/agent-gateway-stack">Inspect the implementation</a></p>
+</section>
+<section>
+<div class="label">03 / Model evaluation · YOLO11n · ONNX Runtime</div>
+<h2>What did faster inference cost?</h2>
+<p>I compared three exports on the same 512 COCO images. Keeping the detection head in FP32 reduced the recall loss from full quantization. The mixed model still missed 175 more objects than FP32.</p>
+<div class="chart"><span><b>23.03 → 14.76 ms</b>Median CPU inference</span><span><b>35.6 → 31.0%</b>Recall at confidence 0.25</span><span><b>3,767 objects</b>Paired evaluation at 320 px</span></div>
+<p class="links"><a href="https://github.com/lyftium/yolo-onnx-edge-benchmark/blob/main/docs/paired-coco.md">Inspect the evaluation</a> &nbsp;·&nbsp; <a href="https://lyftium.github.io/#vision">Compare the models</a></p>
+</section>
+<footer><a href="mailto:contact@lyftium.com">contact@lyftium.com</a><a href="https://lyftium.github.io/">lyftium.github.io</a><a href="https://github.com/lyftium">github.com/lyftium</a></footer>
+</html>
