@@ -279,33 +279,37 @@
     <p>I built a local workbench for engineers who check drawings before release. It combines PDF geometry, object detection and optical character recognition. Engineers can compare the parts list with CATIA V5 and SmarTeam exports, inspect uncertain readings and record corrections.</p>
     <p>The <a href="https://github.com/lyftium/VERICAD#open-source-compiler">public Python compiler</a> turns those corrections into training examples. It keeps pages from the same document together during dataset splitting and records rejected regions as hard negatives. The full workbench and connectors remain private.</p>
     <h2 id="interface">Inside the local workbench</h2>
-    <p>These screenshots show the French interface running on public examples. Start with the <a href="#evidence">annotated drawing</a>, inspect <a href="#checklist">item 13</a> or open the <a href="#model">3D viewer</a>.</p>
+    <p>I ran the English interface on three public drawing examples and a separate STEP model. Explore the <a href="#shuttle">shuttle dimension</a>, <a href="#checklist">parts list</a> or <a href="#model">3D viewer</a>. The <a href="https://github.com/lyftium/VERICAD#2-findings-on-the-drawing">source notes</a> identify each excerpt.</p>
     <figure id="evidence">
-      <a href="assets/vericad-evidence.png"><img loading="lazy" width="2175" height="1215" src="assets/vericad-evidence.png" alt="VERICAD highlights a parts list entry and shows the source crop alongside the drawing." /></a>
-      <figcaption><strong>Annotations.</strong> An engineer can check the proposed thread reading against the original and flag a misplaced highlight. The finding is still open. <a href="assets/vericad-evidence.png">Open full-size annotations</a></figcaption>
+      <a href="assets/vericad-evidence.png"><img loading="lazy" width="2025" height="1124" src="assets/vericad-evidence.png" alt="Exploded mechanism with a proposed review area and a magnified detail in VERICAD." /></a>
+      <figcaption><strong>Assembly.</strong> Where should the engineer look? VERICAD places the proposed region beside the source detail. The reviewer can reject the location before it becomes training data. <a href="assets/vericad-evidence.png">Open full-size assembly</a></figcaption>
+    </figure>
+    <figure id="shuttle">
+      <a href="assets/vericad-shuttle.png"><img loading="lazy" width="1710" height="1367" src="assets/vericad-shuttle.png" alt="Shuttle payload drawing with the 584.00 dimension selected." /></a>
+      <figcaption><strong>Shuttle.</strong> The number is legible. Its unit is missing from this excerpt. The engineer needs the full drawing before deciding whether anything is wrong. <a href="assets/vericad-shuttle.png">Open full-size shuttle</a></figcaption>
     </figure>
     <figure id="checklist">
       <a href="assets/vericad-checklist.png"><img loading="lazy" width="1680" height="1056" src="assets/vericad-checklist.png" alt="Item 13 selected with two drawing labels and a required quantity of four." /></a>
-      <figcaption><strong>Parts list.</strong> The two cropped labels both say 13. The parts list specifies four nuts. Keeping these counts separate prevents a quantity error. <a href="assets/vericad-checklist.png">Open full-size parts list</a></figcaption>
+      <figcaption><strong>Parts list.</strong> Two labels point to item 13, but the parts list calls for four nuts. The reviewer can inspect both labels and the second reading by ResNet-18. <a href="assets/vericad-checklist.png">Open full-size parts list</a></figcaption>
     </figure>
     <figure id="model">
-      <a href="assets/vericad-3d.png"><img loading="lazy" width="1680" height="1155" src="assets/vericad-3d.png" alt="SolidCraft inside VERICAD displays a STEP housing and its surface and volume measurements." /></a>
-      <figcaption><strong>3D model.</strong> I loaded a separate public STEP model to inspect the solid, open surfaces and face count. This housing is independent of the assembly drawing. <a href="assets/vericad-3d.png">Open full-size 3d model</a></figcaption>
+      <a href="assets/vericad-3d.png"><img loading="lazy" width="1665" height="1154" src="assets/vericad-3d.png" alt="SolidCraft inside VERICAD displays a STEP housing and its surface and volume measurements." /></a>
+      <figcaption><strong>3D model.</strong> I loaded a separate public STEP model to inspect the solid, open surfaces and face count. This housing is independent of the assembly drawings. <a href="assets/vericad-3d.png">Open full-size 3d model</a></figcaption>
     </figure>
     <figure id="geometry">
-      <a href="assets/vericad-geometry.png"><img loading="lazy" width="1680" height="1110" src="assets/vericad-geometry.png" alt="Wireframe of the housing with circular features marked in green." /></a>
-      <figcaption><strong>Geometry.</strong> The geometry view highlights circular features and reports the overall dimensions of the housing. <a href="assets/vericad-geometry.png">Open full-size geometry</a></figcaption>
-    </figure>
-    <figure id="precheck">
-      <a href="assets/vericad-precheck.png"><img loading="lazy" width="1950" height="1173" src="assets/vericad-precheck.png" alt="Drawing selection and preview of a public assembly sheet." /></a>
-      <figcaption><strong>Drawing library.</strong> The reviewer chooses a sheet, checks the preview and starts the analysis locally. <a href="assets/vericad-precheck.png">Open full-size drawing library</a></figcaption>
+      <a href="assets/vericad-geometry.png"><img loading="lazy" width="1650" height="1088" src="assets/vericad-geometry.png" alt="Wireframe of the housing with circular features marked in green." /></a>
+      <figcaption><strong>Geometry.</strong> The wireframe shows where the viewer found circular features. The dimensions below it describe the overall size of the housing. <a href="assets/vericad-geometry.png">Open full-size geometry</a></figcaption>
     </figure>
     <figure id="export">
-      <a href="assets/vericad-export.png"><img loading="lazy" width="1920" height="912" src="assets/vericad-export.png" alt="Review export options for the marked PDF, spreadsheet and structured records." /></a>
-      <figcaption><strong>Export.</strong> The reviewer chooses what to send back to the designer. The first article inspection report remains a draft. <a href="assets/vericad-export.png">Open full-size export</a></figcaption>
+      <a href="assets/vericad-export.png"><img loading="lazy" width="1800" height="1247" src="assets/vericad-export.png" alt="One selected dimension in a draft review for the designer." /></a>
+      <figcaption><strong>Feedback.</strong> Only the selected question about units goes into this draft. The designer gets the original detail and a specific check to make. Approval stays with the engineer. <a href="assets/vericad-export.png">Open full-size feedback</a></figcaption>
+    </figure>
+    <figure id="precheck">
+      <a href="assets/vericad-precheck.png"><img loading="lazy" width="1935" height="1142" src="assets/vericad-precheck.png" alt="Exploded mechanical schematic in the local drawing preview." /></a>
+      <figcaption><strong>Drawing library.</strong> The reviewer inspects a magnified drawing before running the local checks. <a href="assets/vericad-precheck.png">Open full-size drawing library</a></figcaption>
     </figure>
     <h2>What failed in the vision model?</h2>
-    <p>On the same manual page, I tested whether Qwen2-VL-2B could first locate the table and then read part numbers. In the <a href="https://github.com/lyftium/VERICAD/tree/main/results">first trial</a>, pixel coordinates failed the normalized coordinate check. In the <a href="https://github.com/lyftium/VERICAD/tree/main/results">rerun</a>, the model returned item numbers 1 to 14 instead of the part numbers. Each trial scored 0/1 on its own rule.</p>
+    <p>On the parts list example from page 92, I tested whether Qwen2-VL-2B could first locate the table and then read part numbers. In the <a href="https://github.com/lyftium/VERICAD/tree/main/results">first trial</a>, pixel coordinates failed the normalized coordinate check. In the <a href="https://github.com/lyftium/VERICAD/tree/main/results">rerun</a>, the model returned item numbers 1 to 14 instead of the part numbers. Each trial scored 0/1 on its own rule.</p>
     <p>The interactive example above uses known column positions and the same text layer as the reference. Its 14 matches demonstrate how the fields relate on this sheet. A test of new layouts or scans would require independent labels.</p>
     <footer><a href="mailto:contact@lyftium.com">contact@lyftium.com</a> ·
       Data scientist &amp; AI engineer · Paris · FR/EN · open to CDI · <a href="index.html">Back to portfolio index</a>

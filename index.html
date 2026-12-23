@@ -339,6 +339,13 @@
     .screen img {display:block;width:100%;height:auto;border-radius:10px;box-shadow:0 6px 22px #071d3118}
     .full-view {display:inline-block;padding:.5rem 0;font-weight:600}
     .screen figcaption {margin-top:1rem;max-width:52rem}
+    @media(min-width:1000px){
+      #content {display:grid;grid-template-columns:1fr auto}
+      #content > * {grid-column:1/-1;min-width:0}
+      #content > .finding {grid-column:1;max-width:47rem;font-size:1.32rem;margin-bottom:0}
+      #content > .routes {grid-column:2;align-self:center;gap:1rem;font-size:.89rem}
+      #vericad {margin-top:1.3rem}
+    }
     @media(max-width:600px){.show-head span{display:block;margin:0}.views{display:grid;grid-template-columns:repeat(3,1fr);gap:.3rem}.views button,.views a{padding:.3rem;font-size:.82rem}}
     .action {display:inline-block;background:#006356;color:white;padding:.72rem 1rem;border-radius:6px;font-weight:600;margin:0 1rem .6rem 0}
     .action:hover {background:#06483e;color:white}
@@ -403,7 +410,7 @@
   <main id="content">
     <div class="eyebrow" id="about">Paris · FR / EN · Open to CDI</div>
     <h1>Data scientist &amp; AI engineer</h1>
-    <p class="finding">I’m an aircraft designer building computer vision tools and AI agents for engineering teams.</p>
+    <p class="finding">I design aircraft components and build AI tools that help engineers check drawings, trace errors and review model decisions.</p>
     <nav class="routes" aria-label="Explore by engineering role">
       <a href="#applied-ai">Applied AI ↘</a>
       <a href="#vision">Computer vision ↘</a>
@@ -412,19 +419,19 @@
     <section id="vericad" aria-labelledby="vericad-heading">
       <div class="show-head">
         <h2 id="vericad-heading">VERICAD <span>Drawing review workbench</span></h2>
-        <a href="vericad.html">Try the drawing example →</a>
+        <a href="vericad.html">Try the parts list demo →</a>
       </div>
       <nav class="views" aria-label="VERICAD screenshots">
-          <a href="assets/vericad-evidence.png" data-alt="VERICAD highlights a parts list entry and shows the source crop alongside the drawing." data-caption="An engineer can check the proposed thread reading against the original and flag a misplaced highlight. The finding is still open.">Annotations</a>
-          <a href="assets/vericad-checklist.png" data-alt="Item 13 selected with two drawing labels and a required quantity of four." data-caption="The two cropped labels both say 13. The parts list specifies four nuts. Keeping these counts separate prevents a quantity error.">Parts list</a>
-          <a href="assets/vericad-3d.png" data-alt="SolidCraft inside VERICAD displays a STEP housing and its surface and volume measurements." data-caption="I loaded a separate public STEP model to inspect the solid, open surfaces and face count. This housing is independent of the assembly drawing.">3D model</a>
-          <a href="assets/vericad-geometry.png" data-alt="Wireframe of the housing with circular features marked in green." data-caption="The geometry view highlights circular features and reports the overall dimensions of the housing.">Geometry</a>
-          <a href="assets/vericad-precheck.png" data-alt="Drawing selection and preview of a public assembly sheet." data-caption="The reviewer chooses a sheet, checks the preview and starts the analysis locally.">Drawing library</a>
-          <a href="assets/vericad-export.png" data-alt="Review export options for the marked PDF, spreadsheet and structured records." data-caption="The reviewer chooses what to send back to the designer. The first article inspection report remains a draft.">Export</a>
+        <a href="assets/vericad-evidence.png" data-alt="Exploded mechanism with a proposed review area and a magnified detail in VERICAD." data-caption="Where should the engineer look? VERICAD places the proposed region beside the source detail. The reviewer can reject the location before it becomes training data.">Assembly</a>
+        <a href="assets/vericad-shuttle.png" data-alt="Shuttle payload drawing with the 584.00 dimension selected." data-caption="The number is legible. Its unit is missing from this excerpt. The engineer needs the full drawing before deciding whether anything is wrong.">Shuttle</a>
+        <a href="assets/vericad-checklist.png" data-alt="Item 13 selected with two drawing labels and a required quantity of four." data-caption="Two labels point to item 13, but the parts list calls for four nuts. The reviewer can inspect both labels and the second reading by ResNet-18.">Parts list</a>
+        <a href="assets/vericad-3d.png" data-alt="SolidCraft inside VERICAD displays a STEP housing and its surface and volume measurements." data-caption="I loaded a separate public STEP model to inspect the solid, open surfaces and face count. This housing is independent of the assembly drawings.">3D model</a>
+        <a href="assets/vericad-geometry.png" data-alt="Wireframe of the housing with circular features marked in green." data-caption="The wireframe shows where the viewer found circular features. The dimensions below it describe the overall size of the housing.">Geometry</a>
+        <a href="assets/vericad-export.png" data-alt="One selected dimension in a draft review for the designer." data-caption="Only the selected question about units goes into this draft. The designer gets the original detail and a specific check to make. Approval stays with the engineer.">Feedback</a>
       </nav>
       <figure class="screen">
-        <a href="assets/vericad-evidence.png"><img width="2175" height="1215" fetchpriority="high" src="assets/vericad-evidence.png" alt="VERICAD highlights a parts list entry and shows the source crop alongside the drawing." /></a>
-        <figcaption aria-live="polite">An engineer can check the proposed thread reading against the original and flag a misplaced highlight. The finding is still open.</figcaption>
+        <a href="assets/vericad-evidence.png"><img width="2025" height="1124" fetchpriority="high" src="assets/vericad-evidence.png" alt="Exploded mechanism with a proposed review area and a magnified detail in VERICAD." /></a>
+        <figcaption aria-live="polite">Where should the engineer look? VERICAD places the proposed region beside the source detail. The reviewer can reject the location before it becomes training data.</figcaption>
         <a class="full-view" href="assets/vericad-evidence.png">Open full-size screenshot ↗</a>
       </figure>
       <a class="action" href="vericad.html#interface">Explore the interface →</a>
