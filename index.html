@@ -407,16 +407,6 @@
     <ul>
       <li>
         <div class="work-head">
-          <a class="work-title" href="https://github.com/lyftium/drawing-review-service">drawing-review-service</a>
-          <a class="demo" href="https://github.com/lyftium/drawing-review-service/blob/main/docs/DEMO.md">Demo</a>
-          <a class="demo" href="https://github.com/lyftium/drawing-review-service/blob/main/docs/evidence/README.md">Evidence</a>
-          <a class="demo" href="https://github.com/lyftium/drawing-review-service/blob/main/results/heldout-agent-eval-qwen25-1.5b-q4.json">Held-out eval</a>
-          <a class="demo" href="https://github.com/lyftium/drawing-review-service/blob/main/results/eval-tesseract-golden.json">Tesseract eval</a>
-        </div>
-        <span class="copy">Clean stubs pass every recorded release gate on the same 12 synthetic drawings. Noisy CPU stubs (drop rate 0.05, 4 px jitter, character error rate 0.03) still pass detection recall (0.9419 ≥ 0.9) and OCR CER (0.0233 ≤ 0.05), and fail business-defect recall (0.8333, threshold 0.95) and the clean-drawing false-alarm gate (0.75, threshold 0.1). Noisy field accuracy 0.7658; drawing-verdict accuracy 0.6667. Stub-backend harness results on synthetic pages, not real-model quality. Local Kind transcripts, not a production cluster. A held-out re-run scored 12/12 on n=12 synthetic drawings, seed 22. The model retrieved each drawing and called apply_published_rules, which returns the checker rule ids. Evidence was generator region text. That 12/12 is not a vision score or a production agent score. A separate Tesseract 5.3.4 run on the same 12 drawings, with stub localization, measured OCR character error rate 0.2045 (gate ≤ 0.05, Fail), business-defect recall 0.5 (gate ≥ 0.95, Fail), field accuracy 0.5864, exact OCR string match 44/155, and parse success 82/155. Clean-drawing false-alarm rate 0.0 passes (≤ 0.1). The release gate is Fail. Detection recall 1.0 in that run is stub localization, not YOLO. That Tesseract run is not a YOLO or LLaVA score. YOLO was not run. LLaVA was not run.</span>
-      </li>
-      <li>
-        <div class="work-head">
           <a class="work-title" href="https://github.com/lyftium/road-damage-yolo-evaluation">road-damage-yolo-evaluation</a>
           <a class="demo" href="https://github.com/lyftium/road-damage-yolo-evaluation/blob/main/BENCHMARK.md">Benchmark</a>
           <a class="demo" href="https://github.com/lyftium/road-damage-yolo-evaluation/blob/main/results/independent_test_summary.json">Independent test</a>
@@ -474,6 +464,16 @@
             <em>YOLO11n latency: CPU FP32, mixed INT8 QDQ, CoreML, and tracking</em>
           </a>
         </div>
+      </li>
+      <li>
+        <div class="work-head">
+          <a class="work-title" href="https://github.com/lyftium/drawing-review-service">drawing-review-service</a>
+          <a class="demo" href="https://github.com/lyftium/drawing-review-service/blob/main/docs/DEMO.md">Demo</a>
+          <a class="demo" href="https://github.com/lyftium/drawing-review-service/blob/main/docs/evidence/README.md">Evidence</a>
+          <a class="demo" href="https://github.com/lyftium/drawing-review-service/blob/main/results/heldout-agent-eval-qwen25-1.5b-q4.json">Held-out eval</a>
+          <a class="demo" href="https://github.com/lyftium/drawing-review-service/blob/main/results/eval-tesseract-golden.json">Tesseract eval</a>
+        </div>
+        <span class="copy">Clean stubs pass every recorded release gate on the same 12 synthetic drawings. Noisy CPU stubs (drop rate 0.05, 4 px jitter, character error rate 0.03) still pass detection recall (0.9419 ≥ 0.9) and OCR CER (0.0233 ≤ 0.05), and fail business-defect recall (0.8333, threshold 0.95) and the clean-drawing false-alarm gate (0.75, threshold 0.1). Noisy field accuracy 0.7658; drawing-verdict accuracy 0.6667. Stub-backend harness results on synthetic pages, not real-model quality. Local Kind transcripts, not a production cluster. A held-out re-run scored 12/12 on n=12 synthetic drawings, seed 22. The model retrieved each drawing and called apply_published_rules, which returns the checker rule ids. Evidence was generator region text. That 12/12 is not a vision score or a production agent score. A separate Tesseract 5.3.4 run on the same 12 drawings, with stub localization, measured OCR character error rate 0.2045 (gate ≤ 0.05, Fail), business-defect recall 0.5 (gate ≥ 0.95, Fail), field accuracy 0.5864, exact OCR string match 44/155, and parse success 82/155. Clean-drawing false-alarm rate 0.0 passes (≤ 0.1). The release gate is Fail. Detection recall 1.0 in that run is stub localization, not YOLO. That Tesseract run is not a YOLO or LLaVA score. YOLO was not run. LLaVA was not run.</span>
       </li>
     </ul>
 

@@ -10,10 +10,6 @@
 
 ## Selected work
 
-- https://github.com/lyftium/drawing-review-service
-- https://github.com/lyftium/drawing-review-service/blob/main/docs/evidence/README.md
-- https://github.com/lyftium/drawing-review-service/blob/main/results/heldout-agent-eval-qwen25-1.5b-q4.json
-- https://github.com/lyftium/drawing-review-service/blob/main/results/eval-tesseract-golden.json
 - https://github.com/lyftium/road-damage-yolo-evaluation
 - https://github.com/lyftium/road-damage-yolo-evaluation/blob/main/results/independent_test_summary.json
 - https://github.com/lyftium/off-policy-bandit-evaluation
@@ -28,6 +24,10 @@
 - https://github.com/lyftium/vllm-serving-benchmark-t4/blob/main/repeats/kaggle-gpu-awq-headline/awq_headline_repeats.json
 - https://github.com/lyftium/yolo-onnx-edge-benchmark
 - https://github.com/lyftium/yolo-onnx-edge-benchmark/blob/main/results/mlflow_runs_export.json
+- https://github.com/lyftium/drawing-review-service
+- https://github.com/lyftium/drawing-review-service/blob/main/docs/evidence/README.md
+- https://github.com/lyftium/drawing-review-service/blob/main/results/heldout-agent-eval-qwen25-1.5b-q4.json
+- https://github.com/lyftium/drawing-review-service/blob/main/results/eval-tesseract-golden.json
 
 ## CAD
 
