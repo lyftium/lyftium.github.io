@@ -146,6 +146,11 @@
       overflow: hidden;
     }
     figure img { display: block; width: 100%; height: auto; }
+    figure.narrow img {
+      width: auto;
+      max-width: min(100%, 400px);
+      margin: 0 auto;
+    }
     figcaption {
       padding: 0.9rem 1rem;
       font-size: 0.92rem;
@@ -232,7 +237,7 @@
       <figcaption><strong>1. Pre-check.</strong> Choose aerospace or mechanical, drop a PDF, PNG, JPEG, WebP, or DXF drawing, and confirm local detector, CATIA V5 JSON import, and 3D STEP readiness before the review starts.</figcaption>
     </figure>
 
-    <figure>
+    <figure class="narrow">
       <img src="assets/vericad-evidence.png" alt="VERICAD selected evidence with right-zone and wrong-zone verdicts" />
       <figcaption><strong>2. Zone evidence.</strong> Each finding links to sheet coordinates and a cropped proof. Reviewers mark Right zone or Wrong zone. The status stays read in the right drawing zone until a checker confirms it.</figcaption>
     </figure>
