@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="color-scheme" content="light dark" />
   <title>VERICAD — 2D/3D CAD, PLM and drawing checks</title>
-  <meta name="description" content="VERICAD: YOLO v27 real-PDF mAP@50 ≈ 0.80 on n=14, held below the 0.82 gate. LLaVA v6 F1=0.5827 on n=181, below 0.70. Public NASA GSFC-X-673 and NIST STEP AP242 fixtures." />
+  <meta name="description" content="VERICAD: YOLO v27 real-PDF mAP@50 ≈ 0.80 on n=14, held below the 0.82 gate. LLaVA v6 F1=0.5827 on n=181, below 0.70. NASA page-92 agent loop n=1, pass 0/1. Public NASA GSFC-X-673 and NIST STEP AP242 fixtures." />
   <meta name="robots" content="index,follow" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="VERICAD — 2D/3D CAD, PLM and drawing checks" />
-  <meta property="og:description" content="2D drawing and 3D CAD checks on public NASA GSFC-X-673 and NIST STEP AP242 fixtures. YOLO v27 real-PDF mAP@50 ≈ 0.80 on n=14, held below 0.82. LLaVA v6 F1 0.5827 on n=181." />
+  <meta property="og:description" content="2D drawing and 3D CAD checks on public NASA GSFC-X-673 and NIST STEP AP242 fixtures. YOLO v27 real-PDF mAP@50 ≈ 0.80 on n=14, held below 0.82. LLaVA v6 F1 0.5827 on n=181. NASA page-92 agent loop n=1, pass 0/1." />
   <meta property="og:image" content="https://raw.githubusercontent.com/lyftium/VERICAD/main/docs/screenshots/04-engineering-3d-suite.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="canonical" href="https://lyftium.github.io/vericad.html" />
@@ -174,7 +174,7 @@
     <p class="sub">YOLO v27, CATIA V5 R21, SmarTeam, STEP AP242, AS9102 Rev C. Public NASA and NIST fixtures.</p>
 
     <p>
-      On evaluated cohorts, YOLO v27 reaches train peak mAP@50 ≈ 0.686 and ≈ 0.80 on frozen real PDFs (n=14, held below the 0.82 gate). LLaVA v6 scored F1=0.5827 (n=181, below 0.70). Donut was stopped in favor of vector + OCR extraction.
+      On evaluated cohorts, YOLO v27 reaches train peak mAP@50 ≈ 0.686 and ≈ 0.80 on frozen real PDFs (n=14, held below the 0.82 gate). LLaVA v6 scored F1=0.5827 (n=181, below 0.70). Donut was stopped in favor of vector + OCR extraction. A NASA page-92 agent loop on Qwen2-VL-2B-Instruct Q4_K_M scored n=1, pass 0/1. That loop is not a YOLO or LLaVA score, not a NIST STEP score, and not a production CAD-agent score.
     </p>
     <p>
       The workbench pairs YOLO v27, vector extraction, classical OCR, and STEP AP242 / .3dxml / SolidCraft B-Rep with 600+ ASME Y14.5 / AS9102 Rev C checks, live CATIA V5 R21 COM, and SmarTeam part-number-only BOM reconciliation. It also exposes 82 MCP tools.
@@ -219,6 +219,12 @@
           <td>600+ rules · 82 MCP tools · CATIA R21 / SmarTeam / Rust B-Rep</td>
           <td><code>NASA GSFC-X-673</code> sample: <code>97</code> YOLO boxes, <code>14</code> BOM lines, <code>2</code> ChatML SFT pairs, <code>1</code> TP</td>
           <td>NASA GSFC-X-673 sample only. Detector held below the 0.82 gate. Engineer sign-off.</td>
+        </tr>
+        <tr>
+          <td><strong>NASA sheet agent loop</strong></td>
+          <td><code>Qwen2-VL-2B-Instruct</code> Q4_K_M, CPU, page 92 of <code>NASA_GSFC-X-673-64-1F.pdf</code></td>
+          <td><code>n=1</code>, pass <code>0/1</code>. Turn-1 box <code>[454, 234, 545, 319]</code> failed the frozen <code>[0, 1]</code> parser, so part-number turn 2 never ran.</td>
+          <td>Not a YOLO or LLaVA score, not a NIST STEP score, not a production CAD-agent score.</td>
         </tr>
       </tbody>
     </table>
