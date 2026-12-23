@@ -6,11 +6,11 @@ Portfolio for `lyftium` — Data scientist & AI engineer · Paris · FR/EN · op
 
 ## About me
 
-Data Scientist and Applied AI Engineer (Liora / Mines Paris - PSL). Based in Paris, working in French and English, and open to CDI. Public work covers VERICAD CAD checks on public NASA and NIST fixtures, drawing review, an LLM gateway with retrieval, LoRA fine-tuning against a prompted baseline, vLLM serving on 2×T4, edge quantization, off-policy evaluation, and road-damage detection.
+Data Scientist and Applied AI Engineer (Liora / Mines Paris - PSL). Based in Paris, working in French and English, and open to CDI. Public work covers VERICAD local on-prem drawing checks for aerospace and mechanical drawings, drawing review, an LLM gateway with retrieval, LoRA fine-tuning against a prompted baseline, vLLM serving on 2×T4, edge quantization, off-policy evaluation, and road-damage detection.
 
 ## CAD
 
-- [VERICAD](https://github.com/lyftium/VERICAD) — 2D/3D CAD, PLM, and drawing checks on public NASA and NIST fixtures. YOLO v27 real-PDF mAP@50 ≈ 0.80 (n=14), held below the 0.82 gate. LLaVA v6 F1=0.5827 (n=181, below 0.70). NASA page-92 agent loop n=1, pass 0/1. Turn-1 box [454, 234, 545, 319] failed the frozen [0, 1] parser. A later rerun scored n=1, pass 0/1. Turn 1 copied {"bbox":[0.10,0.20,0.40,0.55]}; the parser accepted that box; turn 2 returned item numbers 1–14, not the 14 gold part numbers. The rerun does not rewrite the first 0/1. Not a YOLO or LLaVA score, not a NIST STEP score, not a production CAD-agent score. [Walkthrough](https://lyftium.github.io/vericad.html) · [NASA page-92 loop](https://github.com/lyftium/VERICAD/blob/main/results/nasa-p092-qwen2vl-2b-q4.json) · [NASA page-92 rerun](https://github.com/lyftium/VERICAD/blob/main/results/nasa-p092-qwen2vl-2b-q4-rerun.json)
+- [VERICAD](https://github.com/lyftium/VERICAD) — Runs drawing checks on aerospace and mechanical drawings, locally, on premise. Drawing-sheet agent loop n=1, pass 0/1. Turn-1 box [454, 234, 545, 319] failed the frozen [0, 1] parser. A later rerun scored n=1, pass 0/1. Turn 1 copied {"bbox":[0.10,0.20,0.40,0.55]}; the parser accepted that box; turn 2 returned item numbers 1–14, not the 14 gold part numbers. The rerun does not rewrite the first 0/1. Not a YOLO or LLaVA score, not a production CAD-agent score. [Walkthrough](https://lyftium.github.io/vericad.html)
 
 ## Selected work
 

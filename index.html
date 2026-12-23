@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="color-scheme" content="light dark" />
   <title>lyftium — Data scientist &amp; AI engineer</title>
-  <meta name="description" content="lyftium — Data Scientist and Applied AI Engineer (Liora / Mines Paris - PSL) · Paris · FR/EN · open to CDI. Public work in vision, evaluation, gateways, LoRA, vLLM, and CAD." />
+  <meta name="description" content="lyftium — Data Scientist and Applied AI Engineer (Liora / Mines Paris - PSL) · Paris · FR/EN · open to CDI. VERICAD runs drawing checks on aerospace and mechanical drawings, locally, on premise." />
   <meta name="robots" content="index,follow" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="lyftium — Data scientist &amp; AI engineer" />
-  <meta property="og:description" content="Data Scientist and Applied AI Engineer (Liora / Mines Paris - PSL). Open to CDI in Paris. Public work in vision, evaluation, gateways, LoRA, vLLM, and CAD." />
-  <meta property="og:image" content="https://raw.githubusercontent.com/lyftium/lyftium/main/assets/cyber-arxiv-header.svg" />
+  <meta property="og:description" content="Data Scientist and Applied AI Engineer (Liora / Mines Paris - PSL). Open to CDI in Paris. VERICAD runs drawing checks on aerospace and mechanical drawings, locally, on premise." />
+  <meta property="og:image" content="https://lyftium.github.io/assets/vericad-checklist.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="canonical" href="https://lyftium.github.io/" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -349,43 +349,43 @@
       Data Scientist and Applied AI Engineer (Liora / Mines Paris - PSL).
     </p>
     <p class="limit">
-      Based in Paris, working in French and English, and open to CDI. Public work covers VERICAD CAD checks on public NASA and NIST fixtures, drawing review, an LLM gateway with retrieval, LoRA fine-tuning against a prompted baseline, vLLM serving on 2×T4, edge quantization, off-policy evaluation, and road-damage detection.
+      Based in Paris, working in French and English, and open to CDI. Public work covers VERICAD local on-prem drawing checks for aerospace and mechanical drawings, drawing review, an LLM gateway with retrieval, LoRA fine-tuning against a prompted baseline, vLLM serving on 2×T4, edge quantization, off-policy evaluation, and road-damage detection.
     </p>
 
     <section class="flagship" id="vericad" aria-labelledby="vericad-heading">
       <img class="vericad-logo" src="assets/vericad-logo.svg" alt="VERICAD" width="380" height="80" />
-      <h2 id="vericad-heading">2D/3D CAD, PLM, and drawing checks</h2>
-      <p class="section-lead">VERICAD checks 2D drawings and 3D CAD, reconciles PLM part numbers, and runs drawing checks on public NASA GSFC-X-673 and NIST STEP AP242 fixtures.</p>
+      <h2 id="vericad-heading">Drawing checks for aerospace and mechanical drawings</h2>
+      <p class="section-lead">VERICAD runs drawing checks on aerospace and mechanical drawings, locally, on premise. Reviewers upload a sheet, inspect findings, compare 2D and 3D CAD, and keep the final decision.</p>
       <div class="product-points">
         <div>
-          <strong>2D drawings</strong>
-          <span>Annotated NASA GSFC-X-673 sheets, zone evidence, and checklist review.</span>
+          <strong>Local, on premise</strong>
+          <span>The workbench runs on the reviewer’s machine. Drawings stay in the local session.</span>
         </div>
         <div>
-          <strong>3D CAD</strong>
-          <span>2D and 3D STEP AP242 comparison on the public NIST fixture nist_ctc_02_asme1_ap242-e2.stp.</span>
+          <strong>2D drawing review</strong>
+          <span>Upload a PDF, raster, or DXF sheet, then confirm findings against zone evidence and a checklist.</span>
         </div>
         <div>
-          <strong>PLM and drawing checks</strong>
-          <span>CATIA V5 R21, SmarTeam part-number-only BOM, and 600+ ASME Y14.5 / AS9102 checks.</span>
+          <strong>3D CAD comparison</strong>
+          <span>Cross-check the 2D parts list against a STEP model, with B-Rep volume, area, and topology in view.</span>
         </div>
       </div>
       <div class="vericad-shots">
         <a href="vericad.html">
-          <img src="https://raw.githubusercontent.com/lyftium/VERICAD/main/docs/screenshots/02-annotated-drawing.png" alt="VERICAD annotated drawing on NASA GSFC-X-673" loading="lazy" />
-          <em>Annotated drawing — NASA GSFC-X-673</em>
+          <img src="assets/vericad-precheck.png" alt="VERICAD drawing pre-check for aerospace and mechanical sheets" loading="lazy" />
+          <em>Drawing pre-check — aerospace or mechanical</em>
         </a>
         <a href="vericad.html">
-          <img src="https://raw.githubusercontent.com/lyftium/VERICAD/main/docs/screenshots/04-engineering-3d-suite.png" alt="VERICAD 2D and 3D STEP AP242 comparison on NIST CAD" loading="lazy" />
-          <em>2D and 3D STEP AP242 — NIST CAD</em>
+          <img src="assets/vericad-checklist.png" alt="VERICAD checklist review with zone verdicts" loading="lazy" />
+          <em>Checklist review with zone verdicts</em>
         </a>
         <a href="vericad.html">
-          <img src="https://raw.githubusercontent.com/lyftium/VERICAD/main/docs/screenshots/03-checklist-review.png" alt="VERICAD checklist review with zone verdicts" loading="lazy" />
-          <em>Checklist review — NASA GSFC-X-673</em>
+          <img src="assets/vericad-3d.png" alt="VERICAD 2D and 3D CAD comparison with B-Rep view" loading="lazy" />
+          <em>2D and 3D CAD comparison</em>
         </a>
       </div>
       <p class="product-cta"><a href="vericad.html">Open the VERICAD walkthrough</a></p>
-      <p class="limit">Published YOLO, LLaVA, and NASA page-92 figures stay below with their limits. NASA page-92 loops stay n=1, pass 0/1.</p>
+      <p class="limit">A drawing-sheet agent loop stays n=1, pass 0/1, with its limit below. That loop is not a production CAD-agent score.</p>
     </section>
 
     <h2 id="scores">Published scores</h2>
@@ -401,19 +401,14 @@
         </thead>
         <tbody>
           <tr>
-            <td data-label="Work"><a href="vericad.html">VERICAD YOLO / LLaVA</a></td>
-            <td class="score" data-label="Measured">YOLO v27 real-PDF mAP@50 ≈ 0.80 (n=14); LLaVA v6 F1=0.5827 (n=181)</td>
-            <td class="limit-cell" data-label="Limit">YOLO held below the 0.82 gate. LLaVA below 0.70. Train peak mAP@50 ≈ 0.686. Public NASA and NIST fixtures.</td>
+            <td data-label="Work"><a href="vericad.html">Drawing-sheet agent loop</a></td>
+            <td class="score" data-label="Measured">n=1, pass 0/1</td>
+            <td class="limit-cell" data-label="Limit">Turn-1 box [454, 234, 545, 319] failed the frozen [0, 1] parser, so part-number turn 2 never ran. Not a YOLO or LLaVA score, not a production CAD-agent score.</td>
           </tr>
           <tr>
-            <td data-label="Work"><a href="https://github.com/lyftium/VERICAD/blob/main/results/nasa-p092-qwen2vl-2b-q4.json">NASA page-92 loop</a></td>
+            <td data-label="Work"><a href="vericad.html">Drawing-sheet agent loop rerun</a></td>
             <td class="score" data-label="Measured">n=1, pass 0/1</td>
-            <td class="limit-cell" data-label="Limit">Turn-1 box [454, 234, 545, 319] failed the frozen [0, 1] parser, so part-number turn 2 never ran. Not a YOLO or LLaVA score, not a NIST STEP score, not a production CAD-agent score.</td>
-          </tr>
-          <tr>
-            <td data-label="Work"><a href="https://github.com/lyftium/VERICAD/blob/main/results/nasa-p092-qwen2vl-2b-q4-rerun.json">NASA page-92 rerun</a></td>
-            <td class="score" data-label="Measured">n=1, pass 0/1</td>
-            <td class="limit-cell" data-label="Limit">Turn 1 copied the prompt example {"bbox":[0.10,0.20,0.40,0.55]}. The parser accepted that box. Turn 2 returned item numbers 1–14, not the 14 gold part numbers. Does not rewrite the first 0/1. Not a YOLO, LLaVA, NIST STEP, or production CAD-agent score.</td>
+            <td class="limit-cell" data-label="Limit">Turn 1 copied the prompt example {"bbox":[0.10,0.20,0.40,0.55]}. The parser accepted that box. Turn 2 returned item numbers 1–14, not the 14 gold part numbers. Does not rewrite the first 0/1. Not a YOLO, LLaVA, or production CAD-agent score.</td>
           </tr>
           <tr>
             <td data-label="Work"><a href="https://github.com/lyftium/lora-finetune-recipe">lora-finetune-recipe</a></td>
@@ -480,7 +475,7 @@
     </div>
 
     <p class="fr">Data scientist et ingénieur IA · Paris · FR/EN · ouvert à un CDI.</p>
-    <p class="stack">Python / TypeScript · C++17 / Rust · PyTorch / LoRA · RAG / MCP (82) · vLLM (AWQ) · ONNX INT8 / YOLO · FastAPI · Docker / K8s / Helm / Argo CD · MLflow</p>
+    <p class="stack">Python / TypeScript · C++17 / Rust · PyTorch / LoRA · RAG / MCP · vLLM (AWQ) · ONNX INT8 / YOLO · FastAPI · Docker / K8s / Helm / Argo CD · MLflow</p>
 
     <h2 id="work">Selected work</h2>
     <ul>
@@ -560,27 +555,25 @@
     <ul>
       <li>
         <div class="work-head">
-          <a class="work-title" href="vericad.html">VERICAD — 2D/3D CAD, PLM and drawing checks</a>
+          <a class="work-title" href="vericad.html">VERICAD — local drawing checks for aerospace and mechanical drawings</a>
           <a class="demo" href="https://github.com/lyftium/VERICAD">GitHub</a>
-          <a class="demo" href="https://github.com/lyftium/VERICAD/tree/main/examples">NASA Samples</a>
-          <a class="demo" href="https://github.com/lyftium/VERICAD/blob/main/results/nasa-p092-qwen2vl-2b-q4.json">NASA page-92 loop</a>
-          <a class="demo" href="https://github.com/lyftium/VERICAD/blob/main/results/nasa-p092-qwen2vl-2b-q4-rerun.json">NASA page-92 rerun</a>
+          <a class="demo" href="vericad.html">Walkthrough</a>
         </div>
-        <span class="copy">YOLO v27, STEP AP242, CATIA V5 R21, SmarTeam part-number-only BOM, 600+ ASME Y14.5 / AS9102 checks. YOLO v27 real-PDF mAP@50 ≈ 0.80 (n=14), held below the 0.82 gate. Train peak mAP@50 ≈ 0.686. LLaVA v6 F1=0.5827 (n=181, below 0.70). Donut was stopped in favor of vector + OCR extraction. Public NASA and NIST fixtures. A NASA page-92 agent loop on Qwen2-VL-2B-Instruct Q4_K_M scored n=1, pass 0/1. Turn-1 box [454, 234, 545, 319] failed the frozen [0, 1] parser, so part-number turn 2 never ran. A later rerun on the same Qwen2-VL-2B-Instruct Q4_K_M, CPU, page 92, with a new frozen rule, scored n=1, pass 0/1. Turn 1 copied the prompt example {"bbox":[0.10,0.20,0.40,0.55]}. The parser accepted that box. Turn 2 returned item numbers 1–14, not the 14 gold part numbers. The rerun does not rewrite the first 0/1. Neither loop is a YOLO or LLaVA score, a NIST STEP score, or a production CAD-agent score. The NIST STEP file is published and not scored.</span>
+        <span class="copy">VERICAD runs drawing checks on aerospace and mechanical drawings, locally, on premise. The workbench covers drawing pre-check, zone evidence, checklist review, 2D and 3D CAD comparison, and export. A drawing-sheet agent loop on Qwen2-VL-2B-Instruct Q4_K_M scored n=1, pass 0/1. Turn-1 box [454, 234, 545, 319] failed the frozen [0, 1] parser, so part-number turn 2 never ran. A later rerun scored n=1, pass 0/1. Turn 1 copied the prompt example {"bbox":[0.10,0.20,0.40,0.55]}. The parser accepted that box. Turn 2 returned item numbers 1–14, not the 14 gold part numbers. The rerun does not rewrite the first 0/1. Neither loop is a YOLO or LLaVA score, or a production CAD-agent score.</span>
         <div class="vericad-shots">
           <a href="vericad.html">
-            <img src="https://raw.githubusercontent.com/lyftium/VERICAD/main/docs/screenshots/02-annotated-drawing.png" alt="VERICAD annotated drawing on NASA GSFC-X-673" loading="lazy" />
-            <em>Annotated drawing — NASA GSFC-X-673</em>
+            <img src="assets/vericad-checklist.png" alt="VERICAD checklist review with zone verdicts" loading="lazy" />
+            <em>Checklist review with zone verdicts</em>
           </a>
           <a href="vericad.html">
-            <img src="https://raw.githubusercontent.com/lyftium/VERICAD/main/docs/screenshots/04-engineering-3d-suite.png" alt="VERICAD 2D and 3D STEP AP242 comparison on NIST CAD" loading="lazy" />
-            <em>2D and 3D STEP AP242 — NIST CAD</em>
+            <img src="assets/vericad-3d.png" alt="VERICAD 2D and 3D CAD comparison with B-Rep view" loading="lazy" />
+            <em>2D and 3D CAD comparison</em>
           </a>
         </div>
       </li>
     </ul>
 
-    <p class="note">Public fixtures only: synthetic harnesses, NASA GSFC, NIST STEP AP242, Open Bandit logs, and public road-damage images.</p>
+    <p class="note">Public sources include synthetic harnesses, Open Bandit logs, and public road-damage images. VERICAD runs locally, on premise.</p>
 
     <footer><a href="https://lyftium.github.io/">lyftium.github.io</a> · FR/EN</footer>
   </main>
