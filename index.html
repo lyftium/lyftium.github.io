@@ -495,6 +495,32 @@
       chartButtons.forEach((b,i) => b.addEventListener('click',()=>compareExports(i)));
       compareExports(0);
     </script>
+    <section id="per-image" aria-labelledby="pair-heading">
+      <h3 id="pair-heading">Did the faster model lose detections on every image?</h3>
+      <p>Compare the number of objects matched to labels in each image. Choose a group to inspect the largest changes first. Equal counts can hide different mistakes.</p>
+      <noscript>Mixed INT8 matched fewer objects on 141 images, the same count on 348 and more on 23.</noscript>
+      <div class="pair-grid" hidden>
+        <div>
+          <label>Compare <select><option value="4">Mixed INT8</option><option value="6">Full INT8</option></select> with FP32</label>
+          <div class="buckets" role="group" aria-label="Images by change in matched object count"></div>
+          <output aria-live="polite"></output>
+        </div>
+        <div>
+          <div aria-live="polite" aria-atomic="true">
+            <table>
+              <caption>Per-image counts</caption>
+              <thead><tr><th scope="col">Model</th><th scope="col">Matched</th><th scope="col">Extra</th><th scope="col">Missed</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <button type="button" class="next-image">Next example →</button>
+          <p>Extra predictions have no matching label. Missed objects have no matching prediction.</p>
+          <a href="https://github.com/lyftium/yolo-onnx-edge-benchmark/blob/e5a084e879334b4e4706c2fc495a3d6df410b4c5/results/paired.json">Inspect all 512 records ↗</a>
+        </div>
+      </div>
+    </section>
+    <script src="paired-data.js" defer></script>
+    <script src="pairs.js" defer></script>
     <section class="track" id="ml-platform">
       <div>
         <div class="eyebrow">03 / ML platforms</div>

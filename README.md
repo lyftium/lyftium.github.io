@@ -25,3 +25,15 @@ The [print source](scripts/portfolio.html) uses the public parts list screenshot
 - [road-damage-yolo-evaluation](https://github.com/lyftium/road-damage-yolo-evaluation) — YOLO11n mAP@50 0.526 and mAP@50-95 0.222 on 402 held-out images. Random 80/20 image split; the same split tunes thresholds, so those results are optimistic. Independent 70/15/15 test: mAP@50 0.512 and mAP@50-95 0.219 on 302 images, thresholds chosen on val only. [Benchmark](https://github.com/lyftium/road-damage-yolo-evaluation/blob/main/BENCHMARK.md) · [Independent test](https://github.com/lyftium/road-damage-yolo-evaluation/blob/main/results/independent_test_summary.json)
 
 Also: [Kaggle](https://www.kaggle.com/lyftium).
+
+## Reproduce the per-image comparison
+
+The [interactive comparison](https://lyftium.github.io/#per-image) uses matched and unmatched counts from the same images at a fixed threshold. Equal counts do not establish that the models matched the same objects. No image pixels or weights are embedded.
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/lyftium/yolo-onnx-edge-benchmark/e5a084e879334b4e4706c2fc495a3d6df410b4c5/results/paired.json -o /tmp/paired.json
+python3 scripts/paired.py /tmp/paired.json --svg /tmp/paired-vision.svg
+git diff --exit-code -- paired-data.js
+```
+
+The generator checks the file digest, rejects calibration images and verifies the object count for each model.

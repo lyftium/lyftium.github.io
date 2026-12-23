@@ -73,3 +73,31 @@ main {max-width:77rem}
   .project-intro .eyebrow {margin-bottom:.5rem}
   #vericad .project-intro p {font-size:.96rem}
 }
+#per-image {margin:0 0 2.5rem;scroll-margin-top:6rem;padding:clamp(1.1rem,3vw,2.5rem);border-radius:12px;color:#fff;background:var(--night)}
+#per-image h3 {font-size:clamp(1.35rem,2.4vw,2rem);line-height:1.15;margin:0 0 1rem;letter-spacing:-.03em}
+#per-image .pair-grid {display:grid;grid-template-columns:1fr 1.1fr;gap:2.25rem}
+#per-image select,#per-image button {background:#142e45;border:1px solid #698398;color:white;border-radius:6px;font:inherit;font-size:.95rem;cursor:pointer;padding:.6rem .8rem;min-height:44px}
+#per-image :focus-visible {outline:3px solid white}
+#per-image .buckets {display:grid;gap:.5rem;margin:1rem 0}
+#per-image .buckets button {text-align:left;position:relative;padding-bottom:1rem;overflow:hidden}
+#per-image .buckets button::after {content:"";position:absolute;bottom:0;left:0;height:6px;width:var(--width);background:var(--mint)}
+#per-image .buckets button:first-child::after {background:#ffb36b}
+#per-image .buckets button:nth-child(2)::after {background:#bfd1df}
+#per-image .buckets [aria-pressed=true] {outline:2px solid white;outline-offset:-2px}
+#per-image button:disabled {cursor:default;color:#bbcbdb}
+#per-image a,#per-image output {color:var(--mint)}
+#per-image p {font-size:1rem;color:#d9e4ef}
+#per-image caption {text-align:left;margin:.3rem 0 1rem;font-weight:600}
+#per-image table {margin-bottom:1rem}
+#per-image th,#per-image td {color:white;background:none;border-color:#395166;padding:.65rem .25rem;text-align:right;font-size:clamp(.75rem,1.3vw,.98rem)}
+#per-image tr>*:first-child {text-align:left}
+@media(max-width:850px){#per-image .pair-grid {grid-template-columns:1fr;gap:1.25rem}}
+#per-image th {text-transform:none;letter-spacing:normal}
+#per-image table {display:table}
+#per-image thead {display:table-header-group}
+#per-image tbody {display:table-row-group}
+#per-image tr {display:table-row;border:0}
+#per-image td,#per-image th {display:table-cell;border-bottom:1px solid #395166}
+#per-image td::before {content:none}
+#per-image .pair-grid[hidden] {display:none}
+#per-image .next-image {margin-bottom:1rem}
