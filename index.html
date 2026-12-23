@@ -362,6 +362,10 @@
     .track .measure b {font-variant-numeric:tabular-nums;white-space:nowrap}
     summary {cursor:pointer;color:var(--ink);font-weight:600}
     @media(max-width:740px){.track{grid-template-columns:1fr;gap:1.2rem}.routes{gap:.5rem 1rem}.track .chart{padding:1rem}}
+  .metrics {display:flex;flex-wrap:wrap;gap:.35rem;margin-bottom:1rem}
+    .metrics button {border:1px solid var(--line);background:var(--card);color:var(--fg);padding:.55rem .7rem;cursor:pointer;font:inherit;font-size:.9rem;border-radius:.4rem}
+    .metrics button[aria-pressed=true]{background:#006356;color:white}
+    .metrics button:hover{border-color:var(--ink)}
   </style>
 </head>
 <body>
@@ -424,20 +428,57 @@
       <div>
         <div class="eyebrow">02 / Computer vision</div>
         <h3>What did the faster model miss?</h3>
-        <p>On a single test image, full INT8 quantization of YOLO11n lost every reference detection. Keeping the detection head in FP32 restored all five and added two boxes. I added a stricter check for unexpected detections.</p>
-        <a class="action" href="https://github.com/lyftium/yolo-onnx-edge-benchmark">Replay the benchmark</a>
-        <a href="https://github.com/lyftium/yolo-onnx-edge-benchmark/blob/main/tests/test_registry.py">See the tests</a>
+        <p>I tested three YOLO11n exports on 512 labelled COCO images. Quantizing the network while keeping its detection head in FP32 cut median CPU inference time by 36%. The mixed model also missed 175 more objects.</p>
+        <p class="hint">I used the same images and confidence threshold for all three exports. The 95% paired bootstrap interval puts the mixed model’s F1 loss between 3.19 and 5.27 points.</p>
+        <a class="action" href="https://github.com/lyftium/yolo-onnx-edge-benchmark/blob/main/docs/paired-coco.md">Read the experiment</a>
+        <a href="https://github.com/lyftium/yolo-onnx-edge-benchmark/blob/main/tests/test_labelled.py">See the tests</a>
       </div>
       <div class="chart">
-        <div class="eyebrow">640 × 640 · CPU median latency</div>
-        <div class="measure">Full INT8 · 0/5 matched <b>24.4 ms</b></div>
-        <span class="bar"><span style="--value:61%"></span></span>
-        <div class="measure">Mixed · 5/5 matched <b>31.0 ms</b></div>
-        <span class="bar"><span style="--value:77.5%"></span></span>
-        <p class="hint">Scale 0–40 ms. Matches compare against PyTorch FP32 on a fixed input. Human labels would be needed to classify the extra boxes as errors.</p>
-        <a href="https://github.com/lyftium/road-damage-yolo-evaluation/blob/main/BENCHMARK.md">View a labelled image evaluation →</a>
+        <div class="eyebrow">320 × 320 · 3,767 labelled objects</div>
+        <div class="metrics" role="group" aria-label="Compare YOLO exports">
+          <button type="button" aria-pressed="true">Recall</button>
+          <button type="button" aria-pressed="false">Precision</button>
+          <button type="button" aria-pressed="false">Latency</button>
+        </div>
+        <div id="comparison" aria-live="polite" aria-atomic="true"></div>
+        <noscript>FP32 found 1,341 objects, mixed INT8 found 1,166 and full INT8 found 343.</noscript>
+        <a href="https://github.com/lyftium/yolo-onnx-edge-benchmark/blob/main/results/paired_summary.json">Inspect measured values →</a>
       </div>
     </section>
+    <script>
+      const exportsData = [["FP32", 1341, 450, 2426, 23.034], ["Mixed INT8", 1166, 362, 2601, 14.762], ["Full INT8", 343, 3, 3424, 11.061]];
+      const chartButtons = document.querySelectorAll('.metrics button');
+      const captions = [
+        'Share of labelled objects found. Full INT8 missed more than nine in ten. Scale 0–100%.',
+        'Share of predictions matched to labels. Full INT8 made just 346 predictions, which helps explain its high precision. Scale 0–100%.',
+        'Median model time on an Apple M1 Pro, excluding image preparation and postprocessing. Lower is faster. Scale 0–25 ms.'
+      ];
+      function compareExports(metric) {
+        chartButtons.forEach((b,i) => b.setAttribute('aria-pressed',String(i===metric)));
+        const chart = document.getElementById('comparison');
+        const nodes = [];
+        for (const [name,tp,fp,fn,ms] of exportsData) {
+          const score = [tp/(tp+fn),tp/(tp+fp),ms/25][metric];
+          const row = document.createElement('div');
+          row.className = 'measure';
+          const value = document.createElement('b');
+          value.textContent = metric===2 ? ms.toFixed(2)+' ms' : (100*score).toFixed(1)+'%';
+          row.append(name,value);
+          const bar = document.createElement('span');
+          bar.className = 'bar';
+          const fill = document.createElement('span');
+          fill.style.setProperty('--value',(100*score)+'%');
+          bar.append(fill);
+          nodes.push(row,bar);
+        }
+        const note = document.createElement('p');
+        note.className = 'hint';
+        note.textContent = captions[metric];
+        chart.replaceChildren(...nodes,note);
+      }
+      chartButtons.forEach((b,i) => b.addEventListener('click',()=>compareExports(i)));
+      compareExports(0);
+    </script>
     <section class="track" id="ml-platform">
       <div>
         <div class="eyebrow">03 / ML platforms</div>

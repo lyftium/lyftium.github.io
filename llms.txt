@@ -29,6 +29,7 @@
 - https://github.com/lyftium/vllm-serving-benchmark-t4
 - https://github.com/lyftium/vllm-serving-benchmark-t4/blob/main/repeats/kaggle-gpu-awq-headline/awq_headline_repeats.json
 - https://github.com/lyftium/yolo-onnx-edge-benchmark
+- https://github.com/lyftium/yolo-onnx-edge-benchmark/blob/main/docs/paired-coco.md
 - https://github.com/lyftium/yolo-onnx-edge-benchmark/blob/main/results/mlflow_runs_export.json
 - https://github.com/lyftium/drawing-review-service
 - https://github.com/lyftium/drawing-review-service/blob/main/docs/evidence/README.md
