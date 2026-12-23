@@ -115,3 +115,5 @@ main {max-width:77rem}
 .experiment .meter-row b,.experiment strong {font-variant-numeric:tabular-nums}
 #inspection .experiment p {font-size:.92rem;margin:.8rem 0 0}
 @media(max-width:800px){#inspection {grid-template-columns:1fr}}
+
+#inspection a {display:inline-block;white-space:nowrap;margin-bottom:.5rem}
