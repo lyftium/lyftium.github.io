@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="color-scheme" content="light dark" />
   <title>lyftium — Data scientist &amp; AI engineer</title>
-  <meta name="description" content="lyftium — Data scientist &amp; AI engineer · Paris · FR/EN · open to CDI. On 12 synthetic drawings, noisy CPU stubs fail business-defect recall at 0.8333 versus the 0.95 gate. YOLO11n mAP@50 0.526 on 402 held-out images; independent test mAP@50 0.512 on 302 images." />
+  <meta name="description" content="lyftium — Data scientist &amp; AI engineer · Paris · FR/EN · open to CDI. On 12 synthetic drawings, noisy CPU stubs fail business-defect recall at 0.8333 versus the 0.95 gate. A held-out re-run scored 12/12 on n=12 synthetic drawings, seed 22, after the model retrieved each drawing and called apply_published_rules; evidence was generator region text, not a vision or production agent score. YOLO11n mAP@50 0.526 on 402 held-out images; independent test mAP@50 0.512 on 302 images." />
   <meta name="robots" content="index,follow" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="lyftium — Data scientist &amp; AI engineer" />
-  <meta property="og:description" content="Data scientist &amp; AI engineer · Paris · FR/EN · open to CDI. Drawing-review stubs fail defect recall at 0.8333 versus 0.95. YOLO11n mAP@50 0.526 on 402 held-out images; independent test mAP@50 0.512 and mAP@50-95 0.219 on 302 images." />
+  <meta property="og:description" content="Data scientist &amp; AI engineer · Paris · FR/EN · open to CDI. Drawing-review stubs fail defect recall at 0.8333 versus 0.95. Held-out re-run 12/12 on n=12 synthetic drawings, seed 22, after retrieve and apply_published_rules; generator region text, not a vision or production agent score. YOLO11n mAP@50 0.526 on 402 held-out images; independent test mAP@50 0.512 and mAP@50-95 0.219 on 302 images." />
   <meta property="og:image" content="https://raw.githubusercontent.com/lyftium/lyftium/main/assets/cyber-arxiv-header.svg" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="canonical" href="https://lyftium.github.io/" />
@@ -200,7 +200,7 @@
     <h1>lyftium</h1>
     <p class="sub">Data scientist &amp; AI engineer · Paris · FR/EN · open to CDI</p>
     <p>
-      On 12 synthetic drawings, noisy CPU stubs in drawing-review-service fail business-defect recall at 0.8333 versus the 0.95 gate. The same stubs still pass detection recall at 0.9419. These are stub-backend harness results on synthetic pages, not real-model quality.
+      On 12 synthetic drawings, noisy CPU stubs in drawing-review-service fail business-defect recall at 0.8333 versus the 0.95 gate. The same stubs still pass detection recall at 0.9419. These are stub-backend harness results on synthetic pages, not real-model quality. A held-out re-run scored 12/12 on n=12 synthetic drawings, seed 22. The model retrieved each drawing and called apply_published_rules, which returns the checker rule ids. Evidence was generator region text. That 12/12 is not a vision score or a production agent score.
     </p>
     <p>
       YOLO11n scored mAP@50 0.526 on 402 held-out road-damage images. The 80/20 split is random by image, and the same split tunes thresholds, so those threshold results are optimistic. An independent 70/15/15 test scored mAP@50 0.512 and mAP@50-95 0.219 on 302 images, with thresholds chosen on val only. The gateway six-task real-model tool eval scored 6/6; that is not a production tool-calling score.
@@ -225,7 +225,8 @@
         <a href="https://github.com/lyftium/drawing-review-service">drawing-review-service</a>
         <a class="demo" href="https://github.com/lyftium/drawing-review-service/blob/main/docs/DEMO.md">Demo</a>
         <a class="demo" href="https://github.com/lyftium/drawing-review-service/blob/main/docs/evidence/README.md">Evidence</a>
-        <span>On 12 synthetic drawings, noisy CPU stubs fail business-defect recall at 0.8333 versus the 0.95 gate. The same stubs still pass detection recall (0.9419 ≥ 0.9) and OCR CER (0.0233 ≤ 0.05), and they fail the clean-drawing false-alarm gate (0.75, threshold 0.1). Stub-backend harness results on synthetic pages, not real-model quality. Local Kind transcripts, not a production cluster.</span>
+        <a class="demo" href="https://github.com/lyftium/drawing-review-service/blob/main/results/heldout-agent-eval-qwen25-1.5b-q4.json">Held-out eval</a>
+        <span>On 12 synthetic drawings, noisy CPU stubs fail business-defect recall at 0.8333 versus the 0.95 gate. The same stubs still pass detection recall (0.9419 ≥ 0.9) and OCR CER (0.0233 ≤ 0.05), and they fail the clean-drawing false-alarm gate (0.75, threshold 0.1). Stub-backend harness results on synthetic pages, not real-model quality. Local Kind transcripts, not a production cluster. A held-out re-run scored 12/12 on n=12 synthetic drawings, seed 22. The model retrieved each drawing and called apply_published_rules, which returns the checker rule ids. Evidence was generator region text. That 12/12 is not a vision score or a production agent score.</span>
       </li>
       <li>
         <a href="https://github.com/lyftium/road-damage-yolo-evaluation">road-damage-yolo-evaluation</a>
