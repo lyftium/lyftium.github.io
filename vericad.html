@@ -4,12 +4,12 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="color-scheme" content="light dark" />
-  <title>VERICAD — local drawing checks for aerospace and mechanical drawings</title>
-  <meta name="description" content="VERICAD runs drawing checks on aerospace and mechanical drawings, locally, on premise. Review 2D sheets, compare 3D CAD, and keep the engineer’s final decision." />
+  <title>VERICAD | Explore an aerospace drawing with computer vision</title>
+  <meta name="description" content="Explore 14 parts on a public assembly drawing. See how I connect callouts to quantities, review visual evidence and turn engineer feedback into training data." />
   <meta name="robots" content="index,follow" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="VERICAD — local drawing checks for aerospace and mechanical drawings" />
-  <meta property="og:description" content="VERICAD runs drawing checks on aerospace and mechanical drawings, locally, on premise." />
+  <meta property="og:title" content="VERICAD | Explore an aerospace drawing with computer vision" />
+  <meta property="og:description" content="Explore 14 parts on a public assembly drawing. See how I connect callouts to quantities, review visual evidence and turn engineer feedback into training data." />
   <meta property="og:image" content="https://lyftium.github.io/assets/vericad-checklist.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="canonical" href="https://lyftium.github.io/vericad.html" />
@@ -188,6 +188,38 @@
       .vericad-logo { height: 2.7rem; }
       .product-points { grid-template-columns: 1fr; }
     }
+
+    :root {--ink:#006658;--accent:#006658}
+    main {padding-top:2.1rem}
+    .eyebrow {font:600 .78rem/1.5 ui-monospace,monospace;letter-spacing:.09em;text-transform:uppercase;color:var(--ink);margin-bottom:1rem}
+    .feature {display:grid;grid-template-columns:1.18fr 1fr;align-items:center;gap:clamp(1rem,4vw,4rem);margin:1.6rem 0 3rem;scroll-margin-top:6rem}
+    .feature h2 {font-size:clamp(1.8rem,3vw,2.6rem);letter-spacing:-.04em;line-height:1.14;margin:.6rem 0 1rem}
+    .feature p {margin:0 0 1rem}
+    .sheet {position:relative;background:white;border:1px solid #b8c8c7;border-radius:10px;overflow:hidden;width:100%;max-width:24rem;margin:auto}
+    .sheet img {display:block;width:100%;height:auto;margin:0;border:0}
+    .mark {position:absolute;transform:translate(-50%,-50%);width:9%;aspect-ratio:1;border:3px solid #c34404;background:#ffa20035;border-radius:50%;box-shadow:0 0 0 2px white;pointer-events:none}
+    .sheet-label {display:flex;justify-content:space-between;padding:.7rem 1rem;font:600 .75rem ui-monospace,monospace;background:#113e3b;color:white}
+    .action {display:inline-block;background:#006356;color:white;padding:.72rem 1rem;border-radius:6px;font-weight:600;margin:0 1rem .6rem 0}
+    .action:hover {background:#06483e;color:white}
+    .parts {display:grid;grid-template-columns:repeat(7,1fr);gap:.34rem;margin-bottom:1rem}
+    .parts button {color:var(--fg);background:var(--card);font:600 1rem ui-monospace,monospace;border:1px solid var(--line);border-radius:5px;min-height:44px;cursor:pointer}
+    .parts button:hover {border-color:var(--ink)}
+    .parts button[aria-pressed=true] {color:white;background:#006356}
+    .readout {border-left:4px solid var(--ink);padding:.9rem 1rem;background:var(--card);margin-bottom:1rem}
+    .readout strong {display:block;font:600 1.45rem ui-monospace,monospace;margin-bottom:.4rem}
+    .hint {font-size:.94rem;color:var(--muted)}
+    .site-header nav {gap:.45rem 1rem}
+    @media(prefers-color-scheme:dark){:root{--ink:#76e1cb;--accent:#76e1cb}}
+    @media(max-width:740px){.feature {grid-template-columns:1fr;gap:1rem}.site-header{position:static;padding:.9rem 1rem}main{padding:1.5rem 1rem}.sheet{max-width:19rem}.feature h2{margin-top:0}.parts{gap:.22rem}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  @media(max-width:740px){
+      .selection {display:contents}
+      .selection h2,.selection > p {display:none}
+      .context {order:4}
+      .feature {gap:.5rem}
+      .parts,.readout {margin:0}
+      .sheet {max-width:17rem}
+    }
   </style>
 </head>
 <body>
@@ -200,36 +232,47 @@
     </nav>
   </header>
   <main>
-    <img class="vericad-logo" src="assets/vericad-logo.svg" alt="VERICAD" width="380" height="80" />
-    <h1>Drawing checks for aerospace and mechanical drawings</h1>
-    <p class="sub">Local, on-premise review for 2D sheets and 3D CAD. The engineer keeps the final decision.</p>
-
-    <p>
-      VERICAD runs drawing checks on aerospace and mechanical drawings, locally, on premise. A reviewer uploads a sheet, inspects findings against the drawing, walks a checklist, compares 2D and 3D CAD, and exports the review package without sending the drawing to a remote service.
-    </p>
-    <p>
-      The workbench is built for teams that need the drawing, the findings, and the sign-off to stay on site. Aerospace and mechanical modes sit on the same pre-check screen.
-    </p>
-
-    <div class="product-points">
-      <div>
-        <strong>Local, on premise</strong>
-        <span>Checks run in the local session. The drawing stays on the reviewer’s machine.</span>
+    <div class="eyebrow">VERICAD / Aerospace drawing review</div>
+    <h1>From a callout to a part number</h1>
+    <section class="feature" aria-label="Interactive assembly drawing">
+      <div class="selection">
+        <h2>Which part is this?</h2>
+        <p>Choose an item to highlight its callouts in section A–A and read the quantity from the bill of materials.</p>
+        <div class="parts" role="group" aria-label="Item number"><button type="button" aria-pressed="false">1</button><button type="button" aria-pressed="false">2</button><button type="button" aria-pressed="false">3</button><button type="button" aria-pressed="false">4</button><button type="button" aria-pressed="false">5</button><button type="button" aria-pressed="false">6</button><button type="button" aria-pressed="false">7</button><button type="button" aria-pressed="false">8</button><button type="button" aria-pressed="false">9</button><button type="button" aria-pressed="false">10</button><button type="button" aria-pressed="false">11</button><button type="button" aria-pressed="false">12</button><button type="button" aria-pressed="true">13</button><button type="button" aria-pressed="false">14</button></div>
+        <div class="readout" aria-live="polite" aria-atomic="true"><strong>MS20500-1214</strong>Item 13 · 2 callouts in this view · 4 required</div>
+        <div class="context"><p>Item 13 illustrates the trap. The drawing labels the nut twice. The parts list calls for four. I keep the label count separate from the assembly quantity.</p>
+        <p class="hint">This interactive example uses precomputed PDF text and positions from a public engineering manual, PDF page 92. All 14 part numbers match the reference for this sheet.</p>
+        <a href="https://github.com/lyftium/VERICAD#reproduce-the-example">Reproduce the extraction</a> · <a href="https://github.com/lyftium/VERICAD/tree/main/examples/public_cad">Source files</a></div>
       </div>
-      <div>
-        <strong>2D drawing review</strong>
-        <span>Pre-check, zone evidence, and checklist review for PDF, raster, and DXF sheets.</span>
+      <div class="sheet">
+        <div style="position:relative"><img src="assets/assembly-section.png" width="900" height="1140" alt="Example assembly, section A–A, with numbered part callouts" />
+        <div id="markers" aria-hidden="true"><span class="mark" style="left:86.41%;top:67.98%"></span><span class="mark" style="left:8.13%;top:71.26%"></span></div></div>
+        <div class="sheet-label"><span>FIG. 34</span><span>SECTION A–A</span></div>
       </div>
-      <div>
-        <strong>3D CAD comparison</strong>
-        <span>Match the 2D parts list to a STEP model and inspect B-Rep volume, area, and topology.</span>
-      </div>
-    </div>
-
-    <div class="callout">
-      Built for recruiters and clients who need drawing checks that stay local: aerospace and mechanical sheets, reviewed on premise.
-    </div>
-
+    </section>
+    <script>
+      const parts = [{"item":1,"quantity":1,"part":"GD1416678","points":[[69.21,93.97]]},{"item":2,"quantity":2,"part":"GC1416680","points":[[74.89,86.83],[25.01,86.45]]},{"item":3,"quantity":3,"part":"GC1416640","points":[[75.29,48.24],[84.57,79.79],[15.37,79.79]]},{"item":4,"quantity":2,"part":"GC1416681","points":[[92.21,63.78],[8.33,63.4]]},{"item":5,"quantity":1,"part":"GD1416679","points":[[89.25,54.14]]},{"item":6,"quantity":1,"part":"GC1416638","points":[[85.61,44.01]]},{"item":7,"quantity":1,"part":"GC1416637","points":[[79.17,39.59]]},{"item":8,"quantity":1,"part":"GC1416636","points":[[73.49,15.87]]},{"item":9,"quantity":1,"part":"GC1416635-1","points":[[18.65,50.58]]},{"item":10,"quantity":1,"part":"GC1416639-1","points":[[12.65,45.74]]},{"item":11,"quantity":2,"part":"MS35308-314","points":[[77.89,22.66]]},{"item":12,"quantity":1,"part":"MS20500-1018","points":[[69.17,8.73]]},{"item":13,"quantity":4,"part":"MS20500-1214","points":[[86.41,67.98],[8.13,71.26]]},{"item":14,"quantity":4,"part":"MS20500-428","points":[[85.17,22.66]]}];
+      const buttons = document.querySelectorAll(".parts button");
+      buttons.forEach((button, i) => button.addEventListener("click", () => {
+        const row = parts[i];
+        buttons.forEach(b => b.setAttribute("aria-pressed", String(b === button)));
+        document.querySelector("#markers").replaceChildren(...row.points.map(([x,y]) => {
+          const mark = document.createElement("span");
+          mark.className = "mark";
+          mark.style.left = x + "%";
+          mark.style.top = y + "%";
+          return mark;
+        }));
+        const part = document.createElement("strong");
+        part.textContent = row.part;
+        const n = row.points.length;
+        document.querySelector(".readout").replaceChildren(part, "Item " + row.item + " · " + n +
+          (n === 1 ? " callout" : " callouts") + " in this view · " + row.quantity + " required");
+      }));
+    </script>
+    <h2>What I built</h2>
+    <p>I built a local workbench for engineers who check drawings before release. It combines PDF geometry, object detection and optical character recognition. Engineers can compare the parts list with CATIA V5 and SmarTeam exports, inspect uncertain readings and record corrections.</p>
+    <p>The <a href="https://github.com/lyftium/VERICAD#open-source-compiler">public Python compiler</a> turns those corrections into training examples. It keeps pages from the same document together during dataset splitting and records rejected regions as hard negatives. The full workbench and connectors remain private.</p>
     <h2>How a review runs</h2>
 
     <figure>
@@ -257,37 +300,9 @@
       <figcaption><strong>5. Export.</strong> Write the pre-check dossier, first-article draft, marked PDF, and a local training pack. Findings stay in the local corpus unless the reviewer chooses otherwise.</figcaption>
     </figure>
 
-    <h2>Published limit</h2>
-    <p>
-      A drawing-sheet agent loop on Qwen2-VL-2B-Instruct Q4_K_M scored n=1, pass 0/1. A later rerun also scored n=1, pass 0/1 and does not rewrite the first 0/1. Neither loop is a YOLO or LLaVA score, and neither is a production CAD-agent score.
-    </p>
-    <div class="table-wrap">
-    <table>
-      <thead>
-        <tr>
-          <th>Check</th>
-          <th>Setup</th>
-          <th>Result</th>
-          <th>Limit</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td><strong>Drawing-sheet agent loop</strong></td>
-          <td><code>Qwen2-VL-2B-Instruct</code> Q4_K_M, CPU</td>
-          <td><code>n=1</code>, pass <code>0/1</code>. Turn-1 box <code>[454, 234, 545, 319]</code> failed the frozen <code>[0, 1]</code> parser, so part-number turn 2 never ran.</td>
-          <td>Not a YOLO or LLaVA score, not a production CAD-agent score.</td>
-        </tr>
-        <tr>
-          <td><strong>Drawing-sheet agent loop rerun</strong></td>
-          <td>Same <code>Qwen2-VL-2B-Instruct</code> Q4_K_M, CPU. New frozen rule. Prompt asked for normalized <code>[0, 1]</code> boxes. Parser unchanged.</td>
-          <td><code>n=1</code>, pass <code>0/1</code>. Turn 1 copied the prompt example <code>{"bbox":[0.10,0.20,0.40,0.55]}</code>. The parser accepted that box. Turn 2 returned item numbers <code>1</code>–<code>14</code>, not the 14 gold part numbers.</td>
-          <td>Not a YOLO or LLaVA score, not a production CAD-agent score. Does not rewrite the first <code>0/1</code>.</td>
-        </tr>
-      </tbody>
-    </table>
-    </div>
-
+    <h2>What failed in the vision model?</h2>
+    <p>On the same manual page, I tested whether Qwen2-VL-2B could first locate the table and then read part numbers. In the <a href="https://github.com/lyftium/VERICAD/tree/main/results">first trial</a>, pixel coordinates failed the normalized coordinate check. In the <a href="https://github.com/lyftium/VERICAD/tree/main/results">rerun</a>, the model returned item numbers 1 to 14 instead of the part numbers. Each trial scored 0/1 on its own rule.</p>
+    <p>The interactive example above uses known column positions and the same text layer as the reference. Its 14 matches demonstrate how the fields relate on this sheet. A test of new layouts or scans would require independent labels.</p>
     <footer>
       Data scientist &amp; AI engineer · Paris · FR/EN · open to CDI · <a href="index.html">Back to portfolio index</a>
     </footer>

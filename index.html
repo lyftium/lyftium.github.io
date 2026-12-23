@@ -4,12 +4,12 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="color-scheme" content="light dark" />
-  <title>lyftium — Data scientist &amp; AI engineer</title>
-  <meta name="description" content="lyftium — Data Scientist and Applied AI Engineer (Liora / Mines Paris - PSL) · Paris · FR/EN · open to CDI. VERICAD runs drawing checks on aerospace and mechanical drawings, locally, on premise." />
+  <title>lyftium | Applied AI & computer vision engineer in Paris</title>
+  <meta name="description" content="Data scientist and AI engineer in Paris. Explore VERICAD, my local drawing review workbench, and reproduce my computer vision and ML experiments." />
   <meta name="robots" content="index,follow" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="lyftium — Data scientist &amp; AI engineer" />
-  <meta property="og:description" content="Data Scientist and Applied AI Engineer (Liora / Mines Paris - PSL). Open to CDI in Paris. VERICAD runs drawing checks on aerospace and mechanical drawings, locally, on premise." />
+  <meta property="og:title" content="lyftium | Applied AI & computer vision engineer in Paris" />
+  <meta property="og:description" content="Data scientist and AI engineer in Paris. Explore VERICAD, my local drawing review workbench, and reproduce my computer vision and ML experiments." />
   <meta property="og:image" content="https://lyftium.github.io/assets/vericad-checklist.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="canonical" href="https://lyftium.github.io/" />
@@ -323,6 +323,30 @@
       .product-points { grid-template-columns: 1fr; }
       .vericad-logo { height: 2.55rem; }
     }
+
+    :root {--ink:#006658;--accent:#006658}
+    main {padding-top:2.1rem}
+    .eyebrow {font:600 .78rem/1.5 ui-monospace,monospace;letter-spacing:.09em;text-transform:uppercase;color:var(--ink);margin-bottom:1rem}
+    .feature {display:grid;grid-template-columns:1.18fr 1fr;align-items:center;gap:clamp(1rem,4vw,4rem);margin:1.6rem 0 3rem;scroll-margin-top:6rem}
+    .feature h2 {font-size:clamp(1.8rem,3vw,2.6rem);letter-spacing:-.04em;line-height:1.14;margin:.6rem 0 1rem}
+    .feature p {margin:0 0 1rem}
+    .sheet {position:relative;background:white;border:1px solid #b8c8c7;border-radius:10px;overflow:hidden;width:100%;max-width:24rem;margin:auto}
+    .sheet img {display:block;width:100%;height:auto;margin:0;border:0}
+    .mark {position:absolute;transform:translate(-50%,-50%);width:9%;aspect-ratio:1;border:3px solid #c34404;background:#ffa20035;border-radius:50%;box-shadow:0 0 0 2px white;pointer-events:none}
+    .sheet-label {display:flex;justify-content:space-between;padding:.7rem 1rem;font:600 .75rem ui-monospace,monospace;background:#113e3b;color:white}
+    .action {display:inline-block;background:#006356;color:white;padding:.72rem 1rem;border-radius:6px;font-weight:600;margin:0 1rem .6rem 0}
+    .action:hover {background:#06483e;color:white}
+    .parts {display:grid;grid-template-columns:repeat(7,1fr);gap:.34rem;margin-bottom:1rem}
+    .parts button {color:var(--fg);background:var(--card);font:600 1rem ui-monospace,monospace;border:1px solid var(--line);border-radius:5px;min-height:44px;cursor:pointer}
+    .parts button:hover {border-color:var(--ink)}
+    .parts button[aria-pressed=true] {color:white;background:#006356}
+    .readout {border-left:4px solid var(--ink);padding:.9rem 1rem;background:var(--card);margin-bottom:1rem}
+    .readout strong {display:block;font:600 1.45rem ui-monospace,monospace;margin-bottom:.4rem}
+    .hint {font-size:.94rem;color:var(--muted)}
+    .site-header nav {gap:.45rem 1rem}
+    @media(prefers-color-scheme:dark){:root{--ink:#76e1cb;--accent:#76e1cb}}
+    @media(max-width:740px){.feature {grid-template-columns:1fr;gap:1rem}.site-header{position:static;padding:.9rem 1rem}main{padding:1.5rem 1rem}.sheet{max-width:19rem}.feature h2{margin-top:0}.parts{gap:.22rem}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
   </style>
 </head>
 <body>
@@ -330,62 +354,112 @@
   <header class="site-header">
     <a class="brand" href="index.html">lyftium</a>
     <nav aria-label="Primary">
-      <a href="#about">About</a>
       <a href="#vericad">VERICAD</a>
-      <a href="#scores">Scores</a>
-      <a href="#work">Work</a>
+      <a href="#work">Projects</a>
+      <a href="#scores">Benchmarks</a>
       <a href="https://github.com/lyftium">GitHub</a>
-      <a href="https://github.com/lyftium/lyftium#readme">Profile README</a>
       <a href="https://www.kaggle.com/lyftium">Kaggle</a>
-      <a href="vericad.html">Walkthrough</a>
     </nav>
   </header>
   <main id="content">
-    <h1>lyftium</h1>
-    <p class="sub">Data scientist &amp; AI engineer · Paris · FR/EN · open to CDI</p>
-
-    <h2 class="lead" id="about">About me</h2>
-    <p class="finding">
-      Data Scientist and Applied AI Engineer (Liora / Mines Paris - PSL).
-    </p>
-    <p class="limit">
-      Based in Paris, working in French and English, and open to CDI. Public work covers VERICAD local on-prem drawing checks for aerospace and mechanical drawings, drawing review, an LLM gateway with retrieval, LoRA fine-tuning against a prompted baseline, vLLM serving on 2×T4, edge quantization, off-policy evaluation, and road-damage detection.
-    </p>
-
-    <section class="flagship" id="vericad" aria-labelledby="vericad-heading">
-      <img class="vericad-logo" src="assets/vericad-logo.svg" alt="VERICAD" width="380" height="80" />
-      <h2 id="vericad-heading">Drawing checks for aerospace and mechanical drawings</h2>
-      <p class="section-lead">VERICAD runs drawing checks on aerospace and mechanical drawings, locally, on premise. Reviewers upload a sheet, inspect findings, compare 2D and 3D CAD, and keep the final decision.</p>
-      <div class="product-points">
-        <div>
-          <strong>Local, on premise</strong>
-          <span>The workbench runs on the reviewer’s machine. Drawings stay in the local session.</span>
-        </div>
-        <div>
-          <strong>2D drawing review</strong>
-          <span>Upload a PDF, raster, or DXF sheet, then confirm findings against zone evidence and a checklist.</span>
-        </div>
-        <div>
-          <strong>3D CAD comparison</strong>
-          <span>Cross-check the 2D parts list against a STEP model, with B-Rep volume, area, and topology in view.</span>
-        </div>
+    <div class="eyebrow" id="about">Paris · FR / EN · Open to CDI</div>
+    <h1>Data scientist &amp; AI engineer</h1>
+    <p class="finding">As an aircraft designer, I build computer vision tools that help engineers review drawings.</p>
+    <section class="feature" id="vericad" aria-labelledby="vericad-heading">
+      <div id="cad">
+        <div class="eyebrow">Featured project / VERICAD</div>
+        <h2 id="vericad-heading">VERICAD checks aerospace drawings</h2>
+        <p><strong>Two callouts, four nuts.</strong> Item 13 appears twice in this view. The assembly needs four of those nuts. A model that can read both labels can still get the quantity wrong.</p>
+        <p>I built VERICAD to connect each finding to the drawing, the parts list and the engineer’s review. It runs locally and keeps the source evidence visible.</p>
+        <p class="hint">Python · PyTorch · OpenCV · OCR · CATIA V5 · STEP</p>
+        <a class="action" href="vericad.html">Explore the drawing →</a><a href="https://github.com/lyftium/VERICAD">Public code</a>
       </div>
-      <div class="vericad-shots">
-        <a href="vericad.html">
-          <img src="assets/vericad-checklist.png" alt="VERICAD checklist review with zone verdicts" loading="lazy" />
-          <em>Checklist review with zone verdicts</em>
-        </a>
-        <a href="vericad.html">
-          <img src="assets/vericad-3d.png" alt="VERICAD 2D and 3D CAD comparison with B-Rep view" loading="lazy" />
-          <em>2D and 3D CAD comparison</em>
-        </a>
-      </div>
-      <p class="product-cta"><a href="vericad.html">Open the VERICAD walkthrough</a></p>
-      <p class="limit">A drawing-sheet agent loop stays n=1, pass 0/1, with its limit below. That loop is not a production CAD-agent score.</p>
+      <a href="vericad.html" aria-label="Explore item 13 on the assembly drawing"><div class="sheet">
+        <div style="position:relative"><img src="assets/assembly-section.png" width="900" height="1140" alt="Example assembly, section A–A, with numbered part callouts" />
+        <div id="markers" aria-hidden="true"><span class="mark" style="left:86.41%;top:67.98%"></span><span class="mark" style="left:8.13%;top:71.26%"></span></div></div>
+        <div class="sheet-label"><span>FIG. 34</span><span>SECTION A–A</span></div>
+      </div></a>
     </section>
 
+    <h2 id="work">More projects</h2>
+    <p><a href="https://github.com/lyftium/drawing-review-service">Drawing review API</a> · <a href="https://github.com/lyftium/agent-gateway-stack">LLM gateway</a> · <a href="https://github.com/lyftium/lora-finetune-recipe">LoRA fine-tuning</a> · <a href="https://github.com/lyftium/vllm-serving-benchmark-t4">GPU inference</a></p>
+    <details><summary>Explore project methods and results</summary>
+    <ul>
+      <li>
+        <div class="work-head">
+          <a class="work-title" href="https://github.com/lyftium/off-policy-bandit-evaluation">off-policy-bandit-evaluation</a>
+          <a class="demo" href="https://github.com/lyftium/off-policy-bandit-evaluation/blob/main/docs/DEMO.md">Demo</a>
+          <a class="demo" href="https://github.com/lyftium/off-policy-bandit-evaluation/blob/main/sql/RESULTS.md">SQL results</a>
+        </div>
+        <span class="copy">On 1,374,327 uniform-random rounds, DM produced a narrow 95% bootstrap interval that missed the independently logged BTS click-through rate. IPW, SNIPW, and DR intervals covered that logged rate. E1 estimates versus logged BTS CTR 0.0049532256: DM 0.0046488242 (does not cover), IPW 0.0046919879, SNIPW 0.0046918482, DR 0.0046667640 (cover). Offline estimates only, not observed A/B lift. Fashion logs. SQL on the same logs recorded random/all CTR 0.0034693344 over 1,374,327 rounds and 4,768 clicks, and bts/all CTR 0.0049532256 over 12,357,200 rounds and 61,208 clicks. Those SQL rates are observed log summaries and do not replace the estimator campaign. Chronological holdout last 30%: 412,299 rounds, CTR 0.0035896279.</span>
+      </li>
+      <li>
+        <div class="work-head">
+          <a class="work-title" href="https://github.com/lyftium/agent-gateway-stack">agent-gateway-stack</a>
+          <a class="demo" href="https://github.com/lyftium/agent-gateway-stack#readme">README</a>
+          <a class="demo" href="https://github.com/lyftium/agent-gateway-stack/blob/main/docs/DEMO.md">Demo</a>
+          <a class="demo" href="https://github.com/lyftium/agent-gateway-stack/blob/main/results/rag-eval.json">RAG Eval</a>
+          <a class="demo" href="https://github.com/lyftium/agent-gateway-stack/blob/main/results/scifact-rag-eval.json">SciFact eval</a>
+          <a class="demo" href="https://github.com/lyftium/agent-gateway-stack/blob/main/results/tool-eval-qwen25-1.5b-q4.json">Tool eval</a>
+          <a class="demo" href="https://github.com/lyftium/agent-gateway-stack/tree/main/ts-client">TS SDK</a>
+          <a class="demo" href="https://github.com/lyftium/agent-gateway-stack/tree/main/deploy/charts/agent-gateway-stack">Helm</a>
+        </div>
+        <span class="copy">Measured on one Apple M1 Pro against an instant mock: +1.65 ms p50 at concurrency 1 (non-stream; direct p50 1.03 ms, gateway p50 2.67 ms) and +1.54 ms stream (direct 1.55 ms, gateway 3.09 ms). SSE byte forwarding cut concurrency-8 overhead from +16.1 ms to +7.78 ms (401 req/s). Mock overhead is a separate measurement, not inference latency. A six-task real-model tool eval on Qwen2.5-1.5B-Instruct Q4_K_M scored 6/6: 3/3 typed tool successes, 1/1 approval stop, 2/2 refuses. That set is n=6, one CPU run, temperature 0. It is not a production tool-calling score. After Compose, the gateway README says to open http://localhost:8000/ to review a run. That page is vanilla HTML/CSS/JS. The Compose demo uses a keyword mock. Approval records an intent and does not execute a job. Hybrid BM25 + TF-IDF RAG eval: 1.00 R@1/R@3, 1.00 out-of-scope refusal, 215 µs p50 over 24 passages and 20 queries. That 24-passage set is lexical and tiny. A separate SciFact check on n=300 queries scored hybrid_rrf R@1 0.5267, R@10 0.7838, MRR@10 0.6202, and nDCG@10 0.6561. Those SciFact figures are ranking metrics on a public claim-retrieval set. They are not the 24-passage product corpus, not LLM answer faithfulness, and not a production RAG score.</span>
+      </li>
+      <li>
+        <div class="work-head">
+          <a class="work-title" href="https://github.com/lyftium/lora-finetune-recipe">lora-finetune-recipe</a>
+          <a class="demo" href="https://github.com/lyftium/lora-finetune-recipe/blob/main/docs/DEMO.md">Demo</a>
+        </div>
+        <span class="copy">On a synthetic annotation-to-JSON task with 100 held-out examples, greedy decoding, and at most 48 new tokens, prompt-matched exact match for Qwen2.5-0.5B-Instruct was: unprompted base 0.0 versus adapter 0.97; schema base 0.03 versus adapter 0.04; schema plus three-shot base 0.8 versus adapter 0.96. JSON valid under those modes: unprompted 0.66 / 0.97, schema 0.78 / 0.96, three-shot 1.0 / 1.0. Synthetic task; adapter weights from this run are not published. QLoRA 7B was not run. A separate Kaggle T4 synthetic JSON task, 150 held-out examples, is not pooled with those figures: base plain prompt exact match 0.00; schema plus three-shot base 1.00; LoRA on the same plain prompt 1.00. The schema-plus-three-shot base already scored 1.00, so that held-out set does not show that fine-tuning was required.</span>
+      </li>
+      <li>
+        <div class="work-head">
+          <a class="work-title" href="https://github.com/lyftium/vllm-serving-benchmark-t4">vllm-serving-benchmark-t4</a>
+          <a class="demo" href="https://github.com/lyftium/vllm-serving-benchmark-t4/blob/main/docs/DEMO.md">Demo</a>
+          <a class="demo" href="https://github.com/lyftium/vllm-serving-benchmark-t4/blob/main/repeats/kaggle-gpu-awq-headline/awq_headline_repeats.json">Kaggle repeats</a>
+        </div>
+        <span class="copy">Original campaign on 2×T4. For Qwen2.5-1.5B-Instruct, AWQ throughput was 1.61× fp16 at one sequence (85.0 vs 52.7 tok/s) and 0.50× at 128 (1,237.3 vs 2,485.1). A 50-prompt exact-match check at 128 sequences scored 0.94 for AWQ and 0.98 for fp16. For Qwen2.5-0.5B-Instruct, AWQ was 1.14× at one sequence and 0.61× at 128; the 50-prompt check scored 0.72 for AWQ and 0.92 for fp16. One run per cell. A later Kaggle GPU campaign remeasured the four 1.5B AWQ/fp16 cells three times: 1.45× to 1.52× at one sequence and 0.50× to 0.51× at 128. Those repeats are a separate campaign and do not replace the original 1.61× and 0.50× figures. Not a cluster SLO.</span>
+      </li>
+      <li>
+        <div class="work-head">
+          <a class="work-title" href="https://github.com/lyftium/yolo-onnx-edge-benchmark">yolo-onnx-edge-benchmark</a>
+          <a class="demo" href="https://github.com/lyftium/yolo-onnx-edge-benchmark/blob/main/results/edge_benchmark.json">Results</a>
+          <a class="demo" href="https://github.com/lyftium/yolo-onnx-edge-benchmark/blob/main/results/distillation_benchmark.json">KD Ablation</a>
+          <a class="demo" href="https://github.com/lyftium/yolo-onnx-edge-benchmark/blob/main/results/mlflow_runs_export.json">MLflow</a>
+          <a class="demo" href="https://github.com/lyftium/yolo-onnx-edge-benchmark/blob/main/results/model_registry.json">Registry</a>
+        </div>
+        <span class="copy">Full-graph INT8 QDQ scored cosine similarity 0.9984 at 640×640 and still dropped to 0/5 detections; at 320×320 it kept 3/5. Keeping the Detect/DFL head in FP32 recovered 5/5 boxes (IoU 0.971 at 640×640, 0.9654 at 320×320) at 2.46× CPU speedup, and 3.11× at 320². CoreML ran at 232.9 FPS at 320×320. Overlapping VHR 1920² tiling raised small-object recall from 75% to 100% (+25 pp, FP32); tiled mixed INT8 scored 0.9000 (18/20). C++17 tracking took 0.875 µs/frame; Rust with forbid(unsafe_code) took 0.916 µs/frame; both had 0 ID switches. Teacher→Student KD, 70.3× compression, +0.17 pp versus scratch (capacity-gap null result). Single-image calibration. CI exports 17 MLflow runs and a config_sha256 registry.</span>
+        <div class="vericad-shots">
+          <a href="https://github.com/lyftium/yolo-onnx-edge-benchmark">
+            <img src="https://raw.githubusercontent.com/lyftium/yolo-onnx-edge-benchmark/main/assets/edge-benchmark-chart.svg" alt="YOLO11n latency for CPU FP32, mixed INT8 QDQ, CoreML, and Kalman tracking" loading="lazy" />
+            <em>YOLO11n latency: CPU FP32, mixed INT8 QDQ, CoreML, and tracking</em>
+          </a>
+        </div>
+      </li>
+      <li>
+        <div class="work-head">
+          <a class="work-title" href="https://github.com/lyftium/drawing-review-service">drawing-review-service</a>
+          <a class="demo" href="https://github.com/lyftium/drawing-review-service/blob/main/docs/DEMO.md">Demo</a>
+          <a class="demo" href="https://github.com/lyftium/drawing-review-service/blob/main/docs/evidence/README.md">Evidence</a>
+          <a class="demo" href="https://github.com/lyftium/drawing-review-service/blob/main/results/heldout-agent-eval-qwen25-1.5b-q4.json">Held-out eval</a>
+          <a class="demo" href="https://github.com/lyftium/drawing-review-service/blob/main/results/eval-tesseract-golden.json">Tesseract eval</a>
+        </div>
+        <span class="copy">Clean stubs pass every recorded release gate on the same 12 synthetic drawings. Noisy CPU stubs (drop rate 0.05, 4 px jitter, character error rate 0.03) still pass detection recall (0.9419 ≥ 0.9) and OCR CER (0.0233 ≤ 0.05), and fail business-defect recall (0.8333, threshold 0.95) and the clean-drawing false-alarm gate (0.75, threshold 0.1). Noisy field accuracy 0.7658; drawing-verdict accuracy 0.6667. Stub-backend harness results on synthetic pages, not real-model quality. Local Kind transcripts, not a production cluster. A held-out re-run scored 12/12 on n=12 synthetic drawings, seed 22. The model retrieved each drawing and called apply_published_rules, which returns the checker rule ids. Evidence was generator region text. That 12/12 is not a vision score or a production agent score. A separate Tesseract 5.3.4 run on the same 12 drawings, with stub localization, measured OCR character error rate 0.2045 (gate ≤ 0.05, Fail), business-defect recall 0.5 (gate ≥ 0.95, Fail), field accuracy 0.5864, exact OCR string match 44/155, and parse success 82/155. Clean-drawing false-alarm rate 0.0 passes (≤ 0.1). The release gate is Fail. Detection recall 1.0 in that run is stub localization, not YOLO. That Tesseract run is not a YOLO or LLaVA score. YOLO was not run. LLaVA was not run.</span>
+      </li>
+      <li>
+        <div class="work-head">
+          <a class="work-title" href="https://github.com/lyftium/road-damage-yolo-evaluation">road-damage-yolo-evaluation</a>
+          <a class="demo" href="https://github.com/lyftium/road-damage-yolo-evaluation/blob/main/BENCHMARK.md">Benchmark</a>
+          <a class="demo" href="https://github.com/lyftium/road-damage-yolo-evaluation/blob/main/results/independent_test_summary.json">Independent test</a>
+        </div>
+        <span class="copy">YOLO11n scored mAP@50 0.526 and mAP@50–95 0.222 on 402 held-out images. Manhole AP@50 0.731, pothole 0.476, crack 0.371. The 80/20 split is random by image, and the same split tunes thresholds, so threshold results are optimistic. Independent 70/15/15 test: train/val/test 1406 / 301 / 302; mAP@50 0.512 and mAP@50-95 0.219 on 302 images, thresholds chosen on val only. Independent manhole AP@50 0.738, pothole 0.48, crack 0.32. Both runs are short and time-capped. The independent split is still random by image, so it does not test geographic or temporal generalization.</span>
+      </li>
+    </ul>
+
+    </details>
     <h2 id="scores">Published scores</h2>
-    <p class="section-lead">Each row is a figure already on the live flagship README or this site, with the limit that source states.</p>
+    <p class="section-lead">Each experiment links to its setup. The scope column explains what the result can support.</p>
     <div class="table-wrap">
       <table>
         <thead>
@@ -473,105 +547,7 @@
     <p class="fr">Data scientist et ingénieur IA · Paris · FR/EN · ouvert à un CDI.</p>
     <p class="stack">Python / TypeScript · C++17 / Rust · PyTorch / LoRA · RAG / MCP · vLLM (AWQ) · ONNX INT8 / YOLO · FastAPI · Docker / K8s / Helm / Argo CD · MLflow</p>
 
-    <h2 id="work">Selected work</h2>
-    <ul>
-      <li>
-        <div class="work-head">
-          <a class="work-title" href="https://github.com/lyftium/off-policy-bandit-evaluation">off-policy-bandit-evaluation</a>
-          <a class="demo" href="https://github.com/lyftium/off-policy-bandit-evaluation/blob/main/docs/DEMO.md">Demo</a>
-          <a class="demo" href="https://github.com/lyftium/off-policy-bandit-evaluation/blob/main/sql/RESULTS.md">SQL results</a>
-        </div>
-        <span class="copy">On 1,374,327 uniform-random rounds, DM produced a narrow 95% bootstrap interval that missed the independently logged BTS click-through rate. IPW, SNIPW, and DR intervals covered that logged rate. E1 estimates versus logged BTS CTR 0.0049532256: DM 0.0046488242 (does not cover), IPW 0.0046919879, SNIPW 0.0046918482, DR 0.0046667640 (cover). Offline estimates only, not observed A/B lift. Fashion logs. SQL on the same logs recorded random/all CTR 0.0034693344 over 1,374,327 rounds and 4,768 clicks, and bts/all CTR 0.0049532256 over 12,357,200 rounds and 61,208 clicks. Those SQL rates are observed log summaries and do not replace the estimator campaign. Chronological holdout last 30%: 412,299 rounds, CTR 0.0035896279.</span>
-      </li>
-      <li>
-        <div class="work-head">
-          <a class="work-title" href="https://github.com/lyftium/agent-gateway-stack">agent-gateway-stack</a>
-          <a class="demo" href="https://github.com/lyftium/agent-gateway-stack#readme">README</a>
-          <a class="demo" href="https://github.com/lyftium/agent-gateway-stack/blob/main/docs/DEMO.md">Demo</a>
-          <a class="demo" href="https://github.com/lyftium/agent-gateway-stack/blob/main/results/rag-eval.json">RAG Eval</a>
-          <a class="demo" href="https://github.com/lyftium/agent-gateway-stack/blob/main/results/scifact-rag-eval.json">SciFact eval</a>
-          <a class="demo" href="https://github.com/lyftium/agent-gateway-stack/blob/main/results/tool-eval-qwen25-1.5b-q4.json">Tool eval</a>
-          <a class="demo" href="https://github.com/lyftium/agent-gateway-stack/tree/main/ts-client">TS SDK</a>
-          <a class="demo" href="https://github.com/lyftium/agent-gateway-stack/tree/main/deploy/charts/agent-gateway-stack">Helm</a>
-        </div>
-        <span class="copy">Measured on one Apple M1 Pro against an instant mock: +1.65 ms p50 at concurrency 1 (non-stream; direct p50 1.03 ms, gateway p50 2.67 ms) and +1.54 ms stream (direct 1.55 ms, gateway 3.09 ms). SSE byte forwarding cut concurrency-8 overhead from +16.1 ms to +7.78 ms (401 req/s). Mock overhead is a separate measurement, not inference latency. A six-task real-model tool eval on Qwen2.5-1.5B-Instruct Q4_K_M scored 6/6: 3/3 typed tool successes, 1/1 approval stop, 2/2 refuses. That set is n=6, one CPU run, temperature 0. It is not a production tool-calling score. After Compose, the gateway README says to open http://localhost:8000/ to review a run. That page is vanilla HTML/CSS/JS. The Compose demo uses a keyword mock. Approval records an intent and does not execute a job. Hybrid BM25 + TF-IDF RAG eval: 1.00 R@1/R@3, 1.00 out-of-scope refusal, 215 µs p50 over 24 passages and 20 queries. That 24-passage set is lexical and tiny. A separate SciFact check on n=300 queries scored hybrid_rrf R@1 0.5267, R@10 0.7838, MRR@10 0.6202, and nDCG@10 0.6561. Those SciFact figures are ranking metrics on a public claim-retrieval set. They are not the 24-passage product corpus, not LLM answer faithfulness, and not a production RAG score.</span>
-      </li>
-      <li>
-        <div class="work-head">
-          <a class="work-title" href="https://github.com/lyftium/lora-finetune-recipe">lora-finetune-recipe</a>
-          <a class="demo" href="https://github.com/lyftium/lora-finetune-recipe/blob/main/docs/DEMO.md">Demo</a>
-        </div>
-        <span class="copy">On a synthetic annotation-to-JSON task with 100 held-out examples, greedy decoding, and at most 48 new tokens, prompt-matched exact match for Qwen2.5-0.5B-Instruct was: unprompted base 0.0 versus adapter 0.97; schema base 0.03 versus adapter 0.04; schema plus three-shot base 0.8 versus adapter 0.96. JSON valid under those modes: unprompted 0.66 / 0.97, schema 0.78 / 0.96, three-shot 1.0 / 1.0. Synthetic task; adapter weights from this run are not published. QLoRA 7B was not run. A separate Kaggle T4 synthetic JSON task, 150 held-out examples, is not pooled with those figures: base plain prompt exact match 0.00; schema plus three-shot base 1.00; LoRA on the same plain prompt 1.00. The schema-plus-three-shot base already scored 1.00, so that held-out set does not show that fine-tuning was required.</span>
-      </li>
-      <li>
-        <div class="work-head">
-          <a class="work-title" href="https://github.com/lyftium/vllm-serving-benchmark-t4">vllm-serving-benchmark-t4</a>
-          <a class="demo" href="https://github.com/lyftium/vllm-serving-benchmark-t4/blob/main/docs/DEMO.md">Demo</a>
-          <a class="demo" href="https://github.com/lyftium/vllm-serving-benchmark-t4/blob/main/repeats/kaggle-gpu-awq-headline/awq_headline_repeats.json">Kaggle repeats</a>
-        </div>
-        <span class="copy">Original campaign on 2×T4. For Qwen2.5-1.5B-Instruct, AWQ throughput was 1.61× fp16 at one sequence (85.0 vs 52.7 tok/s) and 0.50× at 128 (1,237.3 vs 2,485.1). A 50-prompt exact-match check at 128 sequences scored 0.94 for AWQ and 0.98 for fp16. For Qwen2.5-0.5B-Instruct, AWQ was 1.14× at one sequence and 0.61× at 128; the 50-prompt check scored 0.72 for AWQ and 0.92 for fp16. One run per cell. A later Kaggle GPU campaign remeasured the four 1.5B AWQ/fp16 cells three times: 1.45× to 1.52× at one sequence and 0.50× to 0.51× at 128. Those repeats are a separate campaign and do not replace the original 1.61× and 0.50× figures. Not a cluster SLO.</span>
-      </li>
-      <li>
-        <div class="work-head">
-          <a class="work-title" href="https://github.com/lyftium/yolo-onnx-edge-benchmark">yolo-onnx-edge-benchmark</a>
-          <a class="demo" href="https://github.com/lyftium/yolo-onnx-edge-benchmark/blob/main/results/edge_benchmark.json">Results</a>
-          <a class="demo" href="https://github.com/lyftium/yolo-onnx-edge-benchmark/blob/main/results/distillation_benchmark.json">KD Ablation</a>
-          <a class="demo" href="https://github.com/lyftium/yolo-onnx-edge-benchmark/blob/main/results/mlflow_runs_export.json">MLflow</a>
-          <a class="demo" href="https://github.com/lyftium/yolo-onnx-edge-benchmark/blob/main/results/model_registry.json">Registry</a>
-        </div>
-        <span class="copy">Full-graph INT8 QDQ scored cosine similarity 0.9984 at 640×640 and still dropped to 0/5 detections; at 320×320 it kept 3/5. Keeping the Detect/DFL head in FP32 recovered 5/5 boxes (IoU 0.971 at 640×640, 0.9654 at 320×320) at 2.46× CPU speedup, and 3.11× at 320². CoreML ran at 232.9 FPS at 320×320. Overlapping VHR 1920² tiling raised small-object recall from 75% to 100% (+25 pp, FP32); tiled mixed INT8 scored 0.9000 (18/20). C++17 tracking took 0.875 µs/frame; Rust with forbid(unsafe_code) took 0.916 µs/frame; both had 0 ID switches. Teacher→Student KD, 70.3× compression, +0.17 pp versus scratch (capacity-gap null result). Single-image calibration. CI exports 17 MLflow runs and a config_sha256 registry.</span>
-        <div class="vericad-shots">
-          <a href="https://github.com/lyftium/yolo-onnx-edge-benchmark">
-            <img src="https://raw.githubusercontent.com/lyftium/yolo-onnx-edge-benchmark/main/assets/edge-benchmark-chart.svg" alt="YOLO11n latency for CPU FP32, mixed INT8 QDQ, CoreML, and Kalman tracking" loading="lazy" />
-            <em>YOLO11n latency: CPU FP32, mixed INT8 QDQ, CoreML, and tracking</em>
-          </a>
-        </div>
-      </li>
-      <li>
-        <div class="work-head">
-          <a class="work-title" href="https://github.com/lyftium/drawing-review-service">drawing-review-service</a>
-          <a class="demo" href="https://github.com/lyftium/drawing-review-service/blob/main/docs/DEMO.md">Demo</a>
-          <a class="demo" href="https://github.com/lyftium/drawing-review-service/blob/main/docs/evidence/README.md">Evidence</a>
-          <a class="demo" href="https://github.com/lyftium/drawing-review-service/blob/main/results/heldout-agent-eval-qwen25-1.5b-q4.json">Held-out eval</a>
-          <a class="demo" href="https://github.com/lyftium/drawing-review-service/blob/main/results/eval-tesseract-golden.json">Tesseract eval</a>
-        </div>
-        <span class="copy">Clean stubs pass every recorded release gate on the same 12 synthetic drawings. Noisy CPU stubs (drop rate 0.05, 4 px jitter, character error rate 0.03) still pass detection recall (0.9419 ≥ 0.9) and OCR CER (0.0233 ≤ 0.05), and fail business-defect recall (0.8333, threshold 0.95) and the clean-drawing false-alarm gate (0.75, threshold 0.1). Noisy field accuracy 0.7658; drawing-verdict accuracy 0.6667. Stub-backend harness results on synthetic pages, not real-model quality. Local Kind transcripts, not a production cluster. A held-out re-run scored 12/12 on n=12 synthetic drawings, seed 22. The model retrieved each drawing and called apply_published_rules, which returns the checker rule ids. Evidence was generator region text. That 12/12 is not a vision score or a production agent score. A separate Tesseract 5.3.4 run on the same 12 drawings, with stub localization, measured OCR character error rate 0.2045 (gate ≤ 0.05, Fail), business-defect recall 0.5 (gate ≥ 0.95, Fail), field accuracy 0.5864, exact OCR string match 44/155, and parse success 82/155. Clean-drawing false-alarm rate 0.0 passes (≤ 0.1). The release gate is Fail. Detection recall 1.0 in that run is stub localization, not YOLO. That Tesseract run is not a YOLO or LLaVA score. YOLO was not run. LLaVA was not run.</span>
-      </li>
-      <li>
-        <div class="work-head">
-          <a class="work-title" href="https://github.com/lyftium/road-damage-yolo-evaluation">road-damage-yolo-evaluation</a>
-          <a class="demo" href="https://github.com/lyftium/road-damage-yolo-evaluation/blob/main/BENCHMARK.md">Benchmark</a>
-          <a class="demo" href="https://github.com/lyftium/road-damage-yolo-evaluation/blob/main/results/independent_test_summary.json">Independent test</a>
-        </div>
-        <span class="copy">YOLO11n scored mAP@50 0.526 and mAP@50–95 0.222 on 402 held-out images. Manhole AP@50 0.731, pothole 0.476, crack 0.371. The 80/20 split is random by image, and the same split tunes thresholds, so threshold results are optimistic. Independent 70/15/15 test: train/val/test 1406 / 301 / 302; mAP@50 0.512 and mAP@50-95 0.219 on 302 images, thresholds chosen on val only. Independent manhole AP@50 0.738, pothole 0.48, crack 0.32. Both runs are short and time-capped. The independent split is still random by image, so it does not test geographic or temporal generalization.</span>
-      </li>
-    </ul>
-
-    <h2 id="cad">CAD</h2>
-    <ul>
-      <li>
-        <div class="work-head">
-          <a class="work-title" href="vericad.html">VERICAD — local drawing checks for aerospace and mechanical drawings</a>
-          <a class="demo" href="https://github.com/lyftium/VERICAD">GitHub</a>
-          <a class="demo" href="vericad.html">Walkthrough</a>
-        </div>
-        <span class="copy">VERICAD runs drawing checks on aerospace and mechanical drawings, locally, on premise. The workbench covers drawing pre-check, zone evidence, checklist review, 2D and 3D CAD comparison, and export. A drawing-sheet agent loop on Qwen2-VL-2B-Instruct Q4_K_M scored n=1, pass 0/1. Turn-1 box [454, 234, 545, 319] failed the frozen [0, 1] parser, so part-number turn 2 never ran. A later rerun scored n=1, pass 0/1. Turn 1 copied the prompt example {"bbox":[0.10,0.20,0.40,0.55]}. The parser accepted that box. Turn 2 returned item numbers 1–14, not the 14 gold part numbers. The rerun does not rewrite the first 0/1. Neither loop is a YOLO or LLaVA score, or a production CAD-agent score.</span>
-        <div class="vericad-shots">
-          <a href="vericad.html">
-            <img src="assets/vericad-checklist.png" alt="VERICAD checklist review with zone verdicts" loading="lazy" />
-            <em>Checklist review with zone verdicts</em>
-          </a>
-          <a href="vericad.html">
-            <img src="assets/vericad-3d.png" alt="VERICAD 2D and 3D CAD comparison with B-Rep view" loading="lazy" />
-            <em>2D and 3D CAD comparison</em>
-          </a>
-        </div>
-      </li>
-    </ul>
-
-    <p class="note">Public sources include synthetic harnesses, Open Bandit logs, and public road-damage images. VERICAD runs locally, on premise.</p>
-
-    <footer><a href="https://lyftium.github.io/">lyftium.github.io</a> · FR/EN</footer>
+    <footer>Paris · French &amp; English · Liora / Mines Paris - PSL · <a href="https://github.com/lyftium">GitHub profile</a></footer>
   </main>
 </body>
 </html>
