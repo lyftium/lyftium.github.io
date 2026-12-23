@@ -3,228 +3,256 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>VERICAD — AI Engineer Showcase for 2D Drawings &amp; 3D CAD</title>
-  <meta name="description" content="VERICAD: Classical + Deep Computer Vision, CATIA V5 R21 / ENOVIA SmarTeam PLM sync, STEP AP242 / .3dxml / Rust SolidCraft B-Rep, AS9102 Rev C FAIR, and leak-free YOLO + ChatML SFT active learning." />
+  <meta name="color-scheme" content="light dark" />
+  <title>VERICAD — 2D/3D CAD, PLM and drawing checks</title>
+  <meta name="description" content="VERICAD: YOLO v27 real-PDF mAP@50 ≈ 0.80 on n=14, held below the 0.82 gate. LLaVA v6 F1=0.5827 on n=181, below 0.70. Public NASA GSFC-X-673 and NIST STEP AP242 fixtures." />
   <meta name="robots" content="index,follow" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="VERICAD — AI Engineer Workbench for 2D CAD &amp; 3D Assemblies" />
-  <meta property="og:description" content="Evidence-grounded YOLO + PyMuPDF + STEP AP242 B-Rep + AS9102 FAIR + leak-free active learning compiled from public NASA and NIST benchmarks." />
+  <meta property="og:title" content="VERICAD — 2D/3D CAD, PLM and drawing checks" />
+  <meta property="og:description" content="2D drawing and 3D CAD checks on public NASA GSFC-X-673 and NIST STEP AP242 fixtures. YOLO v27 real-PDF mAP@50 ≈ 0.80 on n=14, held below 0.82. LLaVA v6 F1 0.5827 on n=181." />
   <meta property="og:image" content="https://raw.githubusercontent.com/lyftium/VERICAD/main/docs/screenshots/04-engineering-3d-suite.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="canonical" href="https://lyftium.github.io/vericad.html" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #f7f5f0;
-      --fg: #1a1f26;
-      --muted: #5a6570;
-      --line: #d8d2c6;
-      --accent: #1f4d7a;
+      color-scheme: light dark;
+      --bg: #f6f5f0;
+      --fg: #101013;
+      --muted: #5c5c62;
+      --line: #e4e2d8;
+      --accent: #e24a00;
+      --header: #f6f5f0;
       --card: #ffffff;
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
       min-height: 100vh;
-      font-family: "Source Serif 4", "Iowan Old Style", Georgia, serif;
-      background: linear-gradient(180deg, #efeae1 0%, var(--bg) 24%, var(--bg) 100%);
+      font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+      background: var(--bg);
       color: var(--fg);
-      line-height: 1.6;
+      font-size: 1.0625rem;
+      line-height: 1.55;
     }
-    main { max-width: 52rem; margin: 0 auto; padding: 6vh 1.4rem 4rem; }
-    .nav {
-      display: flex; flex-wrap: wrap; gap: 0.6rem 1.2rem;
-      font-family: "IBM Plex Sans", "Segoe UI", sans-serif;
-      font-size: 0.9rem; margin-bottom: 1.6rem;
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem 1.5rem;
+      padding: 1rem 1.5rem;
+      background: var(--header);
+      border-bottom: 1px solid var(--line);
     }
-    a { color: var(--accent); text-decoration: none; border-bottom: 1px solid transparent; }
-    a:hover { border-bottom-color: var(--accent); }
-    h1 {
+    .brand {
+      color: var(--fg);
       font-weight: 600;
-      font-size: clamp(1.65rem, 3.6vw, 2.2rem);
-      letter-spacing: -0.015em;
-      margin: 0 0 0.4rem;
-      line-height: 1.2;
+      letter-spacing: -0.03em;
+      font-size: 1.05rem;
+    }
+    .site-header nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem 1.25rem;
+      font-size: 0.92rem;
+    }
+    .site-header nav a { color: var(--muted); }
+    .site-header nav a:hover { color: var(--fg); }
+    main {
+      max-width: 68rem;
+      margin: 0 auto;
+      padding: 4.5rem 1.5rem 4rem;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; text-underline-offset: 0.18em; }
+    h1 {
+      font-weight: 500;
+      font-size: clamp(2.1rem, 1.2rem + 3.4vw, 3.6rem);
+      letter-spacing: -0.04em;
+      margin: 0 0 0.7rem;
+      line-height: 1.08;
+      text-wrap: balance;
     }
     .sub {
-      font-family: "IBM Plex Sans", "Segoe UI", sans-serif;
       color: var(--muted);
-      font-size: 0.96rem;
-      margin: 0 0 1.25rem;
+      font-size: 1.05rem;
+      margin: 0 0 1.6rem;
     }
     h2 {
-      font-family: "IBM Plex Sans", "Segoe UI", sans-serif;
-      font-size: 0.78rem; font-weight: 600;
-      letter-spacing: 0.06em; text-transform: uppercase;
-      color: var(--muted); margin: 2.1rem 0 0.85rem;
-    }
-    p { margin: 0 0 1rem; }
-    .callout {
-      border-left: 3px solid var(--accent);
-      background: #f1ede4;
-      padding: 0.85rem 1rem;
-      font-family: "IBM Plex Sans", "Segoe UI", sans-serif;
-      font-size: 0.9rem;
+      font-size: clamp(1.45rem, 1.1rem + 1.4vw, 2rem);
+      font-weight: 500;
+      letter-spacing: -0.03em;
       color: var(--fg);
-      margin: 1.25rem 0;
+      margin: 3rem 0 1.1rem;
     }
+    p { margin: 0 0 1.15rem; max-width: 62ch; text-wrap: pretty; }
+    .callout {
+      border-left: 2px solid var(--accent);
+      padding: 0.2rem 0 0.2rem 1rem;
+      font-size: 0.95rem;
+      color: var(--muted);
+      margin: 1.5rem 0;
+    }
+    .table-wrap { overflow-x: auto; }
     table {
-      width: 100%; border-collapse: collapse;
-      font-family: "IBM Plex Sans", "Segoe UI", sans-serif;
-      font-size: 0.86rem; background: var(--card);
-      border: 1px solid var(--line);
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+      background: var(--card);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
     }
     th, td {
-      text-align: left; padding: 0.6rem 0.75rem;
-      border-bottom: 1px solid var(--line); vertical-align: top;
+      text-align: left;
+      padding: 0.85rem 0.9rem;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
     }
-    th { background: #f3efe6; font-weight: 600; color: var(--fg); }
+    th { font-weight: 500; color: var(--fg); }
     figure {
-      margin: 1.4rem 0;
+      margin: 1.6rem 0;
       background: var(--card);
       border: 1px solid var(--line);
-      border-radius: 8px;
       overflow: hidden;
     }
     figure img { display: block; width: 100%; height: auto; }
     figcaption {
-      padding: 0.75rem 1rem;
-      font-family: "IBM Plex Sans", "Segoe UI", sans-serif;
-      font-size: 0.86rem;
+      padding: 0.9rem 1rem;
+      font-size: 0.92rem;
       color: var(--muted);
       border-top: 1px solid var(--line);
-      background: #fbfaf7;
     }
-    figcaption strong { color: var(--fg); }
+    figcaption strong { color: var(--fg); font-weight: 500; }
     code {
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.85em; background: #ede8dd;
-      padding: 0.12rem 0.35rem; border-radius: 4px;
+      font-size: 0.86em;
+      background: color-mix(in srgb, var(--fg) 6%, var(--bg));
+      padding: 0.08rem 0.28rem;
     }
     @media (prefers-color-scheme: dark) {
       :root {
-        --bg: #070b14;
-        --fg: #e2e8f0;
-        --muted: #94a3b8;
-        --line: #1e293b;
-        --accent: #00f0ff;
-        --card: #0d1117;
-      }
-      body {
-        background: radial-gradient(circle at top right, #0b162c 0%, #070b14 55%);
-      }
-      .callout {
-        background: #0d172a;
-      }
-      th {
-        background: #0a1020;
-      }
-      figcaption {
-        background: #0a1020;
-      }
-      code {
-        background: #111c2e;
-        color: #7dd3fc;
+        --bg: #101013;
+        --fg: #fafaf4;
+        --muted: #a8a89e;
+        --line: #2c2c32;
+        --accent: #ff6a2a;
+        --header: #101013;
+        --card: #1a1a1e;
       }
     }
     footer {
-      margin-top: 2.5rem; padding-top: 1rem;
+      margin-top: 3rem;
+      padding-top: 1.2rem;
       border-top: 1px solid var(--line);
       color: var(--muted);
-      font-family: "IBM Plex Sans", "Segoe UI", sans-serif;
-      font-size: 0.85rem;
+      font-size: 0.88rem;
+    }
+    @media (max-width: 40rem) {
+      main { padding: 2.6rem 1.15rem 3rem; }
+      .site-header { padding: 0.9rem 1.15rem; }
     }
   </style>
 </head>
 <body>
+  <header class="site-header">
+    <a class="brand" href="index.html">lyftium</a>
+    <nav aria-label="Primary">
+      <a href="index.html">Index</a>
+      <a href="https://github.com/lyftium/VERICAD">GitHub</a>
+      <a href="https://github.com/lyftium/VERICAD/blob/main/docs/CAD_AI_ARCHITECTURE.md">CAD architecture</a>
+      <a href="https://github.com/lyftium/VERICAD/tree/main/examples">NASA samples</a>
+    </nav>
+  </header>
   <main>
-    <div class="nav">
-      <a href="index.html">← Portfolio index</a>
-      <a href="https://github.com/lyftium/VERICAD">GitHub (<code>lyftium/VERICAD</code>)</a>
-      <a href="https://github.com/lyftium/VERICAD/blob/main/docs/CAD_AI_ARCHITECTURE.md">CAD AI Architecture</a>
-      <a href="https://github.com/lyftium/VERICAD/tree/main/examples">NASA Compiler Samples</a>
-    </div>
-
-    <h1>VERICAD — Applied AI Workbench for 2D CAD &amp; 3D Assemblies</h1>
-    <p class="sub">Classical + Deep CV · CATIA V5 R21 &amp; SmarTeam PLM · STEP AP242 / .3dxml / Rust B-Rep · AS9102 Rev C · Active Learning</p>
+    <h1>VERICAD: 2D drawings, 3D CAD, and PLM checks</h1>
+    <p class="sub">YOLO v27, CATIA V5 R21, SmarTeam, STEP AP242, AS9102 Rev C. Public NASA and NIST fixtures.</p>
 
     <p>
-      Safety-critical aerospace and mechanical drawings fail under naive LLM/VLM wrappers: dense tolerance callouts vanish at 1024×1024 resolution, multi-sheet balloon pointers decouple from BOM tables, and fabricated compliance values cannot pass inspection gates.
+      On evaluated cohorts, YOLO v27 reaches train peak mAP@50 ≈ 0.686 and ≈ 0.80 on frozen real PDFs (n=14, held below the 0.82 gate). LLaVA v6 scored F1=0.5827 (n=181, below 0.70). Donut was stopped in favor of vector + OCR extraction.
     </p>
     <p>
-      <strong>VERICAD</strong> fuses classical/geometric vision (<code>OpenCV</code>, vector <code>PyMuPDF</code>/<code>DXF</code>) with trained detection (<code>YOLO v27</code>), live <code>CATIA V5 R21</code> COM &amp; part-number-only <code>ENOVIA SmarTeam</code> BOM reconciliation (flattening internal CATIA Components), and <code>STEP AP242</code> / <code>.3dxml</code> / Rust <code>SolidCraft</code> 3D B-Rep analysis — backed by <strong>600+ deterministic ASME Y14.5 / AS9102 Rev C rules</strong>, <strong>82 MCP tools</strong>, and a <strong>leak-free active-learning compiler</strong>.
+      The workbench pairs YOLO v27, vector extraction, classical OCR, and STEP AP242 / .3dxml / SolidCraft B-Rep with 600+ ASME Y14.5 / AS9102 Rev C checks, live CATIA V5 R21 COM, and SmarTeam part-number-only BOM reconciliation. It also exposes 82 MCP tools.
     </p>
 
     <div class="callout">
-      <strong>Public Benchmarks &amp; Fixtures:</strong> All screenshots, inspection workflows, and compiled active-learning dataset artifacts below come exclusively from public <strong>NASA GSFC-X-673</strong> and <strong>NIST STEP AP242</strong> fixtures.
+      Public fixtures only: NASA GSFC-X-673 and NIST STEP AP242.
     </div>
 
-    <h2>Measured Evaluation &amp; Release Thresholds</h2>
+    <h2>Measured results</h2>
+    <div class="table-wrap">
     <table>
       <thead>
         <tr>
           <th>Component</th>
-          <th>Evaluated Setup</th>
-          <th>Measured Baseline</th>
-          <th>Governance Posture</th>
+          <th>Setup</th>
+          <th>Result</th>
+          <th>Limit</th>
         </tr>
       </thead>
       <tbody>
         <tr>
-          <td><strong>YOLO Symbol Detector</strong></td>
+          <td><strong>YOLO symbol detector</strong></td>
           <td><code>yolo_v27</code></td>
-          <td>Train peak <code>mAP@50 ≈ 0.686</code>; real-PDF headline (<code>n=14</code>) <code>≈ 0.80</code>; synthetic CADSy mix non-promote</td>
-          <td>Target <code>0.82</code> on locked contract (assistive localization only)</td>
+          <td>Train peak <code>mAP@50 ≈ 0.686</code>. Real-PDF score (<code>n=14</code>) <code>≈ 0.80</code>. Synthetic CADSy mix was not promoted.</td>
+          <td>Held below the 0.82 gate (n=14). Assistive localization only.</td>
         </tr>
         <tr>
           <td><strong>Multimodal VLM</strong></td>
           <td><code>LLaVA v6</code> LoRA (<code>rank=64</code>)</td>
           <td>Post-train eval (<code>n=181</code>): aggregate <code>F1 = 0.5827</code></td>
-          <td>Target <code>&gt;= 0.70</code> (<code>pilot</code> — excluded from safety verdicts)</td>
+          <td>F1=0.5827, n=181, below 0.70. Pilot only; excluded from safety verdicts.</td>
         </tr>
         <tr>
-          <td><strong>End-to-End Document VLM</strong></td>
+          <td><strong>End-to-end document VLM</strong></td>
           <td><code>Donut R-ARX-4</code></td>
           <td>Stopped (<code>donut_go = false</code>)</td>
-          <td>Replaced by deterministic <code>PyMuPDF</code> vectors + classical OCR</td>
+          <td>Replaced by <code>PyMuPDF</code> vectors and classical OCR.</td>
         </tr>
         <tr>
-          <td><strong>Workbench + Active Learning</strong></td>
+          <td><strong>Workbench and active learning</strong></td>
           <td>600+ rules · 82 MCP tools · CATIA R21 / SmarTeam / Rust B-Rep</td>
           <td><code>NASA GSFC-X-673</code> sample: <code>97</code> YOLO boxes, <code>14</code> BOM lines, <code>2</code> ChatML SFT pairs, <code>1</code> TP</td>
-          <td><strong>Production</strong> — strict <code>Insufficient proof</code> escalation &amp; engineer sign-off</td>
+          <td>NASA GSFC-X-673 sample only. Detector held below the 0.82 gate. Engineer sign-off.</td>
         </tr>
       </tbody>
     </table>
+    </div>
 
-    <h2>5-Step Visual Walkthrough (Public NASA &amp; NIST Benchmarks)</h2>
+    <h2>Public NASA and NIST screenshots</h2>
 
     <figure>
-      <img src="https://raw.githubusercontent.com/lyftium/VERICAD/main/docs/screenshots/01-workspace-upload.png" alt="VERICAD Step 1 Drawing Pre-Check" loading="lazy" />
-      <figcaption><strong>1. Multi-Modal Ingestion &amp; Capability Strip:</strong> Accepts 2D <code>.pdf</code> / <code>.dxf</code> / raster drawings with live <code>CATIA V5 R21</code> <code>.CATDrawing</code> auto-preview and optional <code>.step</code> / <code>.3dxml</code> / <code>.CATProduct</code> / SmarTeam inputs while checking local detector, SolidCraft MCP, and rulebook availability.</figcaption>
+      <img src="https://raw.githubusercontent.com/lyftium/VERICAD/main/docs/screenshots/01-workspace-upload.png" alt="VERICAD drawing upload and local capability check" loading="lazy" />
+      <figcaption><strong>1. Upload.</strong> Accepts 2D <code>.pdf</code>, <code>.dxf</code>, and raster drawings. CATIA V5 R21 <code>.CATDrawing</code> files get a live preview. Optional inputs: <code>.step</code>, <code>.3dxml</code>, <code>.CATProduct</code>, and SmarTeam. The page also checks whether the local detector, SolidCraft MCP, and rulebook are available.</figcaption>
     </figure>
 
     <figure>
-      <img src="https://raw.githubusercontent.com/lyftium/VERICAD/main/docs/screenshots/02-annotated-drawing.png" alt="VERICAD Step 2 Annotated Drawing and Evidence Inspector" loading="lazy" />
-      <figcaption><strong>2. Evidence-Grounded Detections:</strong> Every extracted finding links to sheet coordinates (<code>zone F4</code>) and a live raster crop on <code>NASA GSFC-X-673</code> with inline <code>Right zone</code> / <code>Wrong zone</code> spatial verdicts.</figcaption>
+      <img src="https://raw.githubusercontent.com/lyftium/VERICAD/main/docs/screenshots/02-annotated-drawing.png" alt="VERICAD annotated drawing on NASA GSFC-X-673" loading="lazy" />
+      <figcaption><strong>2. Detections on the sheet.</strong> Each finding links to sheet coordinates (<code>zone F4</code>) and a raster crop on <code>NASA GSFC-X-673</code>. Reviewers mark <code>Right zone</code> or <code>Wrong zone</code>.</figcaption>
     </figure>
 
     <figure>
-      <img src="https://raw.githubusercontent.com/lyftium/VERICAD/main/docs/screenshots/03-checklist-review.png" alt="VERICAD Step 3 Checklist Speed-Review and Inline Zone Verdict" loading="lazy" />
-      <figcaption><strong>3. Keyboard-First Checklist Speed-Review:</strong> Reviewers navigate 600+ rules with <code>J/K</code>, verify &amp; advance with <code>V</code>, tag zone TP/FP with <code>G/B</code>, run <code>B14-NL-MM</code> notes, typo &amp; missing-dim quality audits plus multi-sheet <code>Drawing Set Search</code>, and attach observations (<code>R</code>) synced into fine-tuning pairs.</figcaption>
+      <img src="https://raw.githubusercontent.com/lyftium/VERICAD/main/docs/screenshots/03-checklist-review.png" alt="VERICAD checklist review with zone verdicts" loading="lazy" />
+      <figcaption><strong>3. Checklist review.</strong> Reviewers move through 600+ rules with <code>J</code>/<code>K</code>, verify and advance with <code>V</code>, and tag zone TP/FP with <code>G</code>/<code>B</code>. The same view runs <code>B14-NL-MM</code> notes, typo and missing-dimension checks, and multi-sheet Drawing Set Search. Observations attached with <code>R</code> go into fine-tuning pairs.</figcaption>
     </figure>
 
     <figure>
-      <img src="https://raw.githubusercontent.com/lyftium/VERICAD/main/docs/screenshots/04-engineering-3d-suite.png" alt="VERICAD 2D-3D Comparison and SolidCraft B-Rep Studio" loading="lazy" />
-      <figcaption><strong>4. 2D ↔ 3D STEP AP242 &amp; SolidCraft B-Rep Studio:</strong> Cross-checks 2D BOM/envelopes/PMI against <code>nist_ctc_02_asme1_ap242-e2.stp</code> and <code>.3dxml</code> / <code>CATIA V5</code> assemblies with part-number-only SmarTeam reconciliation, live Rust GPU rendering, section slicing, and exact B-Rep face/edge topology.</figcaption>
+      <img src="https://raw.githubusercontent.com/lyftium/VERICAD/main/docs/screenshots/04-engineering-3d-suite.png" alt="VERICAD 2D and 3D comparison on NIST STEP AP242" loading="lazy" />
+      <figcaption><strong>4. 2D and 3D STEP AP242 check.</strong> Cross-checks 2D BOM, envelopes, and PMI against <code>nist_ctc_02_asme1_ap242-e2.stp</code> and <code>.3dxml</code> / CATIA V5 assemblies. SmarTeam reconciliation is part-number only. The view includes Rust GPU rendering, section slicing, and B-Rep face and edge topology.</figcaption>
     </figure>
 
     <figure>
-      <img src="https://raw.githubusercontent.com/lyftium/VERICAD/main/docs/screenshots/05-export-active-learning.png" alt="VERICAD Step 5 AS9102 FAIR and AI Dataset Export" loading="lazy" />
-      <figcaption><strong>5. AS9102 FAIR &amp; Active-Learning Compiler:</strong> Produces <code>AS9102 Rev C</code> Forms 1–3 (<code>.xlsx</code>), <code>Delta FAIR</code>, vector ballooned &amp; SmartBox Redline PDFs, and <code>.CATScript</code> / <code>SolidCraft</code> 3D skeletons alongside <code>document_sha256</code> leak-free YOLO + ChatML SFT training packs, <code>hard_negatives.jsonl</code>, and P/N anonymization.</figcaption>
+      <img src="https://raw.githubusercontent.com/lyftium/VERICAD/main/docs/screenshots/05-export-active-learning.png" alt="VERICAD AS9102 FAIR export and training-pack compiler" loading="lazy" />
+      <figcaption><strong>5. AS9102 export and training packs.</strong> Writes AS9102 Rev C Forms 1–3 (<code>.xlsx</code>), Delta FAIR, ballooned and SmartBox Redline PDFs, and <code>.CATScript</code> / SolidCraft 3D skeletons. The compiler also writes YOLO and ChatML SFT packs keyed by <code>document_sha256</code>, plus <code>hard_negatives.jsonl</code> and anonymized part numbers.</figcaption>
     </figure>
 
     <footer>
-      lyftium · Applied AI Engineer (CAD) &amp; Data Scientist · FR / EN · <a href="index.html">Back to portfolio index</a>
+      Data scientist &amp; AI engineer · Paris · FR/EN · open to CDI · <a href="index.html">Back to portfolio index</a>
     </footer>
   </main>
 </body>
