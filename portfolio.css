@@ -117,3 +117,13 @@ main {max-width:77rem}
 @media(max-width:800px){#inspection {grid-template-columns:1fr}}
 
 #inspection a {display:inline-block;white-space:nowrap;margin-bottom:.5rem}
+
+#frame-budget {scroll-margin-top:6rem;margin:2.3rem 0;padding:clamp(1rem,3vw,2.3rem);background:var(--card);border:1px solid var(--line);border-radius:14px}
+#frame-budget h3 {font-size:clamp(1.5rem,3vw,2rem);letter-spacing:-.035em;line-height:1.15;margin:.5rem 0 1rem}
+#frame-budget select {background:var(--bg);color:inherit;border:1px solid var(--muted);padding:.5rem;font:inherit;border-radius:.4rem;margin:.3rem .9rem .3rem 0}
+#frame-budget output {display:inline-block}
+#frame-budget .score {display:grid;grid-template-columns:7rem 1fr 6rem;gap:1rem;align-items:center;margin-top:1rem}
+#frame-budget .score b {text-align:right;font-variant-numeric:tabular-nums}
+#frame-budget meter {width:100%;height:1.5rem}
+#frame-budget meter::-webkit-meter-optimum-value {background:#167963}
+@media(max-width:550px){#frame-budget .score {grid-template-columns:1fr auto;gap:.2rem}#frame-budget meter {grid-area:2/1/3/3}}

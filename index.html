@@ -522,6 +522,21 @@
     </section>
     <script src="paired-data.js" defer></script>
     <script src="pairs.js" defer></script>
+    <section id="frame-budget" aria-labelledby="budget-title">
+      <div class="eyebrow">C++17 / ONNX Runtime / Apple M1 Pro</div>
+      <h3 id="budget-title">Can the detector keep up with the camera?</h3>
+      <p>I replayed the same 512 images in C++. Choose a frame rate to see how often each model finished detection and filtering before the next frame was due.</p>
+      <div class="rate" hidden>
+        <label>Frame rate <select><option value="15">15 fps</option><option value="24">24 fps</option><option value="30">30 fps</option><option value="60" selected>60 fps</option></select></label>
+        <output aria-live="polite"></output>
+      </div>
+      <div class="score">FP32 <meter aria-label="FP32 frames within budget" min="0" max="512" value="0"></meter><b>0 / 512</b></div>
+      <div class="score">Mixed INT8 <meter aria-label="Mixed INT8 frames within budget" min="0" max="512" value="495"></meter><b>495 / 512</b></div>
+      <p>At 60 fps, mixed precision met the deadline on 495 images but missed 175 more objects overall. Camera capture, resizing and display would also need time.</p>
+      <a href="https://github.com/lyftium/yolo-onnx-edge-benchmark/blob/main/docs/native.md">Inspect the C++ benchmark ↗</a>
+    </section>
+    <script src="native-timing.js" defer></script>
+    <script src="budget.js" defer></script>
     <section id="inspection" aria-labelledby="inspection-title">
       <div>
         <div class="eyebrow">Industrial vision / Solar inspection</div>
