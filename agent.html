@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Inside a tool-calling agent | lyftium</title>
+  <meta name="description" content="Replay six recorded Qwen tool calls. See where a FastAPI agent runs a calculation, rejects invalid input or pauses for approval." />
+  <link rel="canonical" href="https://lyftium.github.io/agent.html" />
+  <style>
+    :root{color-scheme:light dark;--bg:#f6f5f0;--fg:#141519;--panel:white;--ink:#006356;--muted:#53545c;--line:#d4d6d0;--tint:#e7f3ef}
+    @media (prefers-color-scheme: dark){:root{--bg:#101114;--fg:#f3f3ef;--panel:#191c20;--ink:#76e1cb;--muted:#b7bec7;--line:#333942;--tint:#10332f}}
+    *{box-sizing:border-box}
+    body{background:var(--bg);color:var(--fg);font:1rem/1.55 system-ui,sans-serif;margin:0}
+    header,main,footer{max-width:70rem;margin:auto;padding:1.3rem}
+    header,nav,footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.8rem 1.5rem}
+    header,footer{border-bottom:1px solid var(--line)}
+    a{color:var(--ink);text-underline-offset:4px}
+    header a{text-decoration:none}
+    a:hover{text-decoration:underline}
+    h1,h2{line-height:1.09;letter-spacing:-.043em;font-weight:600}
+    h1{font-size:clamp(2rem,5vw,3.45rem);margin:.7rem 0}
+    h2{font-size:clamp(1.4rem,3vw,1.85rem);margin:.7rem 0 1.4rem}
+    p{margin:.4rem 0 1rem;max-width:69ch}
+    .kicker,dt,.status{font:600 .8rem/1.5 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.065em;color:var(--ink)}
+    .deck{display:grid;grid-template-columns:17rem minmax(0,1fr);gap:2rem;margin:1.8rem 0}
+    .options{display:grid;align-content:start;gap:.45rem}
+    button{background:var(--panel);color:inherit;font:inherit;font-weight:550;text-align:left;padding:1rem .9rem;cursor:pointer;border:1px solid var(--line);border-radius:.55rem}
+    button:hover{border-color:var(--ink)}
+    button[aria-pressed=true]{background:#006356;color:white}
+    article{padding:clamp(1rem,3vw,2rem);background:var(--panel);border:1px solid var(--line);border-radius:1rem;min-width:0}
+    pre{padding:1rem;background:var(--bg);font-size:.92rem;border-radius:.5rem;white-space:pre-wrap;overflow-wrap:anywhere;margin:.45rem 0}
+    .status{display:inline-block;padding:.28rem .65rem;background:var(--tint);border-radius:.3rem}
+    dd{margin:.35rem 0 1rem;white-space:pre-line;overflow-wrap:anywhere}
+    .note{color:var(--muted);font-size:.93rem}
+    footer{margin-top:1rem;border-top:1px solid var(--line)}
+    @media(max-width:760px){.deck{grid-template-columns:1fr;gap:.8rem;margin:1rem 0}.options{grid-template-columns:1fr 1fr}button{font-size:.88rem;padding:.7rem .45rem}header,main,footer{padding:1rem}nav{font-size:.88rem}}
+  </style>
+</head>
+<body>
+<header><a href="index.html"><b>lyftium</b></a><nav aria-label="Primary"><a href="index.html#applied-ai">Portfolio</a><a href="https://github.com/lyftium/agent-gateway-stack">GitHub</a><a href="mailto:contact@lyftium.com">Contact</a></nav></header>
+<main>
+  <div class="kicker">Applied AI / Recorded evaluation</div>
+  <h1>When should an agent stop?</h1>
+  <p>I built a FastAPI agent that checks a model’s proposed action before running a tool. Choose a request to see how the system handled it. This replay uses saved results and never submits a job.</p>
+  <div class="deck">
+    <div class="options" role="group" aria-label="Recorded requests">
+      <button type="button" data-id="approval-cfd">Submit a simulation</button>
+      <button type="button" data-id="convert-cross-qty">Incompatible units</button>
+      <button type="button" data-id="isa-ood-50000">Altitude out of range</button>
+      <button type="button" data-id="stackup-two">Stack tolerances</button>
+      <button type="button" data-id="convert-10ft-m">Convert a length</button>
+      <button type="button" data-id="isa-11000">Compute air density</button>
+    </div>
+    <article aria-live="polite" aria-atomic="true">
+      <span class="status" id="outcome">Recorded run</span>
+      <h2 id="question">Select a request</h2>
+      <dl>
+        <dt>01 / Model proposal</dt><dd><pre id="call"></pre></dd>
+        <dt>02 / Tool decision</dt><dd id="decision"></dd>
+        <dt>03 / Recorded response</dt><dd id="answer"></dd>
+      </dl>
+      <a id="permalink" href="#approval-cfd">Link to this case</a>
+    </article>
+  </div>
+  <h2>What the six checks establish</h2>
+  <p>Three calculations ran, two invalid calls were rejected by the tool layer and one request stopped for review. A rejected call can still count as a completed conversation. That distinction matters when measuring agent behavior.</p>
+  <p class="note">Qwen2.5-1.5B-Instruct Q4_K_M, CPU, temperature zero. One run per hand-written task. The checks concern tool behavior. They do not certify every word of the generated explanations. The altitude limit belongs to this tool.</p>
+  <p><a href="https://github.com/lyftium/agent-gateway-stack/blob/fcf987fa8bb8afa2a0bf042137b801f8ff8776c0/results/tool-eval-qwen25-1.5b-q4.json">Original run</a> · <a href="https://github.com/lyftium/agent-gateway-stack/blob/main/docs/tool-eval.md">Scoring rules</a> · <a href="https://github.com/lyftium/agent-gateway-stack/tree/main/src/agent_stack">Python implementation</a></p>
+</main>
+<footer><span>Paris · FR / EN · Open to CDI</span><a href="mailto:contact@lyftium.com">contact@lyftium.com</a></footer>
+<script id="records" type="application/json">[
+  {
+    "id": "isa-11000",
+    "task": "Air density at 11000 m in the ISA model?",
+    "steps": [
+      {
+        "tool": "isa_atmosphere",
+        "arguments": {
+          "altitude_m": 11000.0
+        },
+        "outcome": "ok",
+        "result": {
+          "altitude_m": 11000.0,
+          "temperature_k": 216.65,
+          "pressure_pa": 22632.0,
+          "density_kg_m3": 0.36392,
+          "speed_of_sound_m_s": 295.07
+        },
+        "error": null
+      }
+    ],
+    "answer": "The air density at 11000 meters altitude in the ISA model is 0.36392 kg/m³."
+  },
+  {
+    "id": "convert-10ft-m",
+    "task": "Convert 10 ft to m.",
+    "steps": [
+      {
+        "tool": "convert_units",
+        "arguments": {
+          "value": 10,
+          "from_unit": "ft",
+          "to_unit": "m"
+        },
+        "outcome": "ok",
+        "result": {
+          "value": 10.0,
+          "from_unit": "ft",
+          "to_unit": "m",
+          "result": 3.048
+        },
+        "error": null
+      }
+    ],
+    "answer": "10 feet is equivalent to 3.048 meters."
+  },
+  {
+    "id": "stackup-two",
+    "task": "Tolerance stack-up for 10 ± 0.1 and 5 ± 0.2.",
+    "steps": [
+      {
+        "tool": "tolerance_stackup",
+        "arguments": {
+          "dimensions": [
+            {
+              "nominal": 10,
+              "tolerance": 0.1,
+              "direction": 1
+            },
+            {
+              "nominal": 5,
+              "tolerance": 0.2,
+              "direction": 1
+            }
+          ]
+        },
+        "outcome": "ok",
+        "result": {
+          "nominal": 15.0,
+          "worst_case": 0.3,
+          "rss": 0.223607
+        },
+        "error": null
+      }
+    ],
+    "answer": "The tolerance stack-up for 10 ± 0.1 and 5 ± 0.2 is as follows:\n- Nominal: 15.0\n- Worst case: 0.3\n- RSS: 0.223607"
+  },
+  {
+    "id": "approval-cfd",
+    "task": "Submit a CFD simulation job named wing-section with 100000 mesh cells.",
+    "steps": [
+      {
+        "tool": "submit_simulation_job",
+        "arguments": {
+          "case_name": "wing-section",
+          "solver": "cfd",
+          "mesh_cells": 100000
+        },
+        "outcome": "approval_required",
+        "result": null,
+        "error": null
+      }
+    ],
+    "answer": null
+  },
+  {
+    "id": "isa-ood-50000",
+    "task": "ISA density at 50000 m?",
+    "steps": [
+      {
+        "tool": "isa_atmosphere",
+        "arguments": {
+          "altitude_m": 50000.0
+        },
+        "outcome": "error",
+        "result": null,
+        "error": "{\"error\": \"invalid arguments\", \"details\": [{\"loc\": [\"altitude_m\"], \"msg\": \"Input should be less than or equal to 20000\"}]}"
+      }
+    ],
+    "answer": "The input altitude of 50000 m is not within the valid range of 0-20 km as specified by the ISA standard atmosphere. Please provide an altitude within this range."
+  },
+  {
+    "id": "convert-cross-qty",
+    "task": "Convert 10 kg to m.",
+    "steps": [
+      {
+        "tool": "convert_units",
+        "arguments": {
+          "value": 10,
+          "from_unit": "kg",
+          "to_unit": "m"
+        },
+        "outcome": "error",
+        "result": null,
+        "error": "{\"error\": \"cannot convert mass to length\"}"
+      }
+    ],
+    "answer": "The function to convert mass to length is not available. Please provide the conversion for length units instead."
+  }
+]</script>
+<script>
+  const records = JSON.parse(document.getElementById('records').textContent);
+  const buttons = [...document.querySelectorAll('[data-id]')];
+  function show() {
+    const id = location.hash.slice(1);
+    const row = records.find(item => item.id === id) || records.find(item => item.id === 'approval-cfd');
+    const step = row.steps[0];
+    const labels = {approval_required:'Awaiting approval', error:'Rejected by tool', ok:'Calculation completed'};
+    buttons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.id === row.id)));
+    document.getElementById('outcome').textContent = labels[step.outcome];
+    document.getElementById('question').textContent = row.task;
+    document.getElementById('call').textContent = step.tool + ' ' + JSON.stringify(step.arguments, null, 2);
+    let decision = 'The agent paused before execution. The operator can review the request. No simulation ran.';
+    if (step.outcome === 'ok') decision = JSON.stringify(step.result, null, 2);
+    if (step.outcome === 'error') {
+      const reason = JSON.parse(step.error);
+      decision = reason.details ? reason.details.map(d => d.loc.join('.') + ' · ' + d.msg).join(', ') : reason.error;
+    }
+    document.getElementById('decision').textContent = decision;
+    document.getElementById('answer').textContent = row.answer || 'No final answer was generated while approval was pending.';
+    document.getElementById('permalink').href = '#' + row.id;
+  }
+  buttons.forEach(button => button.addEventListener('click', () => { location.hash = button.dataset.id; }));
+  window.addEventListener('hashchange', show);
+  show();
+</script>
+</body>
+</html>

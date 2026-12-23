@@ -168,7 +168,7 @@ def _check_html_pages() -> dict[str, Any]:
     page_results: dict[str, dict[str, Any]] = {}
     all_ok = True
 
-    for page_name in ("index.html", "vericad.html", "gollamc.html"):
+    for page_name in ("index.html", "agent.html", "vericad.html", "gollamc.html"):
         path = REPO_ROOT / page_name
         if not path.is_file():
             page_results[page_name] = {"ok": False, "error": "file missing"}
@@ -197,7 +197,7 @@ def _check_html_pages() -> dict[str, Any]:
             issues.append("Empty <title>")
         if len(inspector.canonicals) != 1:
             issues.append(f"Expected 1 canonical link, found {len(inspector.canonicals)}")
-        if page_name in ("index.html", "vericad.html"):
+        if page_name in ("index.html", "agent.html", "vericad.html"):
             if not inspector.descriptions:
                 issues.append("Missing meta description")
             if "@media (prefers-color-scheme: dark)" not in style_text:
