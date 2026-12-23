@@ -387,12 +387,13 @@
       </div>
       <div>
         <p class="finding">I’m an aircraft designer and data scientist. I build AI tools that help engineers check drawings and decide when to question a model.</p>
+        <a class="brief" href="#inspection">Try the solar inspection test ↓</a><br>
         <a class="brief" download="lyftium.pdf" href="lyftium.pdf">Download my one-page portfolio ↓</a>
       </div>
     </div>
     <nav class="routes" aria-label="Explore by engineering role">
       <a href="#applied-ai"><b>Applied AI ↘</b><span>Replay six agent decisions</span></a>
-      <a href="#vision"><b>Computer vision ↘</b><span>Compare three models on 512 images</span></a>
+      <a href="#vision"><b>Computer vision ↘</b><span>Compare detectors on 512 images</span></a>
       <a href="#ml-platform"><b>ML platforms ↘</b><span>Inspect GPU throughput under load</span></a>
     </nav>
     <section id="vericad" aria-labelledby="vericad-heading">
@@ -521,6 +522,30 @@
     </section>
     <script src="paired-data.js" defer></script>
     <script src="pairs.js" defer></script>
+    <section id="inspection" aria-labelledby="inspection-title">
+      <div>
+        <div class="eyebrow">Industrial vision / Solar inspection</div>
+        <h3 id="inspection-title">How many cells still need a human check?</h3>
+        <p>I trained a classifier on one type of solar cell and chose a cutoff to catch at least 90% of defects in validation. Then I switched to a different type of cell.</p>
+        <p>At 224 × 224 pixels, the model caught 384 of 402 defects. It also flagged 793 of 920 healthy cells. That would send nearly nine in ten cells for review.</p>
+        <a class="action" href="https://github.com/lyftium/industrial-vision-benchmark">Read the experiment</a>
+        <a href="https://github.com/lyftium/industrial-vision-benchmark/blob/main/results.json">Raw counts</a>
+      </div>
+      <div class="experiment" hidden>
+        <label>Input size <select><option value="224">224 × 224</option><option value="96">96 × 96</option></select></label>
+        <label for="cutoff">Flag scores at or above <strong></strong></label>
+        <input type="range" id="cutoff" min="0" max="100" step="1">
+        <output aria-live="polite" for="cutoff"></output>
+        <div><div class="meter-row"><span>Missed defects</span><b></b></div>
+          <meter aria-label="Missed defects" min="0" max="402" value="0"></meter></div>
+        <div><div class="meter-row"><span>False alarms</span><b></b></div>
+          <meter aria-label="False alarms" min="0" max="920" value="0"></meter></div>
+        <button type="button">Restore validation cutoff</button>
+        <p>Lower the cutoff to catch more defects. Watch how many healthy cells would need extra review. Exploring these 1,322 test cells cannot validate a new cutoff.</p>
+      </div>
+    </section>
+    <script defer src="inspection-data.js"></script>
+    <script defer src="inspection.js"></script>
     <section class="track" id="ml-platform">
       <div>
         <div class="eyebrow">03 / ML platforms</div>

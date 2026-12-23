@@ -101,3 +101,17 @@ main {max-width:77rem}
 #per-image td::before {content:none}
 #per-image .pair-grid[hidden] {display:none}
 #per-image .next-image {margin-bottom:1rem}
+
+#inspection {scroll-margin-top:6rem;margin:3rem 0;display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(1.25rem,4vw,4rem);align-items:center}
+#inspection h3 {font-size:clamp(1.7rem,3vw,2.4rem);line-height:1.1;letter-spacing:-.04em;margin:.6rem 0 1rem}
+#inspection .experiment {padding:clamp(1rem,3vw,2rem);border-radius:14px;background:var(--card);border:1px solid var(--line)}
+.experiment :is(label, .meter-row) {display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap}
+.experiment :is(select,button) {font:inherit;color:inherit;background:var(--bg);padding:.55rem;border:1px solid var(--muted);border-radius:.45rem;cursor:pointer}
+.experiment label {margin-bottom:.6rem}
+.experiment input {width:100%;accent-color:#137968;cursor:pointer;margin:0;height:1.7rem}
+.experiment output {display:block;margin:.6rem 0 1.25rem;font-weight:600}
+.experiment meter {display:block;width:100%;height:1.2rem;margin:.1rem 0 1rem}
+.experiment meter::-webkit-meter-optimum-value {background:#b74918}
+.experiment .meter-row b,.experiment strong {font-variant-numeric:tabular-nums}
+#inspection .experiment p {font-size:.92rem;margin:.8rem 0 0}
+@media(max-width:800px){#inspection {grid-template-columns:1fr}}
