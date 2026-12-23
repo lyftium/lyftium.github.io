@@ -4,6 +4,10 @@ Portfolio for `lyftium` — Data scientist & AI engineer · Paris · FR/EN · op
 
 **Live:** [lyftium.github.io](https://lyftium.github.io/) · [profile README](https://github.com/lyftium/lyftium#readme)
 
+## About me
+
+Data Scientist and Applied AI Engineer (Liora / Mines Paris - PSL). Based in Paris and open to CDI. French and English.
+
 ## Selected work
 
 - [drawing-review-service](https://github.com/lyftium/drawing-review-service) — On 12 synthetic drawings, noisy CPU stubs fail business-defect recall at 0.8333 versus the 0.95 gate. Detection recall 0.9419. Stub-backend harness results, not real-model quality. A held-out re-run scored 12/12 on n=12 synthetic drawings, seed 22. The model retrieved each drawing and called apply_published_rules, which returns the checker rule ids. Evidence was generator region text. That 12/12 is not a vision score or a production agent score. A separate Tesseract 5.3.4 run on the same 12 drawings, with stub localization, measured OCR CER 0.2045 and business-defect recall 0.5. Release gate Fail. Stub localization, not YOLO. [Demo](https://github.com/lyftium/drawing-review-service/blob/main/docs/DEMO.md) · [Evidence](https://github.com/lyftium/drawing-review-service/blob/main/docs/evidence/README.md) · [Held-out eval](https://github.com/lyftium/drawing-review-service/blob/main/results/heldout-agent-eval-qwen25-1.5b-q4.json) · [Tesseract eval](https://github.com/lyftium/drawing-review-service/blob/main/results/eval-tesseract-golden.json)
