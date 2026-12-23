@@ -4,13 +4,13 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="color-scheme" content="light dark" />
-  <title>VERICAD — 2D/3D CAD, PLM and drawing checks</title>
-  <meta name="description" content="VERICAD: YOLO v27 real-PDF mAP@50 ≈ 0.80 on n=14, held below the 0.82 gate. LLaVA v6 F1=0.5827 on n=181, below 0.70. NASA page-92 agent loop n=1, pass 0/1. Public NASA GSFC-X-673 and NIST STEP AP242 fixtures." />
+  <title>VERICAD — local drawing checks for aerospace and mechanical drawings</title>
+  <meta name="description" content="VERICAD runs drawing checks on aerospace and mechanical drawings, locally, on premise. Review 2D sheets, compare 3D CAD, and keep the engineer’s final decision." />
   <meta name="robots" content="index,follow" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="VERICAD — 2D/3D CAD, PLM and drawing checks" />
-  <meta property="og:description" content="2D drawing and 3D CAD checks on public NASA GSFC-X-673 and NIST STEP AP242 fixtures. YOLO v27 real-PDF mAP@50 ≈ 0.80 on n=14, held below 0.82. LLaVA v6 F1 0.5827 on n=181. NASA page-92 agent loop n=1, pass 0/1." />
-  <meta property="og:image" content="https://raw.githubusercontent.com/lyftium/VERICAD/main/docs/screenshots/04-engineering-3d-suite.png" />
+  <meta property="og:title" content="VERICAD — local drawing checks for aerospace and mechanical drawings" />
+  <meta property="og:description" content="VERICAD runs drawing checks on aerospace and mechanical drawings, locally, on premise." />
+  <meta property="og:image" content="https://lyftium.github.io/assets/vericad-checklist.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="canonical" href="https://lyftium.github.io/vericad.html" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -73,9 +73,9 @@
     a:hover { text-decoration: underline; text-underline-offset: 0.18em; }
     .vericad-logo {
       display: block;
-      height: 3.15rem;
+      height: 3.4rem;
       width: auto;
-      margin: 0 0 1.2rem;
+      margin: 0 0 1.25rem;
     }
     h1 {
       font-weight: 500;
@@ -105,6 +105,24 @@
       color: var(--muted);
       margin: 1.5rem 0;
     }
+    .product-points {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.15rem 1.4rem;
+      margin: 0.4rem 0 1.5rem;
+    }
+    .product-points strong {
+      display: block;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.3rem;
+    }
+    .product-points span {
+      display: block;
+      color: var(--muted);
+      font-size: 0.95rem;
+      max-width: 34ch;
+    }
     .table-wrap { overflow-x: auto; }
     table {
       width: 100%;
@@ -128,6 +146,11 @@
       overflow: hidden;
     }
     figure img { display: block; width: 100%; height: auto; }
+    figure.narrow img {
+      width: auto;
+      max-width: min(100%, 400px);
+      margin: 0 auto;
+    }
     figcaption {
       padding: 0.9rem 1rem;
       font-size: 0.92rem;
@@ -162,7 +185,8 @@
     @media (max-width: 40rem) {
       main { padding: 2.6rem 1.15rem 3rem; }
       .site-header { padding: 0.9rem 1.15rem; }
-      .vericad-logo { height: 2.55rem; }
+      .vericad-logo { height: 2.7rem; }
+      .product-points { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -173,31 +197,75 @@
       <a href="index.html">Index</a>
       <a href="https://github.com/lyftium/VERICAD">GitHub</a>
       <a href="https://github.com/lyftium/VERICAD/blob/main/docs/CAD_AI_ARCHITECTURE.md">CAD architecture</a>
-      <a href="https://github.com/lyftium/VERICAD/tree/main/examples">NASA samples</a>
     </nav>
   </header>
   <main>
     <img class="vericad-logo" src="assets/vericad-logo.svg" alt="VERICAD" width="380" height="80" />
-    <h1>VERICAD: 2D drawings, 3D CAD, and PLM checks</h1>
-    <p class="sub">YOLO v27, CATIA V5 R21, SmarTeam, STEP AP242, AS9102 Rev C. Public NASA and NIST fixtures.</p>
+    <h1>Drawing checks for aerospace and mechanical drawings</h1>
+    <p class="sub">Local, on-premise review for 2D sheets and 3D CAD. The engineer keeps the final decision.</p>
 
     <p>
-      On evaluated cohorts, YOLO v27 reaches train peak mAP@50 ≈ 0.686 and ≈ 0.80 on frozen real PDFs (n=14, held below the 0.82 gate). LLaVA v6 scored F1=0.5827 (n=181, below 0.70). Donut was stopped in favor of vector + OCR extraction. A NASA page-92 agent loop on Qwen2-VL-2B-Instruct Q4_K_M scored n=1, pass 0/1. A rerun on the same Qwen2-VL-2B-Instruct Q4_K_M, CPU, and page 92, with a new frozen rule, also scored n=1, pass 0/1 and does not rewrite the first 0/1. Neither loop is a YOLO or LLaVA score, not a NIST STEP score, and not a production CAD-agent score.
+      VERICAD runs drawing checks on aerospace and mechanical drawings, locally, on premise. A reviewer uploads a sheet, inspects findings against the drawing, walks a checklist, compares 2D and 3D CAD, and exports the review package without sending the drawing to a remote service.
     </p>
     <p>
-      The workbench pairs YOLO v27, vector extraction, classical OCR, and STEP AP242 / .3dxml / SolidCraft B-Rep with 600+ ASME Y14.5 / AS9102 Rev C checks, live CATIA V5 R21 COM, and SmarTeam part-number-only BOM reconciliation. It also exposes 82 MCP tools.
+      The workbench is built for teams that need the drawing, the findings, and the sign-off to stay on site. Aerospace and mechanical modes sit on the same pre-check screen.
     </p>
 
-    <div class="callout">
-      Public fixtures only: NASA GSFC-X-673 and NIST STEP AP242.
+    <div class="product-points">
+      <div>
+        <strong>Local, on premise</strong>
+        <span>Checks run in the local session. The drawing stays on the reviewer’s machine.</span>
+      </div>
+      <div>
+        <strong>2D drawing review</strong>
+        <span>Pre-check, zone evidence, and checklist review for PDF, raster, and DXF sheets.</span>
+      </div>
+      <div>
+        <strong>3D CAD comparison</strong>
+        <span>Match the 2D parts list to a STEP model and inspect B-Rep volume, area, and topology.</span>
+      </div>
     </div>
 
-    <h2>Measured results</h2>
+    <div class="callout">
+      Built for recruiters and clients who need drawing checks that stay local: aerospace and mechanical sheets, reviewed on premise.
+    </div>
+
+    <h2>How a review runs</h2>
+
+    <figure>
+      <img src="assets/vericad-precheck.png" alt="VERICAD drawing pre-check for aerospace and mechanical sheets" />
+      <figcaption><strong>1. Pre-check.</strong> Choose aerospace or mechanical, drop a PDF, PNG, JPEG, WebP, or DXF drawing, and confirm local detector, CATIA V5 JSON import, and 3D STEP readiness before the review starts.</figcaption>
+    </figure>
+
+    <figure class="narrow">
+      <img src="assets/vericad-evidence.png" alt="VERICAD selected evidence with right-zone and wrong-zone verdicts" />
+      <figcaption><strong>2. Zone evidence.</strong> Each finding links to sheet coordinates and a cropped proof. Reviewers mark Right zone or Wrong zone. The status stays read in the right drawing zone until a checker confirms it.</figcaption>
+    </figure>
+
+    <figure>
+      <img src="assets/vericad-checklist.png" alt="VERICAD checklist review with zone verdicts" />
+      <figcaption><strong>3. Checklist review.</strong> Reviewers move through checks with J/K, verify and advance, and tag zone verdicts. The self-and-verify rule keeps checkboxes locked for export; the tool never ticks them for you.</figcaption>
+    </figure>
+
+    <figure>
+      <img src="assets/vericad-3d.png" alt="VERICAD 2D and 3D CAD comparison with B-Rep view" />
+      <figcaption><strong>4. 2D and 3D comparison.</strong> Cross-check the 2D parts list against the STEP model. The B-Rep studio shows volume, surface area, and body, face, and edge topology.</figcaption>
+    </figure>
+
+    <figure>
+      <img src="assets/vericad-export.png" alt="VERICAD export of the pre-check dossier and first-article draft" />
+      <figcaption><strong>5. Export.</strong> Write the pre-check dossier, first-article draft, marked PDF, and a local training pack. Findings stay in the local corpus unless the reviewer chooses otherwise.</figcaption>
+    </figure>
+
+    <h2>Published limit</h2>
+    <p>
+      A drawing-sheet agent loop on Qwen2-VL-2B-Instruct Q4_K_M scored n=1, pass 0/1. A later rerun also scored n=1, pass 0/1 and does not rewrite the first 0/1. Neither loop is a YOLO or LLaVA score, and neither is a production CAD-agent score.
+    </p>
     <div class="table-wrap">
     <table>
       <thead>
         <tr>
-          <th>Component</th>
+          <th>Check</th>
           <th>Setup</th>
           <th>Result</th>
           <th>Limit</th>
@@ -205,71 +273,20 @@
       </thead>
       <tbody>
         <tr>
-          <td><strong>YOLO symbol detector</strong></td>
-          <td><code>yolo_v27</code></td>
-          <td>Train peak <code>mAP@50 ≈ 0.686</code>. Real-PDF score (<code>n=14</code>) <code>≈ 0.80</code>. Synthetic CADSy mix was not promoted.</td>
-          <td>Held below the 0.82 gate (n=14). Assistive localization only.</td>
-        </tr>
-        <tr>
-          <td><strong>Multimodal VLM</strong></td>
-          <td><code>LLaVA v6</code> LoRA (<code>rank=64</code>)</td>
-          <td>Post-train eval (<code>n=181</code>): aggregate <code>F1 = 0.5827</code></td>
-          <td>F1=0.5827, n=181, below 0.70. Pilot only; excluded from safety verdicts.</td>
-        </tr>
-        <tr>
-          <td><strong>End-to-end document VLM</strong></td>
-          <td><code>Donut R-ARX-4</code></td>
-          <td>Stopped (<code>donut_go = false</code>)</td>
-          <td>Replaced by <code>PyMuPDF</code> vectors and classical OCR.</td>
-        </tr>
-        <tr>
-          <td><strong>Workbench and active learning</strong></td>
-          <td>600+ rules · 82 MCP tools · CATIA R21 / SmarTeam / Rust B-Rep</td>
-          <td><code>NASA GSFC-X-673</code> sample: <code>97</code> YOLO boxes, <code>14</code> BOM lines, <code>2</code> ChatML SFT pairs, <code>1</code> TP</td>
-          <td>NASA GSFC-X-673 sample only. Detector held below the 0.82 gate. Engineer sign-off.</td>
-        </tr>
-        <tr>
-          <td><strong>NASA sheet agent loop</strong></td>
-          <td><code>Qwen2-VL-2B-Instruct</code> Q4_K_M, CPU, page 92 of <code>NASA_GSFC-X-673-64-1F.pdf</code></td>
+          <td><strong>Drawing-sheet agent loop</strong></td>
+          <td><code>Qwen2-VL-2B-Instruct</code> Q4_K_M, CPU</td>
           <td><code>n=1</code>, pass <code>0/1</code>. Turn-1 box <code>[454, 234, 545, 319]</code> failed the frozen <code>[0, 1]</code> parser, so part-number turn 2 never ran.</td>
-          <td>Not a YOLO or LLaVA score, not a NIST STEP score, not a production CAD-agent score.</td>
+          <td>Not a YOLO or LLaVA score, not a production CAD-agent score.</td>
         </tr>
         <tr>
-          <td><strong>NASA sheet agent loop rerun</strong></td>
-          <td>Same <code>Qwen2-VL-2B-Instruct</code> Q4_K_M, CPU, page 92. New frozen rule. Prompt asked for normalized <code>[0, 1]</code> boxes. Parser unchanged.</td>
+          <td><strong>Drawing-sheet agent loop rerun</strong></td>
+          <td>Same <code>Qwen2-VL-2B-Instruct</code> Q4_K_M, CPU. New frozen rule. Prompt asked for normalized <code>[0, 1]</code> boxes. Parser unchanged.</td>
           <td><code>n=1</code>, pass <code>0/1</code>. Turn 1 copied the prompt example <code>{"bbox":[0.10,0.20,0.40,0.55]}</code>. The parser accepted that box. Turn 2 returned item numbers <code>1</code>–<code>14</code>, not the 14 gold part numbers.</td>
-          <td>Not a YOLO or LLaVA score, not a NIST STEP score, not a production CAD-agent score. Does not rewrite the first <code>0/1</code>.</td>
+          <td>Not a YOLO or LLaVA score, not a production CAD-agent score. Does not rewrite the first <code>0/1</code>.</td>
         </tr>
       </tbody>
     </table>
     </div>
-
-    <h2>Public NASA and NIST screenshots</h2>
-
-    <figure>
-      <img src="https://raw.githubusercontent.com/lyftium/VERICAD/main/docs/screenshots/01-workspace-upload.png" alt="VERICAD drawing upload and local capability check" loading="lazy" />
-      <figcaption><strong>1. Upload.</strong> Accepts 2D <code>.pdf</code>, <code>.dxf</code>, and raster drawings. CATIA V5 R21 <code>.CATDrawing</code> files get a live preview. Optional inputs: <code>.step</code>, <code>.3dxml</code>, <code>.CATProduct</code>, and SmarTeam. The page also checks whether the local detector, SolidCraft MCP, and rulebook are available.</figcaption>
-    </figure>
-
-    <figure>
-      <img src="https://raw.githubusercontent.com/lyftium/VERICAD/main/docs/screenshots/02-annotated-drawing.png" alt="VERICAD annotated drawing on NASA GSFC-X-673" loading="lazy" />
-      <figcaption><strong>2. Detections on the sheet.</strong> Each finding links to sheet coordinates (<code>zone F4</code>) and a raster crop on <code>NASA GSFC-X-673</code>. Reviewers mark <code>Right zone</code> or <code>Wrong zone</code>.</figcaption>
-    </figure>
-
-    <figure>
-      <img src="https://raw.githubusercontent.com/lyftium/VERICAD/main/docs/screenshots/03-checklist-review.png" alt="VERICAD checklist review with zone verdicts" loading="lazy" />
-      <figcaption><strong>3. Checklist review.</strong> Reviewers move through 600+ rules with <code>J</code>/<code>K</code>, verify and advance with <code>V</code>, and tag zone TP/FP with <code>G</code>/<code>B</code>. The same view runs <code>B14-NL-MM</code> notes, typo and missing-dimension checks, and multi-sheet Drawing Set Search. Observations attached with <code>R</code> go into fine-tuning pairs.</figcaption>
-    </figure>
-
-    <figure>
-      <img src="https://raw.githubusercontent.com/lyftium/VERICAD/main/docs/screenshots/04-engineering-3d-suite.png" alt="VERICAD 2D and 3D comparison on NIST STEP AP242" loading="lazy" />
-      <figcaption><strong>4. 2D and 3D STEP AP242 check.</strong> Cross-checks 2D BOM, envelopes, and PMI against <code>nist_ctc_02_asme1_ap242-e2.stp</code> and <code>.3dxml</code> / CATIA V5 assemblies. SmarTeam reconciliation is part-number only. The view includes Rust GPU rendering, section slicing, and B-Rep face and edge topology.</figcaption>
-    </figure>
-
-    <figure>
-      <img src="https://raw.githubusercontent.com/lyftium/VERICAD/main/docs/screenshots/05-export-active-learning.png" alt="VERICAD AS9102 FAIR export and training-pack compiler" loading="lazy" />
-      <figcaption><strong>5. AS9102 export and training packs.</strong> Writes AS9102 Rev C Forms 1–3 (<code>.xlsx</code>), Delta FAIR, ballooned and SmartBox Redline PDFs, and <code>.CATScript</code> / SolidCraft 3D skeletons. The compiler also writes YOLO and ChatML SFT packs keyed by <code>document_sha256</code>, plus <code>hard_negatives.jsonl</code> and anonymized part numbers.</figcaption>
-    </figure>
 
     <footer>
       Data scientist &amp; AI engineer · Paris · FR/EN · open to CDI · <a href="index.html">Back to portfolio index</a>

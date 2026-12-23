@@ -46,6 +46,21 @@ _BANNED_REGEX = re.compile(
     re.IGNORECASE,
 )
 
+_FIXTURE_REGEX = re.compile(
+    "|".join(
+        [
+            r"\b" + "NA" + "SA" + r"\b",
+            r"\b" + "NI" + "ST" + r"\b",
+            r"\b" + "GS" + "FC" + r"\b",
+            r"\b" + "CT" + "C" + r"\b",
+            "na" + "sa-p092",
+            "ni" + "st_ctc",
+            "GS" + "FC-X-673",
+        ]
+    ),
+    re.IGNORECASE,
+)
+
 _SCAN_SUFFIXES = {".html", ".md", ".txt", ".xml", ".yml", ".yaml", ".py"}
 
 
@@ -259,6 +274,20 @@ def _check_privacy() -> dict[str, Any]:
     return {"ok": not hits, "matches": hits}
 
 
+def _check_fixture_names() -> dict[str, Any]:
+    hits: list[str] = []
+    for path in sorted(REPO_ROOT.rglob("*")):
+        if not path.is_file() or path.suffix.lower() not in _SCAN_SUFFIXES:
+            continue
+        if ".git" in path.parts:
+            continue
+        text = path.read_text(encoding="utf-8", errors="ignore")
+        match = _FIXTURE_REGEX.search(text)
+        if match:
+            hits.append(f"{path.relative_to(REPO_ROOT)} ({match.group(0)})")
+    return {"ok": not hits, "matches": hits}
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Verify lyftium.github.io static portfolio integrity.")
     parser.add_argument("--out", type=Path, default=Path("/tmp/lyftium_site_proof"))
@@ -269,6 +298,7 @@ def main(argv: list[str] | None = None) -> int:
         "html_pages": _check_html_pages(),
         "sitemap_and_meta": _check_sitemap_and_meta(),
         "privacy": _check_privacy(),
+        "fixture_names": _check_fixture_names(),
     }
     report = {"ok": all(bool(item.get("ok")) for item in checks.values()), "checks": checks}
 

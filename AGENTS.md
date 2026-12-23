@@ -7,7 +7,7 @@ Static portfolio website (`index.html`, `vericad.html`, `llms.txt`, `sitemap.xml
 | File | Role |
 |---|---|
 | `index.html` | Hiring index: Data scientist & AI engineer first screen (light + dark mode) |
-| `vericad.html` | VERICAD 2D/3D CAD walkthrough anchored to public NASA & NIST fixtures |
+| `vericad.html` | VERICAD local on-prem drawing checks for aerospace and mechanical drawings |
 | `gollamc.html` | `noindex` redirect page preserving legacy URL compatibility |
 | `sitemap.xml` / `robots.txt` / `llms.txt` | Crawler & LLM discovery indexes |
 | `scripts/verify_site.py` | Cold-start HTML tag/link/dark-mode/XML/privacy verifier |
