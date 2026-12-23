@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light dark" />
   <title>lyftium — Data scientist &amp; AI engineer</title>
   <meta name="description" content="lyftium — Data scientist &amp; AI engineer · Paris · FR/EN · open to CDI. On 12 synthetic drawings, noisy CPU stubs fail business-defect recall at 0.8333 versus the 0.95 gate. YOLO11n mAP@50 0.526 on 402 held-out images; independent test mAP@50 0.512 on 302 images." />
   <meta name="robots" content="index,follow" />
@@ -12,108 +13,131 @@
   <meta property="og:image" content="https://raw.githubusercontent.com/lyftium/lyftium/main/assets/cyber-arxiv-header.svg" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="canonical" href="https://lyftium.github.io/" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #f7f5f0;
-      --fg: #1a1f26;
-      --muted: #5a6570;
-      --line: #d8d2c6;
-      --accent: #1f4d7a;
+      color-scheme: light dark;
+      --bg: #f6f5f0;
+      --fg: #101013;
+      --muted: #5c5c62;
+      --line: #e4e2d8;
+      --accent: #e24a00;
+      --header: #f6f5f0;
+      --card: #ffffff;
     }
     * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
       margin: 0;
       min-height: 100vh;
-      font-family: "Source Serif 4", "Iowan Old Style", Georgia, serif;
-      background: linear-gradient(180deg, #efeae1 0%, var(--bg) 30%, var(--bg) 100%);
+      font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+      background: var(--bg);
       color: var(--fg);
+      font-size: 1.0625rem;
       line-height: 1.55;
     }
-    main { max-width: 48rem; margin: 0 auto; padding: 5.5vh 1.4rem 3.5rem; }
-    h1 {
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem 1.5rem;
+      padding: 1rem 1.5rem;
+      background: var(--header);
+      border-bottom: 1px solid var(--line);
+    }
+    .brand {
+      color: var(--fg);
       font-weight: 600;
-      font-size: clamp(1.55rem, 3.5vw, 2rem);
-      letter-spacing: -0.015em;
-      margin: 0 0 0.35rem;
-      line-height: 1.25;
+      letter-spacing: -0.03em;
+      font-size: 1.05rem;
+    }
+    .site-header nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem 1.25rem;
+      font-size: 0.92rem;
+    }
+    .site-header nav a { color: var(--muted); }
+    .site-header nav a:hover { color: var(--fg); }
+    main {
+      max-width: 68rem;
+      margin: 0 auto;
+      padding: 4.5rem 1.5rem 4rem;
+    }
+    h1 {
+      font-weight: 500;
+      font-size: clamp(2.4rem, 1.3rem + 4.2vw, 4.4rem);
+      letter-spacing: -0.04em;
+      margin: 0 0 0.7rem;
+      line-height: 1.05;
+      text-wrap: balance;
     }
     .sub {
-      font-family: "IBM Plex Sans", "Segoe UI", sans-serif;
       color: var(--muted);
-      margin: 0 0 1.1rem;
-      font-size: 0.95rem;
+      margin: 0 0 1.6rem;
+      font-size: 1.05rem;
     }
-    p { margin: 0 0 1rem; }
+    p { margin: 0 0 1.15rem; max-width: 62ch; text-wrap: pretty; }
     .fr {
-      font-family: "IBM Plex Sans", "Segoe UI", sans-serif;
       color: var(--muted);
-      font-size: 0.92rem;
-      margin: 0 0 1.1rem;
+      font-size: 0.98rem;
+      margin: 0 0 1.6rem;
     }
     .tags {
-      display: flex; flex-wrap: wrap; gap: 0.35rem 0.45rem;
-      margin: 0 0 1.25rem;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.76rem;
-    }
-    .tags span {
-      border: 1px solid var(--line);
-      border-radius: 4px;
-      padding: 0.16rem 0.46rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem 0.9rem;
+      margin: 0 0 2.4rem;
       color: var(--muted);
-      background: rgba(255, 255, 255, 0.55);
+      font-size: 0.82rem;
     }
-    .links {
-      display: flex; flex-wrap: wrap; gap: 0.55rem 0.75rem;
-      margin: 0 0 1.6rem;
-      font-family: "IBM Plex Sans", "Segoe UI", sans-serif;
-      font-size: 0.9rem;
-    }
-    .links a {
-      border: 1px solid var(--line);
-      border-radius: 5px;
-      padding: 0.28rem 0.7rem;
-      background: rgba(255, 255, 255, 0.65);
-    }
-    .links a:hover {
-      border-color: var(--accent);
-    }
-    a { color: var(--accent); text-decoration: none; border-bottom: 1px solid transparent; }
-    a:hover { border-bottom-color: var(--accent); }
+    .tags span { padding: 0; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; text-underline-offset: 0.18em; }
     h2 {
-      font-family: "IBM Plex Sans", "Segoe UI", sans-serif;
-      font-size: 0.75rem; font-weight: 600;
-      letter-spacing: 0.06em; text-transform: uppercase;
-      color: var(--muted); margin: 1.6rem 0 0.7rem;
+      font-size: clamp(1.45rem, 1.1rem + 1.4vw, 2rem);
+      font-weight: 500;
+      letter-spacing: -0.03em;
+      color: var(--fg);
+      margin: 3rem 0 1.1rem;
     }
-    ul { margin: 0; padding-left: 1.15rem; }
-    li { margin: 0.65rem 0; }
+    ul { margin: 0; padding: 0; list-style: none; }
+    li {
+      margin: 0;
+      padding: 1.25rem 0;
+      border-top: 1px solid var(--line);
+    }
     li span {
       display: block;
-      font-family: "IBM Plex Sans", "Segoe UI", sans-serif;
       color: var(--muted);
-      font-size: 0.9rem;
-      margin-top: 0.15rem;
+      font-size: 0.95rem;
+      margin-top: 0.4rem;
+      max-width: 68ch;
     }
     .demo {
-      font-family: "IBM Plex Sans", "Segoe UI", sans-serif;
-      font-size: 0.85rem;
-      margin-left: 0.45rem;
-      white-space: nowrap;
+      font-size: 0.88rem;
+      margin-left: 0.7rem;
     }
     .vericad-shots {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 0.8rem;
-      margin: 0.7rem 0 0.35rem;
+      gap: 1rem;
+      margin: 1rem 0 0.2rem;
     }
     .vericad-shots a {
       display: block;
       border: 1px solid var(--line);
-      border-radius: 6px;
       overflow: hidden;
-      background: #ffffff;
+      background: var(--card);
+      color: inherit;
     }
+    .vericad-shots a:hover { text-decoration: none; }
     .vericad-shots img {
       display: block;
       width: 100%;
@@ -121,64 +145,57 @@
     }
     .vericad-shots em {
       display: block;
-      padding: 0.4rem 0.6rem;
+      padding: 0.65rem 0.8rem;
       font-style: normal;
-      font-family: "IBM Plex Sans", "Segoe UI", sans-serif;
-      font-size: 0.78rem;
+      font-size: 0.82rem;
       color: var(--muted);
       border-top: 1px solid var(--line);
-      background: #fbfaf7;
     }
     code {
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.85em;
-      background: #ede8dd;
-      padding: 0.1rem 0.32rem;
-      border-radius: 4px;
+      font-size: 0.86em;
+      background: color-mix(in srgb, var(--fg) 6%, var(--bg));
+      padding: 0.08rem 0.28rem;
     }
     @media (prefers-color-scheme: dark) {
       :root {
-        --bg: #070b14;
-        --fg: #e2e8f0;
-        --muted: #94a3b8;
-        --line: #1e293b;
-        --accent: #00f0ff;
-      }
-      body {
-        background: radial-gradient(circle at top right, #0b162c 0%, #070b14 55%);
-      }
-      .vericad-shots a {
-        background: #0d1117;
-      }
-      .vericad-shots em {
-        background: #0a1020;
-      }
-      .tags span {
-        background: #0d1117;
-        color: #94a3b8;
-      }
-      .links a {
-        background: #0d1117;
-      }
-      code {
-        background: #111c2e;
-        color: #7dd3fc;
+        --bg: #101013;
+        --fg: #fafaf4;
+        --muted: #a8a89e;
+        --line: #2c2c32;
+        --accent: #ff6a2a;
+        --header: #101013;
+        --card: #1a1a1e;
       }
     }
     .note {
-      font-family: "IBM Plex Sans", "Segoe UI", sans-serif;
-      color: var(--muted); font-size: 0.88rem; margin-top: 1.4rem;
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-top: 2.2rem;
     }
     footer {
-      margin-top: 2.25rem; padding-top: 1rem;
+      margin-top: 3rem;
+      padding-top: 1.2rem;
       border-top: 1px solid var(--line);
       color: var(--muted);
-      font-family: "IBM Plex Sans", "Segoe UI", sans-serif;
-      font-size: 0.85rem;
+      font-size: 0.88rem;
+    }
+    @media (max-width: 40rem) {
+      main { padding: 2.6rem 1.15rem 3rem; }
+      .site-header { padding: 0.9rem 1.15rem; }
     }
   </style>
 </head>
 <body>
+  <header class="site-header">
+    <a class="brand" href="index.html">lyftium</a>
+    <nav aria-label="Primary">
+      <a href="https://github.com/lyftium">GitHub</a>
+      <a href="https://github.com/lyftium/lyftium#readme">Profile README</a>
+      <a href="https://www.kaggle.com/lyftium">Kaggle</a>
+      <a href="vericad.html">VERICAD</a>
+    </nav>
+  </header>
   <main>
     <h1>lyftium</h1>
     <p class="sub">Data scientist &amp; AI engineer · Paris · FR/EN · open to CDI</p>
@@ -202,12 +219,6 @@
       <span>Docker / K8s / Helm / Argo CD</span>
       <span>MLflow</span>
     </div>
-    <div class="links">
-      <a href="https://github.com/lyftium">GitHub</a>
-      <a href="https://github.com/lyftium/lyftium#readme">Profile README</a>
-      <a href="https://www.kaggle.com/lyftium">Kaggle</a>
-    </div>
-
     <h2>Selected work</h2>
     <ul>
       <li>

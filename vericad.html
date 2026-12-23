@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light dark" />
   <title>VERICAD — 2D/3D CAD, PLM and drawing checks</title>
   <meta name="description" content="VERICAD: YOLO v27 real-PDF mAP@50 ≈ 0.80 on n=14, held below the 0.82 gate. LLaVA v6 F1=0.5827 on n=181, below 0.70. Public NASA GSFC-X-673 and NIST STEP AP242 fixtures." />
   <meta name="robots" content="index,follow" />
@@ -12,138 +13,163 @@
   <meta property="og:image" content="https://raw.githubusercontent.com/lyftium/VERICAD/main/docs/screenshots/04-engineering-3d-suite.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="canonical" href="https://lyftium.github.io/vericad.html" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #f7f5f0;
-      --fg: #1a1f26;
-      --muted: #5a6570;
-      --line: #d8d2c6;
-      --accent: #1f4d7a;
+      color-scheme: light dark;
+      --bg: #f6f5f0;
+      --fg: #101013;
+      --muted: #5c5c62;
+      --line: #e4e2d8;
+      --accent: #e24a00;
+      --header: #f6f5f0;
       --card: #ffffff;
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
       min-height: 100vh;
-      font-family: "Source Serif 4", "Iowan Old Style", Georgia, serif;
-      background: linear-gradient(180deg, #efeae1 0%, var(--bg) 24%, var(--bg) 100%);
+      font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+      background: var(--bg);
       color: var(--fg);
-      line-height: 1.6;
+      font-size: 1.0625rem;
+      line-height: 1.55;
     }
-    main { max-width: 52rem; margin: 0 auto; padding: 6vh 1.4rem 4rem; }
-    .nav {
-      display: flex; flex-wrap: wrap; gap: 0.6rem 1.2rem;
-      font-family: "IBM Plex Sans", "Segoe UI", sans-serif;
-      font-size: 0.9rem; margin-bottom: 1.6rem;
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem 1.5rem;
+      padding: 1rem 1.5rem;
+      background: var(--header);
+      border-bottom: 1px solid var(--line);
     }
-    a { color: var(--accent); text-decoration: none; border-bottom: 1px solid transparent; }
-    a:hover { border-bottom-color: var(--accent); }
-    h1 {
+    .brand {
+      color: var(--fg);
       font-weight: 600;
-      font-size: clamp(1.65rem, 3.6vw, 2.2rem);
-      letter-spacing: -0.015em;
-      margin: 0 0 0.4rem;
-      line-height: 1.2;
+      letter-spacing: -0.03em;
+      font-size: 1.05rem;
+    }
+    .site-header nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem 1.25rem;
+      font-size: 0.92rem;
+    }
+    .site-header nav a { color: var(--muted); }
+    .site-header nav a:hover { color: var(--fg); }
+    main {
+      max-width: 68rem;
+      margin: 0 auto;
+      padding: 4.5rem 1.5rem 4rem;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; text-underline-offset: 0.18em; }
+    h1 {
+      font-weight: 500;
+      font-size: clamp(2.1rem, 1.2rem + 3.4vw, 3.6rem);
+      letter-spacing: -0.04em;
+      margin: 0 0 0.7rem;
+      line-height: 1.08;
+      text-wrap: balance;
     }
     .sub {
-      font-family: "IBM Plex Sans", "Segoe UI", sans-serif;
       color: var(--muted);
-      font-size: 0.96rem;
-      margin: 0 0 1.25rem;
+      font-size: 1.05rem;
+      margin: 0 0 1.6rem;
     }
     h2 {
-      font-family: "IBM Plex Sans", "Segoe UI", sans-serif;
-      font-size: 0.78rem; font-weight: 600;
-      letter-spacing: 0.06em; text-transform: uppercase;
-      color: var(--muted); margin: 2.1rem 0 0.85rem;
-    }
-    p { margin: 0 0 1rem; }
-    .callout {
-      border-left: 3px solid var(--accent);
-      background: #f1ede4;
-      padding: 0.85rem 1rem;
-      font-family: "IBM Plex Sans", "Segoe UI", sans-serif;
-      font-size: 0.9rem;
+      font-size: clamp(1.45rem, 1.1rem + 1.4vw, 2rem);
+      font-weight: 500;
+      letter-spacing: -0.03em;
       color: var(--fg);
-      margin: 1.25rem 0;
+      margin: 3rem 0 1.1rem;
     }
+    p { margin: 0 0 1.15rem; max-width: 62ch; text-wrap: pretty; }
+    .callout {
+      border-left: 2px solid var(--accent);
+      padding: 0.2rem 0 0.2rem 1rem;
+      font-size: 0.95rem;
+      color: var(--muted);
+      margin: 1.5rem 0;
+    }
+    .table-wrap { overflow-x: auto; }
     table {
-      width: 100%; border-collapse: collapse;
-      font-family: "IBM Plex Sans", "Segoe UI", sans-serif;
-      font-size: 0.86rem; background: var(--card);
-      border: 1px solid var(--line);
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+      background: var(--card);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
     }
     th, td {
-      text-align: left; padding: 0.6rem 0.75rem;
-      border-bottom: 1px solid var(--line); vertical-align: top;
+      text-align: left;
+      padding: 0.85rem 0.9rem;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
     }
-    th { background: #f3efe6; font-weight: 600; color: var(--fg); }
+    th { font-weight: 500; color: var(--fg); }
     figure {
-      margin: 1.4rem 0;
+      margin: 1.6rem 0;
       background: var(--card);
       border: 1px solid var(--line);
-      border-radius: 8px;
       overflow: hidden;
     }
     figure img { display: block; width: 100%; height: auto; }
     figcaption {
-      padding: 0.75rem 1rem;
-      font-family: "IBM Plex Sans", "Segoe UI", sans-serif;
-      font-size: 0.86rem;
+      padding: 0.9rem 1rem;
+      font-size: 0.92rem;
       color: var(--muted);
       border-top: 1px solid var(--line);
-      background: #fbfaf7;
     }
-    figcaption strong { color: var(--fg); }
+    figcaption strong { color: var(--fg); font-weight: 500; }
     code {
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.85em; background: #ede8dd;
-      padding: 0.12rem 0.35rem; border-radius: 4px;
+      font-size: 0.86em;
+      background: color-mix(in srgb, var(--fg) 6%, var(--bg));
+      padding: 0.08rem 0.28rem;
     }
     @media (prefers-color-scheme: dark) {
       :root {
-        --bg: #070b14;
-        --fg: #e2e8f0;
-        --muted: #94a3b8;
-        --line: #1e293b;
-        --accent: #00f0ff;
-        --card: #0d1117;
-      }
-      body {
-        background: radial-gradient(circle at top right, #0b162c 0%, #070b14 55%);
-      }
-      .callout {
-        background: #0d172a;
-      }
-      th {
-        background: #0a1020;
-      }
-      figcaption {
-        background: #0a1020;
-      }
-      code {
-        background: #111c2e;
-        color: #7dd3fc;
+        --bg: #101013;
+        --fg: #fafaf4;
+        --muted: #a8a89e;
+        --line: #2c2c32;
+        --accent: #ff6a2a;
+        --header: #101013;
+        --card: #1a1a1e;
       }
     }
     footer {
-      margin-top: 2.5rem; padding-top: 1rem;
+      margin-top: 3rem;
+      padding-top: 1.2rem;
       border-top: 1px solid var(--line);
       color: var(--muted);
-      font-family: "IBM Plex Sans", "Segoe UI", sans-serif;
-      font-size: 0.85rem;
+      font-size: 0.88rem;
+    }
+    @media (max-width: 40rem) {
+      main { padding: 2.6rem 1.15rem 3rem; }
+      .site-header { padding: 0.9rem 1.15rem; }
     }
   </style>
 </head>
 <body>
-  <main>
-    <div class="nav">
-      <a href="index.html">← Portfolio index</a>
-      <a href="https://github.com/lyftium/VERICAD">GitHub (<code>lyftium/VERICAD</code>)</a>
+  <header class="site-header">
+    <a class="brand" href="index.html">lyftium</a>
+    <nav aria-label="Primary">
+      <a href="index.html">Index</a>
+      <a href="https://github.com/lyftium/VERICAD">GitHub</a>
       <a href="https://github.com/lyftium/VERICAD/blob/main/docs/CAD_AI_ARCHITECTURE.md">CAD architecture</a>
       <a href="https://github.com/lyftium/VERICAD/tree/main/examples">NASA samples</a>
-    </div>
-
+    </nav>
+  </header>
+  <main>
     <h1>VERICAD: 2D drawings, 3D CAD, and PLM checks</h1>
     <p class="sub">YOLO v27, CATIA V5 R21, SmarTeam, STEP AP242, AS9102 Rev C. Public NASA and NIST fixtures.</p>
 
@@ -159,6 +185,7 @@
     </div>
 
     <h2>Measured results</h2>
+    <div class="table-wrap">
     <table>
       <thead>
         <tr>
@@ -195,6 +222,7 @@
         </tr>
       </tbody>
     </table>
+    </div>
 
     <h2>Public NASA and NIST screenshots</h2>
 
