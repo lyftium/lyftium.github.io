@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="color-scheme" content="light dark" />
   <title>lyftium — Data scientist &amp; AI engineer</title>
-  <meta name="description" content="lyftium — Data scientist &amp; AI engineer · Paris · FR/EN · open to CDI. On 12 synthetic drawings, noisy CPU stubs fail business-defect recall at 0.8333 versus the 0.95 gate. A held-out re-run scored 12/12 on n=12 synthetic drawings, seed 22, after the model retrieved each drawing and called apply_published_rules; evidence was generator region text, not a vision or production agent score. YOLO11n mAP@50 0.526 on 402 held-out images; independent test mAP@50 0.512 on 302 images." />
+  <meta name="description" content="lyftium — Data scientist &amp; AI engineer · Paris · FR/EN · open to CDI. On 12 synthetic drawings, noisy CPU stubs fail business-defect recall at 0.8333 versus the 0.95 gate. A held-out re-run scored 12/12 on n=12 synthetic drawings, seed 22, after the model retrieved each drawing and called apply_published_rules; evidence was generator region text, not a vision or production agent score. Tesseract 5.3.4 OCR CER 0.2045 and business-defect recall 0.5, release gate Fail, stub localization not YOLO. YOLO11n mAP@50 0.526 on 402 held-out images; independent test mAP@50 0.512 on 302 images." />
   <meta name="robots" content="index,follow" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="lyftium — Data scientist &amp; AI engineer" />
-  <meta property="og:description" content="Data scientist &amp; AI engineer · Paris · FR/EN · open to CDI. Drawing-review stubs fail defect recall at 0.8333 versus 0.95. Held-out re-run 12/12 on n=12 synthetic drawings, seed 22, after retrieve and apply_published_rules; generator region text, not a vision or production agent score. YOLO11n mAP@50 0.526 on 402 held-out images; independent test mAP@50 0.512 and mAP@50-95 0.219 on 302 images." />
+  <meta property="og:description" content="Data scientist &amp; AI engineer · Paris · FR/EN · open to CDI. Drawing-review stubs fail defect recall at 0.8333 versus 0.95. Held-out re-run 12/12 on n=12 synthetic drawings, seed 22, after retrieve and apply_published_rules; generator region text, not a vision or production agent score. Tesseract 5.3.4 OCR CER 0.2045 and defect recall 0.5, release gate Fail, stub localization not YOLO. YOLO11n mAP@50 0.526 on 402 held-out images; independent test mAP@50 0.512 and mAP@50-95 0.219 on 302 images." />
   <meta property="og:image" content="https://raw.githubusercontent.com/lyftium/lyftium/main/assets/cyber-arxiv-header.svg" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="canonical" href="https://lyftium.github.io/" />
@@ -200,10 +200,13 @@
     <h1>lyftium</h1>
     <p class="sub">Data scientist &amp; AI engineer · Paris · FR/EN · open to CDI</p>
     <p>
-      On 12 synthetic drawings, noisy CPU stubs in drawing-review-service fail business-defect recall at 0.8333 versus the 0.95 gate. The same stubs still pass detection recall at 0.9419. These are stub-backend harness results on synthetic pages, not real-model quality. A held-out re-run scored 12/12 on n=12 synthetic drawings, seed 22. The model retrieved each drawing and called apply_published_rules, which returns the checker rule ids. Evidence was generator region text. That 12/12 is not a vision score or a production agent score.
+      On 12 synthetic drawings, noisy CPU stubs in drawing-review-service fail business-defect recall at 0.8333 versus the 0.95 gate. The same stubs still pass detection recall at 0.9419. These are stub-backend harness results on synthetic pages, not real-model quality. A held-out re-run scored 12/12 on n=12 synthetic drawings, seed 22. The model retrieved each drawing and called apply_published_rules, which returns the checker rule ids. Evidence was generator region text. That 12/12 is not a vision score or a production agent score. A separate Tesseract 5.3.4 run on the same 12 drawings, with stub localization, measured OCR character error rate 0.2045 and business-defect recall 0.5. The release gate is Fail. That Tesseract run is not a YOLO score.
     </p>
     <p>
-      YOLO11n scored mAP@50 0.526 on 402 held-out road-damage images. The 80/20 split is random by image, and the same split tunes thresholds, so those threshold results are optimistic. An independent 70/15/15 test scored mAP@50 0.512 and mAP@50-95 0.219 on 302 images, with thresholds chosen on val only. The gateway six-task real-model tool eval scored 6/6; that is not a production tool-calling score.
+      YOLO11n scored mAP@50 0.526 on 402 held-out road-damage images. The 80/20 split is random by image, and the same split tunes thresholds, so those threshold results are optimistic. An independent 70/15/15 test scored mAP@50 0.512 and mAP@50-95 0.219 on 302 images, with thresholds chosen on val only. The gateway six-task real-model tool eval scored 6/6; that is not a production tool-calling score. A SciFact check on n=300 queries scored hybrid_rrf R@1 0.5267 and nDCG@10 0.6561. Those figures are ranking metrics on a public claim-retrieval set, not a production RAG score. The 24-passage lexical check remains 1.00 R@1; that set is tiny.
+    </p>
+    <p>
+      SQL on the same Open Bandit logs recorded random/all CTR 0.0034693344 and bts/all CTR 0.0049532256. Those SQL rates are observed log summaries. On 1,374,327 uniform-random rounds, DM still missed the logged BTS CTR; IPW, SNIPW, and DR covered it. Offline estimates only, not observed A/B lift. The VERICAD NASA page-92 agent loop scored n=1, pass 0/1. That is not a YOLO or LLaVA score, not a NIST STEP score, and not a production CAD-agent score.
     </p>
     <p class="fr">
       Data scientist et ingénieur IA · Paris · FR/EN · ouvert à un CDI.
@@ -226,7 +229,8 @@
         <a class="demo" href="https://github.com/lyftium/drawing-review-service/blob/main/docs/DEMO.md">Demo</a>
         <a class="demo" href="https://github.com/lyftium/drawing-review-service/blob/main/docs/evidence/README.md">Evidence</a>
         <a class="demo" href="https://github.com/lyftium/drawing-review-service/blob/main/results/heldout-agent-eval-qwen25-1.5b-q4.json">Held-out eval</a>
-        <span>On 12 synthetic drawings, noisy CPU stubs fail business-defect recall at 0.8333 versus the 0.95 gate. The same stubs still pass detection recall (0.9419 ≥ 0.9) and OCR CER (0.0233 ≤ 0.05), and they fail the clean-drawing false-alarm gate (0.75, threshold 0.1). Stub-backend harness results on synthetic pages, not real-model quality. Local Kind transcripts, not a production cluster. A held-out re-run scored 12/12 on n=12 synthetic drawings, seed 22. The model retrieved each drawing and called apply_published_rules, which returns the checker rule ids. Evidence was generator region text. That 12/12 is not a vision score or a production agent score.</span>
+        <a class="demo" href="https://github.com/lyftium/drawing-review-service/blob/main/results/eval-tesseract-golden.json">Tesseract eval</a>
+        <span>On 12 synthetic drawings, noisy CPU stubs fail business-defect recall at 0.8333 versus the 0.95 gate. The same stubs still pass detection recall (0.9419 ≥ 0.9) and OCR CER (0.0233 ≤ 0.05), and they fail the clean-drawing false-alarm gate (0.75, threshold 0.1). Stub-backend harness results on synthetic pages, not real-model quality. Local Kind transcripts, not a production cluster. A held-out re-run scored 12/12 on n=12 synthetic drawings, seed 22. The model retrieved each drawing and called apply_published_rules, which returns the checker rule ids. Evidence was generator region text. That 12/12 is not a vision score or a production agent score. A separate Tesseract 5.3.4 run on the same 12 drawings, with stub localization, measured OCR character error rate 0.2045 (gate ≤ 0.05, Fail) and business-defect recall 0.5 (gate ≥ 0.95, Fail). The release gate is Fail. Detection recall 1.0 in that run is stub localization, not YOLO. That Tesseract run is not a YOLO or LLaVA score.</span>
       </li>
       <li>
         <a href="https://github.com/lyftium/road-damage-yolo-evaluation">road-damage-yolo-evaluation</a>
@@ -237,16 +241,18 @@
       <li>
         <a href="https://github.com/lyftium/off-policy-bandit-evaluation">off-policy-bandit-evaluation</a>
         <a class="demo" href="https://github.com/lyftium/off-policy-bandit-evaluation/blob/main/docs/DEMO.md">Demo</a>
-        <span>On 1,374,327 uniform-random rounds, DM produced a narrow 95% bootstrap interval that missed the independently logged BTS click-through rate. IPW, SNIPW, and DR intervals covered that logged rate. Offline estimates only, not observed A/B lift. Fashion logs.</span>
+        <a class="demo" href="https://github.com/lyftium/off-policy-bandit-evaluation/blob/main/sql/RESULTS.md">SQL results</a>
+        <span>On 1,374,327 uniform-random rounds, DM produced a narrow 95% bootstrap interval that missed the independently logged BTS click-through rate. IPW, SNIPW, and DR intervals covered that logged rate. Offline estimates only, not observed A/B lift. Fashion logs. SQL on the same logs recorded random/all CTR 0.0034693344 and bts/all CTR 0.0049532256. Those SQL rates are observed log summaries and do not replace the estimator campaign.</span>
       </li>
       <li>
         <a href="https://github.com/lyftium/agent-gateway-stack">agent-gateway-stack</a>
         <a class="demo" href="https://github.com/lyftium/agent-gateway-stack/blob/main/docs/DEMO.md">Demo</a>
         <a class="demo" href="https://github.com/lyftium/agent-gateway-stack/blob/main/results/rag-eval.json">RAG Eval</a>
+        <a class="demo" href="https://github.com/lyftium/agent-gateway-stack/blob/main/results/scifact-rag-eval.json">SciFact eval</a>
         <a class="demo" href="https://github.com/lyftium/agent-gateway-stack/blob/main/results/tool-eval-qwen25-1.5b-q4.json">Tool eval</a>
         <a class="demo" href="https://github.com/lyftium/agent-gateway-stack/tree/main/ts-client">TS SDK</a>
         <a class="demo" href="https://github.com/lyftium/agent-gateway-stack/tree/main/deploy/charts/agent-gateway-stack">Helm</a>
-        <span>Measured on one Apple M1 Pro against an instant mock: +1.65 ms p50 at concurrency 1 (non-stream). SSE byte forwarding cut concurrency-8 overhead from +16.1 ms to +7.78 ms (401 req/s). Mock overhead is a separate measurement. A six-task real-model tool eval on Qwen2.5-1.5B-Instruct Q4_K_M scored 6/6: 3/3 typed tool successes, 1/1 approval stop, 2/2 refuses. That set is n=6, one CPU run, temperature 0. It is not a production tool-calling score. A bounded MCP tool-calling agent with an approval stop, a zero-dep TypeScript SDK, and a Helm / Argo CD chart. Hybrid BM25 + TF-IDF RAG eval: 1.00 R@1/R@3, 1.00 out-of-scope refusal, 215 µs p50 over 24 passages and 20 queries. Lexical retrieval, not neural.</span>
+        <span>Measured on one Apple M1 Pro against an instant mock: +1.65 ms p50 at concurrency 1 (non-stream). SSE byte forwarding cut concurrency-8 overhead from +16.1 ms to +7.78 ms (401 req/s). Mock overhead is a separate measurement. A six-task real-model tool eval on Qwen2.5-1.5B-Instruct Q4_K_M scored 6/6: 3/3 typed tool successes, 1/1 approval stop, 2/2 refuses. That set is n=6, one CPU run, temperature 0. It is not a production tool-calling score. A bounded MCP tool-calling agent with an approval stop, a zero-dep TypeScript SDK, and a Helm / Argo CD chart. Hybrid BM25 + TF-IDF RAG eval: 1.00 R@1/R@3, 1.00 out-of-scope refusal, 215 µs p50 over 24 passages and 20 queries. That 24-passage set is lexical and tiny. A separate SciFact check on n=300 queries scored hybrid_rrf R@1 0.5267 and nDCG@10 0.6561. Those SciFact figures are ranking metrics on a public claim-retrieval set. They are not the 24-passage product corpus, not LLM answer faithfulness, and not a production RAG score.</span>
       </li>
       <li>
         <a href="https://github.com/lyftium/lora-finetune-recipe">lora-finetune-recipe</a>
@@ -281,7 +287,8 @@
         <a href="vericad.html">VERICAD — 2D/3D CAD, PLM and drawing checks</a>
         <a class="demo" href="https://github.com/lyftium/VERICAD">GitHub</a>
         <a class="demo" href="https://github.com/lyftium/VERICAD/tree/main/examples">NASA Samples</a>
-        <span>YOLO v27, STEP AP242, CATIA V5 R21, SmarTeam part-number-only BOM, 600+ ASME Y14.5 / AS9102 checks. YOLO v27 real-PDF mAP@50 ≈ 0.80 (n=14), held below the 0.82 gate. Train peak mAP@50 ≈ 0.686. LLaVA v6 F1=0.5827 (n=181, below 0.70). Donut was stopped in favor of vector + OCR extraction. Public NASA and NIST fixtures.</span>
+        <a class="demo" href="https://github.com/lyftium/VERICAD/blob/main/results/nasa-p092-qwen2vl-2b-q4.json">NASA page-92 loop</a>
+        <span>YOLO v27, STEP AP242, CATIA V5 R21, SmarTeam part-number-only BOM, 600+ ASME Y14.5 / AS9102 checks. YOLO v27 real-PDF mAP@50 ≈ 0.80 (n=14), held below the 0.82 gate. Train peak mAP@50 ≈ 0.686. LLaVA v6 F1=0.5827 (n=181, below 0.70). Donut was stopped in favor of vector + OCR extraction. Public NASA and NIST fixtures. A NASA page-92 agent loop on Qwen2-VL-2B-Instruct Q4_K_M scored n=1, pass 0/1. Turn-1 box [454, 234, 545, 319] failed the frozen [0, 1] parser, so part-number turn 2 never ran. That loop is not a YOLO or LLaVA score, not a NIST STEP score, and not a production CAD-agent score.</span>
         <div class="vericad-shots">
           <a href="vericad.html">
             <img src="https://raw.githubusercontent.com/lyftium/VERICAD/main/docs/screenshots/02-annotated-drawing.png" alt="VERICAD annotated drawing on NASA GSFC-X-673" loading="lazy" />
