@@ -127,3 +127,13 @@ main {max-width:77rem}
 #frame-budget meter {width:100%;height:1.5rem}
 #frame-budget meter::-webkit-meter-optimum-value {background:#167963}
 @media(max-width:550px){#frame-budget .score {grid-template-columns:1fr auto;gap:.2rem}#frame-budget meter {grid-area:2/1/3/3}}
+
+#gpu-replay {scroll-margin-top:6rem;display:grid;grid-template-columns:1fr 1.2fr;align-items:center;gap:clamp(1rem,4vw,3rem);margin:3rem 0}
+#gpu-replay h3 {font-size:clamp(1.6rem,3vw,2.3rem);line-height:1.1;letter-spacing:-.04em;margin:.65rem 0 1rem}
+#gpu-replay figure {margin:0;padding:clamp(.8rem,2vw,1.6rem);background:var(--night);color:white;border-radius:14px}
+#gpu-replay figcaption {font-size:1rem;color:white;font-weight:600}
+#gpu-replay svg {display:block;width:100%;fill:currentColor;font-size:19px}
+#gpu-replay figure div {display:flex;gap:1rem;justify-content:center;color:#8fc7ff;font-size:.95rem}
+#gpu-replay span+span {color:var(--mint)}
+#gpu-replay small {display:block;text-align:center;margin-top:1rem;color:#d9e4ef}
+@media(max-width:850px){#gpu-replay {grid-template-columns:1fr}}

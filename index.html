@@ -537,6 +537,34 @@
     </section>
     <script src="native-timing.js" defer></script>
     <script src="budget.js" defer></script>
+    <section id="gpu-replay" aria-labelledby="gpu-title">
+      <div>
+        <div class="eyebrow">TensorRT / NVIDIA Tesla T4</div>
+        <h3 id="gpu-title">A faster median hid a slow first pass</h3>
+        <p>I ran the same 64 images five times on a Kaggle GPU. Allowing lower precision (FP16) cut median inference time by 19%. Both settings found 171 of 440 labelled objects.</p>
+        <p>All 47 calls above 2 ms came in the first FP16 pass, even after warmup. I’d repeat the test with alternating engines before promising a deadline.</p>
+        <a href="https://github.com/lyftium/yolo-onnx-edge-benchmark/blob/main/docs/gpu.md">Reproduce the GPU study ↗</a>
+      </div>
+      <figure>
+        <figcaption>Median GPU inference time per pass (ms)</figcaption>
+        <svg viewBox="0 0 500 270" role="img" aria-label="FP32 held near 1.70 milliseconds. With FP16 allowed, median time fell from 2.48 to 1.11 milliseconds between passes one and five.">
+          <path d="M56 210 H476" stroke="currentColor" opacity=".2"/><text x="42" y="216" text-anchor="end">1.0</text>
+<path d="M56 160.0 H476" stroke="currentColor" opacity=".2"/><text x="42" y="166.0" text-anchor="end">1.5</text>
+<path d="M56 110 H476" stroke="currentColor" opacity=".2"/><text x="42" y="116" text-anchor="end">2.0</text>
+<path d="M56 60.0 H476" stroke="currentColor" opacity=".2"/><text x="42" y="66.0" text-anchor="end">2.5</text>
+<text x="72" y="251" text-anchor="middle">1</text>
+<text x="168" y="251" text-anchor="middle">2</text>
+<text x="264" y="251" text-anchor="middle">3</text>
+<text x="360" y="251" text-anchor="middle">4</text>
+<text x="456" y="251" text-anchor="middle">5</text>
+<g fill="#8fc7ff"><polyline points="72,140.1 168,139.9 264,141.1 360,139.8 456,139.9" stroke="#8fc7ff" stroke-dasharray="6 5" stroke-width="3" fill="none"/><circle cx="72" cy="140.1" r="5"/><text x="72" y="167.1" text-anchor="middle">1.70</text><circle cx="168" cy="139.9" r="5"/><text x="168" y="125.9" text-anchor="middle">1.70</text><circle cx="264" cy="141.1" r="5"/><text x="264" y="127.1" text-anchor="middle">1.69</text><circle cx="360" cy="139.8" r="5"/><text x="360" y="125.80000000000001" text-anchor="middle">1.70</text><circle cx="456" cy="139.9" r="5"/><text x="456" y="125.9" text-anchor="middle">1.70</text></g>
+<g fill="#79e1c4"><polyline points="72,62.4 168,171.0 264,172.5 360,198.4 456,198.8" stroke="#79e1c4"  stroke-width="3" fill="none"/><circle cx="72" cy="62.4" r="5"/><text x="72" y="48.4" text-anchor="middle">2.48</text><circle cx="168" cy="171.0" r="5"/><text x="168" y="198.0" text-anchor="middle">1.39</text><circle cx="264" cy="172.5" r="5"/><text x="264" y="199.5" text-anchor="middle">1.38</text><circle cx="360" cy="198.4" r="5"/><text x="360" y="225.4" text-anchor="middle">1.12</text><circle cx="456" cy="198.8" r="5"/><text x="456" y="225.8" text-anchor="middle">1.11</text></g>
+
+        </svg>
+        <div><span>┄ FP32</span> <span>━ FP16 allowed</span></div>
+        <small>Batch size 1 · Inputs already on the GPU · Filtering excluded</small>
+      </figure>
+    </section>
     <section id="inspection" aria-labelledby="inspection-title">
       <div>
         <div class="eyebrow">Industrial vision / Solar inspection</div>
