@@ -137,3 +137,10 @@ main {max-width:77rem}
 #gpu-replay span+span {color:var(--mint)}
 #gpu-replay small {display:block;text-align:center;margin-top:1rem;color:#d9e4ef}
 @media(max-width:850px){#gpu-replay {grid-template-columns:1fr}}
+
+#gpu-replay .gpu-controls:not([hidden]) {display:flex;flex-wrap:wrap;gap:.45rem;margin:.85rem 0 0}
+.gpu-controls :is(select,button) {font:inherit;font-size:.95rem;background:var(--night);color:white;border:1px solid #8fc7ff;border-radius:.5rem;padding:.48rem .7rem;cursor:pointer}
+.gpu-controls button[aria-pressed=true] {background:var(--mint);color:var(--night);border-color:var(--mint)}
+.gpu-controls select {width:100%}
+#gpu-replay .gpu-help {display:block;text-align:center;font-size:.93rem;margin-top:.8rem}
+@media(max-width:500px){#gpu-replay svg {font-size:21px}}

@@ -600,6 +600,11 @@
       </div>
       <figure>
         <figcaption>Median GPU inference time per pass (ms)</figcaption>
+        <form class="gpu-controls" hidden>
+          <select aria-label="Execution order"></select>
+          <button type="button" value="median">Median</button>
+          <button type="button" value="p95">95th percentile</button>
+        </form>
         <svg viewBox="0 0 500 270" role="img" aria-label="FP32 held near 1.70 milliseconds. With FP16 allowed, median time fell from 2.48 to 1.11 milliseconds between passes one and five.">
           <path d="M56 210 H476" stroke="currentColor" opacity=".2"/><text x="42" y="216" text-anchor="end">1.0</text>
 <path d="M56 160.0 H476" stroke="currentColor" opacity=".2"/><text x="42" y="166.0" text-anchor="end">1.5</text>
@@ -615,9 +620,12 @@
 
         </svg>
         <div><span>┄ FP32</span> <span>━ FP16 allowed</span></div>
+        <output class="gpu-help" aria-live="polite"></output>
         <small>Batch size 1 · Inputs already on the GPU · Filtering excluded</small>
       </figure>
     </section>
+    <script src="gpu-data.js" defer></script>
+    <script src="gpu-chart.js" defer></script>
     <section id="inspection" aria-labelledby="inspection-title">
       <div>
         <div class="eyebrow">Industrial vision / Solar inspection</div>
