@@ -154,7 +154,7 @@ def _check_html_pages() -> dict[str, Any]:
 
     for page_name in ("index.html", "fr.html", "projects.html", "agent.html", "vericad.html", "gollamc.html",
                       "experiments.html", "case-tracking.html", "case-design-review.html", "case-cad-repair.html", "demos/vericad/index.html",
-                      "demos/tracking/index.html", "demos/cad-repair/index.html", "demos/maintenance-assistant/index.html", "demos/lora-explorer/index.html", "demos/perception/index.html", "demos/perception/fusion/index.html", "demos/perception/navigation/index.html", "demos/perception/tracking/index.html"):
+                      "demos/tracking/index.html", "demos/cad-repair/index.html", "demos/maintenance-assistant/index.html", "demos/lora-explorer/index.html", "demos/perception/index.html", "demos/perception/fusion/index.html", "demos/perception/navigation/index.html", "demos/perception/tracking/index.html", "demos/inspection/index.html"):
         path = REPO_ROOT / page_name
         if not path.is_file():
             page_results[page_name] = {"ok": False, "error": "file missing"}
