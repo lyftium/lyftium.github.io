@@ -152,7 +152,9 @@ def _check_html_pages() -> dict[str, Any]:
     page_results: dict[str, dict[str, Any]] = {}
     all_ok = True
 
-    for page_name in ("index.html", "agent.html", "vericad.html", "gollamc.html"):
+    for page_name in ("index.html", "agent.html", "vericad.html", "gollamc.html",
+                      "experiments.html", "case-tracking.html", "case-design-review.html", "case-cad-repair.html", "demos/vericad/index.html",
+                      "demos/tracking/index.html", "demos/cad-repair/index.html", "demos/maintenance-assistant/index.html", "demos/lora-explorer/index.html"):
         path = REPO_ROOT / page_name
         if not path.is_file():
             page_results[page_name] = {"ok": False, "error": "file missing"}
@@ -185,6 +187,16 @@ def _check_html_pages() -> dict[str, Any]:
             if not inspector.descriptions:
                 issues.append("Missing meta description")
             if "@media (prefers-color-scheme: dark)" not in style_text:
+                issues.append("Missing dark mode media query")
+        elif page_name.startswith("case-"):
+            if not inspector.descriptions:
+                issues.append("Missing meta description")
+            if "@media (prefers-color-scheme: dark)" not in style_text:
+                issues.append("Missing dark mode media query")
+        elif page_name.startswith("demos/"):
+            if not inspector.descriptions:
+                issues.append("Missing meta description")
+            if page_name == "demos/vericad/index.html" and "@media (prefers-color-scheme: dark)" not in style_text:
                 issues.append("Missing dark mode media query")
         elif page_name == "gollamc.html":
             if not any("noindex" in d.lower() for d in inspector.robots_directives):

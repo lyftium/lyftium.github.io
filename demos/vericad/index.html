@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VERICAD · Drawing and CAD review</title>
+<style>
+:root{color-scheme:light;--bg:#f6f5f0;--card:#fff;--fg:#14212b;--muted:#52606a;--line:#d8ddd8;--accent:#006658;--fill:#e4f1ed;--warn:#a33d12;--bad:#fff0e8}
+@media (prefers-color-scheme: dark){:root{color-scheme:dark;--bg:#101013;--card:#1a1a1e;--fg:#fafaf4;--muted:#b5b5aa;--line:#38383e;--accent:#76e1cb;--fill:#173b35;--warn:#ffac80;--bad:#3c251c}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,-apple-system,sans-serif}
+a{color:var(--accent);text-underline-offset:.2em}header{background:#0c2135;color:white;padding:22px max(20px,calc((100% - 1160px)/2))}
+header nav{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:24px;font-size:.94rem}header a{color:#79e1c4}
+h1{font-size:clamp(2rem,4vw,3.2rem);line-height:1.08;letter-spacing:-.045em;margin:0 0 12px}header p{max-width:65ch;color:#dce6ed;margin:0}
+main{max-width:1200px;margin:auto;padding:24px 20px 48px}h2{font-size:1.2rem;margin:0 0 14px;letter-spacing:-.02em}h3{font-size:1rem;margin:0 0 8px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;min-width:0;margin-bottom:18px}
+.controls{display:flex;gap:14px;align-items:end;flex-wrap:wrap;margin:0}label{display:grid;gap:5px;font-size:.9rem;font-weight:550}
+select,input,button{font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:6px;min-height:42px;padding:7px 10px;max-width:100%}
+button{cursor:pointer}button.primary{background:#006356;color:white;border-color:#006356;font-weight:600}button:disabled{opacity:.45;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.views{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.views .panel{padding:16px}svg{display:block;width:100%;height:auto;background:var(--bg);border-radius:7px}
+.muted{color:var(--muted);font-size:.9rem}.lower{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:18px}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:16px}.fields input{width:100%}
+fieldset{border:0;padding:0;margin:0 0 16px}legend{font-weight:600;font-size:.9rem;margin-bottom:8px}.holes{display:flex;gap:8px;flex-wrap:wrap}
+.holes label{display:flex;align-items:center;border:1px solid var(--line);border-radius:6px;padding:8px 10px;cursor:pointer}.holes input{min-height:0;accent-color:#006356}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.table{overflow:auto}table{width:100%;border-collapse:collapse;font-size:.9rem}th,td{text-align:left;padding:10px 6px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--muted);font-weight:550}
+.pass{color:var(--accent);font-weight:650}.fail{color:var(--warn);font-weight:650}.status{padding:12px 14px;border-radius:7px;margin-bottom:14px;background:var(--fill)}.status.problem{background:var(--bad)}
+footer{color:var(--muted);font-size:.9rem}textarea{width:100%;font:inherit;padding:9px;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:6px;resize:vertical}
+@media(max-width:850px){.views{grid-template-columns:1fr 1fr}.views .panel:last-child{grid-column:1/-1}.lower{grid-template-columns:1fr}}
+@media(max-width:520px){.views{grid-template-columns:1fr}.panel{padding:14px}.controls label{flex:1 1 100%}select{width:100%}header{padding-top:16px}}
+</style>
+<link rel="canonical" href="https://lyftium.github.io/demos/vericad/index.html">
+<meta name="description" content="Compare synthetic CAD parts with their drawings and specifications, correct discrepancies, and record a designer review.">
+</head>
+<body>
+<header>
+<nav aria-label="Portfolio"><a href="../../index.html#projects">← Back to portfolio</a><a href="https://github.com/lyftium/VERICAD">VERICAD on GitHub ↗</a></nav>
+<h1>Does the drawing match the part?</h1>
+<p>Compare a synthetic CAD part with its drawing and specification. Edit the drawing, find the discrepancies, and record a review decision.</p>
+</header>
+<main>
+<section class="panel controls" aria-label="Choose an example">
+<label>Part<select id="part"><option value="plate">Mounting plate</option><option value="bracket">L-bracket</option><option value="block">Pocketed block</option></select></label>
+<label>Scenario<select id="scenario"><option value="drawing">Drawing differs from the part</option><option value="cad">Hole missing from CAD</option><option value="missing">Drawing unavailable</option><option value="consistent">Consistent part and drawing</option></select></label>
+<button id="reset" type="button">Reset example</button>
+</section>
+<div class="views">
+<section class="panel"><h2>CAD · top view</h2><svg id="cad" viewBox="0 0 360 270" role="img" aria-label="Top view of the CAD part"></svg></section>
+<section class="panel"><h2>CAD · isometric view</h2><svg id="iso" viewBox="0 0 360 270" role="img" aria-label="Isometric view of the CAD part"></svg></section>
+<section class="panel"><h2>Drawing</h2><svg id="drawing" viewBox="0 0 360 270" role="img" aria-label="Drawing annotations"></svg></section>
+</div>
+<div class="lower">
+<section class="panel">
+<h2>Edit the drawing</h2>
+<p class="muted" id="spec"></p>
+<label class="available"><span><input id="available" type="checkbox"> Drawing is available</span></label>
+<div id="editor" style="margin-top:16px">
+<div class="fields">
+<label>Length (mm)<input id="length" type="number" step="0.1" min="1" max="300"></label>
+<label>Width (mm)<input id="width" type="number" step="0.1" min="1" max="300"></label>
+<label>Thickness (mm)<input id="thickness" type="number" step="0.1" min="1" max="300"></label>
+<label>Hole diameter (mm)<input id="diameter" type="number" step="0.1" min="0.1" max="100"></label>
+</div>
+<fieldset><legend>Holes shown on the drawing</legend><div class="holes" id="holes"></div></fieldset>
+</div>
+<div class="actions"><button type="button" id="fixDrawing">Restore drawing from specification</button><button type="button" id="fixCad">Restore missing CAD holes</button></div>
+</section>
+<section class="panel">
+<h2>Checks</h2>
+<div id="status" class="status" role="status" aria-live="polite"></div>
+<div class="table"><table><thead><tr><th scope="col">Check</th><th scope="col">Result</th><th scope="col">Evidence</th></tr></thead><tbody id="checks"></tbody></table></div>
+</section>
+</div>
+<section class="panel">
+<h2>Designer review</h2>
+<p class="muted">Approval is available only when every check passes. Changing any value clears the previous decision. Nothing is sent or stored after you leave this page.</p>
+<label>Review note<textarea id="note" rows="2" maxlength="1000"></textarea></label>
+<div class="actions"><button id="approve" class="primary" type="button">Approve</button><button id="reject" type="button">Request changes</button><button id="export" type="button">Download review (JSON)</button></div>
+<p id="decision" role="status" aria-live="polite"></p>
+</section>
+<footer>This is a simplified browser version of VERICAD using synthetic parts. It runs entirely in your browser and does not read STEP files or use a language model. The local VERICAD application compares PDF, DXF and text annotations with STEP geometry.</footer>
+</main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const parts={
+plate:{name:"Mounting plate",length:80,width:50,thickness:6,diameter:6,holes:[[10,10],[70,10],[70,40],[10,40]]},
+bracket:{name:"L-bracket",length:60,width:60,thickness:5,diameter:6,holes:[[40,10],[10,32],[10,50]]},
+block:{name:"Pocketed block",length:80,width:60,thickness:20,diameter:5,holes:[[7.5,7.5],[72.5,52.5]]}
+};
+let key,spec,cad,drawing,decision=null,checks=[];
+const clone=x=>JSON.parse(JSON.stringify(x));
+function el(tag,attrs={},text){
+ const e=document.createElementNS("http://www.w3.org/2000/svg",tag);
+ for(const [k,v] of Object.entries(attrs))e.setAttribute(k,String(v));
+ if(text!==undefined)e.textContent=text;
+ return e;
+}
+function outline(p){
+ const l=p.length,w=p.width;
+ return key==="bracket"?[[0,0],[l,0],[l,20],[20,20],[20,w],[0,w]]:[[0,0],[l,0],[l,w],[0,w]];
+}
+function drawTopView(id,p,isDrawing){
+ const s=$(id);s.replaceChildren();
+ if(!p){s.append(el("text",{x:180,y:135,"text-anchor":"middle",fill:"var(--muted)","font-size":16},"No drawing available"));return;}
+ const valid=["length","width","thickness","diameter"].every(k=>Number.isFinite(p[k])&&p[k]>0&&p[k]<=300);
+ if(!valid){s.append(el("text",{x:180,y:135,"text-anchor":"middle",fill:"var(--warn)","font-size":16},"Enter valid dimensions to show the drawing"));return;}
+ const scale=Math.min(260/Math.max(p.length,spec.length),175/Math.max(p.width,spec.width));
+ const ox=(360-p.length*scale)/2,oy=42;
+ const X=x=>ox+x*scale,Y=y=>oy+(p.width-y)*scale;
+ s.append(el("polygon",{points:outline(p).map(([x,y])=>X(x)+","+Y(y)).join(" "),fill:isDrawing?"none":"var(--fill)",stroke:"var(--accent)","stroke-width":2}));
+ if(key==="block")s.append(el("rect",{x:X(15),y:Y(45),width:50*scale,height:30*scale,fill:"none",stroke:"var(--muted)","stroke-dasharray":"5 3"}));
+ spec.holes.forEach(([x,y],i)=>{
+ const present=p.holes.includes(i);
+ if(!present&&!isDrawing){
+ s.append(el("circle",{cx:X(x),cy:Y(y),r:spec.diameter*scale/2,fill:"none",stroke:"var(--warn)","stroke-width":2,"stroke-dasharray":"3 3"}));
+ }else if(present){
+ s.append(el("circle",{cx:X(x),cy:Y(y),r:p.diameter*scale/2,fill:isDrawing?"none":"var(--bg)",stroke:"var(--accent)","stroke-width":1.7}));
+ }
+ });
+ const base=Math.min(235,oy+p.width*scale+20);
+ s.append(el("path",{d:`M ${ox} ${base} H ${ox+p.length*scale} M ${ox} ${base-5} V ${base+5} M ${ox+p.length*scale} ${base-5} V ${base+5}`,stroke:"var(--muted)",fill:"none"}));
+ s.append(el("text",{x:180,y:base+19,"text-anchor":"middle",fill:"var(--fg)","font-size":13},`${p.length} × ${p.width} mm`));
+ s.append(el("text",{x:180,y:23,"text-anchor":"middle",fill:"var(--muted)","font-size":13},`${p.holes.length} holes · Ø ${p.diameter} mm`));
+}
+function iso(){
+ const s=$("iso");s.replaceChildren();
+ const scale=2.45;
+ const project=([x,y,z])=>[180+(x-y)*.866*scale,70+(x+y)*.5*scale-z*scale+12];
+ const pts=a=>a.map(v=>project(v).join(",")).join(" ");
+ const o=outline(cad),t=cad.thickness;
+ // Draw side faces from back to front.
+ const faces=o.map((a,i)=>[a,o[(i+1)%o.length]]).sort((a,b)=>
+ (a[0][0]+a[0][1]+a[1][0]+a[1][1])-(b[0][0]+b[0][1]+b[1][0]+b[1][1]));
+ for(const [a,b] of faces){
+ s.append(el("polygon",{points:pts([[...a,0],[...b,0],[...b,t],[...a,t]]),fill:a[1]===b[1]?"#287d70":"#1c6259",stroke:"#174d46","stroke-width":1}));
+ }
+ s.append(el("polygon",{points:pts(o.map(p=>[...p,t])),fill:"#a8d8cc",stroke:"#174d46","stroke-width":1.5}));
+ if(key==="block")s.append(el("polygon",{points:pts([[15,15,t],[65,15,t],[65,45,t],[15,45,t]]),fill:"#6eafa1",stroke:"#174d46","stroke-width":1.5}));
+ for(const i of cad.holes){
+ const [x,y]=spec.holes[i],r=cad.diameter/2;
+ const circle=Array.from({length:32},(_,j)=>[x+r*Math.cos(j*Math.PI/16),y+r*Math.sin(j*Math.PI/16),t]);
+ s.append(el("polygon",{points:pts(circle),fill:"#173b35",stroke:"#174d46"}));
+ }
+}
+function initial(){
+ const p=clone(spec);p.holes=spec.holes.map((_,i)=>i);return p;
+}
+function reset(){
+ key=$("part").value;spec=clone(parts[key]);cad=initial();drawing=initial();
+ const scenario=$("scenario").value;
+ if(scenario==="drawing"){drawing.length+=2;drawing.holes.pop();}
+ if(scenario==="cad")cad.holes.pop();
+ if(scenario==="missing")drawing=null;
+ $("note").value="";syncInputs();update();
+}
+function syncInputs(){
+ $("available").checked=drawing!==null;
+ for(const k of ["length","width","thickness","diameter"])$(k).value=drawing?String(drawing[k]):"";
+ const box=$("holes");box.replaceChildren();
+ spec.holes.forEach(([x,y],i)=>{
+ const label=document.createElement("label"),input=document.createElement("input");
+ input.type="checkbox";input.checked=!!drawing&&drawing.holes.includes(i);
+ input.addEventListener("change",()=>{
+ if(!drawing)return;
+ drawing.holes=drawing.holes.filter(h=>h!==i);
+ if(input.checked)drawing.holes.push(i);
+ drawing.holes.sort((a,b)=>a-b);update();
+ });
+ label.title=`Center: ${x}, ${y} mm`;
+ label.append(input,document.createTextNode(`H${i+1}`));box.append(label);
+ });
+}
+function fmt(v){return Number.isFinite(v)?String(v):"invalid";}
+function evaluate(){
+ checks=[];
+ for(const [k,label] of [["length","Length"],["width","Width"],["thickness","Thickness"],["diameter","Hole diameter"]]){
+ const c=cad[k],d=drawing?drawing[k]:null,r=spec[k];
+ const ok=drawing!==null&&Number.isFinite(d)&&Math.abs(c-r)<=.1&&Math.abs(d-r)<=.1&&Math.abs(c-d)<=.1;
+ checks.push({check:label,status:!drawing?"Insufficient evidence":ok?"Pass":"Mismatch",evidence:`Spec ${r} · CAD ${fmt(c)} · Drawing ${drawing?fmt(d):"missing"} mm`});
+ }
+ const names=a=>a.length?a.map(i=>`H${i+1}`).join(", "):"none";
+ const same=(a,b)=>a.length===b.length&&a.every((v,i)=>v===b[i]);
+ const required=spec.holes.map((_,i)=>i);
+ const ok=drawing!==null&&same(cad.holes,required)&&same(drawing.holes,required);
+ checks.push({check:"Holes",status:!drawing?"Insufficient evidence":ok?"Pass":"Mismatch",evidence:`Spec ${names(required)}; CAD ${names(cad.holes)}; Drawing ${drawing?names(drawing.holes):"missing"}`});
+}
+function update(){
+ decision=null;evaluate();drawTopView("cad",cad,false);drawTopView("drawing",drawing,true);iso();
+ $("spec").textContent=`Specification: ${spec.length} × ${spec.width} × ${spec.thickness} mm, ${spec.holes.length} holes of Ø ${spec.diameter} mm. Dimension tolerance: ±0.1 mm.`;
+ for(const input of $("editor").querySelectorAll("input"))input.disabled=!drawing;
+ $("fixCad").disabled=cad.holes.length===spec.holes.length;
+ const body=$("checks");body.replaceChildren();
+ for(const c of checks){
+ const tr=document.createElement("tr");
+ for(const [value,cls] of [[c.check,""],[c.status,c.status==="Pass"?"pass":"fail"],[c.evidence,""]]){
+ const td=document.createElement("td");td.textContent=value;td.className=cls;tr.append(td);
+ }
+ body.append(tr);
+ }
+ const failed=checks.filter(c=>c.status!=="Pass").length;
+ $("status").className="status"+(failed?" problem":"");
+ $("status").textContent=!drawing?"Insufficient evidence. Restore or provide the drawing before approving.":failed?`${failed} ${failed===1?"check needs":"checks need"} attention. The designer cannot approve this revision.`:"All checks pass. Waiting for the designer's decision.";
+ $("approve").disabled=failed>0;
+ $("decision").textContent="";
+}
+for(const k of ["length","width","thickness","diameter"])$(k).addEventListener("input",()=>{
+ if(!drawing)return;
+ const raw=$(k).value.trim();drawing[k]=raw===""?NaN:Number(raw);update();
+});
+$("available").addEventListener("change",()=>{
+ drawing=$("available").checked?initial():null;
+ if(drawing){for(const k of ["length","width","thickness","diameter"])drawing[k]=NaN;drawing.holes=[];}
+ syncInputs();update();
+});
+$("part").addEventListener("change",reset);$("scenario").addEventListener("change",reset);$("reset").addEventListener("click",reset);
+$("fixDrawing").addEventListener("click",()=>{drawing=initial();syncInputs();update();});
+$("fixCad").addEventListener("click",()=>{cad=initial();update();});
+$("approve").addEventListener("click",()=>{
+ if(checks.some(c=>c.status!=="Pass"))return;
+ decision="Approved";$("decision").textContent="Approved by the designer.";
+});
+$("reject").addEventListener("click",()=>{decision="Changes requested";$("decision").textContent="Changes requested by the designer.";});
+$("note").addEventListener("input",()=>{decision=null;$("decision").textContent="";});
+$("export").addEventListener("click",()=>{
+ const report={synthetic:true,part:spec.name,specification:spec,cad,drawing,checks,decision,note:$("note").value};
+ const url=URL.createObjectURL(new Blob([JSON.stringify(report,null,2)],{type:"application/json"}));
+ const a=document.createElement("a");a.href=url;a.download="vericad-review.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+});
+reset();
+</script>
+</body>
+</html>

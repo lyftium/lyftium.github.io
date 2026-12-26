@@ -6,7 +6,8 @@ Static portfolio website (`index.html`, `vericad.html`, `llms.txt`, `sitemap.xml
 
 | File | Role |
 |---|---|
-| `index.html` | Hiring index: Data scientist & AI engineer first screen (light + dark mode) |
+| `index.html` | Bilingual hiring homepage with interactive tracking preview and project filters |
+| `experiments.html` | Previous portfolio content, detailed experiments and results |
 | `vericad.html` | VERICAD local on-prem drawing checks for aerospace and mechanical drawings |
 | `gollamc.html` | `noindex` redirect page preserving legacy URL compatibility |
 | `sitemap.xml` / `robots.txt` / `llms.txt` | Crawler & LLM discovery indexes |

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Tracking objects through occlusions | lyftium</title>
+<meta name="description" content="Drone Tracking Studio follows multiple objects and lets you compare two ways of keeping their identities when paths cross or detections disappear.">
+<link rel="canonical" href="https://lyftium.github.io/case-tracking.html">
+<style>
+:root{color-scheme:light dark;--bg:#f4f3ec;--fg:#17251f;--muted:#526057;--line:#d5d8cc;--card:#fffef8;--accent:#a83c15;--dark:#142c25;--lime:#d8f58b}
+@media (prefers-color-scheme: dark){:root:not([data-theme=light]){--bg:#101a17;--fg:#f0f1e8;--muted:#b0bcb1;--line:#33443b;--card:#182620;--accent:#f6a17c;--dark:#0b231c}}
+:root[data-theme=dark]{--bg:#101a17;--fg:#f0f1e8;--muted:#b0bcb1;--line:#33443b;--card:#182620;--accent:#f6a17c;--dark:#0b231c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.65 ui-sans-serif,system-ui,-apple-system,sans-serif}
+a{color:var(--accent);text-underline-offset:4px}button{font:inherit;cursor:pointer;color:inherit;background:transparent;border:1px solid var(--line);border-radius:99px;padding:5px 12px;font-size:13px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+header,main,footer{width:min(1000px,calc(100% - 48px));margin:auto}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 0;border-bottom:1px solid var(--line)}
+.controls{display:flex;gap:8px}.hero{padding:64px 0 40px}
+.eyebrow{font:600 12px/1.5 ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+h1{font-size:clamp(38px,6vw,64px);line-height:1.05;letter-spacing:-.045em;font-weight:550;margin:16px 0 24px;max-width:850px}
+h2{font-size:28px;line-height:1.2;letter-spacing:-.025em;font-weight:550;margin:0 0 18px}
+h3{font-size:18px;line-height:1.35;margin:0 0 8px}p{margin:0 0 16px}.intro{font-size:21px;color:var(--muted);max-width:760px}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 12px}.btn{display:inline-block;background:var(--fg);color:var(--bg);padding:11px 18px;border-radius:8px;text-decoration:none;font-size:15px;font-weight:600}
+.note{font-size:14px;color:var(--muted)}section{display:grid;grid-template-columns:210px minmax(0,1fr);gap:32px;padding:36px 0;border-top:1px solid var(--line)}
+section p:last-child{margin-bottom:0}ol{list-style:none;counter-reset:step;padding:0;margin:0;display:grid;gap:12px}
+ol li{counter-increment:step;position:relative;padding:18px 20px 18px 64px;background:var(--card);border:1px solid var(--line);border-radius:10px}
+ol li:before{content:counter(step,decimal-leading-zero);position:absolute;left:20px;top:20px;font:13px ui-monospace,monospace;color:var(--accent)}
+ol p,.choice p{color:var(--muted);margin:0;font-size:16px}.choice+.choice{margin-top:26px}
+.links{display:flex;flex-wrap:wrap;gap:12px 24px;font-size:15px;font-weight:600}
+footer{border-top:1px solid var(--line);padding:28px 0 48px}.next{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:14px}
+.next a{display:block;padding:20px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--fg);text-decoration:none;font-weight:600}
+@media(max-width:700px){header,main,footer{width:calc(100% - 32px)}.hero{padding:40px 0 30px}.intro{font-size:18px}section{grid-template-columns:1fr;gap:14px;padding:28px 0}.next{grid-template-columns:1fr}ol li{padding:16px 16px 16px 52px}ol li:before{left:16px}}
+</style>
+</head>
+<body>
+<header><a data-localized href="index.html#projects">← <span data-fr="Retour au portfolio">Back to portfolio</span></a><div class="controls"><button id="language" type="button" aria-label="Passer en français">FR</button><button id="theme" type="button"><span data-fr="Thème">Theme</span></button></div></header>
+<main>
+<div class="hero"><span class="eyebrow" data-fr="Vision par ordinateur et fusion de capteurs">Computer vision and sensor fusion</span><h1 data-fr="Suivre des objets malgré les occultations">Tracking objects through occlusions</h1><p class="intro" data-fr="Drone Tracking Studio suit plusieurs objets et permet de comparer deux méthodes pour conserver leur identité lorsque les trajectoires se croisent ou que des détections manquent.">Drone Tracking Studio follows multiple objects and lets you compare two ways of keeping their identities when paths cross or detections disappear.</p>
+<div class="actions"><a class="btn" href="demos/tracking/index.html"><span data-fr="Ouvrir la démo de suivi">Open the tracking demo</span> →</a></div>
+<p class="note" data-fr="La démo dans le navigateur rejoue quatre scènes aériennes synthétiques.">The browser demo replays four synthetic aerial scenes.</p></div>
+<section><h2 data-fr="Le problème">The problem</h2><div><p data-fr="Les détections ne disent pas, à elles seules, si un objet d’une image est le même que dans l’image suivante. Lorsque des objets se croisent, disparaissent brièvement ou sont confondus avec de fausses détections, le suivi peut échanger leurs identités.">Detections alone do not tell you whether an object in one frame is the same object in the next. When objects cross, leave the camera&#x27;s view briefly, or are confused with false detections, a tracker can switch their identities.</p></div></section>
+<section><h2 data-fr="Architecture">Architecture</h2><div><ol><li><h3 data-fr="Lire les détections">Read detections</h3><p data-fr="Lire une séquence simulée ou importer les détections d’un autre système.">Read a simulated sequence or import detections from another system.</p></li><li><h3 data-fr="Prédire le mouvement">Predict motion</h3><p data-fr="Un filtre de Kalman prédit la position suivante de chaque objet suivi.">A Kalman filter predicts where each tracked object should appear next.</p></li><li><h3 data-fr="Associer les détections">Associate detections</h3><p data-fr="L’algorithme hongrois associe les détections aux trajectoires selon le mouvement et, en option, l’apparence.">Hungarian assignment matches detections to tracks using motion, and optionally appearance.</p></li><li><h3 data-fr="Comparer et exporter">Compare and export</h3><p data-fr="Rejouer les deux méthodes, examiner les zones surveillées et exporter les trajectoires.">Replay both trackers, inspect monitored areas, and export tracks.</p></li></ol></div></section>
+<section><h2 data-fr="Choix techniques">Technical choices</h2><div><div class="choice"><h3 data-fr="Comparer sur les mêmes données">Compare on identical inputs</h3><p data-fr="Les deux méthodes reçoivent les mêmes détections. On voit ainsi plus facilement si l’apparence aide lorsque les objets se croisent.">Both trackers receive the same detections. This makes it easier to see whether appearance information helps when objects cross.</p></div><div class="choice"><h3 data-fr="Séparer le suivi de la détection">Keep tracking separate from detection</h3><p data-fr="L’application accepte les détections d’un détecteur externe, notamment au format MOTChallenge. Le visiteur peut superposer les trajectoires à une vidéo locale sans envoyer cette vidéo.">The application accepts detections from an external detector, including MOTChallenge files. A visitor can overlay tracks on a local video without uploading that video.</p></div><div class="choice"><h3 data-fr="Étendre le suivi à la troisième dimension">Extend tracking to three dimensions</h3><p data-fr="L’extension 3D estime la position de l’observateur à partir de données inertielles et GNSS, puis transforme les mesures de caméra et de distance en coordonnées du monde. Le visualiseur permet de comparer les résultats lors d’interruptions de caméra ou de défauts de mesure de distance ou de GNSS.">The 3D extension estimates the observer&#x27;s position from inertial and GNSS data, then transforms camera and range measurements into world coordinates. The viewer allows comparisons with camera interruptions and range or GNSS faults.</p></div></div></section>
+<section><h2 data-fr="Limites">Limitations</h2><div><p data-fr="Les scènes incluses dans le navigateur sont synthétiques. Le suivi ne détecte pas lui-même les objets dans les images. L’implémentation distincte en Rust ne couvre qu’une partie du suivi Python, et ces projets ne démontrent pas les performances sur un drone embarqué.">The included browser scenes are synthetic. The tracker does not detect objects in images itself. The separate Rust implementation covers only part of the Python tracker, and these projects do not establish performance on an embedded drone.</p></div></section>
+<section><h2 data-fr="Données de la relecture 3D">3D replay data</h2><div><p><span data-fr="La relecture 3D distincte utilise la séquence publique KITTI 0000, enregistrée par un véhicule routier. Les mesures de caméra et de distance sont simulées à partir des annotations. KITTI Tracking Benchmark, par Andreas Geiger, Philip Lenz et Raquel Urtasun.">The separate 3D replay uses the public KITTI tracking sequence 0000, recorded by a road vehicle. Camera and range measurements are simulated from the annotations. KITTI Tracking Benchmark by Andreas Geiger, Philip Lenz and Raquel Urtasun.</span></p><p class="note"><a href="https://www.cvlibs.net/datasets/kitti/eval_tracking.php">KITTI</a> · <a href="https://creativecommons.org/licenses/by-nc-sa/3.0/">CC BY-NC-SA 3.0</a></p></div></section>
+<section><h2 data-fr="Code source">Source code</h2><div><div class="links"><a href="https://github.com/lyftium/edge-uav-tracker-rt"><span data-fr="Code de Drone Tracking Studio">Drone Tracking Studio code</span> ↗</a><a href="https://github.com/lyftium/edge-sensor-fusion-ekf"><span data-fr="Code de fusion de capteurs">Sensor fusion code</span> ↗</a></div></div></section>
+</main>
+<footer><span class="eyebrow" data-fr="Autres études de cas">Other case studies</span><nav class="next" aria-label="Other case studies"><a data-localized href="case-design-review.html"><span data-fr="Vérifier les pièces avant de valider une conception">Checking parts before approving a design</span></a><a data-localized href="case-cad-repair.html"><span data-fr="Vérifier les modifications d’une pièce CAO par un agent">Verifying an agent&#x27;s changes to a CAD part</span></a></nav></footer>
+<script>
+(() => {
+"use strict";
+const entries=[...document.querySelectorAll("[data-fr]")].map(e=>[e,e.textContent,e.dataset.fr]);
+const language=document.getElementById("language");
+const theme=document.getElementById("theme");
+let lang=new URLSearchParams(location.search).get("lang")==="fr"?"fr":"en";
+let selected=new URLSearchParams(location.search).get("theme");
+if(selected==="dark"||selected==="light")document.documentElement.dataset.theme=selected;
+function apply(){
+ document.documentElement.lang=lang;
+ entries.forEach(([e,en,fr])=>e.textContent=lang==="fr"?fr:en);
+ language.textContent=lang==="fr"?"EN":"FR";
+ language.setAttribute("aria-label",lang==="fr"?"Switch to English":"Passer en français");
+ document.querySelectorAll("[data-localized]").forEach(a=>{
+   const url=new URL(a.getAttribute("href"),location.href);
+   if(lang==="fr")url.searchParams.set("lang","fr");else url.searchParams.delete("lang");
+   if(document.documentElement.dataset.theme)url.searchParams.set("theme",document.documentElement.dataset.theme);
+   a.setAttribute("href",url.pathname.split("/").pop()+url.search+url.hash);
+ });
+}
+function save(){
+ const url=new URL(location.href);
+ url.searchParams.set("lang",lang);
+ if(document.documentElement.dataset.theme)url.searchParams.set("theme",document.documentElement.dataset.theme);
+ history.replaceState(null,"",url);
+}
+language.addEventListener("click",()=>{lang=lang==="fr"?"en":"fr";apply();save();});
+theme.addEventListener("click",()=>{
+ const current=document.documentElement.dataset.theme||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");
+ document.documentElement.dataset.theme=current==="dark"?"light":"dark";
+ apply();save();
+});
+apply();
+})();
+</script>
+</body>
+</html>

@@ -37,3 +37,27 @@
 - https://github.com/lyftium/drawing-review-service/blob/main/results/eval-tesseract-golden.json
 - https://github.com/lyftium/road-damage-yolo-evaluation
 - https://github.com/lyftium/road-damage-yolo-evaluation/blob/main/results/independent_test_summary.json
+
+## Recent synthetic benchmarks
+
+- https://github.com/lyftium/edge-uav-tracker-rt
+- https://github.com/lyftium/aero-ndt-anomaly-eval
+- https://github.com/lyftium/agentic-cad-verifier
+- https://github.com/lyftium/cad-verifier-mcp
+
+## Interactive demos
+
+- https://lyftium.github.io/demos/vericad/index.html — simplified synthetic drawing and CAD comparison
+
+- https://lyftium.github.io/demos/tracking/index.html — synthetic object tracking replay
+- https://lyftium.github.io/demos/cad-repair/index.html — scripted CAD correction with designer approval
+- https://lyftium.github.io/demos/maintenance-assistant/index.html — scripted maintenance assistant with cited document search and operator approval
+- https://lyftium.github.io/experiments.html — detailed experiments and results
+- https://lyftium.github.io/?lang=fr — French homepage
+
+## Case studies
+
+- https://lyftium.github.io/case-tracking.html — Tracking objects through occlusions
+- https://lyftium.github.io/case-design-review.html — Checking parts before approving a design
+- https://lyftium.github.io/case-cad-repair.html — Verifying an agent's changes to a CAD part
+- https://lyftium.github.io/demos/lora-explorer/index.html — recorded LoRA fine-tuning run on synthetic data, with an interactive answer scorer

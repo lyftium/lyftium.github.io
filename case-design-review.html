@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Checking parts before approving a design | lyftium</title>
+<meta name="description" content="VERICAD compares a technical drawing, a CAD model and a design specification. A separate inspection project sends uncertain surface images to a person.">
+<link rel="canonical" href="https://lyftium.github.io/case-design-review.html">
+<style>
+:root{color-scheme:light dark;--bg:#f4f3ec;--fg:#17251f;--muted:#526057;--line:#d5d8cc;--card:#fffef8;--accent:#a83c15;--dark:#142c25;--lime:#d8f58b}
+@media (prefers-color-scheme: dark){:root:not([data-theme=light]){--bg:#101a17;--fg:#f0f1e8;--muted:#b0bcb1;--line:#33443b;--card:#182620;--accent:#f6a17c;--dark:#0b231c}}
+:root[data-theme=dark]{--bg:#101a17;--fg:#f0f1e8;--muted:#b0bcb1;--line:#33443b;--card:#182620;--accent:#f6a17c;--dark:#0b231c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.65 ui-sans-serif,system-ui,-apple-system,sans-serif}
+a{color:var(--accent);text-underline-offset:4px}button{font:inherit;cursor:pointer;color:inherit;background:transparent;border:1px solid var(--line);border-radius:99px;padding:5px 12px;font-size:13px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+header,main,footer{width:min(1000px,calc(100% - 48px));margin:auto}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 0;border-bottom:1px solid var(--line)}
+.controls{display:flex;gap:8px}.hero{padding:64px 0 40px}
+.eyebrow{font:600 12px/1.5 ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+h1{font-size:clamp(38px,6vw,64px);line-height:1.05;letter-spacing:-.045em;font-weight:550;margin:16px 0 24px;max-width:850px}
+h2{font-size:28px;line-height:1.2;letter-spacing:-.025em;font-weight:550;margin:0 0 18px}
+h3{font-size:18px;line-height:1.35;margin:0 0 8px}p{margin:0 0 16px}.intro{font-size:21px;color:var(--muted);max-width:760px}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 12px}.btn{display:inline-block;background:var(--fg);color:var(--bg);padding:11px 18px;border-radius:8px;text-decoration:none;font-size:15px;font-weight:600}
+.note{font-size:14px;color:var(--muted)}section{display:grid;grid-template-columns:210px minmax(0,1fr);gap:32px;padding:36px 0;border-top:1px solid var(--line)}
+section p:last-child{margin-bottom:0}ol{list-style:none;counter-reset:step;padding:0;margin:0;display:grid;gap:12px}
+ol li{counter-increment:step;position:relative;padding:18px 20px 18px 64px;background:var(--card);border:1px solid var(--line);border-radius:10px}
+ol li:before{content:counter(step,decimal-leading-zero);position:absolute;left:20px;top:20px;font:13px ui-monospace,monospace;color:var(--accent)}
+ol p,.choice p{color:var(--muted);margin:0;font-size:16px}.choice+.choice{margin-top:26px}
+.links{display:flex;flex-wrap:wrap;gap:12px 24px;font-size:15px;font-weight:600}
+footer{border-top:1px solid var(--line);padding:28px 0 48px}.next{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:14px}
+.next a{display:block;padding:20px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--fg);text-decoration:none;font-weight:600}
+@media(max-width:700px){header,main,footer{width:calc(100% - 32px)}.hero{padding:40px 0 30px}.intro{font-size:18px}section{grid-template-columns:1fr;gap:14px;padding:28px 0}.next{grid-template-columns:1fr}ol li{padding:16px 16px 16px 52px}ol li:before{left:16px}}
+</style>
+</head>
+<body>
+<header><a data-localized href="index.html#projects">← <span data-fr="Retour au portfolio">Back to portfolio</span></a><div class="controls"><button id="language" type="button" aria-label="Passer en français">FR</button><button id="theme" type="button"><span data-fr="Thème">Theme</span></button></div></header>
+<main>
+<div class="hero"><span class="eyebrow" data-fr="Conception et inspection industrielles">Engineering design and inspection</span><h1 data-fr="Vérifier les pièces avant de valider une conception">Checking parts before approving a design</h1><p class="intro" data-fr="VERICAD compare un plan technique, un modèle CAO et une spécification. Un projet d’inspection distinct transmet à une personne les images de surface incertaines.">VERICAD compares a technical drawing, a CAD model and a design specification. A separate inspection project sends uncertain surface images to a person.</p>
+<div class="actions"><a class="btn" href="demos/vericad/index.html"><span data-fr="Ouvrir la démo de revue de conception">Open the design review demo</span> →</a></div>
+<p class="note" data-fr="Cette démo simplifiée utilise des pièces synthétiques. Elle ne lit pas de fichiers STEP et n’exécute pas l’agent MCP.">This simplified browser demo uses synthetic parts. It does not read STEP files or run the MCP agent.</p></div>
+<section><h2 data-fr="Le problème">The problem</h2><div><p data-fr="Un plan et un modèle CAO peuvent différer sur une dimension ou un perçage. L’ingénieur doit voir quelles sources divergent et pourquoi. L’inspection de surface pose une question proche : lorsque l’image est incertaine, le système doit consulter une personne plutôt qu’accepter la pièce.">A drawing and a CAD model can disagree about a dimension or a hole. An engineer needs to see which sources disagree and why. Surface inspection raises a related question: when the image is uncertain, the system should ask a person rather than accept the part.</p></div></section>
+<section><h2 data-fr="Architecture">Architecture</h2><div><ol><li><h3 data-fr="Lire les données">Read the inputs</h3><p data-fr="L’application locale VERICAD lit un modèle STEP, une spécification JSON et des annotations issues d’un PDF, d’un DXF ou d’un texte.">The local VERICAD application reads a STEP model, a JSON specification, and annotations from PDF, DXF or text.</p></li><li><h3 data-fr="Comparer les éléments">Compare the evidence</h3><p data-fr="Des contrôles déterministes signalent les différences et les informations manquantes, avec une vue de dessus et une vue isométrique.">Deterministic checks list mismatches and missing information alongside top and isometric views.</p></li><li><h3 data-fr="Analyser avec MCP">Investigate with MCP</h3><p data-fr="Un agent lit la revue enregistrée avec des outils en lecture seule, recherche des consignes de vérification et évalue un projet de correction.">An agent reads the saved review through read-only tools, searches review guidance, and evaluates a draft correction.</p></li><li><h3 data-fr="Enregistrer la décision du concepteur">Record the designer&#x27;s decision</h3><p data-fr="Le concepteur relance les contrôles sur toute correction et enregistre sa décision dans SQLite.">The designer runs a new check on any correction and records a decision in SQLite.</p></li></ol></div></section>
+<section><h2 data-fr="Choix techniques">Technical choices</h2><div><div class="choice"><h3 data-fr="Séparer les propositions de la validation">Separate proposals from approval</h3><p data-fr="L’agent suit un script fixe ou utilise, en option, un modèle de langage capable d’appeler des outils. Il ne peut pas approuver une conception. La validation exige que tous les contrôles réussissent et que le concepteur prenne une décision explicite.">The agent can run as a fixed script or use an optional tool-calling language model. It cannot approve a design. Approval requires every check to pass and an explicit decision by the designer.</p></div><div class="choice"><h3 data-fr="Conserver chaque revue">Keep a record of each review</h3><p data-fr="Charger une correction et lancer les contrôles crée une nouvelle revue. Les rapports contiennent les empreintes des fichiers d’entrée, ce qui permet de relier une décision aux fichiers vérifiés.">Loading a correction and running the checks creates a new review. Reports include hashes of the input files, so a decision can be traced back to the files that were checked.</p></div><div class="choice"><h3 data-fr="Transmettre les inspections incertaines à une personne">Send uncertain inspections to a person</h3><p data-fr="Dans le projet distinct d’inspection de surface, une référence est calculée sur des panneaux synthétiques normaux à partir de quatre caractéristiques d’image définies manuellement. Deux seuils calibrés distinguent les images normales, les défauts suspectés et les cas à faire vérifier. Les panneaux d’entraînement, de calibration et de test sont séparés.">In the separate surface inspection project, a baseline is fitted on normal synthetic panels using four hand-designed image features. Two calibrated thresholds distinguish normal images, suspected defects and cases for human review. Training, calibration and test panels are separate.</p></div></div></section>
+<section><h2 data-fr="Limites">Limitations</h2><div><p data-fr="L’application de revue VERICAD prend en charge les plaques de fixation, les équerres plates et les blocs avec poche. Elle lit des annotations structurées, pas des plans numérisés ni des mises en page quelconques, et elle est conçue pour un seul utilisateur local. L’inspection de surface utilise des images synthétiques et aucun réseau de neurones entraîné ; ses résultats ne démontrent pas les performances sur de vraies pièces fabriquées.">The VERICAD review application supports mounting plates, flat L-brackets and pocketed blocks. It reads labeled annotations, not scanned drawings or arbitrary layouts, and is designed for one local user. The surface inspection project uses synthetic images and does not use a trained neural network; its results do not establish performance on real manufactured parts.</p></div></section>
+
+<section><h2 data-fr="Code source">Source code</h2><div><div class="links"><a href="https://github.com/lyftium/VERICAD"><span data-fr="Code de VERICAD">VERICAD code</span> ↗</a><a href="https://github.com/lyftium/aero-ndt-anomaly-eval"><span data-fr="Code d’inspection de surface">Surface inspection code</span> ↗</a><a href="https://github.com/lyftium/cad-verifier-mcp"><span data-fr="Vérification CAO avec MCP">CAD verification over MCP</span> ↗</a></div></div></section>
+</main>
+<footer><span class="eyebrow" data-fr="Autres études de cas">Other case studies</span><nav class="next" aria-label="Other case studies"><a data-localized href="case-tracking.html"><span data-fr="Suivre des objets malgré les occultations">Tracking objects through occlusions</span></a><a data-localized href="case-cad-repair.html"><span data-fr="Vérifier les modifications d’une pièce CAO par un agent">Verifying an agent&#x27;s changes to a CAD part</span></a></nav></footer>
+<script>
+(() => {
+"use strict";
+const entries=[...document.querySelectorAll("[data-fr]")].map(e=>[e,e.textContent,e.dataset.fr]);
+const language=document.getElementById("language");
+const theme=document.getElementById("theme");
+let lang=new URLSearchParams(location.search).get("lang")==="fr"?"fr":"en";
+let selected=new URLSearchParams(location.search).get("theme");
+if(selected==="dark"||selected==="light")document.documentElement.dataset.theme=selected;
+function apply(){
+ document.documentElement.lang=lang;
+ entries.forEach(([e,en,fr])=>e.textContent=lang==="fr"?fr:en);
+ language.textContent=lang==="fr"?"EN":"FR";
+ language.setAttribute("aria-label",lang==="fr"?"Switch to English":"Passer en français");
+ document.querySelectorAll("[data-localized]").forEach(a=>{
+   const url=new URL(a.getAttribute("href"),location.href);
+   if(lang==="fr")url.searchParams.set("lang","fr");else url.searchParams.delete("lang");
+   if(document.documentElement.dataset.theme)url.searchParams.set("theme",document.documentElement.dataset.theme);
+   a.setAttribute("href",url.pathname.split("/").pop()+url.search+url.hash);
+ });
+}
+function save(){
+ const url=new URL(location.href);
+ url.searchParams.set("lang",lang);
+ if(document.documentElement.dataset.theme)url.searchParams.set("theme",document.documentElement.dataset.theme);
+ history.replaceState(null,"",url);
+}
+language.addEventListener("click",()=>{lang=lang==="fr"?"en":"fr";apply();save();});
+theme.addEventListener("click",()=>{
+ const current=document.documentElement.dataset.theme||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");
+ document.documentElement.dataset.theme=current==="dark"?"light":"dark";
+ apply();save();
+});
+apply();
+})();
+</script>
+</body>
+</html>

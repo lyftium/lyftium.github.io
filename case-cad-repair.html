@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Verifying an agent&#x27;s changes to a CAD part | lyftium</title>
+<meta name="description" content="CAD Repair Assistant corrects a mounting plate, checks the proposed geometry independently, and waits for the designer before allowing an export.">
+<link rel="canonical" href="https://lyftium.github.io/case-cad-repair.html">
+<style>
+:root{color-scheme:light dark;--bg:#f4f3ec;--fg:#17251f;--muted:#526057;--line:#d5d8cc;--card:#fffef8;--accent:#a83c15;--dark:#142c25;--lime:#d8f58b}
+@media (prefers-color-scheme: dark){:root:not([data-theme=light]){--bg:#101a17;--fg:#f0f1e8;--muted:#b0bcb1;--line:#33443b;--card:#182620;--accent:#f6a17c;--dark:#0b231c}}
+:root[data-theme=dark]{--bg:#101a17;--fg:#f0f1e8;--muted:#b0bcb1;--line:#33443b;--card:#182620;--accent:#f6a17c;--dark:#0b231c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.65 ui-sans-serif,system-ui,-apple-system,sans-serif}
+a{color:var(--accent);text-underline-offset:4px}button{font:inherit;cursor:pointer;color:inherit;background:transparent;border:1px solid var(--line);border-radius:99px;padding:5px 12px;font-size:13px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+header,main,footer{width:min(1000px,calc(100% - 48px));margin:auto}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 0;border-bottom:1px solid var(--line)}
+.controls{display:flex;gap:8px}.hero{padding:64px 0 40px}
+.eyebrow{font:600 12px/1.5 ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+h1{font-size:clamp(38px,6vw,64px);line-height:1.05;letter-spacing:-.045em;font-weight:550;margin:16px 0 24px;max-width:850px}
+h2{font-size:28px;line-height:1.2;letter-spacing:-.025em;font-weight:550;margin:0 0 18px}
+h3{font-size:18px;line-height:1.35;margin:0 0 8px}p{margin:0 0 16px}.intro{font-size:21px;color:var(--muted);max-width:760px}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 12px}.btn{display:inline-block;background:var(--fg);color:var(--bg);padding:11px 18px;border-radius:8px;text-decoration:none;font-size:15px;font-weight:600}
+.note{font-size:14px;color:var(--muted)}section{display:grid;grid-template-columns:210px minmax(0,1fr);gap:32px;padding:36px 0;border-top:1px solid var(--line)}
+section p:last-child{margin-bottom:0}ol{list-style:none;counter-reset:step;padding:0;margin:0;display:grid;gap:12px}
+ol li{counter-increment:step;position:relative;padding:18px 20px 18px 64px;background:var(--card);border:1px solid var(--line);border-radius:10px}
+ol li:before{content:counter(step,decimal-leading-zero);position:absolute;left:20px;top:20px;font:13px ui-monospace,monospace;color:var(--accent)}
+ol p,.choice p{color:var(--muted);margin:0;font-size:16px}.choice+.choice{margin-top:26px}
+.links{display:flex;flex-wrap:wrap;gap:12px 24px;font-size:15px;font-weight:600}
+footer{border-top:1px solid var(--line);padding:28px 0 48px}.next{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:14px}
+.next a{display:block;padding:20px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--fg);text-decoration:none;font-weight:600}
+@media(max-width:700px){header,main,footer{width:calc(100% - 32px)}.hero{padding:40px 0 30px}.intro{font-size:18px}section{grid-template-columns:1fr;gap:14px;padding:28px 0}.next{grid-template-columns:1fr}ol li{padding:16px 16px 16px 52px}ol li:before{left:16px}}
+</style>
+</head>
+<body>
+<header><a data-localized href="index.html#projects">← <span data-fr="Retour au portfolio">Back to portfolio</span></a><div class="controls"><button id="language" type="button" aria-label="Passer en français">FR</button><button id="theme" type="button"><span data-fr="Thème">Theme</span></button></div></header>
+<main>
+<div class="hero"><span class="eyebrow" data-fr="Agents et utilisation d’outils">Agents and tool use</span><h1 data-fr="Vérifier les modifications d’une pièce CAO par un agent">Verifying an agent&#x27;s changes to a CAD part</h1><p class="intro" data-fr="L’assistant de correction CAO corrige une plaque de fixation, vérifie indépendamment la géométrie proposée et attend l’accord du concepteur avant d’autoriser l’export.">CAD Repair Assistant corrects a mounting plate, checks the proposed geometry independently, and waits for the designer before allowing an export.</p>
+<div class="actions"><a class="btn" href="demos/cad-repair/index.html"><span data-fr="Ouvrir la démo de correction CAO">Open the CAD repair demo</span> →</a></div>
+<p class="note" data-fr="La démo dans le navigateur utilise un agent scripté, pas un modèle de langage.">The browser demo uses a scripted agent, not a language model.</p></div>
+<section><h2 data-fr="Le problème">The problem</h2><div><p data-fr="Un agent peut annoncer qu’il a corrigé une pièce alors que la géométrie obtenue est incorrecte. Le concepteur doit pouvoir examiner chaque modification et s’appuyer sur un contrôle indépendant de l’évaluation de l’agent.">An agent can say that it fixed a part even when the resulting geometry is wrong. The designer needs to inspect each change and rely on a check that does not depend on the agent&#x27;s own assessment.</p></div></section>
+<section><h2 data-fr="Architecture">Architecture</h2><div><ol><li><h3 data-fr="Charger une plaque">Load a plate</h3><p data-fr="Partir d’un exemple ou fournir un modèle de plaque au format JSON.">Start from an example or provide a plate model in JSON.</p></li><li><h3 data-fr="Modifier un brouillon">Edit a draft</h3><p data-fr="L’agent modifie les dimensions et les perçages avec des outils, en conservant le modèle original pour la comparaison.">The agent changes dimensions and holes through tools, leaving the original model available for comparison.</p></li><li><h3 data-fr="Vérifier indépendamment">Verify independently</h3><p data-fr="Un contrôle géométrique distinct mesure les dimensions, les positions des perçages et les distances entre eux et avec les bords.">A separate geometric check measures dimensions, hole positions and clearances.</p></li><li><h3 data-fr="Approuver et exporter">Approve and export</h3><p data-fr="Le concepteur approuve ou refuse la proposition. Une plaque approuvée peut être exportée en OpenSCAD, DXF ou JSON.">The designer approves or rejects the proposal. An approved plate can be exported as OpenSCAD, DXF or JSON.</p></li></ol></div></section>
+<section><h2 data-fr="Choix techniques">Technical choices</h2><div><div class="choice"><h3 data-fr="Vérifier après la fin du travail de l’agent">Run verification after the agent finishes</h3><p data-fr="La plaque demandée mesure 120 × 80 × 8 mm et comporte quatre perçages de 10 mm. Le vérificateur contrôle la proposition finale, et seule une proposition conforme peut être approuvée.">The required plate is 120 × 80 × 8 mm with four 10 mm holes. The verifier checks the final proposal itself, and only a proposal that passes can be approved.</p></div><div class="choice"><h3 data-fr="Rendre la démo hors ligne reproductible">Make the offline demo reproducible</h3><p data-fr="L’agent par défaut suit un script. L’application locale peut utiliser en option un modèle Mistral via la passerelle IA ; dans ce mode, la plaque et les résultats des outils sont envoyés à Mistral.">The default agent follows a script. The local application can optionally use a Mistral model through the AI gateway; in that mode, the plate and tool results are sent to Mistral.</p></div><div class="choice"><h3 data-fr="Permettre un essai sans serveur">Let visitors try it without a server</h3><p data-fr="La démo statique implémente la correction scriptée et les contrôles géométriques en JavaScript. Elle ne nécessite aucune clé API et n’envoie le modèle nulle part.">The static demo implements the scripted correction and geometric checks in JavaScript. It needs no API key and does not send the model anywhere.</p></div></div></section>
+<section><h2 data-fr="Limites">Limitations</h2><div><p data-fr="Cet assistant prend en charge une seule famille de plaques rectangulaires extrudées. Il n’importe pas de fichiers STEP et n’utilise pas de noyau CAO généraliste. La démo dans le navigateur montre le fonctionnement scripté et ne mesure pas les performances d’un modèle de langage. Dans l’application locale, les propositions sont conservées en mémoire.">This assistant supports one family of rectangular extruded plates. It does not import STEP files or use a general-purpose CAD kernel. The browser demo shows the scripted workflow and does not measure the performance of a language model. In the local application, proposals are held in memory.</p></div></section>
+
+<section><h2 data-fr="Code source">Source code</h2><div><div class="links"><a href="https://github.com/lyftium/agent-gateway-stack"><span data-fr="Code de la passerelle d’agents">Agent gateway code</span> ↗</a><a href="https://github.com/lyftium/llm-tool-call-eval"><span data-fr="Évaluation des appels d’outils">Tool-calling evaluation</span> ↗</a></div></div></section>
+</main>
+<footer><span class="eyebrow" data-fr="Autres études de cas">Other case studies</span><nav class="next" aria-label="Other case studies"><a data-localized href="case-tracking.html"><span data-fr="Suivre des objets malgré les occultations">Tracking objects through occlusions</span></a><a data-localized href="case-design-review.html"><span data-fr="Vérifier les pièces avant de valider une conception">Checking parts before approving a design</span></a></nav></footer>
+<script>
+(() => {
+"use strict";
+const entries=[...document.querySelectorAll("[data-fr]")].map(e=>[e,e.textContent,e.dataset.fr]);
+const language=document.getElementById("language");
+const theme=document.getElementById("theme");
+let lang=new URLSearchParams(location.search).get("lang")==="fr"?"fr":"en";
+let selected=new URLSearchParams(location.search).get("theme");
+if(selected==="dark"||selected==="light")document.documentElement.dataset.theme=selected;
+function apply(){
+ document.documentElement.lang=lang;
+ entries.forEach(([e,en,fr])=>e.textContent=lang==="fr"?fr:en);
+ language.textContent=lang==="fr"?"EN":"FR";
+ language.setAttribute("aria-label",lang==="fr"?"Switch to English":"Passer en français");
+ document.querySelectorAll("[data-localized]").forEach(a=>{
+   const url=new URL(a.getAttribute("href"),location.href);
+   if(lang==="fr")url.searchParams.set("lang","fr");else url.searchParams.delete("lang");
+   if(document.documentElement.dataset.theme)url.searchParams.set("theme",document.documentElement.dataset.theme);
+   a.setAttribute("href",url.pathname.split("/").pop()+url.search+url.hash);
+ });
+}
+function save(){
+ const url=new URL(location.href);
+ url.searchParams.set("lang",lang);
+ if(document.documentElement.dataset.theme)url.searchParams.set("theme",document.documentElement.dataset.theme);
+ history.replaceState(null,"",url);
+}
+language.addEventListener("click",()=>{lang=lang==="fr"?"en":"fr";apply();save();});
+theme.addEventListener("click",()=>{
+ const current=document.documentElement.dataset.theme||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");
+ document.documentElement.dataset.theme=current==="dark"?"light":"dark";
+ apply();save();
+});
+apply();
+})();
+</script>
+</body>
+</html>

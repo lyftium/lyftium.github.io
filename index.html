@@ -1,861 +1,372 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="color-scheme" content="light dark" />
-  <title>lyftium | Applied AI & computer vision engineer in Paris</title>
-  <meta name="description" content="Data scientist and AI engineer in Paris. Explore VERICAD, my local drawing review workbench, and reproduce my computer vision and ML experiments." />
-  <meta name="robots" content="index,follow" />
-  <meta property="og:type" content="website" />
-  <meta property="og:title" content="lyftium | Applied AI & computer vision engineer in Paris" />
-  <meta property="og:description" content="Data scientist and AI engineer in Paris. Explore VERICAD, my local drawing review workbench, and reproduce my computer vision and ML experiments." />
-  <meta property="og:image" content="https://lyftium.github.io/assets/vericad-evidence.png" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <link rel="canonical" href="https://lyftium.github.io/" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      color-scheme: light dark;
-      --bg: #f6f5f0;
-      --fg: #101013;
-      --muted: #5c5c62;
-      --line: #e4e2d8;
-      --accent: #e24a00;
-      --header: #f6f5f0;
-      --card: #ffffff;
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    h2, .flagship { scroll-margin-top: 5.5rem; }
-    body {
-      margin: 0;
-      min-height: 100vh;
-      font-family: Inter, ui-sans-serif, system-ui, sans-serif;
-      background: var(--bg);
-      color: var(--fg);
-      font-size: 1.0625rem;
-      line-height: 1.55;
-    }
-    .skip {
-      position: absolute;
-      left: 1rem;
-      top: -3rem;
-      background: var(--bg);
-      color: var(--fg);
-      padding: 0.4rem 0.7rem;
-      z-index: 3;
-    }
-    .skip:focus { top: 0.7rem; }
-    .site-header {
-      position: sticky;
-      top: 0;
-      z-index: 2;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem 1.5rem;
-      padding: 1rem 1.5rem;
-      background: var(--header);
-      border-bottom: 1px solid var(--line);
-    }
-    .brand {
-      color: var(--fg);
-      font-weight: 600;
-      letter-spacing: -0.03em;
-      font-size: 1.05rem;
-    }
-    .site-header nav {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.85rem 1.25rem;
-      font-size: 0.92rem;
-    }
-    .site-header nav a { color: var(--muted); }
-    .site-header nav a:hover { color: var(--fg); }
-    main {
-      max-width: 72rem;
-      margin: 0 auto;
-      padding: 3.6rem 1.5rem 4rem;
-    }
-    h1 {
-      font-weight: 500;
-      font-size: clamp(2.35rem, 1.25rem + 4vw, 4.1rem);
-      letter-spacing: -0.045em;
-      margin: 0 0 0.55rem;
-      line-height: 1.04;
-      text-wrap: balance;
-    }
-    .sub {
-      color: var(--muted);
-      margin: 0 0 1.35rem;
-      font-size: 1.05rem;
-    }
-    h2.lead {
-      margin-top: 0;
-    }
-    .finding {
-      margin: 0 0 0.85rem;
-      max-width: 42rem;
-      font-size: clamp(1.28rem, 1.05rem + 1.1vw, 1.7rem);
-      font-weight: 500;
-      letter-spacing: -0.03em;
-      line-height: 1.28;
-      text-wrap: pretty;
-    }
-    .limit {
-      margin: 0 0 2.3rem;
-      max-width: 46rem;
-      color: var(--muted);
-      font-size: 1.02rem;
-    }
-    p { margin: 0 0 1.15rem; max-width: 64ch; text-wrap: pretty; }
-    .fr {
-      color: var(--muted);
-      font-size: 0.98rem;
-      margin: 1.5rem 0 0;
-    }
-    .stack {
-      margin: 1.7rem 0 0;
-      color: var(--muted);
-      font-size: 0.86rem;
-      letter-spacing: 0.01em;
-      max-width: none;
-    }
-    a { color: var(--accent); text-decoration: none; }
-    a:hover { text-decoration: underline; text-underline-offset: 0.18em; }
-    a:focus-visible,
-    .skip:focus-visible {
-      outline: 2px solid var(--accent);
-      outline-offset: 3px;
-    }
-    h2 {
-      font-size: clamp(1.4rem, 1.1rem + 1.2vw, 1.85rem);
-      font-weight: 500;
-      letter-spacing: -0.03em;
-      color: var(--fg);
-      margin: 3.2rem 0 0.85rem;
-    }
-    .section-lead {
-      color: var(--muted);
-      font-size: 0.95rem;
-      margin: 0 0 1.15rem;
-      max-width: 62ch;
-    }
-    .table-wrap {
-      overflow-x: auto;
-      margin: 0 0 0.4rem;
-      border-top: 1px solid var(--line);
-      border-bottom: 1px solid var(--line);
-    }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.92rem;
-      font-variant-numeric: tabular-nums;
-    }
-    th, td {
-      text-align: left;
-      padding: 0.78rem 0.85rem 0.78rem 0;
-      border-bottom: 1px solid var(--line);
-      vertical-align: top;
-    }
-    th:last-child, td:last-child { padding-right: 0; }
-    th {
-      font-weight: 500;
-      color: var(--muted);
-      font-size: 0.78rem;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-    }
-    tbody tr:last-child td { border-bottom: 0; }
-    td.score { font-weight: 500; color: var(--fg); white-space: nowrap; }
-    td.limit-cell { color: var(--muted); }
-    ul { margin: 0; padding: 0; list-style: none; }
-    li {
-      margin: 0;
-      padding: 1.45rem 0 1.35rem;
-      border-top: 1px solid var(--line);
-    }
-    .work-head {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: baseline;
-      gap: 0.35rem 0.9rem;
-    }
-    .work-title {
-      font-weight: 500;
-      letter-spacing: -0.02em;
-    }
-    .demo {
-      font-size: 0.86rem;
-    }
-    li .copy {
-      display: block;
-      color: var(--muted);
-      font-size: 0.95rem;
-      margin-top: 0.55rem;
-      max-width: 72ch;
-    }
-    .vericad-shots {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 1rem;
-      margin: 1rem 0 0.2rem;
-    }
-    .vericad-shots a {
-      display: block;
-      border: 1px solid var(--line);
-      overflow: hidden;
-      background: var(--card);
-      color: inherit;
-    }
-    .vericad-shots a:hover { text-decoration: none; }
-    .vericad-shots img {
-      display: block;
-      width: 100%;
-      height: auto;
-    }
-    .vericad-shots em {
-      display: block;
-      padding: 0.65rem 0.8rem;
-      font-style: normal;
-      font-size: 0.82rem;
-      color: var(--muted);
-      border-top: 1px solid var(--line);
-    }
-    .flagship {
-      margin: 2.6rem 0 0;
-      padding: 2.1rem 0 0;
-      border-top: 1px solid var(--line);
-    }
-    .vericad-logo {
-      display: block;
-      height: 3.15rem;
-      width: auto;
-      margin: 0 0 1.15rem;
-    }
-    .flagship h2 {
-      margin: 0 0 0.7rem;
-    }
-    .product-points {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 1.15rem 1.4rem;
-      margin: 0.2rem 0 1.35rem;
-    }
-    .product-points strong {
-      display: block;
-      font-weight: 500;
-      letter-spacing: -0.02em;
-      margin-bottom: 0.3rem;
-    }
-    .product-points span {
-      display: block;
-      color: var(--muted);
-      font-size: 0.95rem;
-      max-width: 34ch;
-    }
-    .product-cta {
-      margin: 1.15rem 0 0.7rem;
-      font-weight: 500;
-    }
-    .flagship .limit {
-      margin-bottom: 0;
-    }
-    code {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.86em;
-      background: color-mix(in srgb, var(--fg) 6%, var(--bg));
-      padding: 0.08rem 0.28rem;
-    }
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #101013;
-        --fg: #fafaf4;
-        --muted: #a8a89e;
-        --line: #2c2c32;
-        --accent: #ff6a2a;
-        --header: #101013;
-        --card: #1a1a1e;
-      }
-    }
-    .note {
-      color: var(--muted);
-      font-size: 0.92rem;
-      margin-top: 2.2rem;
-    }
-    footer {
-      margin-top: 3rem;
-      padding-top: 1.2rem;
-      border-top: 1px solid var(--line);
-      color: var(--muted);
-      font-size: 0.88rem;
-    }
-    @media (max-width: 46rem) {
-      main { padding: 2.4rem 1.15rem 3rem; }
-      .site-header { padding: 0.9rem 1.15rem; }
-      td.score { white-space: normal; }
-      .table-wrap { overflow: visible; border: 0; }
-      table, thead, tbody, th, td, tr { display: block; }
-      thead { display: none; }
-      tbody tr {
-        padding: 0.95rem 0;
-        border-top: 1px solid var(--line);
-      }
-      tbody tr:last-child { border-bottom: 1px solid var(--line); }
-      th, td {
-        padding: 0.12rem 0;
-        border: 0;
-      }
-      td::before {
-        content: attr(data-label);
-        display: block;
-        color: var(--muted);
-        font-size: 0.72rem;
-        letter-spacing: 0.04em;
-        text-transform: uppercase;
-        margin-bottom: 0.12rem;
-      }
-      .product-points { grid-template-columns: 1fr; }
-      .vericad-logo { height: 2.55rem; }
-    }
-
-    :root {--ink:#006658;--accent:#006658}
-    main {padding-top:2.1rem}
-    .eyebrow {font:600 .78rem/1.5 ui-monospace,monospace;letter-spacing:.09em;text-transform:uppercase;color:var(--ink);margin-bottom:1rem}
-    .action {display:inline-block;background:#006356;color:white;padding:.72rem 1rem;border-radius:6px;font-weight:600;margin:0 1rem .6rem 0}
-    .action:hover {background:#06483e;color:white}
-    .parts {display:grid;grid-template-columns:repeat(7,1fr);gap:.34rem;margin-bottom:1rem}
-    .parts button {color:var(--fg);background:var(--card);font:600 1rem ui-monospace,monospace;border:1px solid var(--line);border-radius:5px;min-height:44px;cursor:pointer}
-    .parts button:hover {border-color:var(--ink)}
-    .parts button[aria-pressed=true] {color:white;background:#006356}
-    .readout {border-left:4px solid var(--ink);padding:.9rem 1rem;background:var(--card);margin-bottom:1rem}
-    .readout strong {display:block;font:600 1.45rem ui-monospace,monospace;margin-bottom:.4rem}
-    .hint {font-size:.94rem;color:var(--muted)}
-    .site-header nav {gap:.45rem 1rem}
-    @media(prefers-color-scheme:dark){:root{--ink:#76e1cb;--accent:#76e1cb}}
-    @media(max-width:740px){.feature {grid-template-columns:1fr;gap:1rem}.site-header{position:static;padding:.9rem 1rem}main{padding:1.5rem 1rem}.sheet{max-width:19rem}.feature h2{margin-top:0}.parts{gap:.22rem}}
-    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-
-    .routes {display:flex;flex-wrap:wrap;gap:.5rem 1.4rem;font-weight:600;font-size:.95rem}
-    .routes a {padding:.4rem 0;border-bottom:1px solid var(--ink)}
-    .track {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:2.5rem;padding:2rem 0;border-top:1px solid var(--line);scroll-margin-top:5rem}
-    .track:target {border-color:var(--ink)}
-    .track h3 {font-size:clamp(1.55rem,3vw,2.2rem);line-height:1.15;margin:.7rem 0 1rem;letter-spacing:-.035em;font-weight:500}
-    .track p {margin:0 0 1rem}
-    .track .chart {background:var(--card);border:1px solid var(--line);padding:1.35rem;border-radius:10px;align-self:center}
-    .track .chart p:last-child {margin-bottom:0}
-    .track .bar {display:block;background:var(--line);height:.55rem;border-radius:.2rem;margin:.35rem 0 .85rem}
-    .track .bar span {display:block;width:var(--value);background:var(--ink);height:100%;border-radius:inherit}
-    .track .measure {display:flex;justify-content:space-between;gap:.6rem;font-size:.93rem}
-    .track .measure b {font-variant-numeric:tabular-nums;white-space:nowrap}
-    summary {cursor:pointer;color:var(--ink);font-weight:600}
-    @media(max-width:740px){.track{grid-template-columns:1fr;gap:1.2rem}.routes{gap:.5rem 1rem}.track .chart{padding:1rem}}
-  .metrics {display:flex;flex-wrap:wrap;gap:.35rem;margin-bottom:1rem}
-    .metrics button {border:1px solid var(--line);background:var(--card);color:var(--fg);padding:.55rem .7rem;cursor:pointer;font:inherit;font-size:.9rem;border-radius:.4rem}
-    .metrics button[aria-pressed=true]{background:#006356;color:white}
-    .metrics button:hover{border-color:var(--ink)}
-    p a,footer a,figcaption a,.context a {text-decoration:underline;text-underline-offset:.2em}
-    :focus-visible {outline:3px solid var(--ink);outline-offset:4px}
-    #interface,figure[id] {scroll-margin-top:6rem}
-    figure a img {cursor:zoom-in}
-  </style>
-  <link rel="stylesheet" href="portfolio.css" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>lyftium | Applied AI, computer vision &amp; engineering</title>
+<meta name="description" content="Aircraft designer and AI engineer in Paris. Try interactive projects in object tracking, engineering drawing review, and AI agents with human approval.">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="lyftium | Applied AI, computer vision &amp; engineering">
+<meta property="og:description" content="Interactive AI projects for perception, engineering design, and tool-using agents.">
+<meta property="og:image" content="https://lyftium.github.io/assets/vericad-evidence.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://lyftium.github.io/">
+<style>
+:root{color-scheme:light dark;--bg:#f4f3ec;--fg:#17251f;--muted:#526057;--line:#d5d8cc;--card:#fffef8;--accent:#c94b1d;--accent-text:#a83c15;--dark:#142c25;--lime:#d8f58b;--soft:#e8eadf}
+@media (prefers-color-scheme: dark){:root:not([data-theme=light]){--bg:#101a17;--fg:#f0f1e8;--muted:#b0bcb1;--line:#33443b;--card:#182620;--accent:#f08a5d;--accent-text:#f6a17c;--dark:#0b231c;--lime:#d8f58b;--soft:#213329}}
+:root[data-theme=dark]{--bg:#101a17;--fg:#f0f1e8;--muted:#b0bcb1;--line:#33443b;--card:#182620;--accent:#f08a5d;--accent-text:#f6a17c;--dark:#0b231c;--lime:#d8f58b;--soft:#213329}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+a{color:inherit;text-underline-offset:4px}button,input,select{font:inherit}button{cursor:pointer;color:inherit}
+[hidden]{display:none!important}:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+.wrap{width:min(1200px,calc(100% - 64px));margin:auto}
+.skip{position:fixed;left:16px;top:-80px;background:var(--card);padding:10px;z-index:20}.skip:focus{top:10px}
+header{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:74px}
+.brand{font-size:23px;font-weight:750;letter-spacing:-.06em;text-decoration:none;display:flex;align-items:center;gap:9px}
+.mark{display:grid;place-items:center;width:32px;height:32px;border-radius:9px;background:var(--dark);color:var(--lime);font-size:18px;letter-spacing:0}
+nav.primary{display:flex;gap:25px;align-items:center;font-size:14px}nav.primary a{text-decoration:none;color:var(--muted)}nav.primary a:hover{color:var(--fg)}
+.controls{display:flex;gap:7px}.controls button{border:1px solid var(--line);background:transparent;border-radius:99px;padding:5px 11px;font-size:13px}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:55px;align-items:center;padding:76px 0 66px}
+.eyebrow{font:600 12px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.availability{display:inline-flex;align-items:center;gap:9px}.dot{width:8px;height:8px;border-radius:50%;background:#6e9e42;box-shadow:0 0 0 4px #6e9e4220}
+h1,h2,h3,p{margin-top:0}h1{font-size:clamp(46px,5.8vw,78px);line-height:.99;letter-spacing:-.065em;font-weight:550;margin:24px 0 26px;text-wrap:balance}
+h1 em{font-family:Georgia,serif;font-weight:400;color:var(--accent-text);letter-spacing:-.055em}
+.intro{font-size:19px;line-height:1.6;color:var(--muted);max-width:540px;margin-bottom:30px}
+.actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:12px 19px;border:1px solid var(--line);border-radius:8px;text-decoration:none;font-size:14px;font-weight:600;line-height:1.4}
+.btn.solid{background:var(--fg);border-color:var(--fg);color:var(--bg)}.btn:hover{filter:brightness(.94);border-color:var(--accent)}
+.hero-note{margin:22px 0 0;font-size:13px;color:var(--muted)}
+.preview{background:var(--dark);color:#f1f3e9;border:1px solid #29483c;border-radius:18px;padding:18px;box-shadow:0 24px 60px #142c2518;min-width:0}
+.preview-top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:2px 2px 16px;font-size:13px}
+.preview-top span:last-child{font:11px ui-monospace,monospace;color:var(--lime)}
+canvas{display:block;width:100%;height:auto;aspect-ratio:16/11;border-radius:10px;background:#0e211b}
+.preview-controls{display:flex;gap:10px;align-items:center;padding-top:16px}
+.preview button,.preview select{background:#203d32;color:#f1f3e9;border:1px solid #496557;border-radius:6px;padding:7px 10px;font-size:12px}
+.preview input{width:100%;min-width:50px;accent-color:var(--lime)}
+.preview-bottom{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-top:14px;padding-top:14px;border-top:1px solid #365246;font-size:12px;color:#c4d1c7}
+.preview-bottom a{color:var(--lime);white-space:nowrap}
+.paths{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:24px 0;display:grid;grid-template-columns:180px 1fr;gap:20px;align-items:center}
+.filters{display:flex;flex-wrap:wrap;gap:8px}.filters button{border:1px solid var(--line);background:transparent;border-radius:99px;padding:8px 15px;font-size:13px}
+.filters button[aria-pressed=true]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+section{padding:76px 0;scroll-margin-top:90px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:32px}
+h2{font-size:clamp(32px,4vw,48px);line-height:1.08;letter-spacing:-.045em;font-weight:550;margin:10px 0 0}
+.section-head>p{max-width:380px;color:var(--muted);margin:0;font-size:15px}
+.featured{display:grid;grid-template-columns:1fr 1fr;gap:0;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-bottom:24px}
+.featured:nth-child(even) .visual{order:2}
+.visual{min-height:360px;background:var(--soft);padding:30px;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}
+.visual img{width:100%;height:100%;max-height:390px;object-fit:contain;border-radius:8px;box-shadow:0 12px 30px #0002}
+.visual.dark{background:#17372c;color:#eef2e7;flex-direction:column;align-items:stretch;justify-content:center}
+.visual.orange{background:#ead8c8;color:#30251d}
+.feature-copy{padding:38px;display:flex;flex-direction:column;justify-content:center}
+.feature-copy h3{font-size:32px;line-height:1.12;letter-spacing:-.04em;margin:12px 0 16px;font-weight:550}
+.feature-copy>p{color:var(--muted);font-size:15px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;padding:0;margin:20px 0 24px;list-style:none}.tags li{font:12px ui-monospace,monospace;border:1px solid var(--line);padding:3px 8px;border-radius:5px;color:var(--muted)}
+.links{display:flex;gap:18px;flex-wrap:wrap;align-items:center;font-size:14px;font-weight:600}
+details{margin-top:22px;border-top:1px solid var(--line);padding-top:15px;font-size:13px}summary{cursor:pointer;font-weight:600}details p{margin:12px 0 0;color:var(--muted)}
+.flow{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.flow li{border:1px solid #ffffff30;background:#ffffff0c;border-radius:10px;padding:15px 18px;display:flex;align-items:center;gap:14px;font-size:14px}
+.flow li b{font:12px ui-monospace,monospace;color:var(--lime)}
+.flow li:last-child{background:var(--lime);color:#17251f;border-color:var(--lime)}.flow li:last-child b{color:#17251f}
+.visual-caption{font:11px ui-monospace,monospace;margin:18px 0 0;color:#c4d1c7}
+.plate{width:100%;max-width:410px;height:auto}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:26px;display:flex;flex-direction:column}
+.card h3{font-size:21px;letter-spacing:-.025em;line-height:1.25;margin:14px 0 12px}.card p{font-size:14px;color:var(--muted);flex:1}.card a{font-size:14px;font-weight:600}
+.about{display:grid;grid-template-columns:.8fr 1.2fr;gap:70px;border-top:1px solid var(--line)}
+.about-copy{font-size:18px;color:var(--muted)}.about-copy strong{color:var(--fg);font-weight:550}
+.skills{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:30px}.skills div{border-top:1px solid var(--line);padding-top:14px}.skills h3{font-size:15px;margin-bottom:5px}.skills p{font-size:14px;color:var(--muted);margin:0}
+.contact{background:var(--dark);color:#f4f3ec;border-radius:18px;padding:55px;display:flex;justify-content:space-between;align-items:center;gap:30px;scroll-margin-top:100px}
+.contact h2{margin-bottom:15px}.contact p{color:#c4d1c7;margin:0}.contact .btn{background:var(--lime);color:#17251f;border-color:var(--lime);white-space:nowrap}
+footer{padding:28px 0;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:900px){.hero{grid-template-columns:1fr;gap:35px;padding-top:45px}.hero h1{max-width:700px}.preview{max-width:680px;width:100%} .bar{flex-wrap:wrap;padding:12px 0;gap:8px}nav.primary{display:flex;order:3;width:100%;gap:18px;overflow-x:auto;white-space:nowrap}.featured{grid-template-columns:1fr}.featured:nth-child(even) .visual{order:0}.visual{min-height:280px}.grid{grid-template-columns:repeat(2,1fr)}.paths{grid-template-columns:1fr;gap:12px}.about{grid-template-columns:1fr;gap:25px}}
+@media(max-width:560px){.wrap{width:calc(100% - 32px)}.bar{min-height:64px}.hero{padding-bottom:40px}h1{font-size:47px}.intro{font-size:17px}.grid{grid-template-columns:1fr}.feature-copy{padding:25px}.visual{padding:18px;min-height:230px}section{padding:50px 0}.section-head{display:block}.section-head>p{margin-top:15px}.contact{padding:30px 24px;align-items:start;flex-direction:column}.contact .btn{white-space:normal}.preview{padding:12px}.preview-bottom{align-items:start;flex-direction:column}.skills{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+@media print{header,.paths,.preview-controls,.filters{display:none}.hero,.featured{grid-template-columns:1fr 1fr}section{padding:20px 0}.featured,.card{break-inside:avoid}}
+.hero{padding:48px 0 36px}
+.quick-demos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:36px}
+.quick-demo{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 22px}
+.quick-demo:hover{border-color:var(--accent)}
+.quick-demo h2{font-size:21px;line-height:1.3;letter-spacing:-.025em;margin:8px 0 12px}
+.quick-demo h2 a{text-decoration:none}.quick-demo .case-link{font-size:14px;color:var(--muted)}
+@media(max-width:700px){.quick-demos{grid-template-columns:1fr;gap:10px}.quick-demo{padding:16px}.hero{padding-top:30px}}
+</style>
 </head>
 <body>
-  <a class="skip" href="#content">Skip to content</a>
-  <header class="site-header">
-    <a class="brand" href="index.html">lyftium</a>
-    <nav aria-label="Primary">
-      <a href="#vericad">VERICAD</a>
-      <a href="#work">Projects</a>
-      <a href="#scores">Benchmarks</a>
-      <a href="https://github.com/lyftium">GitHub</a>
-      <a class="pdf" href="lyftium.pdf">One-page portfolio PDF ↓</a>
-      <a class="contact" href="mailto:contact@lyftium.com">Contact ↗</a>
-    </nav>
-  </header>
-  <main id="content">
-    <div id="about">
-      <div>
-        <div class="eyebrow">Paris · FR / EN · Open to CDI</div>
-        <h1>Applied AI &amp;<br />computer vision</h1>
-      </div>
-      <div>
-        <p class="finding">I’m an aircraft designer and data scientist. I build AI tools that help engineers check drawings and decide when to question a model.</p>
-        <a class="brief" href="#reviewers">Explore VERICAD &amp; reviewer paths ↓</a><br>
-        <a class="brief" download="lyftium.pdf" href="lyftium.pdf">One-page portfolio PDF ↓</a>
-      </div>
-    </div>
-    <nav class="routes" aria-label="Explore by engineering role">
-      <a href="#applied-ai"><b>Applied AI ↘</b><span>Replay six agent decisions</span></a>
-      <a href="#vision"><b>Computer vision ↘</b><span>Compare detectors on 512 images</span></a>
-      <a href="#ml-platform"><b>ML platforms ↘</b><span>Inspect GPU throughput under load</span></a>
-    </nav>
-    <section id="reviewers" aria-labelledby="reviewers-heading">
-  <div class="eyebrow">For reviewers &nbsp; / &nbsp; Three paths</div>
-  <h2 id="reviewers-heading">Pick the path closest to your team</h2>
-  <div class="table-wrap">
-    <table>
-      <thead>
-        <tr>
-          <th scope="col">Path</th>
-          <th scope="col">Start here</th>
-          <th scope="col">Then</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td data-label="Path"><b>Edge perception, quantization &amp; ML CI</b><br>
-            <span class="copy">What a faster detector gives up, measured on the same images, and how a regression gets caught.</span></td>
-          <td data-label="Start here"><a href="index.html#vision">Compare detectors on 512 images</a></td>
-          <td data-label="Then">
-            <a href="https://github.com/lyftium/yolo-onnx-edge-benchmark/blob/main/docs/paired-coco.md">Paired COCO protocol ↗</a> ·
-            <a href="https://github.com/lyftium/yolo-onnx-edge-benchmark/blob/main/docs/gpu.md">TensorRT on a Tesla T4 ↗</a> ·
-            <a href="https://github.com/lyftium/yolo-onnx-edge-benchmark/blob/main/results/distillation_benchmark.json">Distillation ablation ↗</a> ·
-            <a href="https://github.com/lyftium/yolo-onnx-edge-benchmark/blob/main/results/model_registry.json">Model registry gates ↗</a> ·
-            <a href="index.html#frame-budget">C++ frame budget</a>
-          </td>
-        </tr>
-        <tr>
-          <td data-label="Path"><b>Industrial inspection, domain shift &amp; offline deployment</b><br>
-            <span class="copy">How many parts still need a human check when the material changes, and whether the review service runs without a network.</span></td>
-          <td data-label="Start here"><a href="index.html#inspection">Solar inspection test</a></td>
-          <td data-label="Then">
-            <a href="https://github.com/lyftium/industrial-vision-benchmark">industrial-vision-benchmark ↗</a> ·
-            <a href="https://github.com/lyftium/drawing-review-service/blob/main/docs/evidence/README.md">Drawing review evidence ↗</a> ·
-            <a href="https://github.com/lyftium/drawing-review-service/blob/main/docs/SUPPLY_CHAIN.md">Supply-chain and offline notes ↗</a> ·
-            <a href="vericad.html">Local drawing review</a>
-          </td>
-        </tr>
-        <tr>
-          <td data-label="Path"><b>Drawing understanding, verifiers &amp; inference evals</b><br>
-            <span class="copy">From a callout to a part number, where a vision-language model failed, and when an agent should stop.</span></td>
-          <td data-label="Start here"><a href="vericad.html">From a callout to a part number</a></td>
-          <td data-label="Then">
-            <a href="https://github.com/lyftium/VERICAD#reproduce-the-example">Reproduce the 14-item extraction ↗</a> ·
-            <a href="https://github.com/lyftium/VERICAD/tree/main/results">Recorded agent trials, 0/1 ↗</a> ·
-            <a href="agent.html">Agent approval replay</a> ·
-            <a href="index.html#ml-platform">Quantized serving under load</a> ·
-            <a href="https://github.com/lyftium/lora-finetune-recipe">LoRA fine-tuning recipe ↗</a>
-          </td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
+<a class="skip" href="#content"><span data-fr="Aller au contenu">Skip to content</span></a>
+<header><div class="wrap bar">
+<a class="brand" href="index.html"><span class="mark" aria-hidden="true">l</span>lyftium</a>
+<nav class="primary" aria-label="Primary">
+<a href="#projects"><span data-fr="Projets">Projects</span></a>
+<a href="#more"><span data-fr="Autres travaux">More work</span></a>
+<a href="#about"><span data-fr="À propos">About</span></a>
+<a href="https://github.com/lyftium">GitHub ↗</a>
+<a href="lyftium.pdf">PDF ↗</a>
+</nav>
+<div class="controls">
+<button type="button" id="language" aria-label="Passer en français">FR</button>
+<button type="button" id="theme" aria-label="Switch color theme"><span data-fr="Thème">Theme</span></button>
+</div>
+</div></header>
+<main id="content">
+<div class="wrap">
+<div class="hero">
+<div>
+<div class="eyebrow availability"><span class="dot" aria-hidden="true"></span><span data-fr="Paris · Disponible pour un poste en IA">Paris · Open to AI engineering roles</span></div>
+<h1><span data-fr="L’IA au service du">AI tools for the</span> <em><span data-fr="monde réel.">real world.</span></em></h1>
+<p class="intro"><span data-fr="Je suis concepteur aéronautique et data scientist. Je développe des systèmes de vision par ordinateur et des agents IA qui aident les ingénieurs à analyser leurs données, vérifier leur travail et prendre des décisions.">I’m an aircraft designer and data scientist. I build computer vision systems and AI agents that help engineers understand what they see, check their work, and make decisions.</span></p>
+<div class="actions"><a class="btn solid" href="#projects"><span data-fr="Découvrir mes projets">Explore my projects</span> ↓</a><a class="btn" href="mailto:contact@lyftium.com"><span data-fr="Me contacter">Get in touch</span> ↗</a></div>
+<p class="hero-note"><span data-fr="Vision par ordinateur · IA pour l’ingénierie · Agents LLM">Computer vision · Engineering AI · LLM agents</span></p>
+</div>
+<div class="preview">
+<div class="preview-top"><span><span data-fr="Suivi d’objets en mouvement">Object tracking, in motion</span></span><span><span data-fr="RELECTURE SYNTHÉTIQUE">SYNTHETIC REPLAY</span></span></div>
+<canvas id="tracking-preview" width="1280" height="880" role="img" aria-label="Animated replay of objects tracked across a simulated aerial scene"></canvas>
+<div class="preview-controls">
+<button type="button" id="play" aria-pressed="false">Play</button>
+<label class="sr" for="timeline"><span data-fr="Position de la relecture">Replay position</span></label>
+<input type="range" id="timeline" min="0" value="0" step="1">
+<label class="sr" for="mode"><span data-fr="Méthode de suivi">Tracking method</span></label>
+<select id="mode"><option value="appearance">Appearance + motion</option><option value="motion">Motion only</option></select>
+</div>
+<div class="preview-bottom"><span><span data-fr="Sortie du suivi Python · détections simulées">Python tracker output · simulated detections</span></span><a href="demos/tracking/index.html"><span data-fr="Ouvrir la démo">Open full demo</span> ↗</a></div>
+</div>
+</div>
+<nav class="quick-demos" aria-label="Interactive demos"><article class="quick-demo">
+<div class="eyebrow"><span data-fr="Vision par ordinateur et fusion de capteurs">Computer vision and sensor fusion</span></div>
+<h2><a href="demos/tracking/index.html"><span data-fr="Suivi d’objets">Object tracking</span> <span aria-hidden="true">↗</span></a></h2>
+<a class="case-link" data-case href="case-tracking.html"><span data-fr="Lire l’étude de cas">Read the case study</span> →</a>
+</article><article class="quick-demo">
+<div class="eyebrow"><span data-fr="Conception et inspection industrielles">Engineering design and inspection</span></div>
+<h2><a href="demos/vericad/index.html"><span data-fr="Revue des plans et de la CAO">Drawing and CAD review</span> <span aria-hidden="true">↗</span></a></h2>
+<a class="case-link" data-case href="case-design-review.html"><span data-fr="Lire l’étude de cas">Read the case study</span> →</a>
+</article><article class="quick-demo">
+<div class="eyebrow"><span data-fr="Agents et utilisation d’outils">Agents and tool use</span></div>
+<h2><a href="demos/cad-repair/index.html"><span data-fr="Agent de correction CAO">CAD repair agent</span> <span aria-hidden="true">↗</span></a></h2>
+<a class="case-link" data-case href="case-cad-repair.html"><span data-fr="Lire l’étude de cas">Read the case study</span> →</a>
+</article></nav>
+<div class="paths">
+<div class="eyebrow" id="filter-label"><span data-fr="Explorer par domaine">Explore by interest</span></div>
+<div class="filters" role="group" aria-labelledby="filter-label">
+<button type="button" data-filter="all" aria-pressed="true"><span data-fr="Tous les projets">All projects</span></button>
+<button type="button" data-filter="vision" aria-pressed="false"><span data-fr="Perception et IA embarquée">Perception &amp; edge AI</span></button>
+<button type="button" data-filter="engineering" aria-pressed="false"><span data-fr="Ingénierie et industrie">Engineering &amp; industry</span></button>
+<button type="button" data-filter="agents" aria-pressed="false"><span data-fr="LLM et agents">LLMs &amp; agents</span></button>
+</div>
+</div>
+<p id="filter-status" class="sr" role="status" aria-live="polite"></p>
+
+<section id="projects" aria-labelledby="projects-title">
+<div class="section-head"><div><div class="eyebrow">01 / <span data-fr="Sélection">Selected work</span></div><h2 id="projects-title"><span data-fr="Des projets à essayer.">Projects you can try.</span></h2></div><p><span data-fr="Ouvrez une démo directement dans votre navigateur, puis consultez le code source.">Open a demo directly in your browser, then follow the links to the implementation.</span></p></div>
+
+<article class="featured" data-category="engineering agents">
+<div class="visual"><img src="assets/vericad-evidence.png" width="2025" height="1124" alt="VERICAD showing an assembly and a magnified detail proposed for engineering review"></div>
+<div class="feature-copy"><div class="eyebrow"><span data-fr="IA pour l’ingénierie">Engineering AI</span> / VERICAD</div>
+<h3><span data-fr="Un second regard sur les plans techniques.">A second look at engineering drawings.</span></h3>
+<p><span data-fr="VERICAD aide les ingénieurs à examiner des plans, à relier les nomenclatures aux détails correspondants et à déterminer ce qui nécessite une vérification. L’ingénieur garde la décision finale.">VERICAD helps engineers inspect drawings, connect parts lists to the corresponding details, and decide which findings need another check. The engineer keeps control of the final decision.</span></p>
+<ul class="tags"><li>Python</li><li>OpenCV</li><li>OCR</li><li>STEP</li></ul>
+<div class="links"><a class="btn solid" href="demos/vericad/index.html"><span data-fr="Comparer un plan et une pièce">Compare a drawing and a part</span> →</a><a href="vericad.html"><span data-fr="Démo de nomenclature">Parts list demo</span></a><a href="https://github.com/lyftium/VERICAD">GitHub ↗</a><a data-case href="case-design-review.html"><span data-fr="Étude de cas">Case study</span></a></div>
+<details><summary><span data-fr="Choix techniques et limites">Design decisions and limitations</span></summary><p><span data-fr="Le vérificateur peut rejeter une zone signalée tout en conservant le plan original. Les zones rejetées deviennent des exemples négatifs, et les pages d’un même document restent dans le même sous-ensemble de données. La démo utilise des zones PDF connues pour montrer le lien entre les repères du plan et la nomenclature.">A reviewer can reject a highlight while preserving the original drawing. Rejected regions become negative training examples, and pages from the same document stay in the same dataset split. The browser demo uses known PDF regions to demonstrate how drawing items connect to a parts list.</span></p><p><span data-fr="La démo de comparaison entre plan et pièce est une version simplifiée qui fonctionne dans le navigateur sur des pièces synthétiques.">The drawing comparison demo is a simplified browser version that uses synthetic parts.</span></p></details>
+</div></article>
+
+<article class="featured" data-category="vision">
+<div class="visual dark">
+<ol class="flow">
+<li><b>01</b><span data-fr="Lire les détections d’une séquence">Read detections from a sequence</span></li>
+<li><b>02</b><span data-fr="Prédire le mouvement avec un filtre de Kalman">Predict motion with a Kalman filter</span></li>
+<li><b>03</b><span data-fr="Associer les objets entre les images">Associate objects across frames</span></li>
+<li><b>04</b><span data-fr="Revoir les trajectoires et comparer les méthodes">Replay tracks and compare methods</span></li>
+</ol>
+<p class="visual-caption"><span data-fr="Suivi multi-objets / CPU">Multi-object tracking / CPU</span></p>
+</div>
+<div class="feature-copy"><div class="eyebrow"><span data-fr="Perception">Perception</span> / <span data-fr="IA embarquée">Edge AI</span></div>
+<h3><span data-fr="Suivre des objets malgré les occultations.">Following objects through occlusions.</span></h3>
+<p><span data-fr="Drone Tracking Studio transforme une séquence de détections en trajectoires identifiées. Comparez les méthodes de suivi, examinez les détections manquées et observez le comportement du système lorsque des objets se croisent ou disparaissent.">Drone Tracking Studio turns a sequence of detections into identifiable tracks. Compare tracking methods, inspect missed detections, and see how the system behaves when objects cross or disappear.</span></p>
+<ul class="tags"><li>Python</li><li>Kalman filtering</li><li>Hungarian assignment</li><li>Rust</li></ul>
+<div class="links"><a class="btn solid" href="demos/tracking/index.html"><span data-fr="Essayer le suivi d’objets">Try the tracking demo</span> →</a><a href="https://github.com/lyftium/edge-uav-tracker-rt">GitHub ↗</a><a data-case href="case-tracking.html"><span data-fr="Étude de cas">Case study</span></a></div>
+<details><summary><span data-fr="Choix techniques et limites">Design decisions and limitations</span></summary><p><span data-fr="Les scènes incluses sont synthétiques. Ce projet suit des détections existantes et n’exécute pas de détecteur d’images. L’application locale importe aussi des détections enregistrées au format MOTChallenge. La version navigateur présente des scènes précalculées.">The included scenes are synthetic. This project tracks existing detections; it does not run an image detector. The local application also imports recorded MOTChallenge detections. The browser version replays precomputed scenes.</span></p></details>
+</div></article>
+
+<article class="featured" data-category="agents engineering">
+<div class="visual orange">
+<svg class="plate" viewBox="0 0 420 300" role="img" aria-label="Illustration of a rectangular mounting plate with four holes">
+<defs><pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#30251d" stroke-opacity=".09"/></pattern></defs>
+<rect width="420" height="300" fill="url(#grid)"/>
+<rect x="65" y="65" width="290" height="175" rx="16" fill="#f7eee5" stroke="#49382c" stroke-width="2"/>
+<g fill="#ead8c8" stroke="#49382c" stroke-width="2"><circle cx="110" cy="108" r="16"/><circle cx="310" cy="108" r="16"/><circle cx="110" cy="197" r="16"/><circle cx="310" cy="197" r="16"/></g>
+<g stroke="#a83c15" fill="none" stroke-width="1.5"><path d="M65 40H355M65 32V50M355 32V50M380 65V240M372 65H388M372 240H388"/><path d="M110 82V134M84 108H136M310 82V134M284 108H336" stroke-dasharray="3 4"/></g>
+<text x="210" y="32" text-anchor="middle" fill="#49382c" font-family="monospace" font-size="13">120 mm</text>
+<text x="210" y="158" text-anchor="middle" fill="#49382c" font-family="monospace" font-size="14">120 × 80 × 8</text>
+<text x="210" y="275" text-anchor="middle" fill="#49382c" font-family="monospace" font-size="12">CHECK → CORRECT → APPROVE</text>
+</svg>
+</div>
+<div class="feature-copy"><div class="eyebrow"><span data-fr="Agents IA">AI agents</span> / <span data-fr="Validation humaine">Human approval</span></div>
+<h3><span data-fr="Des agents qui vérifient leur travail.">Agents that check their work.</span></h3>
+<p><span data-fr="Un assistant CAO corrige une plaque de fixation, vérifie sa géométrie et attend l’accord du concepteur avant l’export. Cet exemple interactif utilise un agent scripté : chaque étape peut être suivie sans clé API.">A CAD assistant corrects a mounting plate, checks its geometry, and waits for the designer’s approval before exporting. This interactive example uses a scripted agent, so you can follow every step without an API key.</span></p>
+<ul class="tags"><li>Tool calling</li><li>Geometry checks</li><li>Audit trail</li></ul>
+<div class="links"><a class="btn solid" href="demos/cad-repair/index.html"><span data-fr="Essayer la correction CAO">Try CAD correction</span> →</a><a href="https://github.com/lyftium/agent-gateway-stack">GitHub ↗</a><a data-case href="case-cad-repair.html"><span data-fr="Étude de cas">Case study</span></a></div>
+<details><summary><span data-fr="De la démo scriptée aux modèles de langage">From scripted demo to language models</span></summary><p><span data-fr="La démo de correction CAO est déterministe et n’appelle aucun modèle de langage. Le projet de passerelle pour agents comprend des appels d’outils enregistrés avec un modèle de langage, des arguments invalides rejetés et des demandes suspendues en attente d’une validation humaine.">The CAD correction demo is deterministic and does not call a language model. The related agent gateway project includes recorded language-model tool calls, rejected invalid arguments, and requests paused for human approval.</span> <a href="agent.html"><span data-fr="Revoir ces requêtes">Replay those requests</span></a>.</p></details>
+</div></article>
 </section>
 
-<section id="vericad" aria-labelledby="vericad-heading">
-      <div class="project-intro">
-        <div class="eyebrow">Featured project &nbsp; / &nbsp; Local AI</div>
-        <h2 id="vericad-heading">VERICAD</h2>
-        <p>I built a local tool that highlights a drawing detail and shows engineers why it needs a second look.</p>
-        <p class="tools">Python · OpenCV · OCR · STEP</p>
-        <a class="action" href="vericad.html">Try the parts list demo →</a>
-        <a href="https://github.com/lyftium/VERICAD">Public code ↗</a>
-      </div>
-      <div class="gallery">
-      <nav class="views" aria-label="VERICAD screenshots">
-        <a href="assets/vericad-evidence.png" data-alt="Exploded mechanism with a proposed review area and a magnified detail in VERICAD." data-caption="The orange box marks a proposed location. The engineer checks the enlarged detail before accepting it as training data.">Assembly</a>
-        <a href="assets/vericad-shuttle.png" data-alt="Shuttle payload drawing with the 584.00 dimension selected." data-caption="The number is legible. Its unit is missing from this excerpt. The engineer needs the full drawing before deciding whether anything is wrong.">Shuttle</a>
-        <a href="assets/vericad-checklist.png" data-alt="Item 13 selected with two drawing labels and a required quantity of four." data-caption="Two labels point to item 13, but the parts list calls for four nuts. The reviewer can inspect both labels and the second reading by ResNet-18.">Parts list</a>
-        <a href="assets/vericad-3d.png" data-alt="SolidCraft inside VERICAD displays a STEP housing and its surface and volume measurements." data-caption="I loaded a separate public STEP model to inspect the solid, open surfaces and face count. This housing is independent of the assembly drawings.">3D model</a>
-        <a href="assets/vericad-geometry.png" data-alt="Wireframe of the housing with circular features marked in green." data-caption="The wireframe shows where the viewer found circular features. The dimensions below it describe the overall size of the housing.">Geometry</a>
-        <a href="assets/vericad-export.png" data-alt="One selected dimension in a draft review for the designer." data-caption="Only the selected question about units goes into this draft. The designer gets the original detail and a specific check to make. Approval stays with the engineer.">Feedback</a>
-      </nav>
-      <figure class="screen">
-        <a href="assets/vericad-evidence.png"><img width="2025" height="1124" fetchpriority="high" src="assets/vericad-evidence.png" alt="Exploded mechanism with a proposed review area and a magnified detail in VERICAD." /></a>
-        <figcaption aria-live="polite">The orange box marks a proposed location. The engineer checks the enlarged detail before accepting it as training data.</figcaption>
-        <a class="full-view" href="assets/vericad-evidence.png">Full resolution ↗</a>
-      </figure>
-      </div>
-    </section>
-    <script src="screens.js" defer></script>
+<section id="more" aria-labelledby="more-title" style="padding-top:0">
+<div class="section-head"><div><div class="eyebrow">02 / <span data-fr="Autres travaux">More work</span></div><h2 id="more-title"><span data-fr="Des modèles aux systèmes utilisables.">From models to working systems.</span></h2></div><a href="experiments.html"><span data-fr="Expériences détaillées et résultats">Detailed experiments and results</span> ↗</a></div>
+<div class="grid">
+<article class="card" data-category="agents engineering"><div class="eyebrow"><span data-fr="Recherche documentaire">Document search</span></div><h3><span data-fr="Trouver des réponses dans les manuels de maintenance">Finding answers in maintenance manuals</span></h3><p><span data-fr="Un assistant scripté cite les documents utilisés pour répondre, accepte de nouveaux documents et demande l’accord de l’opérateur avant toute suppression.">A scripted assistant cites the documents behind its answers, accepts new documents, and asks the operator before deleting anything.</span></p><a href="demos/maintenance-assistant/index.html"><span data-fr="Essayer l’assistant de maintenance">Try the maintenance assistant</span> ↗</a></article>
+<article class="card" data-category="vision engineering"><div class="eyebrow"><span data-fr="Inspection industrielle">Industrial inspection</span></div><h3><span data-fr="Savoir quand consulter un inspecteur">Knowing when to ask an inspector</span></h3><p><span data-fr="Inspection de surfaces sur des panneaux synthétiques. Des seuils calibrés transmettent les cas incertains à une personne, avec des tests de flou, de changement d’éclairage et de rotation.">Surface inspection on synthetic panels. Calibrated thresholds send uncertain cases to a person, including tests with blur, lighting changes, and rotation.</span></p><a href="https://github.com/lyftium/aero-ndt-anomaly-eval"><span data-fr="Voir le code">Explore the code</span> ↗</a></article>
+<article class="card" data-category="vision"><div class="eyebrow"><span data-fr="Optimisation des modèles">Model optimization</span></div><h3><span data-fr="Accélérer les modèles de vision">Making vision models faster</span></h3><p><span data-fr="Comparaison de modèles de vision en pleine précision et quantifiés sur les mêmes images, montrant le temps gagné et les objets manqués.">A comparison of precision and quantized vision models on the same images, showing both the time saved and the objects missed.</span></p><a href="https://github.com/lyftium/yolo-onnx-edge-benchmark"><span data-fr="Voir le code">Explore the code</span> ↗</a></article>
+<article class="card" data-category="engineering agents"><div class="eyebrow">MCP</div><h3><span data-fr="Donner des outils d’ingénierie aux agents">Giving agents engineering tools</span></h3><p><span data-fr="Outils en lecture seule pour vérifier la géométrie CAO, les tolérances des plans et les nomenclatures via le Model Context Protocol.">Read-only tools for checking CAD geometry, drawing tolerances, and parts lists through the Model Context Protocol.</span></p><a href="https://github.com/lyftium/cad-verifier-mcp"><span data-fr="Voir le code">Explore the code</span> ↗</a></article>
+<article class="card" data-category="engineering"><div class="eyebrow"><span data-fr="Conception paramétrique">Parametric design</span></div><h3><span data-fr="Générer et vérifier des pièces CAO">Generating and checking CAD parts</span></h3><p><span data-fr="Génère des pièces paramétriques au format STEP et vérifie les dimensions et les contraintes de fabrication avec des règles déterministes.">Generates parametric parts as STEP files and checks dimensions and manufacturing constraints using deterministic rules.</span></p><a href="https://github.com/lyftium/agentic-cad-verifier"><span data-fr="Voir le code">Explore the code</span> ↗</a></article>
+<article class="card" data-category="agents"><div class="eyebrow"><span data-fr="Adaptation de modèles">Fine-tuning</span></div><h3><span data-fr="Adapter un modèle de langage avec LoRA">Adapting a language model with LoRA</span></h3><p><span data-fr="Comparez un modèle de base et un modèle adapté avec les mêmes instructions, sur des données synthétiques. Essayez de noter une réponse et consultez l’entraînement enregistré. Explorateur en anglais.">Compare a base model and an adapted model given the same prompts, using synthetic data. Try scoring an answer and inspect the recorded training run.</span></p><div class="links"><a class="btn solid" id="lora-explorer-link" href="demos/lora-explorer/index.html"><span data-fr="Explorer l’adaptation LoRA">Explore the LoRA run</span> →</a><a href="https://github.com/lyftium/lora-finetune-recipe"><span data-fr="Voir le code">Explore the code</span> ↗</a></div></article>
+<article class="card" data-category="agents vision"><div class="eyebrow"><span data-fr="Inférence">Inference</span></div><h3><span data-fr="Comprendre les compromis de l’inférence">Understanding inference trade-offs</span></h3><p><span data-fr="Expériences de déploiement sur GPU avec vLLM, mesurant l’effet de la quantification sur le débit et la qualité des réponses.">GPU serving experiments with vLLM, measuring how quantization affects throughput and answer quality.</span></p><a href="https://github.com/lyftium/vllm-serving-benchmark-t4"><span data-fr="Voir le code">Explore the code</span> ↗</a></article>
+</div>
+</section>
 
-    <h2 id="work">Three engineering decisions</h2>
-    <section class="track" id="applied-ai">
-      <div>
-        <div class="eyebrow">01 / Applied AI</div>
-        <h3>When should an agent stop?</h3>
-        <p>I built a FastAPI gateway and a tool-calling assistant. The model proposes an action. A typed tool checks its arguments and pauses sensitive requests for human approval.</p>
-        <a class="action" href="agent.html">Replay six requests</a>
-        <a href="https://github.com/lyftium/agent-gateway-stack">Inspect the code</a>
-      </div>
-      <div class="chart">
-        <div class="eyebrow">Qwen2.5 · Six recorded cases</div>
-        <p class="measure">Valid tool calls <b>3 succeeded</b></p>
-        <p class="measure">Invalid arguments <b>2 rejected</b></p>
-        <p class="measure">Sensitive action <b>1 paused</b></p>
-        <p class="hint">One CPU run. The tool layer caught both errors. The approval endpoint records intent only.</p>
-        <a href="https://github.com/lyftium/agent-gateway-stack/blob/main/results/scifact-rag-eval.json">Compare retrieval on 300 queries →</a>
-      </div>
-    </section>
-    <section class="track" id="vision">
-      <div>
-        <div class="eyebrow">02 / Computer vision</div>
-        <h3>What did the faster model miss?</h3>
-        <p>I tested three YOLO11n exports on 512 labelled COCO images. Quantizing the network while keeping its detection head in FP32 cut median CPU inference time by 36%. The mixed model also missed 175 more objects.</p>
-        <p class="hint">I used the same images and confidence threshold for all three exports. The 95% paired bootstrap interval puts the mixed model’s F1 loss between 3.19 and 5.27 points.</p>
-        <a class="action" href="https://github.com/lyftium/yolo-onnx-edge-benchmark/blob/main/docs/paired-coco.md">Read the experiment</a>
-        <a href="https://github.com/lyftium/yolo-onnx-edge-benchmark/blob/main/tests/test_labelled.py">See the tests</a>
-      </div>
-      <div class="chart">
-        <div class="eyebrow">320 × 320 · 3,767 labelled objects</div>
-        <div class="metrics" role="group" aria-label="Compare YOLO exports">
-          <button type="button" aria-pressed="true">Recall</button>
-          <button type="button" aria-pressed="false">Precision</button>
-          <button type="button" aria-pressed="false">Latency</button>
-        </div>
-        <div id="comparison" aria-live="polite" aria-atomic="true"></div>
-        <noscript>FP32 found 1,341 objects, mixed INT8 found 1,166 and full INT8 found 343.</noscript>
-        <a href="https://github.com/lyftium/yolo-onnx-edge-benchmark/blob/main/results/paired_summary.json">Inspect measured values →</a>
-      </div>
-    </section>
-    <script>
-      const exportsData = [["FP32", 1341, 450, 2426, 23.034], ["Mixed INT8", 1166, 362, 2601, 14.762], ["Full INT8", 343, 3, 3424, 11.061]];
-      const chartButtons = document.querySelectorAll('.metrics button');
-      const captions = [
-        'Share of labelled objects found. Full INT8 missed more than nine in ten. Scale 0–100%.',
-        'Share of predictions matched to labels. Full INT8 made just 346 predictions, which helps explain its high precision. Scale 0–100%.',
-        'Median model time on an Apple M1 Pro, excluding image preparation and postprocessing. Lower is faster. Scale 0–25 ms.'
-      ];
-      function compareExports(metric) {
-        chartButtons.forEach((b,i) => b.setAttribute('aria-pressed',String(i===metric)));
-        const chart = document.getElementById('comparison');
-        const nodes = [];
-        for (const [name,tp,fp,fn,ms] of exportsData) {
-          const score = [tp/(tp+fn),tp/(tp+fp),ms/25][metric];
-          const row = document.createElement('div');
-          row.className = 'measure';
-          const value = document.createElement('b');
-          value.textContent = metric===2 ? ms.toFixed(2)+' ms' : (100*score).toFixed(1)+'%';
-          row.append(name,value);
-          const bar = document.createElement('span');
-          bar.className = 'bar';
-          const fill = document.createElement('span');
-          fill.style.setProperty('--value',(100*score)+'%');
-          bar.append(fill);
-          nodes.push(row,bar);
-        }
-        const note = document.createElement('p');
-        note.className = 'hint';
-        note.textContent = captions[metric];
-        chart.replaceChildren(...nodes,note);
-      }
-      chartButtons.forEach((b,i) => b.addEventListener('click',()=>compareExports(i)));
-      compareExports(0);
-    </script>
-    <section id="per-image" aria-labelledby="pair-heading">
-      <h3 id="pair-heading">Did the faster model lose detections on every image?</h3>
-      <p>Compare the number of objects matched to labels in each image. Choose a group to inspect the largest changes first. Equal counts can hide different mistakes.</p>
-      <noscript>Mixed INT8 matched fewer objects on 141 images, the same count on 348 and more on 23.</noscript>
-      <div class="pair-grid" hidden>
-        <div>
-          <label>Compare <select><option value="4">Mixed INT8</option><option value="6">Full INT8</option></select> with FP32</label>
-          <div class="buckets" role="group" aria-label="Images by change in matched object count"></div>
-          <output aria-live="polite"></output>
-        </div>
-        <div>
-          <div aria-live="polite" aria-atomic="true">
-            <table>
-              <caption>Per-image counts</caption>
-              <thead><tr><th scope="col">Model</th><th scope="col">Matched</th><th scope="col">Extra</th><th scope="col">Missed</th></tr></thead>
-              <tbody></tbody>
-            </table>
-          </div>
-          <button type="button" class="next-image">Next example →</button>
-          <p>Extra predictions have no matching label. Missed objects have no matching prediction.</p>
-          <a href="https://github.com/lyftium/yolo-onnx-edge-benchmark/blob/e5a084e879334b4e4706c2fc495a3d6df410b4c5/results/paired.json">Inspect all 512 records ↗</a>
-        </div>
-      </div>
-    </section>
-    <script src="paired-data.js" defer></script>
-    <script src="pairs.js" defer></script>
-    <section id="frame-budget" aria-labelledby="budget-title">
-      <div class="eyebrow">C++17 / ONNX Runtime / Apple M1 Pro</div>
-      <h3 id="budget-title">Can the detector keep up with the camera?</h3>
-      <p>I replayed the same 512 images in C++. Choose a frame rate to see how often each model finished detection and filtering before the next frame was due.</p>
-      <div class="rate" hidden>
-        <label>Frame rate <select><option value="15">15 fps</option><option value="24">24 fps</option><option value="30">30 fps</option><option value="60" selected>60 fps</option></select></label>
-        <output aria-live="polite"></output>
-      </div>
-      <div class="score">FP32 <meter aria-label="FP32 frames within budget" min="0" max="512" value="0"></meter><b>0 / 512</b></div>
-      <div class="score">Mixed INT8 <meter aria-label="Mixed INT8 frames within budget" min="0" max="512" value="495"></meter><b>495 / 512</b></div>
-      <p>At 60 fps, mixed precision met the deadline on 495 images but missed 175 more objects overall. Camera capture, resizing and display would also need time.</p>
-      <a href="https://github.com/lyftium/yolo-onnx-edge-benchmark/blob/main/docs/native.md">Inspect the C++ benchmark ↗</a>
-    </section>
-    <script src="native-timing.js" defer></script>
-    <script src="budget.js" defer></script>
-    <section id="gpu-replay" aria-labelledby="gpu-title">
-      <div>
-        <div class="eyebrow">TensorRT / NVIDIA Tesla T4</div>
-        <h3 id="gpu-title">A faster median hid a slow first pass</h3>
-        <p>I ran the same 64 images five times on a Kaggle GPU. Allowing lower precision (FP16) cut median inference time by 19%. Both settings found 171 of 440 labelled objects.</p>
-        <p>All 47 calls above 2 ms came in the first FP16 pass, even after warmup. I’d repeat the test with alternating engines before promising a deadline.</p>
-        <a href="https://github.com/lyftium/yolo-onnx-edge-benchmark/blob/main/docs/gpu.md">Reproduce the GPU study ↗</a>
-      </div>
-      <figure>
-        <figcaption>Median GPU inference time per pass (ms)</figcaption>
-        <form class="gpu-controls" hidden>
-          <select aria-label="Execution order"></select>
-          <button type="button" value="median">Median</button>
-          <button type="button" value="p95">95th percentile</button>
-        </form>
-        <svg viewBox="0 0 500 270" role="img" aria-label="FP32 held near 1.70 milliseconds. With FP16 allowed, median time fell from 2.48 to 1.11 milliseconds between passes one and five.">
-          <path d="M56 210 H476" stroke="currentColor" opacity=".2"/><text x="42" y="216" text-anchor="end">1.0</text>
-<path d="M56 160.0 H476" stroke="currentColor" opacity=".2"/><text x="42" y="166.0" text-anchor="end">1.5</text>
-<path d="M56 110 H476" stroke="currentColor" opacity=".2"/><text x="42" y="116" text-anchor="end">2.0</text>
-<path d="M56 60.0 H476" stroke="currentColor" opacity=".2"/><text x="42" y="66.0" text-anchor="end">2.5</text>
-<text x="72" y="251" text-anchor="middle">1</text>
-<text x="168" y="251" text-anchor="middle">2</text>
-<text x="264" y="251" text-anchor="middle">3</text>
-<text x="360" y="251" text-anchor="middle">4</text>
-<text x="456" y="251" text-anchor="middle">5</text>
-<g fill="#8fc7ff"><polyline points="72,140.1 168,139.9 264,141.1 360,139.8 456,139.9" stroke="#8fc7ff" stroke-dasharray="6 5" stroke-width="3" fill="none"/><circle cx="72" cy="140.1" r="5"/><text x="72" y="167.1" text-anchor="middle">1.70</text><circle cx="168" cy="139.9" r="5"/><text x="168" y="125.9" text-anchor="middle">1.70</text><circle cx="264" cy="141.1" r="5"/><text x="264" y="127.1" text-anchor="middle">1.69</text><circle cx="360" cy="139.8" r="5"/><text x="360" y="125.80000000000001" text-anchor="middle">1.70</text><circle cx="456" cy="139.9" r="5"/><text x="456" y="125.9" text-anchor="middle">1.70</text></g>
-<g fill="#79e1c4"><polyline points="72,62.4 168,171.0 264,172.5 360,198.4 456,198.8" stroke="#79e1c4"  stroke-width="3" fill="none"/><circle cx="72" cy="62.4" r="5"/><text x="72" y="48.4" text-anchor="middle">2.48</text><circle cx="168" cy="171.0" r="5"/><text x="168" y="198.0" text-anchor="middle">1.39</text><circle cx="264" cy="172.5" r="5"/><text x="264" y="199.5" text-anchor="middle">1.38</text><circle cx="360" cy="198.4" r="5"/><text x="360" y="225.4" text-anchor="middle">1.12</text><circle cx="456" cy="198.8" r="5"/><text x="456" y="225.8" text-anchor="middle">1.11</text></g>
+<section id="about" class="about" aria-labelledby="about-title">
+<div><div class="eyebrow">03 / <span data-fr="À propos">About</span></div><h2 id="about-title"><span data-fr="Le contexte technique compte.">Engineering context matters.</span></h2></div>
+<div><p class="about-copy"><span data-fr="Je viens de la conception aéronautique. Cette expérience guide ma façon de développer l’IA : partir de la tâche de l’ingénieur, montrer les éléments qui justifient un résultat et permettre à une personne d’intervenir.">My background is in aircraft design. That experience shapes how I build AI: start with the engineer’s task, show the evidence behind an output, and make it easy for a person to intervene.</span></p>
+<p class="about-copy"><span data-fr="Je travaille en français et en anglais et recherche un CDI en ingénierie IA à Paris.">I work in French and English and am looking for a permanent AI engineering role in Paris.</span></p>
+<div class="skills">
+<div><h3><span data-fr="Perception">Perception</span></h3><p>PyTorch · OpenCV · YOLO · ONNX</p></div>
+<div><h3><span data-fr="Modèles de langage">Language models</span></h3><p>RAG · LoRA · Tool calling · MCP</p></div>
+<div><h3><span data-fr="Logiciels et déploiement">Software &amp; deployment</span></h3><p>Python · TypeScript · C++ · Rust · FastAPI · Docker</p></div>
+<div><h3><span data-fr="Formation">Training</span></h3><p>Liora / Mines Paris - PSL</p></div>
+</div></div>
+</section>
+<div class="contact" id="contact"><div><h2><span data-fr="Un problème d’ingénierie">Have an engineering problem</span> <br><span data-fr="à résoudre ensemble ?">worth working on?</span></h2><p><span data-fr="Je serais heureux d’échanger sur votre équipe et les systèmes que vous développez.">I’d be glad to talk about your team and the systems you’re building.</span></p></div><a class="btn" href="mailto:contact@lyftium.com">contact@lyftium.com ↗</a></div>
+</div>
+</main>
+<footer class="wrap"><span>lyftium · Paris · FR / EN</span><div><a href="https://github.com/lyftium">GitHub</a> · <a href="https://www.kaggle.com/lyftium">Kaggle</a> · <a href="experiments.html"><span data-fr="Portfolio précédent et expériences">Previous portfolio and experiments</span></a></div></footer>
+<script type="application/json" id="preview-data">{"width":1280.0,"height":720.0,"fps":20,"modes":{"appearance":[[],[[1,1083.5,105.5,1127.6,136.2,0],[2,1085.9,212.7,1127.5,245.7,0],[3,154.0,253.8,191.4,287.9,0],[4,152.8,145.0,191.4,174.0,0],[5,1088.2,442.2,1126.6,466.6,0],[6,1086.6,318.9,1113.9,355.9,0],[7,157.0,472.2,191.4,500.7,0],[10,157.2,364.4,195.9,389.3,0]],[[1,1080.9,103.1,1123.5,134.1,0],[2,1077.4,217.6,1118.5,250.5,0],[3,164.1,252.7,201.5,285.8,0],[4,161.2,145.8,200.2,173.2,0],[5,1081.7,444.7,1119.9,468.6,0],[6,1085.7,321.9,1113.7,358.8,0],[7,161.3,475.6,195.8,504.4,0],[8,1082.0,547.6,1121.6,576.6,0],[9,161.1,587.1,194.4,614.5,0],[10,156.4,367.5,194.3,392.2,0]],[[1,1073.9,103.4,1117.0,134.1,0],[2,1075.5,216.2,1117.1,249.8,0],[3,166.6,253.0,203.6,285.6,0],[4,163.8,147.4,203.3,174.6,0],[5,1076.5,442.1,1114.8,466.2,0],[6,1083.8,321.0,1111.4,357.7,0],[7,169.4,473.2,204.6,502.6,0],[8,1074.3,551.0,1113.9,579.6,0],[9,166.9,582.6,199.8,610.1,0],[10,164.1,370.3,202.1,394.8,0]],[[1,1068.3,102.5,1111.5,133.2,1],[2,1061.2,219.3,1103.2,252.2,0],[3,173.4,251.3,210.2,283.3,0],[4,171.2,148.1,209.4,175.9,0],[5,1069.0,439.0,1107.4,464.6,0],[6,1079.2,323.4,1106.6,360.2,0],[7,175.4,468.4,210.3,497.5,0],[8,1069.1,552.9,1108.7,581.5,1],[9,173.8,579.1,206.8,606.9,0],[10,172.4,365.5,209.2,390.0,0]],[[1,1061.7,107.7,1104.3,139.3,0],[2,1059.6,219.0,1101.1,251.8,0],[3,176.8,253.2,214.6,286.0,0],[4,181.2,144.6,219.3,172.9,0],[5,1062.8,439.1,1101.5,463.9,0],[6,1075.8,324.8,1103.2,361.5,1],[7,180.0,467.0,214.5,496.3,0],[8,1059.0,547.8,1097.6,576.1,0],[9,176.4,582.6,208.7,610.9,0],[10,181.4,364.8,219.2,389.1,0]],[[1,1054.6,110.2,1097.2,142.6,0],[2,1052.5,216.6,1094.0,249.1,0],[3,186.2,252.0,224.0,285.0,0],[4,184.8,145.5,223.6,173.3,0],[5,1059.6,444.0,1098.0,468.4,0],[6,1063.4,323.4,1091.2,361.1,0],[7,187.4,472.5,221.2,501.1,0],[8,1056.8,544.9,1094.9,574.3,0],[9,183.4,587.4,216.9,615.5,0],[10,189.3,363.7,227.0,388.0,1]],[[1,1042.3,108.2,1085.4,140.0,0],[2,1047.2,216.3,1088.1,248.8,0],[3,194.1,247.2,231.8,279.3,0],[4,199.1,141.8,238.1,169.6,0],[5,1054.8,445.9,1093.2,470.3,1],[6,1056.3,326.3,1084.4,363.6,0],[7,191.7,468.5,225.7,497.9,0],[8,1050.2,541.3,1088.6,571.0,0],[9,194.2,580.4,226.7,608.0,0],[10,194.0,359.4,230.9,384.5,0]],[[1,1036.6,105.5,1079.5,137.9,0],[2,1043.1,213.8,1084.5,246.4,0],[3,196.9,248.9,234.5,281.8,0],[4,202.2,141.7,240.7,170.1,0],[5,1041.5,441.7,1080.4,466.6,0],[6,1045.3,324.9,1073.5,361.8,0],[7,197.8,471.5,232.4,501.3,0],[8,1041.2,548.5,1078.7,578.2,0],[9,200.9,583.0,232.9,610.8,0],[10,198.9,362.5,236.8,387.7,0]],[[1,1029.1,104.2,1072.0,136.7,1],[2,1035.6,215.2,1076.7,247.4,0],[3,201.3,247.3,239.2,281.2,0],[4,204.3,145.7,241.8,173.9,0],[5,1032.1,446.2,1071.5,470.2,0],[6,1037.7,323.7,1065.8,361.2,0],[7,202.7,470.7,237.4,499.6,0],[8,1030.3,545.0,1069.0,574.6,0],[9,211.9,584.0,243.7,611.7,0],[10,206.1,363.7,244.0,389.8,0]],[[1,1030.0,111.1,1073.8,143.0,0],[2,1027.8,222.0,1070.0,255.4,0],[3,210.9,246.8,248.7,279.6,0],[4,210.5,144.7,247.9,172.9,0],[5,1027.9,447.4,1067.6,472.1,0],[6,1033.2,326.1,1061.6,364.2,0],[7,211.1,468.4,246.3,496.8,0],[8,1031.1,545.9,1069.5,575.2,0],[9,219.8,586.0,251.9,614.1,0],[10,212.7,364.7,250.6,390.8,1]],[[1,1020.0,106.8,1063.3,138.7,0],[2,1019.9,219.0,1062.2,252.5,0],[3,220.3,249.2,258.0,283.1,0],[4,216.1,140.0,253.9,168.3,0],[5,1021.8,444.2,1060.2,469.0,0],[6,1024.5,324.3,1052.7,362.6,0],[7,218.1,467.1,253.3,495.5,1],[8,1021.4,549.1,1059.4,578.2,0],[9,221.8,581.7,254.0,609.3,0],[10,219.3,365.8,257.2,391.8,1]],[[1,1014.2,109.5,1057.0,141.6,0],[2,1014.1,215.5,1055.8,249.0,0],[3,225.6,249.7,263.3,282.5,0],[4,224.8,145.5,262.6,174.6,0],[5,1012.7,445.0,1051.9,469.6,0],[6,1020.5,323.6,1047.5,361.4,0],[7,230.2,469.5,264.4,497.6,0],[8,1016.0,550.9,1054.2,580.9,0],[9,227.7,583.1,260.2,610.9,0]],[[1,1006.6,109.7,1049.9,141.7,0],[2,1010.8,218.6,1051.9,251.5,0],[3,228.3,249.0,265.6,281.6,0],[4,231.8,147.4,269.6,176.5,1],[5,1006.7,445.8,1045.9,470.6,0],[6,1019.2,320.9,1046.9,358.2,0],[7,232.1,470.5,266.6,498.8,0],[8,1007.0,549.3,1045.1,577.8,0],[9,235.8,582.6,267.8,610.5,0]],[[1,1003.1,111.5,1046.8,143.6,0],[2,1003.0,215.0,1044.5,247.6,0],[3,240.2,246.2,277.5,278.3,0],[4,238.9,149.3,276.7,178.4,1],[5,999.8,446.2,1039.1,471.1,1],[6,1008.6,322.9,1036.6,360.1,0],[7,238.2,463.7,273.0,492.4,0],[8,999.5,549.1,1037.5,577.6,1],[9,242.1,578.7,273.8,606.9,0],[10,237.1,360.8,275.4,385.8,0]],[[1,990.7,113.9,1033.2,145.4,0],[2,996.0,219.2,1037.5,251.9,0],[3,245.9,242.1,282.1,274.8,0],[5,993.0,446.6,1032.3,471.5,1],[6,1002.2,318.4,1030.1,354.9,0],[7,248.2,464.5,282.8,492.8,0],[8,991.9,548.9,1030.0,577.3,1],[9,250.7,580.8,283.0,608.7,0],[10,244.5,357.0,283.2,381.9,0]],[[1,988.1,113.1,1030.7,145.0,0],[2,989.3,220.6,1030.8,253.3,1],[3,249.8,247.4,286.4,279.6,0],[6,997.6,318.6,1026.2,355.1,0],[7,251.9,467.4,286.6,495.8,0],[8,991.9,546.3,1030.1,575.4,0],[9,256.0,583.1,288.6,611.5,0],[10,252.7,358.9,290.6,384.5,0]],[[1,985.0,114.7,1026.8,145.3,0],[2,987.7,219.8,1028.9,252.6,0],[3,256.0,246.4,292.6,278.8,0],[4,256.7,137.8,295.2,166.6,0],[6,989.0,320.4,1017.4,356.8,0],[7,259.8,463.4,295.5,492.0,0],[8,986.1,544.5,1024.6,573.0,0],[9,262.5,584.3,295.1,612.7,1],[10,255.0,358.3,292.5,382.8,0]],[[1,977.9,116.4,1019.8,148.0,0],[2,975.3,219.7,1017.2,251.9,0],[3,262.6,243.7,298.8,276.0,0],[4,264.1,139.4,302.4,167.4,0],[5,975.4,450.5,1014.4,475.8,0],[6,980.4,318.6,1009.5,355.8,0],[7,263.5,464.6,299.3,493.3,0],[8,974.9,544.3,1013.5,572.8,0],[9,269.0,585.6,301.6,614.0,1],[10,263.2,356.6,300.7,381.2,0]],[[1,971.1,115.0,1013.5,146.3,0],[2,970.8,221.2,1012.3,253.2,0],[3,272.0,247.1,308.2,280.0,0],[4,274.0,140.7,311.8,169.2,0],[5,970.5,453.6,1008.9,478.9,0],[6,974.9,318.4,1003.6,355.5,0],[7,273.4,462.2,308.9,491.3,0],[8,969.3,542.3,1008.3,570.9,0],[10,271.9,354.3,309.9,380.1,0]],[[1,964.0,118.1,1007.1,148.6,0],[2,964.4,221.9,1005.8,253.9,1],[3,280.2,241.8,316.3,274.4,0],[4,282.3,141.3,320.2,169.8,1],[5,965.9,454.5,1005.3,479.7,0],[6,969.1,320.2,997.7,357.1,0],[7,277.2,459.6,312.1,488.5,0],[8,964.4,546.1,1003.5,574.7,0],[10,282.8,361.3,320.3,387.1,0]],[[1,957.8,118.9,1001.5,149.8,0],[2,955.6,221.2,997.5,252.9,0],[3,286.6,240.0,323.4,273.1,0],[4,290.7,141.9,328.5,170.4,1],[5,959.9,454.4,997.9,479.3,0],[6,962.8,320.9,991.4,357.8,1],[7,286.0,457.9,320.6,487.4,0],[8,956.0,547.3,995.4,575.6,0],[9,291.8,587.2,325.0,616.0,0],[10,285.3,362.3,323.3,387.8,0]],[[1,947.8,121.6,991.4,152.8,0],[2,950.9,218.7,992.6,251.1,0],[3,290.2,236.4,327.6,269.9,0],[5,953.2,455.9,990.9,480.7,0],[6,955.9,318.1,984.4,355.3,0],[7,288.2,458.2,322.6,487.5,0],[8,949.1,545.7,988.7,574.2,0],[9,296.3,583.6,328.6,611.7,0],[10,291.3,364.1,329.3,389.7,1]],[[1,943.6,123.5,987.4,155.5,0],[2,944.8,217.8,986.5,250.1,1],[3,295.8,233.7,333.2,267.2,1],[5,945.3,459.5,983.7,483.7,0],[6,949.5,313.3,978.1,351.2,0],[7,292.8,457.4,327.2,486.7,1],[8,940.2,548.3,979.5,577.5,0],[9,297.8,583.0,331.0,611.9,0],[10,299.3,364.1,336.7,389.6,0]],[[1,937.2,122.4,980.5,153.7,0],[2,938.6,216.8,980.4,249.1,1],[3,305.2,238.1,341.9,271.6,0],[4,304.1,147.4,342.8,175.8,0],[5,941.4,457.2,979.5,482.0,0],[6,942.8,317.6,971.4,354.6,0],[7,297.4,456.7,331.8,486.0,1],[8,939.5,547.8,978.8,575.7,0],[9,304.4,584.6,337.5,614.1,0],[10,307.4,363.3,345.5,388.9,0]],[[1,929.6,124.4,973.3,154.9,0],[3,309.2,239.3,346.4,272.9,0],[4,309.9,148.8,348.7,177.2,1],[5,934.5,458.1,972.9,483.9,0],[6,939.8,317.8,969.4,354.8,0],[8,936.0,541.9,974.7,570.6,0],[9,309.8,582.4,342.4,610.8,0],[10,312.9,361.9,351.1,386.8,0]],[[1,923.6,126.4,967.4,155.9,0],[3,317.2,233.7,354.0,266.8,0],[4,313.9,140.8,354.0,170.1,0],[5,925.4,458.9,964.8,484.8,0],[6,933.0,317.0,962.1,354.6,0],[8,926.9,541.3,965.4,568.9,0],[9,320.0,580.2,353.2,608.4,0],[10,318.1,360.7,357.4,385.6,0]],[[1,920.3,127.1,963.2,157.0,0],[3,324.0,231.0,360.8,264.2,1],[4,320.5,144.0,360.1,172.0,0],[5,918.6,461.7,958.3,487.5,0],[6,927.3,317.0,956.3,354.6,1],[7,320.7,458.7,354.4,487.7,0],[8,920.5,543.9,958.7,571.5,0],[9,326.3,584.5,358.6,611.7,0],[10,320.7,360.1,359.7,385.3,0]],[[1,909.9,124.7,952.0,155.8,0],[3,331.3,237.0,369.3,269.8,0],[4,325.5,142.0,364.3,169.8,0],[5,911.6,463.5,951.3,489.3,1],[6,921.5,317.0,950.6,354.6,1],[7,331.4,457.9,365.2,486.8,0],[8,913.9,544.2,952.1,571.9,1],[9,330.9,582.6,363.1,609.4,0],[10,326.4,353.3,364.6,378.5,0]],[[1,904.9,124.9,947.8,157.2,0],[3,338.5,237.7,376.5,270.5,1],[4,335.8,143.8,374.9,170.8,0],[5,904.6,465.2,944.3,491.0,1],[7,337.8,453.7,371.7,483.3,0],[8,908.5,543.4,947.4,571.3,0],[9,339.4,579.0,370.9,606.4,0],[10,334.1,356.8,372.0,382.3,0]],[[1,897.4,131.5,940.6,163.6,0],[3,345.7,238.4,383.7,271.2,1],[4,346.0,143.7,384.6,171.4,0],[7,341.5,447.6,376.4,477.2,0],[8,897.6,544.6,937.0,573.1,0],[9,346.4,581.2,378.2,608.9,0],[10,339.3,356.3,377.0,380.4,0]],[[1,886.6,133.9,930.3,165.3,0],[2,887.9,221.4,928.9,253.8,0],[4,350.1,143.3,388.1,170.8,0],[6,895.9,312.8,925.7,349.4,0],[7,349.5,448.9,383.1,478.6,0],[8,890.0,540.6,929.4,569.5,0],[9,350.8,580.8,381.7,608.2,0],[10,346.6,356.7,384.5,381.8,0]],[[1,882.2,137.3,927.4,168.5,0],[2,885.0,226.9,926.9,259.2,0],[4,358.0,145.7,396.5,172.7,0],[5,887.9,471.5,926.8,497.5,0],[6,890.5,313.1,920.7,348.9,0],[7,355.9,447.0,390.2,476.3,0],[8,886.8,544.2,924.4,573.2,0],[9,356.3,580.6,387.2,608.0,1],[10,358.4,353.8,397.1,378.3,0]],[[1,876.3,134.4,920.6,165.5,0],[2,878.6,229.8,920.5,262.9,0],[3,362.6,235.6,400.1,268.7,0],[4,362.5,145.2,400.5,172.7,0],[5,881.8,473.5,920.6,499.5,1],[6,887.8,315.8,916.4,352.4,0],[7,360.9,444.6,394.2,473.3,0],[8,880.8,545.3,918.4,574.3,1],[9,365.8,583.7,397.5,612.1,0],[10,365.4,353.5,403.3,377.6,0]],[[1,871.6,131.8,916.5,162.1,0],[2,873.0,233.1,914.9,266.1,1],[3,370.5,233.9,408.6,267.4,0],[4,368.7,146.4,406.6,174.0,0],[5,875.7,475.6,914.5,501.5,1],[6,882.8,315.3,911.1,352.5,0],[7,368.5,442.6,403.2,472.0,0],[8,874.9,546.4,912.4,575.4,1],[9,371.5,581.9,403.6,610.9,0],[10,364.4,354.5,402.9,379.3,0]],[[1,865.6,136.6,910.3,166.7,0],[2,867.4,236.4,909.3,269.4,1],[3,378.4,230.9,415.8,264.4,0],[4,381.7,149.3,419.5,175.1,0],[6,876.7,314.4,905.0,351.7,0],[7,377.1,446.1,412.1,475.5,0],[9,379.5,579.1,412.2,607.5,0],[10,374.0,356.2,412.7,380.8,0]],[[1,860.9,139.1,905.6,168.8,0],[3,381.4,230.2,418.9,263.0,0],[4,385.2,149.5,423.0,175.7,0],[6,868.5,309.8,897.8,347.2,0],[7,383.4,448.3,418.3,478.0,0],[9,384.6,574.3,416.4,602.6,0],[10,385.1,356.9,423.8,382.7,0]],[[1,854.0,140.4,898.9,170.9,0],[3,386.4,229.4,423.9,262.2,0],[4,391.5,145.1,429.6,172.6,0],[5,858.5,476.6,897.4,501.9,0],[6,861.8,307.4,891.2,344.8,1],[7,389.1,443.2,424.7,471.6,0],[8,853.6,540.4,891.7,569.7,0],[9,390.7,571.1,422.4,599.4,1],[10,384.9,354.2,423.8,380.0,0]],[[1,846.3,140.3,890.3,171.4,0],[2,846.9,223.8,888.2,256.8,0],[3,393.4,232.2,430.9,266.3,0],[4,396.8,145.3,434.6,173.5,0],[5,851.5,479.7,890.5,504.6,0],[6,855.2,305.1,884.5,342.5,1],[7,394.3,446.6,429.5,474.6,0],[8,845.0,543.4,882.6,571.8,0],[9,396.7,567.9,428.5,596.2,1],[10,395.1,357.5,434.1,381.8,0]],[[1,839.4,140.9,882.7,172.4,0],[2,840.5,221.9,881.7,254.9,0],[3,399.5,231.1,438.6,264.5,0],[4,402.5,146.6,441.5,174.3,0],[5,842.8,483.7,881.6,508.2,0],[7,400.5,443.6,435.1,472.3,0],[8,836.6,544.0,874.4,573.2,0],[10,403.5,354.9,441.6,379.8,0]],[[1,832.2,141.8,875.5,173.3,1],[2,832.8,224.7,874.2,257.7,0],[3,408.2,228.7,446.5,261.7,0],[4,408.7,143.6,446.6,170.6,0],[5,837.2,481.0,876.6,505.7,0],[7,407.0,437.6,442.4,466.3,0],[8,828.5,544.5,867.4,572.0,0],[10,410.0,353.4,448.1,377.9,0]],[[1,832.2,143.6,875.1,175.8,0],[2,822.8,227.7,864.7,261.5,0],[3,418.7,229.4,456.4,261.5,0],[4,413.6,143.2,452.2,170.3,0],[5,828.5,483.6,867.9,508.4,0],[6,825.3,310.3,854.8,347.8,0],[7,412.0,436.6,447.0,465.2,0],[8,823.7,547.5,863.2,576.6,0],[9,417.7,575.5,449.4,602.8,0],[10,420.7,351.6,459.1,376.4,0]],[[1,822.2,142.8,865.1,174.1,0],[2,818.3,227.2,860.3,260.6,0],[3,424.4,224.7,461.6,257.9,0],[4,421.0,139.9,460.2,167.1,0],[5,821.7,486.1,861.1,511.7,0],[6,824.4,308.4,853.5,344.8,0],[7,418.8,442.8,452.8,471.7,0],[8,817.1,536.9,856.5,565.5,0],[9,424.7,578.0,456.8,606.6,0],[10,420.9,349.3,460.5,374.2,0]],[[1,816.9,144.1,859.9,175.0,0],[2,812.0,227.9,854.2,260.4,0],[3,427.6,224.7,465.1,257.4,0],[4,427.4,146.2,466.8,173.7,0],[5,815.8,486.8,854.1,512.7,0],[6,820.8,306.3,850.0,343.4,0],[7,426.7,441.1,460.9,469.5,0],[8,809.5,540.2,848.5,567.8,0],[9,432.9,577.5,465.4,605.7,0],[10,426.6,348.4,466.8,372.0,0]],[[1,809.7,144.0,852.1,176.1,0],[2,803.9,225.7,845.5,258.1,0],[3,433.6,222.2,470.0,255.3,0],[4,434.2,149.8,474.1,176.8,0],[5,813.8,488.4,852.1,514.7,0],[6,815.9,304.5,844.5,342.6,0],[7,433.8,440.9,467.8,469.5,0],[8,806.6,540.4,845.4,568.4,0],[9,437.0,576.6,469.7,605.3,0],[10,431.0,348.8,471.6,373.4,0]],[[1,804.2,151.1,847.0,183.0,0],[2,800.6,227.8,843.1,260.4,0],[3,441.3,219.9,477.8,253.2,0],[4,439.9,148.7,478.9,175.6,0],[5,806.4,491.8,845.0,517.1,0],[6,809.2,306.6,837.7,344.3,0],[7,440.0,439.0,474.7,468.6,0],[8,801.6,540.1,840.3,568.2,1],[9,442.6,574.9,476.5,602.3,0],[10,437.7,347.4,477.4,372.4,0]],[[1,798.1,154.9,840.9,186.8,1],[2,796.2,225.9,838.3,258.7,0],[3,447.6,222.7,484.5,256.3,0],[4,441.0,147.1,479.6,175.5,0],[5,799.1,492.1,838.5,517.1,0],[6,802.9,305.3,831.4,343.3,0],[7,445.4,436.6,480.7,465.9,0],[8,796.5,539.9,835.2,568.0,1],[9,448.1,576.2,481.9,602.7,0],[10,443.4,346.6,483.0,371.6,1]],[[1,792.0,158.7,834.9,190.7,1],[2,788.8,223.9,830.1,257.7,0],[3,453.6,224.2,491.3,257.4,0],[4,447.5,145.0,486.9,172.9,0],[5,793.5,498.0,833.4,523.0,0],[6,795.8,306.8,823.9,344.1,0],[7,451.4,431.3,486.8,460.7,0],[9,456.1,573.9,489.1,600.8,0],[10,449.0,345.8,488.7,370.8,1]],[[2,782.4,222.9,823.8,256.7,1],[3,460.2,220.0,498.6,253.1,0],[4,458.2,139.4,497.7,167.8,0],[5,788.9,496.1,826.6,521.9,0],[6,788.0,305.4,816.3,342.1,0],[7,453.2,434.9,488.8,463.3,0],[9,460.7,574.0,492.9,602.0,0]],[[2,772.9,232.6,814.9,265.9,0],[3,466.9,218.4,505.3,251.5,1],[4,470.8,139.3,509.1,168.2,0],[5,783.5,501.5,821.1,527.9,0],[6,782.5,301.6,809.6,339.0,0],[7,461.4,431.3,496.1,461.3,0],[8,774.8,532.8,813.9,561.2,0],[9,465.2,574.0,497.0,602.2,0]],[[1,777.2,160.8,820.8,191.5,0],[2,765.4,227.1,807.7,260.1,0],[3,474.3,219.2,512.3,250.2,0],[4,480.8,137.8,519.2,166.7,1],[5,774.0,500.5,811.5,526.8,0],[6,772.6,304.2,799.7,342.1,0],[7,470.2,426.1,504.9,455.8,0],[8,767.4,534.4,806.4,564.1,0],[9,477.8,573.7,510.1,601.8,0]],[[1,772.0,162.4,815.6,193.1,1],[2,760.4,222.5,803.0,256.3,0],[3,475.9,215.7,513.4,247.8,0],[4,490.9,136.3,529.2,165.2,1],[5,773.9,503.8,812.1,529.7,0],[6,768.3,306.2,796.0,344.1,0],[7,475.7,423.9,510.1,453.4,0],[8,762.6,534.4,800.7,564.7,0],[9,484.6,572.7,517.4,600.9,0],[10,478.2,342.9,516.9,367.0,0]],[[1,758.7,162.9,803.2,193.5,0],[2,754.6,222.7,796.9,256.4,0],[3,486.2,214.2,523.1,246.6,0],[5,767.5,506.5,806.0,531.3,0],[6,758.5,303.5,787.2,341.1,0],[7,482.1,421.1,516.5,450.6,1],[8,754.9,537.4,793.1,566.9,0],[9,487.4,571.5,520.2,599.2,0],[10,481.2,344.8,520.1,368.8,0]],[[1,752.3,162.3,796.3,193.7,0],[2,749.3,221.6,790.5,254.6,0],[3,490.5,216.9,526.9,249.5,0],[5,760.4,509.2,798.6,534.0,0],[6,753.8,303.4,781.2,341.5,0],[7,491.6,421.4,526.0,451.3,0],[8,747.4,536.9,785.7,565.7,0],[9,497.0,571.9,529.6,599.3,0],[10,490.3,345.7,529.4,370.0,0]],[[1,742.9,163.4,786.4,194.4,0],[2,743.6,220.3,784.2,253.1,0],[3,496.1,217.4,532.4,250.1,1],[5,754.2,511.6,792.4,536.4,1],[6,747.6,299.5,775.2,338.1,0],[7,497.3,423.8,532.1,452.6,0],[8,741.8,535.0,779.4,564.2,0],[9,504.4,571.5,537.0,598.9,1],[10,498.0,342.2,536.9,366.7,0]],[[1,740.2,165.3,783.4,196.5,0],[2,734.3,219.8,775.0,252.5,0],[3,500.6,216.6,536.5,249.4,0],[4,501.7,145.3,540.4,174.2,0],[5,744.7,521.1,784.1,546.6,0],[6,744.2,300.3,772.2,339.1,0],[7,503.1,426.2,537.8,454.6,0],[8,737.7,532.6,775.3,561.0,0],[9,511.9,571.2,544.5,598.6,1],[10,502.2,344.8,541.4,369.4,0]],[[1,734.5,166.7,777.7,197.9,1],[2,726.8,218.8,767.5,251.6,1],[3,508.4,211.8,544.8,245.9,0],[4,506.8,143.8,545.1,172.7,0],[5,744.3,522.1,783.5,546.6,0],[6,739.4,299.8,767.5,338.6,1],[7,510.2,423.2,544.6,451.6,0],[8,730.8,529.9,768.6,557.9,0],[10,508.1,345.5,547.3,370.1,1]],[[1,727.1,168.6,770.4,199.6,0],[2,719.2,217.9,759.9,250.6,1],[3,516.8,213.3,552.8,246.9,0],[4,515.0,145.3,554.5,174.2,0],[5,735.5,521.0,774.3,545.7,0],[6,734.7,299.3,762.7,338.1,1],[7,517.8,417.7,551.8,446.3,0],[8,723.6,531.8,762.3,560.4,0],[10,514.1,341.3,552.0,365.4,0]],[[1,717.8,169.1,760.9,200.1,0],[3,527.6,212.8,563.3,245.8,0],[4,524.9,144.3,564.3,173.7,0],[5,727.4,524.7,767.3,550.1,0],[7,526.2,414.9,560.5,443.0,0],[8,715.2,530.8,754.3,559.1,0],[10,519.8,340.0,557.7,364.0,1]],[[1,714.3,168.8,757.3,198.9,0],[3,529.9,210.9,566.4,243.3,0],[4,530.0,146.2,569.8,175.4,0],[5,722.2,530.1,762.2,555.7,0],[7,530.9,416.2,566.0,445.8,0],[8,706.3,530.0,744.9,558.9,0],[10,525.4,338.6,563.4,362.6,1]],[[1,705.5,167.5,748.5,197.8,0],[2,705.2,222.8,746.4,255.5,0],[3,534.0,207.2,571.5,240.2,0],[4,535.6,144.8,574.5,173.1,0],[5,713.7,531.1,754.0,556.7,0],[6,708.1,300.6,736.6,338.0,0],[7,539.4,418.2,574.3,447.7,0],[8,702.2,530.7,740.1,559.5,0],[9,544.4,560.8,577.0,588.2,0]],[[1,699.0,170.1,741.8,201.2,0],[2,698.7,219.4,739.3,252.2,0],[3,545.3,198.1,582.9,231.2,0],[4,540.6,143.5,578.5,172.5,0],[5,711.0,534.3,750.9,559.3,0],[6,700.6,300.6,729.1,338.0,1],[7,541.5,418.3,576.1,446.8,0],[8,696.7,530.3,733.7,558.3,0],[9,544.3,560.7,576.0,588.6,0]],[[1,692.1,171.3,734.9,202.5,1],[2,689.0,220.6,729.8,252.9,0],[3,551.6,201.8,588.6,234.5,0],[4,548.8,139.4,587.4,167.7,0],[5,708.8,538.9,748.4,563.6,0],[6,696.1,293.7,724.1,330.6,0],[7,549.8,417.5,584.4,445.9,0],[8,694.1,531.0,731.5,560.3,0],[9,546.5,558.0,577.5,586.1,0],[10,547.3,335.5,585.6,359.9,0]],[[1,686.3,170.4,728.9,201.7,0],[2,683.7,220.6,724.9,253.1,0],[3,558.8,200.7,595.8,233.4,1],[4,560.3,139.7,599.7,167.8,0],[5,702.4,540.9,742.2,565.9,0],[6,690.9,294.5,718.4,331.2,0],[7,556.3,417.1,590.9,445.6,1],[8,685.9,532.0,724.1,561.1,0],[9,548.9,556.1,579.8,584.2,1],[10,558.5,335.7,596.4,360.2,0]],[[1,682.2,169.4,725.8,200.5,0],[2,674.7,218.1,716.2,250.9,0],[3,563.6,201.2,600.5,233.8,0],[4,564.4,142.9,604.3,171.1,0],[5,691.4,547.0,730.5,573.1,0],[6,684.9,293.4,712.4,330.1,1],[7,557.7,415.2,593.4,443.2,0],[8,682.2,531.2,720.5,560.5,0],[9,551.2,554.3,582.1,582.4,1],[10,563.4,338.5,601.9,363.1,0]],[[1,676.7,171.2,720.1,202.8,0],[2,670.5,215.2,711.8,247.6,0],[3,565.1,198.2,601.8,231.0,0],[4,568.5,142.3,608.4,169.9,0],[5,687.1,544.5,725.7,570.7,0],[6,679.0,292.2,706.5,328.9,1],[7,565.5,413.5,601.0,441.9,0],[8,672.8,532.2,711.0,561.5,0],[10,572.3,339.9,610.3,364.5,0]],[[1,668.3,172.8,712.0,204.1,0],[2,661.3,216.1,702.6,248.4,0],[3,575.5,199.1,611.5,231.5,0],[4,574.4,140.4,614.5,168.1,0],[5,681.8,547.3,721.2,573.0,0],[7,573.8,418.3,609.2,446.0,0],[8,664.3,532.2,702.5,561.7,0],[10,579.9,337.3,618.2,362.9,0]],[[1,659.0,175.2,702.7,206.7,0],[2,657.1,215.8,698.4,248.4,0],[3,580.1,196.6,616.5,229.3,0],[4,581.0,141.0,619.7,169.2,0],[5,670.6,547.1,709.7,572.6,0],[7,577.4,418.3,612.6,445.7,0],[8,653.4,529.6,692.0,558.5,0],[9,585.1,554.1,617.1,582.7,0],[10,582.5,341.2,621.7,365.8,0]],[[1,655.0,177.3,698.7,208.6,0],[2,654.3,211.1,695.5,242.9,0],[3,586.9,193.0,623.1,227.0,0],[4,590.4,143.6,630.1,171.8,0],[5,668.7,554.8,708.1,579.6,0],[6,658.8,294.9,686.6,331.0,0],[7,583.8,414.1,619.2,442.9,0],[8,647.9,532.1,686.4,561.2,0],[9,590.7,551.6,623.5,580.3,0],[10,590.2,337.8,629.5,362.2,0]],[[1,649.1,173.8,692.1,205.2,0],[2,645.5,211.6,687.0,244.4,0],[3,596.4,195.3,632.4,229.3,0],[4,595.5,142.2,635.0,170.1,0],[5,666.4,556.4,705.0,582.0,0],[6,652.3,296.1,680.3,333.3,0],[7,592.1,410.2,627.1,438.6,0],[8,643.8,532.3,682.5,560.5,0],[9,598.0,550.1,630.7,578.8,1],[10,594.7,338.1,634.2,362.2,0]],[[1,641.0,173.9,685.2,205.5,0],[2,642.8,209.4,683.8,242.2,0],[3,599.5,195.9,635.5,229.6,0],[4,601.2,141.3,640.7,168.7,0],[5,661.8,563.0,700.2,589.2,0],[6,645.9,297.1,673.8,334.3,1],[7,600.4,411.7,635.1,440.3,0],[8,633.3,530.4,672.1,559.1,0],[9,605.3,548.6,638.0,577.3,1],[10,598.6,339.7,637.4,363.7,0]],[[1,636.2,179.3,679.9,210.7,0],[2,636.9,207.5,678.2,240.4,0],[3,605.0,196.2,641.0,229.9,1],[4,608.6,139.5,647.7,166.4,0],[5,657.4,568.0,695.8,594.1,1],[6,640.2,288.4,668.7,325.2,0],[7,604.5,414.0,638.9,443.8,0],[8,628.0,529.5,666.3,558.6,0],[10,607.8,341.6,647.9,365.9,0]],[[1,631.5,181.8,674.9,213.4,0],[2,629.1,210.7,670.5,242.9,0],[3,610.4,196.4,646.5,230.1,1],[4,617.8,137.5,656.6,164.1,0],[5,653.1,572.9,691.5,599.1,1],[6,631.9,284.2,660.7,321.4,0],[7,610.2,415.2,644.7,445.0,1],[8,624.3,532.2,663.1,562.2,0],[10,613.1,341.4,653.0,366.3,0]],[[1,627.2,177.8,670.9,209.9,0],[2,621.3,210.4,662.5,242.5,0],[4,622.4,136.6,660.9,165.0,0],[6,625.4,288.2,654.0,325.4,0],[7,616.0,416.4,650.4,446.2,1],[8,619.2,533.4,657.9,563.4,1],[9,623.0,546.9,655.2,575.3,0],[10,621.1,338.3,661.6,363.2,0]],[[1,613.8,181.3,657.6,212.7,0],[2,614.1,210.6,655.3,242.6,1],[4,625.5,137.4,664.6,166.0,0],[6,621.0,283.9,649.4,321.5,0],[8,614.1,534.7,652.8,564.7,1],[9,626.7,545.7,658.5,573.7,0],[10,623.5,335.5,662.6,360.3,0]],[[1,607.0,183.3,651.0,214.2,0],[2,606.9,210.7,648.1,242.8,1],[3,634.5,186.8,671.0,220.9,0],[4,632.8,139.1,671.4,167.6,0],[5,626.6,576.7,665.1,602.4,0],[6,614.3,285.6,643.0,322.7,0],[9,637.5,542.9,669.9,571.0,0],[10,635.6,334.8,674.5,359.9,0]],[[1,599.2,184.8,643.2,215.7,1],[3,639.4,185.6,676.5,220.7,0],[4,641.6,141.9,681.1,170.6,0],[5,622.8,575.7,661.9,601.1,0],[6,607.0,284.5,635.6,322.1,0],[7,640.7,413.6,675.8,442.8,0],[9,640.9,540.0,672.9,568.1,0],[10,643.9,338.9,682.1,364.0,0]],[[1,591.3,186.3,635.3,217.2,1],[3,643.5,183.4,680.6,217.6,0],[4,649.7,138.4,688.3,166.5,0],[5,617.5,578.5,656.6,604.1,0],[6,600.3,283.9,628.9,321.6,1],[7,646.8,412.5,681.3,441.1,0],[8,595.0,526.2,633.8,556.0,0],[9,648.7,536.5,681.3,564.7,0],[10,651.9,340.3,690.2,365.5,1]],[[2,585.7,203.3,626.4,235.7,0],[3,650.3,181.8,688.7,215.1,0],[4,655.0,139.2,693.2,167.5,0],[5,608.7,580.8,647.8,606.0,0],[6,593.6,283.4,622.2,321.1,1],[7,653.5,411.7,688.0,440.2,1],[8,589.7,526.4,628.4,556.0,0],[9,654.0,540.2,687.5,567.9,0],[10,657.3,339.2,695.7,364.9,0]],[[2,575.2,200.3,616.4,232.5,0],[3,656.9,182.7,694.7,215.5,0],[4,661.3,139.2,699.5,167.5,1],[5,604.9,587.0,643.6,612.4,0],[7,659.9,405.8,694.5,434.7,0],[8,581.1,529.4,618.9,558.9,0],[9,657.2,539.7,690.5,568.0,0],[10,661.3,339.7,699.1,365.6,0]],[[1,582.6,188.9,626.1,220.0,0],[2,571.2,195.9,613.2,228.4,0],[3,662.6,184.8,699.8,217.3,0],[4,667.6,139.2,705.8,167.5,1],[5,599.3,591.2,638.0,616.5,1],[7,668.5,407.1,703.4,435.4,0],[8,575.0,526.3,613.4,556.6,0],[9,660.9,535.1,694.1,563.2,0],[10,667.6,340.3,706.5,366.7,0]],[[1,577.1,187.3,621.8,217.5,0],[2,570.2,194.7,611.4,227.2,0],[3,668.8,180.7,705.6,213.3,0],[5,593.7,595.3,632.4,620.6,1],[6,574.5,281.2,603.3,319.3,0],[7,673.6,409.6,708.7,438.6,0],[8,565.7,526.3,603.7,556.2,0],[9,671.2,532.2,704.4,559.6,0],[10,673.9,337.0,712.7,361.9,0]],[[1,567.4,188.7,611.5,219.5,0],[2,566.5,192.4,607.7,225.0,1],[3,674.8,179.0,711.6,211.6,1],[6,570.5,282.2,599.7,320.2,0],[7,681.6,413.5,716.1,442.2,0],[8,561.1,526.5,599.0,556.3,0],[9,678.8,528.5,712.2,555.7,0],[10,679.6,339.9,719.0,365.6,0]],[[1,558.4,189.7,602.5,220.1,0],[2,557.6,195.7,598.8,228.0,0],[3,678.3,181.1,713.9,213.9,0],[4,682.3,139.0,721.0,167.8,0],[6,565.5,279.2,594.3,317.7,0],[7,686.3,409.9,720.7,439.6,0],[8,553.7,524.9,592.2,555.0,0],[9,686.3,525.8,718.4,553.4,0],[10,684.8,337.2,724.0,362.4,0]],[[1,555.3,194.3,600.0,226.0,0],[2,549.3,197.6,590.0,230.4,0],[3,686.5,180.0,722.6,212.6,0],[4,690.1,136.9,729.2,165.8,0],[5,578.3,596.5,616.8,621.3,0],[6,558.1,278.6,587.0,317.1,0],[7,693.3,411.9,727.5,440.8,0],[8,547.8,527.3,586.3,556.4,0],[9,689.3,525.3,720.5,552.6,0],[10,694.0,334.3,732.9,359.5,0]],[[1,546.8,190.0,591.0,221.2,0],[2,541.4,195.3,582.0,228.2,0],[3,694.9,175.1,732.5,207.2,0],[4,699.5,134.1,738.6,162.6,0],[5,573.0,598.0,611.5,622.8,1],[6,551.8,277.6,580.6,316.1,1],[7,697.4,414.2,732.3,441.9,0],[8,539.6,529.5,577.8,559.1,0],[9,694.6,523.2,725.8,550.1,0],[10,702.4,339.2,741.3,365.2,0]],[[1,537.3,191.5,582.1,222.7,0],[2,538.1,196.0,578.8,229.5,0],[3,703.1,173.6,741.1,206.4,0],[4,707.9,138.2,746.3,166.8,0],[5,567.6,599.5,606.2,624.4,1],[6,545.5,276.6,574.4,315.1,1],[7,698.6,415.8,733.9,443.5,0],[8,532.8,528.6,571.5,558.3,0],[9,703.2,521.9,734.2,548.9,0],[10,704.4,334.9,742.9,360.8,0]],[[1,532.0,194.6,575.8,226.1,0],[2,529.1,186.5,570.4,220.7,0],[3,711.3,171.6,749.3,204.4,1],[4,716.5,133.8,755.4,163.1,0],[7,709.5,417.1,744.4,444.8,0],[8,529.9,527.1,568.9,556.1,0],[9,714.9,518.6,745.5,545.9,0],[10,711.5,338.2,750.3,363.7,0]],[[1,526.4,193.8,570.2,225.0,0],[2,520.7,187.5,561.7,220.9,0],[3,719.4,169.6,757.4,202.4,1],[4,724.9,132.3,763.8,161.6,1],[7,719.5,416.2,754.1,445.0,0],[8,525.1,526.4,564.1,555.4,1],[9,720.8,518.3,752.0,544.9,0],[10,717.3,337.8,755.8,363.0,0]],[[1,523.2,194.8,566.5,225.8,0],[2,516.1,189.6,557.2,222.5,0],[4,729.7,134.5,768.4,162.8,0],[5,544.6,613.9,583.1,638.7,0],[6,519.1,273.2,548.2,311.2,0],[7,723.3,414.6,757.5,443.4,0],[8,520.2,525.6,559.2,554.6,1],[9,724.6,517.3,756.4,543.6,0],[10,721.2,338.1,760.5,363.3,0]],[[1,515.4,196.3,558.5,228.2,0],[2,511.8,190.6,553.1,223.3,0],[4,733.3,136.3,771.8,164.3,0],[5,541.1,619.0,579.5,643.7,0],[6,513.8,273.8,542.5,312.3,0],[7,728.0,410.4,763.3,440.4,0],[9,729.6,515.8,761.6,541.6,0],[10,726.2,338.4,765.6,363.6,1]],[[1,506.7,196.7,550.6,228.6,0],[2,506.6,191.1,547.9,223.8,1],[3,735.4,172.7,772.5,205.2,0],[4,736.9,139.6,775.0,168.3,0],[5,537.7,621.1,576.6,646.2,0],[6,511.9,279.5,540.4,318.0,0],[7,735.2,410.0,770.5,439.6,0],[9,735.1,514.2,767.1,540.1,1],[10,731.3,338.6,770.6,363.8,1]],[[1,503.5,198.0,546.9,229.7,0],[2,501.4,191.5,542.7,224.2,1],[3,744.7,171.6,781.8,204.3,0],[4,738.4,137.9,777.7,165.6,0],[5,533.3,625.6,572.5,651.2,0],[6,503.6,278.9,532.0,316.7,0],[7,741.6,408.6,776.9,438.3,1],[8,498.2,521.0,537.4,550.2,0],[9,740.5,512.7,772.6,538.6,1]],[[1,500.0,202.1,542.7,233.0,0],[3,746.8,168.4,784.0,201.3,0],[4,747.4,136.2,785.5,163.7,0],[5,526.8,629.7,567.7,655.3,0],[6,495.5,274.4,523.9,311.3,0],[7,753.2,408.6,788.8,437.7,0],[8,489.3,523.0,528.7,551.3,0]],[[1,487.6,200.3,531.9,231.4,0],[3,751.8,164.0,788.1,197.0,0],[4,755.3,135.6,792.4,162.5,0],[5,528.9,631.0,569.1,656.1,0],[6,487.7,281.7,515.5,318.6,0],[7,756.0,407.1,791.6,436.1,0],[8,481.0,523.0,520.7,551.1,0]],[[1,480.0,198.8,524.3,230.8,0],[2,481.8,181.2,523.0,214.0,0],[3,759.6,163.4,796.5,197.0,0],[4,761.9,134.7,799.0,161.6,1],[5,516.9,632.5,557.4,657.6,0],[6,481.6,277.6,509.9,314.4,0],[7,763.5,409.3,799.8,438.2,0],[8,474.7,520.6,513.6,549.6,0],[9,757.7,505.0,789.2,531.9,0]],[[1,471.9,201.9,516.2,233.2,0],[2,471.5,180.7,513.3,213.1,0],[3,765.3,166.1,801.6,198.6,0],[4,768.5,133.7,805.6,160.7,1],[5,506.5,636.7,546.9,661.5,0],[6,475.4,275.4,503.6,312.5,0],[7,769.7,405.3,805.4,434.9,0],[8,470.2,519.8,509.3,548.7,0],[9,765.7,501.3,797.9,528.7,0]],[[1,465.4,202.2,509.4,233.1,0],[2,462.8,183.0,504.7,215.9,0],[3,773.0,165.9,809.6,197.5,0],[5,497.9,639.7,538.3,664.6,1],[6,468.9,273.9,497.1,311.0,1],[7,772.4,411.5,807.5,440.7,0],[8,461.2,521.5,499.9,550.0,0],[9,774.3,499.4,806.1,526.7,0]],[[1,463.6,203.6,506.8,234.9,0],[2,454.5,183.7,496.4,216.5,1],[3,777.5,164.3,815.8,196.3,0],[5,489.4,642.7,529.7,667.6,1],[6,462.4,272.5,490.7,309.6,1],[7,780.5,412.1,814.3,440.8,0],[8,453.4,522.5,492.1,550.8,0],[9,781.1,498.3,812.9,525.9,0],[10,775.5,335.7,814.2,359.8,0]],[[1,455.2,204.1,498.5,235.3,0],[2,454.0,180.3,495.2,213.2,0],[3,784.8,164.2,823.2,195.8,0],[4,792.0,134.3,829.7,162.0,0],[6,456.8,277.5,484.6,315.1,0],[7,786.4,413.4,820.2,442.1,1],[8,453.7,524.7,492.9,553.3,0],[9,784.6,501.4,815.7,529.7,0],[10,783.3,332.6,822.2,357.2,0]],[[1,452.9,201.0,496.4,231.5,0],[2,445.5,178.9,486.4,212.1,0],[3,791.1,161.2,829.3,192.5,0],[4,798.8,136.4,837.0,163.9,0],[6,448.6,277.7,477.1,315.5,0],[7,792.3,414.6,826.2,443.4,1],[8,447.6,522.1,486.9,550.7,0],[9,790.1,496.3,822.2,524.9,0],[10,793.6,333.9,832.6,358.5,0]],[[1,444.2,204.5,487.3,234.8,0],[2,439.4,183.4,480.3,216.0,0],[3,797.1,161.2,834.9,192.8,0],[4,806.2,133.3,844.1,160.8,0],[5,479.9,655.1,519.4,680.1,0],[6,439.9,278.6,468.6,316.1,0],[8,442.9,521.5,482.2,550.1,1],[9,793.9,489.3,825.8,518.0,0],[10,802.5,333.8,841.5,358.5,1]],[[1,437.4,207.4,480.0,237.6,0],[2,432.6,181.8,473.1,213.8,0],[3,802.5,160.0,839.5,192.1,0],[4,813.4,132.2,851.4,159.7,1],[5,473.4,657.0,512.1,681.5,0],[6,434.3,271.4,463.7,308.8,0],[8,438.1,520.9,477.4,549.5,1],[9,799.1,483.4,830.8,512.7,0],[10,811.4,333.7,850.5,358.4,1]],[[1,433.9,207.9,477.1,238.6,0],[2,425.1,179.5,465.0,212.1,0],[3,808.1,159.1,845.1,191.2,1],[4,820.7,131.0,858.7,158.4,1],[5,468.4,654.3,506.5,679.3,0],[6,427.8,268.0,457.1,305.4,1],[7,813.5,414.2,847.1,441.8,0],[9,803.9,478.3,835.6,507.6,1]],[[1,423.2,206.9,467.0,236.9,0],[2,418.3,175.9,458.0,209.8,0],[3,813.6,158.2,850.6,190.3,1],[5,459.6,659.4,498.4,684.3,0],[6,427.8,273.0,457.0,310.6,0],[7,823.6,413.3,857.0,441.2,0],[9,812.0,479.7,843.3,507.5,0]],[[1,414.1,203.0,457.8,233.2,0],[2,410.6,170.5,451.5,204.2,0],[5,451.7,659.3,490.9,684.4,0],[6,423.9,273.0,453.1,310.6,1],[7,834.8,412.7,868.9,440.5,0],[8,413.2,513.9,453.1,543.0,0],[9,815.9,480.3,847.6,507.6,0]],[[1,407.6,203.5,450.8,235.3,0],[2,409.6,172.2,450.0,206.1,0],[4,837.5,130.8,875.4,158.3,0],[5,444.4,660.6,483.5,685.7,1],[6,419.9,272.9,449.1,310.6,1],[7,836.1,417.2,869.8,444.9,0],[8,403.7,514.6,443.8,542.7,0],[9,826.1,475.5,858.3,503.1,0],[10,829.6,328.7,868.5,353.1,0]],[[1,403.0,203.1,445.6,235.1,0],[2,402.8,175.1,444.0,209.0,0],[3,839.2,155.8,875.6,188.4,0],[4,841.2,137.4,879.5,166.3,0],[5,443.5,668.7,482.4,693.6,0],[7,841.1,419.9,874.7,448.4,0],[8,399.0,518.0,439.4,546.7,0],[9,831.2,476.0,863.8,503.5,0],[10,837.4,328.9,875.3,353.0,0]],[[1,394.8,206.4,438.6,237.6,0],[2,389.3,175.3,430.1,207.9,0],[3,839.7,155.3,876.3,187.5,0],[4,849.8,135.9,888.1,163.9,0],[5,436.4,667.2,475.8,693.4,0],[7,847.2,418.5,881.9,446.7,0],[8,393.0,521.0,433.4,549.6,0],[9,837.7,474.8,870.4,502.2,1],[10,846.9,327.5,884.7,352.0,0]],[[1,385.1,205.0,428.7,235.8,0],[2,389.2,175.1,430.1,207.8,0],[3,851.4,157.3,889.1,189.7,0],[4,853.9,140.5,892.2,168.0,0],[5,433.6,664.2,471.9,690.6,0],[6,392.3,267.9,421.1,305.9,0],[7,853.1,419.0,887.8,447.2,1],[8,386.9,523.3,427.3,551.9,1],[9,844.2,473.5,876.9,500.9,1],[10,853.8,327.1,891.7,351.7,0]],[[1,381.7,205.3,424.9,237.2,0],[2,380.4,178.1,420.8,211.3,0],[3,856.1,158.0,893.8,191.5,0],[4,863.1,135.5,902.1,163.6,0],[5,427.8,664.4,466.9,689.9,0],[6,384.7,266.8,413.5,304.8,1],[7,859.0,419.5,893.7,447.7,1],[8,383.7,513.6,422.6,543.8,0],[10,859.9,329.0,897.4,353.6,0]],[[1,376.0,204.1,419.6,235.8,0],[2,372.0,180.1,413.0,214.0,0],[3,865.5,154.8,902.8,187.8,0],[4,871.1,139.7,909.9,167.9,0],[5,416.5,663.3,454.8,688.5,0],[6,377.1,265.7,406.0,303.7,1],[8,373.2,512.3,412.1,541.7,0],[10,872.8,323.5,910.4,348.8,0]],[[1,370.8,201.9,415.8,233.3,0],[2,367.1,175.8,408.1,209.8,0],[3,873.4,153.5,910.7,186.5,1],[4,876.0,140.0,913.6,167.8,0],[5,414.9,657.8,452.9,682.8,0],[8,366.3,512.1,405.1,541.2,0],[10,880.4,321.7,917.8,346.8,0]],[[1,365.7,200.4,410.7,231.9,1],[2,356.9,175.6,398.3,209.3,0],[3,881.3,152.2,918.6,185.3,1],[4,882.0,140.8,919.5,168.6,1],[5,406.0,653.8,444.1,678.5,0],[7,880.7,417.4,915.3,446.1,0],[8,358.8,510.7,397.1,539.9,0],[10,882.6,324.2,920.9,350.4,0]],[[1,360.5,199.0,405.6,230.5,1],[2,353.9,170.8,395.3,204.6,0],[4,888.0,141.7,925.5,169.5,1],[5,403.6,652.4,441.4,677.1,0],[6,361.5,262.5,390.1,300.4,0],[7,890.0,422.6,925.2,451.2,0],[8,356.4,510.5,394.8,539.6,0],[10,889.4,324.4,928.2,349.3,0]],[[2,345.5,169.3,386.5,202.9,0],[5,393.9,643.9,431.4,669.6,0],[6,358.3,263.1,386.6,301.2,0],[7,894.8,422.9,929.2,451.4,0],[8,348.1,513.4,386.1,541.4,0],[10,891.4,326.4,929.6,350.6,0]],[[2,341.7,170.0,382.8,203.5,0],[3,896.5,152.7,933.6,186.2,0],[5,387.4,644.5,424.3,670.5,0],[6,351.0,265.7,378.7,303.2,0],[7,900.3,425.4,935.1,454.4,0],[8,342.2,511.4,380.8,539.7,0],[9,891.8,467.1,923.9,493.9,0],[10,894.1,325.8,932.0,350.3,0]],[[2,339.2,172.7,380.1,206.2,0],[3,909.6,147.2,946.6,180.6,0],[4,910.2,142.8,947.9,170.1,0],[5,380.5,645.2,418.9,671.5,0],[6,341.5,264.0,369.2,301.8,0],[7,906.2,427.4,941.0,456.4,1],[8,335.2,510.5,373.7,539.9,0],[9,898.5,466.1,930.7,492.9,1],[10,902.2,328.6,940.6,354.1,0]],[[1,332.0,200.1,376.4,231.3,0],[2,331.1,172.7,372.5,205.0,0],[3,914.5,145.7,951.2,179.4,0],[4,913.8,145.8,951.7,172.8,0],[5,375.7,643.0,413.7,668.9,0],[6,331.7,260.1,359.9,297.5,0],[7,912.2,429.4,946.9,458.4,1],[8,327.2,507.8,365.9,536.0,0],[9,905.2,465.2,937.4,491.9,1],[10,911.7,328.8,950.1,353.8,0]],[[1,326.6,199.7,370.5,231.6,0],[2,323.9,172.8,366.1,204.8,0],[3,913.8,145.6,950.7,177.9,0],[4,919.5,147.5,957.6,175.3,0],[5,370.5,638.7,409.2,664.5,0],[6,323.0,257.9,351.2,295.4,1],[8,321.6,507.6,360.6,535.3,0],[10,922.7,328.3,961.1,353.1,0]]],"motion":[[],[[1,1083.5,105.5,1127.6,136.2,0],[2,1085.9,212.7,1127.5,245.7,0],[3,154.0,253.8,191.4,287.9,0],[4,152.8,145.0,191.4,174.0,0],[5,1088.2,442.2,1126.6,466.6,0],[6,1086.6,318.9,1113.9,355.9,0],[7,157.0,472.2,191.4,500.7,0],[10,157.2,364.4,195.9,389.3,0]],[[1,1080.9,103.1,1123.5,134.1,0],[2,1077.4,217.6,1118.5,250.5,0],[3,164.1,252.7,201.5,285.8,0],[4,161.2,145.8,200.2,173.2,0],[5,1081.7,444.7,1119.9,468.6,0],[6,1085.7,321.9,1113.7,358.8,0],[7,161.3,475.6,195.8,504.4,0],[8,1082.0,547.6,1121.6,576.6,0],[9,161.1,587.1,194.4,614.5,0],[10,156.4,367.5,194.3,392.2,0]],[[1,1073.9,103.4,1117.0,134.1,0],[2,1075.5,216.2,1117.1,249.8,0],[3,166.6,253.0,203.6,285.6,0],[4,163.8,147.4,203.3,174.6,0],[5,1076.5,442.1,1114.8,466.2,0],[6,1083.8,321.0,1111.4,357.7,0],[7,169.4,473.2,204.6,502.6,0],[8,1074.3,551.0,1113.9,579.6,0],[9,166.9,582.6,199.8,610.1,0],[10,164.1,370.3,202.1,394.8,0]],[[1,1068.3,102.5,1111.5,133.2,1],[2,1061.2,219.3,1103.2,252.2,0],[3,173.4,251.3,210.2,283.3,0],[4,171.2,148.1,209.4,175.9,0],[5,1069.0,439.0,1107.4,464.6,0],[6,1079.2,323.4,1106.6,360.2,0],[7,175.4,468.4,210.3,497.5,0],[8,1069.1,552.9,1108.7,581.5,1],[9,173.8,579.1,206.8,606.9,0],[10,172.4,365.5,209.2,390.0,0]],[[1,1061.7,107.7,1104.3,139.3,0],[2,1059.6,219.0,1101.1,251.8,0],[3,176.8,253.2,214.6,286.0,0],[4,181.2,144.6,219.3,172.9,0],[5,1062.8,439.1,1101.5,463.9,0],[6,1075.8,324.8,1103.2,361.5,1],[7,180.0,467.0,214.5,496.3,0],[8,1059.0,547.8,1097.6,576.1,0],[9,176.4,582.6,208.7,610.9,0],[10,181.4,364.8,219.2,389.1,0]],[[1,1054.6,110.2,1097.2,142.6,0],[2,1052.5,216.6,1094.0,249.1,0],[3,186.2,252.0,224.0,285.0,0],[4,184.8,145.5,223.6,173.3,0],[5,1059.6,444.0,1098.0,468.4,0],[6,1063.4,323.4,1091.2,361.1,0],[7,187.4,472.5,221.2,501.1,0],[8,1056.8,544.9,1094.9,574.3,0],[9,183.4,587.4,216.9,615.5,0],[10,185.0,367.7,222.6,391.9,0]],[[1,1042.3,108.2,1085.4,140.0,0],[2,1047.2,216.3,1088.1,248.8,0],[3,194.1,247.2,231.8,279.3,0],[4,199.1,141.8,238.1,169.6,0],[5,1054.8,445.9,1093.2,470.3,1],[6,1056.3,326.3,1084.4,363.6,0],[7,191.7,468.5,225.7,497.9,0],[8,1050.2,541.3,1088.6,571.0,0],[9,194.2,580.4,226.7,608.0,0],[10,192.8,361.6,229.6,386.7,0]],[[1,1036.6,105.5,1079.5,137.9,0],[2,1043.1,213.8,1084.5,246.4,0],[3,196.9,248.9,234.5,281.8,0],[4,202.2,141.7,240.7,170.1,0],[5,1041.5,441.7,1080.4,466.6,0],[6,1045.3,324.9,1073.5,361.8,0],[7,197.8,471.5,232.4,501.3,0],[8,1041.2,548.5,1078.7,578.2,0],[9,200.9,583.0,232.9,610.8,0],[10,198.6,363.1,236.4,388.1,0]],[[1,1029.1,104.2,1072.0,136.7,1],[2,1035.6,215.2,1076.7,247.4,0],[3,201.3,247.3,239.2,281.2,0],[4,204.3,145.7,241.8,173.9,0],[5,1032.1,446.2,1071.5,470.2,0],[6,1037.7,323.7,1065.8,361.2,0],[7,202.7,470.7,237.4,499.6,0],[8,1030.3,545.0,1069.0,574.6,0],[9,211.9,584.0,243.7,611.7,0],[10,206.2,363.7,244.0,389.7,0]],[[1,1030.0,111.1,1073.8,143.0,0],[2,1027.8,222.0,1070.0,255.4,0],[3,210.9,246.8,248.7,279.6,0],[4,210.5,144.7,247.9,172.9,0],[5,1027.9,447.4,1067.6,472.1,0],[6,1033.2,326.1,1061.6,364.2,0],[7,211.1,468.4,246.3,496.8,0],[8,1031.1,545.9,1069.5,575.2,0],[9,219.8,586.0,251.9,614.1,0],[10,213.2,364.0,251.1,390.0,1]],[[1,1020.0,106.8,1063.3,138.7,0],[2,1019.9,219.0,1062.2,252.5,0],[3,220.3,249.2,258.0,283.1,0],[4,216.1,140.0,253.9,168.3,0],[5,1021.8,444.2,1060.2,469.0,0],[6,1024.5,324.3,1052.7,362.6,0],[7,218.1,467.1,253.3,495.5,1],[8,1021.4,549.1,1059.4,578.2,0],[9,221.8,581.7,254.0,609.3,0],[10,220.2,364.3,258.1,390.3,1]],[[1,1014.2,109.5,1057.0,141.6,0],[2,1014.1,215.5,1055.8,249.0,0],[3,225.6,249.7,263.3,282.5,0],[4,224.8,145.5,262.6,174.6,0],[5,1012.7,445.0,1051.9,469.6,0],[6,1020.5,323.6,1047.5,361.4,0],[7,230.2,469.5,264.4,497.6,0],[8,1016.0,550.9,1054.2,580.9,0],[9,227.7,583.1,260.2,610.9,0]],[[1,1006.6,109.7,1049.9,141.7,0],[2,1010.8,218.6,1051.9,251.5,0],[3,228.3,249.0,265.6,281.6,0],[4,231.8,147.4,269.6,176.5,1],[5,1006.7,445.8,1045.9,470.6,0],[6,1019.2,320.9,1046.9,358.2,0],[7,232.1,470.5,266.6,498.8,0],[8,1007.0,549.3,1045.1,577.8,0],[9,235.8,582.6,267.8,610.5,0]],[[1,1003.1,111.5,1046.8,143.6,0],[2,1003.0,215.0,1044.5,247.6,0],[3,240.2,246.2,277.5,278.3,0],[4,238.9,149.3,276.7,178.4,1],[5,999.8,446.2,1039.1,471.1,1],[6,1008.6,322.9,1036.6,360.1,0],[7,238.2,463.7,273.0,492.4,0],[8,999.5,549.1,1037.5,577.6,1],[9,242.1,578.7,273.8,606.9,0],[10,237.2,360.7,275.4,385.7,0]],[[1,990.7,113.9,1033.2,145.4,0],[2,996.0,219.2,1037.5,251.9,0],[3,245.9,242.1,282.1,274.8,0],[5,993.0,446.6,1032.3,471.5,1],[6,1002.2,318.4,1030.1,354.9,0],[7,248.2,464.5,282.8,492.8,0],[8,991.9,548.9,1030.0,577.3,1],[9,250.7,580.8,283.0,608.7,0],[10,244.5,357.0,283.2,381.9,0]],[[1,988.1,113.1,1030.7,145.0,0],[2,989.3,220.6,1030.8,253.3,1],[3,249.8,247.4,286.4,279.6,0],[6,997.6,318.6,1026.2,355.1,0],[7,251.9,467.4,286.6,495.8,0],[8,991.9,546.3,1030.1,575.4,0],[9,256.0,583.1,288.6,611.5,0],[10,252.7,359.0,290.6,384.6,0]],[[1,985.0,114.7,1026.8,145.3,0],[2,987.7,219.8,1028.9,252.6,0],[3,256.0,246.4,292.6,278.8,0],[4,256.7,137.8,295.2,166.6,0],[6,989.0,320.4,1017.4,356.8,0],[7,259.8,463.4,295.5,492.0,0],[8,986.1,544.5,1024.6,573.0,0],[9,262.5,584.3,295.1,612.7,1],[10,255.0,358.4,292.5,382.8,0]],[[1,977.9,116.4,1019.8,148.0,0],[2,975.3,219.7,1017.2,251.9,0],[3,262.6,243.7,298.8,276.0,0],[4,264.1,139.4,302.4,167.4,0],[5,975.4,450.5,1014.4,475.8,0],[6,980.4,318.6,1009.5,355.8,0],[7,263.5,464.6,299.3,493.3,0],[8,974.9,544.3,1013.5,572.8,0],[9,269.0,585.6,301.6,614.0,1],[10,263.2,356.6,300.7,381.2,0]],[[1,971.1,115.0,1013.5,146.3,0],[2,970.8,221.2,1012.3,253.2,0],[3,272.0,247.1,308.2,280.0,0],[4,274.0,140.7,311.8,169.2,0],[5,970.5,453.6,1008.9,478.9,0],[6,974.9,318.4,1003.6,355.5,0],[7,273.4,462.2,308.9,491.3,0],[8,969.3,542.3,1008.3,570.9,0],[10,271.9,354.3,309.9,380.1,0],[12,980.3,452.6,1016.7,474.7,0]],[[1,964.0,118.1,1007.1,148.6,0],[2,964.4,221.9,1005.8,253.9,1],[3,280.2,241.8,316.3,274.4,0],[4,282.3,141.3,320.2,169.8,1],[5,965.9,454.5,1005.3,479.7,0],[6,969.1,320.2,997.7,357.1,0],[7,277.2,459.6,312.1,488.5,0],[8,964.4,546.1,1003.5,574.7,0],[10,282.8,361.3,320.3,387.1,0],[12,984.1,463.6,1020.5,485.8,1]],[[1,957.8,118.9,1001.5,149.8,0],[2,955.6,221.2,997.5,252.9,0],[3,286.6,240.0,323.4,273.1,0],[4,290.7,141.9,328.5,170.4,1],[5,959.9,454.4,997.9,479.3,0],[6,962.8,320.9,991.4,357.8,1],[7,286.0,457.9,320.6,487.4,0],[8,956.0,547.3,995.4,575.6,0],[9,291.8,587.2,325.0,616.0,0],[10,285.3,362.3,323.3,387.8,0],[12,988.0,474.7,1024.4,496.8,1]],[[1,947.8,121.6,991.4,152.8,0],[2,950.9,218.7,992.6,251.1,0],[3,290.2,236.4,327.6,269.9,0],[5,953.2,455.9,990.9,480.7,0],[6,955.9,318.1,984.4,355.3,0],[7,288.2,458.2,322.6,487.5,0],[8,949.1,545.7,988.7,574.2,0],[9,296.3,583.6,328.6,611.7,0],[10,291.3,364.1,329.3,389.7,1]],[[1,943.6,123.5,987.4,155.5,0],[2,944.8,217.8,986.5,250.1,1],[3,295.8,233.7,333.2,267.2,1],[5,945.3,459.5,983.7,483.7,0],[6,949.5,313.3,978.1,351.2,0],[7,292.8,457.4,327.2,486.7,1],[8,940.2,548.3,979.5,577.5,0],[9,297.8,583.0,331.0,611.9,0],[10,299.3,364.1,336.7,389.6,0]],[[1,937.2,122.4,980.5,153.7,0],[2,938.6,216.8,980.4,249.1,1],[3,305.2,238.1,341.9,271.6,0],[4,304.1,147.4,342.8,175.8,0],[5,941.4,457.2,979.5,482.0,0],[6,942.8,317.6,971.4,354.6,0],[7,297.4,456.7,331.8,486.0,1],[8,939.5,547.8,978.8,575.7,0],[9,304.4,584.6,337.5,614.1,0],[10,307.4,363.3,345.5,388.9,0]],[[1,929.6,124.4,973.3,154.9,0],[3,309.2,239.3,346.4,272.9,0],[4,309.9,148.8,348.7,177.2,1],[5,934.5,458.1,972.9,483.9,0],[6,939.8,317.8,969.4,354.8,0],[8,936.0,541.9,974.7,570.6,0],[9,309.8,582.4,342.4,610.8,0],[10,312.9,361.9,351.1,386.8,0]],[[1,923.6,126.4,967.4,155.9,0],[3,317.2,233.7,354.0,266.8,0],[4,313.9,140.8,354.0,170.1,0],[5,925.4,458.9,964.8,484.8,0],[6,933.0,317.0,962.1,354.6,0],[8,926.9,541.3,965.4,568.9,0],[9,320.0,580.2,353.2,608.4,0],[10,318.1,360.7,357.4,385.6,0]],[[1,920.3,127.1,963.2,157.0,0],[3,324.0,231.0,360.8,264.2,1],[4,320.5,144.0,360.1,172.0,0],[5,918.6,461.7,958.3,487.5,0],[6,927.3,317.0,956.3,354.6,1],[7,320.7,458.7,354.4,487.7,0],[8,920.5,543.9,958.7,571.5,0],[9,326.3,584.5,358.6,611.7,0],[10,320.7,360.1,359.7,385.3,0],[12,1195.0,546.3,1233.1,568.1,0]],[[1,909.9,124.7,952.0,155.8,0],[3,331.3,237.0,369.3,269.8,0],[4,325.5,142.0,364.3,169.8,0],[5,911.6,463.5,951.3,489.3,1],[6,921.5,317.0,950.6,354.6,1],[7,331.4,457.9,365.2,486.8,0],[8,913.9,544.2,952.1,571.9,1],[9,330.9,582.6,363.1,609.4,0],[10,326.4,353.3,364.6,378.5,0],[12,1227.0,558.1,1265.2,579.9,1]],[[1,904.9,124.9,947.8,157.2,0],[3,338.5,237.7,376.5,270.5,1],[4,335.8,143.8,374.9,170.8,0],[5,904.6,465.2,944.3,491.0,1],[7,337.8,453.7,371.7,483.3,0],[8,908.5,543.4,947.4,571.3,0],[9,339.4,579.0,370.9,606.4,0],[10,334.1,356.8,372.0,382.3,0],[12,1259.1,569.9,1297.2,591.7,1]],[[1,897.4,131.5,940.6,163.6,0],[3,345.7,238.4,383.7,271.2,1],[4,346.0,143.7,384.6,171.4,0],[7,341.5,447.6,376.4,477.2,0],[8,897.6,544.6,937.0,573.1,0],[9,346.4,581.2,378.2,608.9,0],[10,339.3,356.3,377.0,380.4,0]],[[1,886.6,133.9,930.3,165.3,0],[2,887.9,221.4,928.9,253.8,0],[4,350.1,143.3,388.1,170.8,0],[6,895.9,312.8,925.7,349.4,0],[7,349.5,448.9,383.1,478.6,0],[8,890.0,540.6,929.4,569.5,0],[9,350.8,580.8,381.7,608.2,0],[10,346.6,356.7,384.5,381.8,0]],[[1,882.2,137.3,927.4,168.5,0],[2,885.0,226.9,926.9,259.2,0],[4,358.0,145.7,396.5,172.7,0],[5,887.9,471.5,926.8,497.5,0],[6,890.5,313.1,920.7,348.9,0],[7,355.9,447.0,390.2,476.3,0],[8,886.8,544.2,924.4,573.2,0],[9,356.3,580.6,387.2,608.0,1],[10,358.4,353.8,397.1,378.3,0]],[[1,876.3,134.4,920.6,165.5,0],[2,878.6,229.8,920.5,262.9,0],[3,362.6,235.6,400.1,268.7,0],[4,362.5,145.2,400.5,172.7,0],[5,881.8,473.5,920.6,499.5,1],[6,887.8,315.8,916.4,352.4,0],[7,360.9,444.6,394.2,473.3,0],[8,880.8,545.3,918.4,574.3,1],[9,365.8,583.7,397.5,612.1,0],[10,365.4,353.5,403.3,377.6,0]],[[1,871.6,131.8,916.5,162.1,0],[2,873.0,233.1,914.9,266.1,1],[3,370.5,233.9,408.6,267.4,0],[4,368.7,146.4,406.6,174.0,0],[5,875.7,475.6,914.5,501.5,1],[6,882.8,315.3,911.1,352.5,0],[7,368.5,442.6,403.2,472.0,0],[8,874.9,546.4,912.4,575.4,1],[9,371.5,581.9,403.6,610.9,0],[10,364.4,354.5,402.9,379.3,0]],[[1,865.6,136.6,910.3,166.7,0],[2,867.4,236.4,909.3,269.4,1],[3,378.4,230.9,415.8,264.4,0],[4,381.7,149.3,419.5,175.1,0],[6,876.7,314.4,905.0,351.7,0],[7,377.1,446.1,412.1,475.5,0],[9,379.5,579.1,412.2,607.5,0],[10,374.0,356.2,412.7,380.8,0]],[[1,860.9,139.1,905.6,168.8,0],[3,381.4,230.2,418.9,263.0,0],[4,385.2,149.5,423.0,175.7,0],[6,868.5,309.8,897.8,347.2,0],[7,383.4,448.3,418.3,478.0,0],[9,384.6,574.3,416.4,602.6,0],[10,385.1,356.9,423.8,382.7,0]],[[1,854.0,140.4,898.9,170.9,0],[3,386.4,229.4,423.9,262.2,0],[4,391.5,145.1,429.6,172.6,0],[5,858.5,476.6,897.4,501.9,0],[6,861.8,307.4,891.2,344.8,1],[7,389.1,443.2,424.7,471.6,0],[8,853.6,540.4,891.7,569.7,0],[9,390.7,571.1,422.4,599.4,1],[10,384.9,354.2,423.8,380.0,0]],[[1,846.3,140.3,890.3,171.4,0],[2,846.9,223.8,888.2,256.8,0],[3,393.4,232.2,430.9,266.3,0],[4,396.8,145.3,434.6,173.5,0],[5,851.5,479.7,890.5,504.6,0],[6,855.2,305.1,884.5,342.5,1],[7,394.3,446.6,429.5,474.6,0],[8,845.0,543.4,882.6,571.8,0],[9,396.7,567.9,428.5,596.2,1],[10,395.1,357.5,434.1,381.8,0]],[[1,839.4,140.9,882.7,172.4,0],[2,840.5,221.9,881.7,254.9,0],[3,399.5,231.1,438.6,264.5,0],[4,402.5,146.6,441.5,174.3,0],[5,842.8,483.7,881.6,508.2,0],[7,400.5,443.6,435.1,472.3,0],[8,836.6,544.0,874.4,573.2,0],[10,403.5,354.9,441.6,379.8,0]],[[1,832.2,141.8,875.5,173.3,1],[2,832.8,224.7,874.2,257.7,0],[3,408.2,228.7,446.5,261.7,0],[4,408.7,143.6,446.6,170.6,0],[5,837.2,481.0,876.6,505.7,0],[7,407.0,437.6,442.4,466.3,0],[8,828.5,544.5,867.4,572.0,0],[10,410.0,353.4,448.1,377.9,0]],[[1,832.2,143.6,875.1,175.8,0],[2,822.8,227.7,864.7,261.5,0],[3,418.7,229.4,456.4,261.5,0],[4,413.6,143.2,452.2,170.3,0],[5,828.5,483.6,867.9,508.4,0],[6,825.3,310.3,854.8,347.8,0],[7,412.0,436.6,447.0,465.2,0],[8,823.7,547.5,863.2,576.6,0],[9,417.7,575.5,449.4,602.8,0],[10,420.7,351.6,459.1,376.4,0]],[[1,822.2,142.8,865.1,174.1,0],[2,818.3,227.2,860.3,260.6,0],[3,424.4,224.7,461.6,257.9,0],[4,421.0,139.9,460.2,167.1,0],[5,821.7,486.1,861.1,511.7,0],[6,824.4,308.4,853.5,344.8,0],[7,418.8,442.8,452.8,471.7,0],[8,817.1,536.9,856.5,565.5,0],[9,424.7,578.0,456.8,606.6,0],[10,420.9,349.3,460.5,374.2,0]],[[1,816.9,144.1,859.9,175.0,0],[2,812.0,227.9,854.2,260.4,0],[3,427.6,224.7,465.1,257.4,0],[4,427.4,146.2,466.8,173.7,0],[5,815.8,486.8,854.1,512.7,0],[6,820.8,306.3,850.0,343.4,0],[7,426.7,441.1,460.9,469.5,0],[8,809.5,540.2,848.5,567.8,0],[9,432.9,577.5,465.4,605.7,0],[10,426.6,348.4,466.8,372.0,0]],[[1,809.7,144.0,852.1,176.1,0],[2,803.9,225.7,845.5,258.1,0],[3,433.6,222.2,470.0,255.3,0],[4,434.2,149.8,474.1,176.8,0],[5,813.8,488.4,852.1,514.7,0],[6,815.9,304.5,844.5,342.6,0],[7,433.8,440.9,467.8,469.5,0],[8,806.6,540.4,845.4,568.4,0],[9,437.0,576.6,469.7,605.3,0],[10,431.0,348.8,471.6,373.4,0]],[[1,804.2,151.1,847.0,183.0,0],[2,800.6,227.8,843.1,260.4,0],[3,441.3,219.9,477.8,253.2,0],[4,439.9,148.7,478.9,175.6,0],[5,806.4,491.8,845.0,517.1,0],[6,809.2,306.6,837.7,344.3,0],[7,440.0,439.0,474.7,468.6,0],[8,801.6,540.1,840.3,568.2,1],[9,442.6,574.9,476.5,602.3,0],[10,437.7,347.4,477.4,372.4,0]],[[1,798.1,154.9,840.9,186.8,1],[2,796.2,225.9,838.3,258.7,0],[3,447.6,222.7,484.5,256.3,0],[4,441.0,147.1,479.6,175.5,0],[5,799.1,492.1,838.5,517.1,0],[6,802.9,305.3,831.4,343.3,0],[7,445.4,436.6,480.7,465.9,0],[8,796.5,539.9,835.2,568.0,1],[9,448.1,576.2,481.9,602.7,0],[10,443.4,346.6,483.0,371.6,1]],[[1,792.0,158.7,834.9,190.7,1],[2,788.8,223.9,830.1,257.7,0],[3,453.6,224.2,491.3,257.4,0],[4,447.5,145.0,486.9,172.9,0],[5,793.5,498.0,833.4,523.0,0],[6,795.8,306.8,823.9,344.1,0],[7,451.4,431.3,486.8,460.7,0],[9,456.1,573.9,489.1,600.8,0],[10,449.0,345.8,488.7,370.8,1]],[[2,782.4,222.9,823.8,256.7,1],[3,460.2,220.0,498.6,253.1,0],[4,458.2,139.4,497.7,167.8,0],[5,788.9,496.1,826.6,521.9,0],[6,788.0,305.4,816.3,342.1,0],[7,453.2,434.9,488.8,463.3,0],[9,460.7,574.0,492.9,602.0,0]],[[2,772.9,232.6,814.9,265.9,0],[3,466.9,218.4,505.3,251.5,1],[4,470.8,139.3,509.1,168.2,0],[5,783.5,501.5,821.1,527.9,0],[6,782.5,301.6,809.6,339.0,0],[7,461.4,431.3,496.1,461.3,0],[8,774.8,532.8,813.9,561.2,0],[9,465.2,574.0,497.0,602.2,0]],[[1,777.2,160.8,820.8,191.5,0],[2,765.4,227.1,807.7,260.1,0],[3,474.3,219.2,512.3,250.2,0],[4,480.8,137.8,519.2,166.7,1],[5,774.0,500.5,811.5,526.8,0],[6,772.6,304.2,799.7,342.1,0],[7,470.2,426.1,504.9,455.8,0],[8,767.4,534.4,806.4,564.1,0],[9,477.8,573.7,510.1,601.8,0]],[[1,772.0,162.4,815.6,193.1,1],[2,760.4,222.5,803.0,256.3,0],[3,475.9,215.7,513.4,247.8,0],[4,490.9,136.3,529.2,165.2,1],[5,773.9,503.8,812.1,529.7,0],[6,768.3,306.2,796.0,344.1,0],[7,475.7,423.9,510.1,453.4,0],[8,762.6,534.4,800.7,564.7,0],[9,484.6,572.7,517.4,600.9,0],[10,478.2,342.9,516.9,367.0,0]],[[1,758.7,162.9,803.2,193.5,0],[2,754.6,222.7,796.9,256.4,0],[3,486.2,214.2,523.1,246.6,0],[5,767.5,506.5,806.0,531.3,0],[6,758.5,303.5,787.2,341.1,0],[7,482.1,421.1,516.5,450.6,1],[8,754.9,537.4,793.1,566.9,0],[9,487.4,571.5,520.2,599.2,0],[10,481.2,344.8,520.1,368.8,0]],[[1,752.3,162.3,796.3,193.7,0],[2,749.3,221.6,790.5,254.6,0],[3,490.5,216.9,526.9,249.5,0],[5,760.4,509.2,798.6,534.0,0],[6,753.8,303.4,781.2,341.5,0],[7,491.6,421.4,526.0,451.3,0],[8,747.4,536.9,785.7,565.7,0],[9,497.0,571.9,529.6,599.3,0],[10,490.3,345.7,529.4,370.0,0]],[[1,742.9,163.4,786.4,194.4,0],[2,743.6,220.3,784.2,253.1,0],[3,496.1,217.4,532.4,250.1,1],[5,754.2,511.6,792.4,536.4,1],[6,747.6,299.5,775.2,338.1,0],[7,497.3,423.8,532.1,452.6,0],[8,741.8,535.0,779.4,564.2,0],[9,504.4,571.5,537.0,598.9,1],[10,498.0,342.2,536.9,366.7,0]],[[1,740.2,165.3,783.4,196.5,0],[2,734.3,219.8,775.0,252.5,0],[3,500.6,216.6,536.5,249.4,0],[4,501.7,145.3,540.4,174.2,0],[5,744.7,521.1,784.1,546.6,0],[6,744.2,300.3,772.2,339.1,0],[7,503.1,426.2,537.8,454.6,0],[8,737.7,532.6,775.3,561.0,0],[9,511.9,571.2,544.5,598.6,1],[10,502.2,344.8,541.4,369.4,0]],[[1,734.5,166.7,777.7,197.9,1],[2,726.8,218.8,767.5,251.6,1],[3,508.4,211.8,544.8,245.9,0],[4,506.8,143.8,545.1,172.7,0],[5,744.3,522.1,783.5,546.6,0],[6,739.4,299.8,767.5,338.6,1],[7,510.2,423.2,544.6,451.6,0],[8,730.8,529.9,768.6,557.9,0],[10,508.1,345.5,547.3,370.1,1]],[[1,727.1,168.6,770.4,199.6,0],[2,719.2,217.9,759.9,250.6,1],[3,516.8,213.3,552.8,246.9,0],[4,515.0,145.3,554.5,174.2,0],[5,735.5,521.0,774.3,545.7,0],[6,734.7,299.3,762.7,338.1,1],[7,517.8,417.7,551.8,446.3,0],[8,723.6,531.8,762.3,560.4,0],[10,514.1,341.3,552.0,365.4,0]],[[1,717.8,169.1,760.9,200.1,0],[3,527.6,212.8,563.3,245.8,0],[4,524.9,144.3,564.3,173.7,0],[5,727.4,524.7,767.3,550.1,0],[7,526.2,414.9,560.5,443.0,0],[8,715.2,530.8,754.3,559.1,0],[10,519.8,340.0,557.7,364.0,1]],[[1,714.3,168.8,757.3,198.9,0],[3,529.9,210.9,566.4,243.3,0],[4,530.0,146.2,569.8,175.4,0],[5,722.2,530.1,762.2,555.7,0],[7,530.9,416.2,566.0,445.8,0],[8,706.3,530.0,744.9,558.9,0],[10,525.4,338.6,563.4,362.6,1]],[[1,705.5,167.5,748.5,197.8,0],[2,705.2,222.8,746.4,255.5,0],[3,534.0,207.2,571.5,240.2,0],[4,535.6,144.8,574.5,173.1,0],[5,713.7,531.1,754.0,556.7,0],[6,708.1,300.6,736.6,338.0,0],[7,539.4,418.2,574.3,447.7,0],[8,702.2,530.7,740.1,559.5,0],[9,544.4,560.8,577.0,588.2,0]],[[1,699.0,170.1,741.8,201.2,0],[2,698.7,219.4,739.3,252.2,0],[3,545.3,198.1,582.9,231.2,0],[4,540.6,143.5,578.5,172.5,0],[5,711.0,534.3,750.9,559.3,0],[6,700.6,300.6,729.1,338.0,1],[7,541.5,418.3,576.1,446.8,0],[8,696.7,530.3,733.7,558.3,0],[9,544.3,560.7,576.0,588.6,0]],[[1,692.1,171.3,734.9,202.5,1],[2,689.0,220.6,729.8,252.9,0],[3,551.6,201.8,588.6,234.5,0],[4,548.8,139.4,587.4,167.7,0],[5,708.8,538.9,748.4,563.6,0],[6,696.1,293.7,724.1,330.6,0],[7,549.8,417.5,584.4,445.9,0],[8,694.1,531.0,731.5,560.3,0],[9,546.5,558.0,577.5,586.1,0],[10,547.3,335.5,585.6,359.9,0]],[[1,686.3,170.4,728.9,201.7,0],[2,683.7,220.6,724.9,253.1,0],[3,558.8,200.7,595.8,233.4,1],[4,560.3,139.7,599.7,167.8,0],[5,702.4,540.9,742.2,565.9,0],[6,690.9,294.5,718.4,331.2,0],[7,556.3,417.1,590.9,445.6,1],[8,685.9,532.0,724.1,561.1,0],[9,548.9,556.1,579.8,584.2,1],[10,558.5,335.7,596.4,360.2,0]],[[1,682.2,169.4,725.8,200.5,0],[2,674.7,218.1,716.2,250.9,0],[3,563.6,201.2,600.5,233.8,0],[4,564.4,142.9,604.3,171.1,0],[5,691.4,547.0,730.5,573.1,0],[6,684.9,293.4,712.4,330.1,1],[7,557.7,415.2,593.4,443.2,0],[8,682.2,531.2,720.5,560.5,0],[9,551.2,554.3,582.1,582.4,1],[10,563.4,338.5,601.9,363.1,0]],[[1,676.7,171.2,720.1,202.8,0],[2,670.5,215.2,711.8,247.6,0],[3,565.1,198.2,601.8,231.0,0],[4,568.5,142.3,608.4,169.9,0],[5,687.1,544.5,725.7,570.7,0],[6,679.0,292.2,706.5,328.9,1],[7,565.5,413.5,601.0,441.9,0],[8,672.8,532.2,711.0,561.5,0],[10,572.3,339.9,610.3,364.5,0]],[[1,668.3,172.8,712.0,204.1,0],[2,661.3,216.1,702.6,248.4,0],[3,575.5,199.1,611.5,231.5,0],[4,574.4,140.4,614.5,168.1,0],[5,681.8,547.3,721.2,573.0,0],[7,573.8,418.3,609.2,446.0,0],[8,664.3,532.2,702.5,561.7,0],[10,579.9,337.3,618.2,362.9,0]],[[1,659.0,175.2,702.7,206.7,0],[2,657.1,215.8,698.4,248.4,0],[3,580.1,196.6,616.5,229.3,0],[4,581.0,141.0,619.7,169.2,0],[5,670.6,547.1,709.7,572.6,0],[7,577.4,418.3,612.6,445.7,0],[8,653.4,529.6,692.0,558.5,0],[9,585.1,554.1,617.1,582.7,0],[10,582.5,341.2,621.7,365.8,0]],[[1,655.0,177.3,698.7,208.6,0],[2,654.3,211.1,695.5,242.9,0],[3,586.9,193.0,623.1,227.0,0],[4,590.4,143.6,630.1,171.8,0],[5,668.7,554.8,708.1,579.6,0],[6,658.8,294.9,686.6,331.0,0],[7,583.8,414.1,619.2,442.9,0],[8,647.9,532.1,686.4,561.2,0],[9,590.7,551.6,623.5,580.3,0],[10,590.2,337.8,629.5,362.2,0]],[[1,649.1,173.8,692.1,205.2,0],[2,645.5,211.6,687.0,244.4,0],[3,596.4,195.3,632.4,229.3,0],[4,595.5,142.2,635.0,170.1,0],[5,666.4,556.4,705.0,582.0,0],[6,652.3,296.1,680.3,333.3,0],[7,592.1,410.2,627.1,438.6,0],[8,643.8,532.3,682.5,560.5,0],[9,598.0,550.1,630.7,578.8,1],[10,594.7,338.1,634.2,362.2,0]],[[1,641.0,173.9,685.2,205.5,0],[2,642.8,209.4,683.8,242.2,0],[3,599.5,195.9,635.5,229.6,0],[4,601.2,141.3,640.7,168.7,0],[5,661.8,563.0,700.2,589.2,0],[6,645.9,297.1,673.8,334.3,1],[7,600.4,411.7,635.1,440.3,0],[8,633.3,530.4,672.1,559.1,0],[9,605.3,548.6,638.0,577.3,1],[10,598.6,339.7,637.4,363.7,0]],[[1,636.2,179.3,679.9,210.7,0],[2,636.9,207.5,678.2,240.4,0],[3,605.0,196.2,641.0,229.9,1],[4,608.6,139.5,647.7,166.4,0],[5,657.4,568.0,695.8,594.1,1],[6,640.2,288.4,668.7,325.2,0],[7,604.5,414.0,638.9,443.8,0],[8,628.0,529.5,666.3,558.6,0],[10,607.8,341.6,647.9,365.9,0]],[[1,631.5,181.8,674.9,213.4,0],[2,629.1,210.7,670.5,242.9,0],[3,610.4,196.4,646.5,230.1,1],[4,617.8,137.5,656.6,164.1,0],[5,653.1,572.9,691.5,599.1,1],[6,631.9,284.2,660.7,321.4,0],[7,610.2,415.2,644.7,445.0,1],[8,624.3,532.2,663.1,562.2,0],[10,613.1,341.4,653.0,366.3,0]],[[1,627.2,177.8,670.9,209.9,0],[2,621.3,210.4,662.5,242.5,0],[4,622.4,136.6,660.9,165.0,0],[6,625.4,288.2,654.0,325.4,0],[7,616.0,416.4,650.4,446.2,1],[8,619.2,533.4,657.9,563.4,1],[9,623.0,546.9,655.2,575.3,0],[10,621.1,338.3,661.6,363.2,0]],[[1,613.8,181.3,657.6,212.7,0],[2,614.1,210.6,655.3,242.6,1],[4,625.5,137.4,664.6,166.0,0],[6,621.0,283.9,649.4,321.5,0],[8,614.1,534.7,652.8,564.7,1],[9,626.7,545.7,658.5,573.7,0],[10,623.5,335.5,662.6,360.3,0]],[[1,607.0,183.3,651.0,214.2,0],[2,606.9,210.7,648.1,242.8,1],[3,634.5,186.8,671.0,220.9,0],[4,632.8,139.1,671.4,167.6,0],[5,626.6,576.7,665.1,602.4,0],[6,614.3,285.6,643.0,322.7,0],[9,637.5,542.9,669.9,571.0,0],[10,635.6,334.8,674.5,359.9,0]],[[1,599.2,184.8,643.2,215.7,1],[3,639.4,185.6,676.5,220.7,0],[4,641.6,141.9,681.1,170.6,0],[5,622.8,575.7,661.9,601.1,0],[6,607.0,284.5,635.6,322.1,0],[7,640.7,413.6,675.8,442.8,0],[9,640.9,540.0,672.9,568.1,0],[10,643.9,338.9,682.1,364.0,0]],[[1,591.3,186.3,635.3,217.2,1],[3,643.5,183.4,680.6,217.6,0],[4,649.7,138.4,688.3,166.5,0],[5,617.5,578.5,656.6,604.1,0],[6,600.3,283.9,628.9,321.6,1],[7,646.8,412.5,681.3,441.1,0],[8,595.0,526.2,633.8,556.0,0],[9,648.7,536.5,681.3,564.7,0],[10,651.9,340.3,690.2,365.5,1]],[[2,585.7,203.3,626.4,235.7,0],[3,650.3,181.8,688.7,215.1,0],[4,655.0,139.2,693.2,167.5,0],[5,608.7,580.8,647.8,606.0,0],[6,593.6,283.4,622.2,321.1,1],[7,653.5,411.7,688.0,440.2,1],[8,589.7,526.4,628.4,556.0,0],[9,654.0,540.2,687.5,567.9,0],[10,657.3,339.2,695.7,364.9,0]],[[2,575.2,200.3,616.4,232.5,0],[3,656.9,182.7,694.7,215.5,0],[4,661.3,139.2,699.5,167.5,1],[5,604.9,587.0,643.6,612.4,0],[7,659.9,405.8,694.5,434.7,0],[8,581.1,529.4,618.9,558.9,0],[9,657.2,539.7,690.5,568.0,0],[10,661.3,339.7,699.1,365.6,0]],[[1,582.6,188.9,626.1,220.0,0],[2,571.2,195.9,613.2,228.4,0],[3,662.6,184.8,699.8,217.3,0],[4,667.6,139.2,705.8,167.5,1],[5,599.3,591.2,638.0,616.5,1],[6,644.8,273.4,670.2,306.2,0],[7,668.5,407.1,703.4,435.4,0],[8,575.0,526.3,613.4,556.6,0],[9,660.9,535.1,694.1,563.2,0],[10,667.6,340.3,706.5,366.7,0]],[[1,577.1,187.3,621.8,217.5,0],[2,570.2,194.7,611.4,227.2,0],[3,668.8,180.7,705.6,213.3,0],[5,593.7,595.3,632.4,620.6,1],[6,654.9,269.8,680.3,302.6,1],[7,673.6,409.6,708.7,438.6,0],[8,565.7,526.3,603.7,556.2,0],[9,671.2,532.2,704.4,559.6,0],[10,673.9,337.0,712.7,361.9,0]],[[1,572.4,186.8,617.1,217.1,1],[2,566.5,189.8,608.3,222.1,0],[3,674.8,179.0,711.6,211.6,1],[6,665.0,266.2,690.4,299.0,1],[7,681.6,413.5,716.1,442.2,0],[8,561.1,526.5,599.0,556.3,0],[9,678.8,528.5,712.2,555.7,0],[10,679.6,339.9,719.0,365.6,0],[17,571.5,282.4,601.1,320.9,0]],[[1,557.2,195.9,600.7,226.7,0],[2,559.7,188.5,602.3,219.9,0],[3,678.3,181.1,713.9,213.9,0],[4,682.3,139.0,721.0,167.8,0],[7,686.3,409.9,720.7,439.6,0],[8,553.7,524.9,592.2,555.0,0],[9,686.3,525.8,718.4,553.4,0],[10,684.8,337.2,724.0,362.4,0],[17,565.9,278.8,595.0,317.6,0]],[[1,547.8,198.9,590.0,230.8,0],[2,556.9,192.7,600.6,225.1,0],[3,686.5,180.0,722.6,212.6,0],[4,690.1,136.9,729.2,165.8,0],[5,578.3,596.5,616.8,621.3,0],[7,693.3,411.9,727.5,440.8,0],[8,547.8,527.3,586.3,556.4,0],[9,689.3,525.3,720.5,552.6,0],[10,694.0,334.3,732.9,359.5,0],[17,558.1,278.3,587.1,317.1,0]],[[1,540.0,196.6,581.5,228.9,0],[2,547.9,188.9,591.6,220.5,0],[3,694.9,175.1,732.5,207.2,0],[4,699.5,134.1,738.6,162.6,0],[5,573.0,598.0,611.5,622.8,1],[7,697.4,414.2,732.3,441.9,0],[8,539.6,529.5,577.8,559.1,0],[9,694.6,523.2,725.8,550.1,0],[10,702.4,339.2,741.3,365.2,0],[17,551.7,277.1,580.7,315.9,1]],[[1,537.1,196.9,578.5,230.0,0],[2,538.0,190.9,582.4,222.3,0],[3,703.1,173.6,741.1,206.4,0],[4,707.9,138.2,746.3,166.8,0],[5,567.6,599.5,606.2,624.4,1],[7,698.6,415.8,733.9,443.5,0],[8,532.8,528.6,571.5,558.3,0],[9,703.2,521.9,734.2,548.9,0],[10,704.4,334.9,742.9,360.8,0],[17,545.3,275.9,574.2,314.7,1]],[[1,533.2,195.9,574.8,228.7,0],[2,527.7,185.4,571.3,218.3,0],[3,711.3,171.6,749.3,204.4,1],[4,716.5,133.8,755.4,163.1,0],[7,709.5,417.1,744.4,444.8,0],[8,529.9,527.1,568.9,556.1,0],[9,714.9,518.6,745.5,545.9,0],[10,711.5,338.2,750.3,363.7,0]],[[1,527.8,193.3,570.2,225.4,0],[2,519.2,188.0,561.8,220.6,0],[3,719.4,169.6,757.4,202.4,1],[4,724.9,132.3,763.8,161.6,1],[7,719.5,416.2,754.1,445.0,0],[8,525.1,526.4,564.1,555.4,1],[9,720.8,518.3,752.0,544.9,0],[10,717.3,337.8,755.8,363.0,0]],[[1,524.2,194.0,566.6,225.5,0],[2,515.1,190.5,557.1,222.9,0],[4,729.7,134.5,768.4,162.8,0],[5,544.6,613.9,583.1,638.7,0],[7,723.3,414.6,757.5,443.4,0],[8,520.2,525.6,559.2,554.6,1],[9,724.6,517.3,756.4,543.6,0],[10,721.2,338.1,760.5,363.3,0],[17,519.0,273.1,548.2,311.3,0]],[[1,516.0,195.6,558.6,227.8,0],[2,511.1,191.4,553.0,223.7,0],[4,733.3,136.3,771.8,164.3,0],[5,541.1,619.0,579.5,643.7,0],[7,728.0,410.4,763.3,440.4,0],[9,729.6,515.8,761.6,541.6,0],[10,726.2,338.4,765.6,363.6,1],[17,513.7,273.8,542.5,312.3,0]],[[1,507.1,196.3,550.6,228.3,0],[2,505.7,192.4,547.7,224.8,1],[3,735.4,172.7,772.5,205.2,0],[4,736.9,139.6,775.0,168.3,0],[5,537.7,621.1,576.6,646.2,0],[7,735.2,410.0,770.5,439.6,0],[9,735.1,514.2,767.1,540.1,1],[10,731.3,338.6,770.6,363.8,1],[17,511.8,279.5,540.5,318.0,0]],[[1,503.7,197.8,546.8,229.7,0],[2,500.4,193.5,542.3,225.8,1],[3,744.7,171.6,781.8,204.3,0],[4,738.4,137.9,777.7,165.6,0],[5,533.3,625.6,572.5,651.2,0],[7,741.6,408.6,776.9,438.3,1],[8,498.2,521.0,537.4,550.2,0],[9,740.5,512.7,772.6,538.6,1],[17,503.6,278.9,532.0,316.7,0]],[[1,500.1,202.0,542.6,233.0,0],[3,746.8,168.4,784.0,201.3,0],[4,747.4,136.2,785.5,163.7,0],[5,526.8,629.7,567.7,655.3,0],[7,753.2,408.6,788.8,437.7,0],[8,489.3,523.0,528.7,551.3,0],[17,495.5,274.4,524.0,311.4,0]],[[1,495.4,204.4,537.9,235.4,1],[2,485.2,198.1,529.0,230.1,0],[3,751.8,164.0,788.1,197.0,0],[4,755.3,135.6,792.4,162.5,0],[5,528.9,631.0,569.1,656.1,0],[7,756.0,407.1,791.6,436.1,0],[8,481.0,523.0,520.7,551.1,0],[17,487.7,281.7,515.5,318.6,0]],[[1,482.6,184.8,524.6,216.5,0],[2,479.9,198.4,524.0,230.9,0],[3,759.6,163.4,796.5,197.0,0],[4,761.9,134.7,799.0,161.6,1],[5,516.9,632.5,557.4,657.6,0],[7,763.5,409.3,799.8,438.2,0],[8,474.7,520.6,513.6,549.6,0],[9,757.7,505.0,789.2,531.9,0],[10,791.3,349.1,828.6,373.2,0],[17,481.6,277.6,509.9,314.4,0]],[[1,471.0,180.8,513.4,212.5,0],[2,472.5,202.1,516.6,233.8,0],[3,765.3,166.1,801.6,198.6,0],[4,768.5,133.7,805.6,160.7,1],[5,506.5,636.7,546.9,661.5,0],[7,769.7,405.3,805.4,434.9,0],[8,470.2,519.8,509.3,548.7,0],[9,765.7,501.3,797.9,528.7,0],[10,804.0,351.2,841.4,375.3,1],[17,475.4,275.4,503.6,312.5,0]],[[1,462.2,182.0,504.4,214.4,0],[2,466.0,202.5,509.9,233.6,0],[3,773.0,165.9,809.6,197.5,0],[5,497.9,639.7,538.3,664.6,1],[7,772.4,411.5,807.5,440.7,0],[8,461.2,521.5,499.9,550.0,0],[9,774.3,499.4,806.1,526.7,0],[10,816.7,353.2,854.1,377.3,1],[17,468.9,273.9,497.1,311.1,1]],[[1,452.9,180.2,495.1,212.6,1],[2,464.0,203.8,507.1,235.2,0],[3,777.5,164.3,815.8,196.3,0],[5,489.4,642.7,529.7,667.6,1],[7,780.5,412.1,814.3,440.8,0],[8,453.4,522.5,492.1,550.8,0],[9,781.1,498.3,812.9,525.9,0],[10,779.5,337.2,816.9,360.6,0],[17,462.4,272.5,490.7,309.6,1]],[[1,453.5,179.7,495.0,212.3,0],[2,455.4,204.2,498.6,235.4,0],[3,784.8,164.2,823.2,195.8,0],[4,792.0,134.3,829.7,162.0,0],[7,786.4,413.4,820.2,442.1,1],[8,453.7,524.7,492.9,553.3,0],[9,784.6,501.4,815.7,529.7,0],[10,781.9,332.2,820.0,356.4,0],[17,456.8,277.5,484.6,315.1,0]],[[1,445.3,178.8,486.4,211.7,0],[2,453.0,201.0,496.4,231.6,0],[3,791.1,161.2,829.3,192.5,0],[4,798.8,136.4,837.0,163.9,0],[7,792.3,414.6,826.2,443.4,1],[8,447.6,522.1,486.9,550.7,0],[9,790.1,496.3,822.2,524.9,0],[10,791.0,333.0,829.5,357.4,0],[17,448.6,277.7,477.1,315.5,0]],[[1,439.3,183.4,480.3,215.9,0],[2,444.2,204.5,487.3,234.8,0],[3,797.1,161.2,834.9,192.8,0],[4,806.2,133.3,844.1,160.8,0],[5,479.9,655.1,519.4,680.1,0],[8,442.9,521.5,482.2,550.1,1],[9,793.9,489.3,825.8,518.0,0],[10,795.5,331.4,834.0,355.8,1],[17,439.9,278.6,468.6,316.1,0],[18,955.2,244.3,984.2,269.3,0]],[[1,432.6,181.8,473.1,213.8,0],[2,437.4,207.4,480.0,237.6,0],[3,802.5,160.0,839.5,192.1,0],[4,813.4,132.2,851.4,159.7,1],[5,473.4,657.0,512.1,681.5,0],[8,438.1,520.9,477.4,549.5,1],[9,799.1,483.4,830.8,512.7,0],[10,800.0,329.8,838.5,354.2,1],[17,434.3,271.4,463.7,308.8,0],[18,961.3,270.3,990.2,295.4,1]],[[1,425.1,179.6,465.1,212.1,0],[2,433.9,207.9,477.1,238.6,0],[3,808.1,159.1,845.1,191.2,1],[4,820.7,131.0,858.7,158.4,1],[5,468.4,654.3,506.5,679.3,0],[7,813.5,414.2,847.1,441.8,0],[9,803.9,478.3,835.6,507.6,1],[17,427.8,268.0,457.1,305.4,1],[18,967.3,296.3,996.3,321.4,1]],[[1,418.3,175.9,458.1,209.8,0],[2,423.2,206.9,467.0,236.9,0],[3,813.6,158.2,850.6,190.3,1],[5,459.6,659.4,498.4,684.3,0],[7,823.6,413.3,857.0,441.2,0],[9,812.0,479.7,843.3,507.5,0],[17,427.8,273.0,457.0,310.6,0]],[[1,410.6,170.6,451.5,204.2,0],[2,414.1,203.0,457.8,233.2,0],[5,451.7,659.3,490.9,684.4,0],[7,834.8,412.7,868.9,440.5,0],[8,413.2,513.9,453.1,543.0,0],[9,815.9,480.3,847.6,507.6,0],[17,423.9,273.0,453.1,310.6,1]],[[1,409.6,172.3,450.0,206.1,0],[2,407.6,203.5,450.8,235.3,0],[4,837.5,130.8,875.4,158.3,0],[5,444.4,660.6,483.5,685.7,1],[7,836.1,417.2,869.8,444.9,0],[8,403.7,514.6,443.8,542.7,0],[9,826.1,475.5,858.3,503.1,0],[10,829.4,328.6,867.9,352.8,0],[17,419.9,272.9,449.1,310.6,1]],[[1,402.8,175.1,444.0,209.0,0],[2,403.0,203.1,445.6,235.1,0],[3,839.2,155.8,875.6,188.4,0],[4,841.2,137.4,879.5,166.3,0],[5,443.5,668.7,482.4,693.6,0],[7,841.1,419.9,874.7,448.4,0],[8,399.0,518.0,439.4,546.7,0],[9,831.2,476.0,863.8,503.5,0],[10,837.7,329.1,875.4,353.1,0]],[[1,389.3,175.3,430.1,207.9,0],[2,394.8,206.4,438.6,237.6,0],[3,839.7,155.3,876.3,187.5,0],[4,849.8,135.9,888.1,163.9,0],[5,436.4,667.2,475.8,693.4,0],[7,847.2,418.5,881.9,446.7,0],[8,393.0,521.0,433.4,549.6,0],[9,837.7,474.8,870.4,502.2,1],[10,847.3,327.6,885.0,352.1,0]],[[1,389.2,175.1,430.1,207.8,0],[2,385.1,205.0,428.7,235.8,0],[3,851.4,157.3,889.1,189.7,0],[4,853.9,140.5,892.2,168.0,0],[5,433.6,664.2,471.9,690.6,0],[7,853.1,419.0,887.8,447.2,1],[8,386.9,523.3,427.3,551.9,1],[9,844.2,473.5,876.9,500.9,1],[10,854.1,327.2,891.9,351.7,0],[17,392.3,267.9,421.1,305.9,0]],[[1,380.4,178.1,420.8,211.3,0],[2,381.7,205.3,424.9,237.2,0],[3,856.1,158.0,893.8,191.5,0],[4,863.1,135.5,902.1,163.6,0],[5,427.8,664.4,466.9,689.9,0],[7,859.0,419.5,893.7,447.7,1],[8,383.7,513.6,422.6,543.8,0],[10,860.0,329.0,897.5,353.7,0],[17,384.7,266.8,413.5,304.8,1]],[[1,372.0,180.1,413.0,214.0,0],[2,376.0,204.1,419.6,235.8,0],[3,865.5,154.8,902.8,187.8,0],[4,871.1,139.7,909.9,167.9,0],[5,416.5,663.3,454.8,688.5,0],[8,373.2,512.3,412.1,541.7,0],[10,872.9,323.5,910.4,348.8,0],[17,377.1,265.7,406.0,303.7,1]],[[1,367.1,175.8,408.1,209.8,0],[2,370.8,201.9,415.8,233.3,0],[3,873.4,153.5,910.7,186.5,1],[4,876.0,140.0,913.6,167.8,0],[5,414.9,657.8,452.9,682.8,0],[8,366.3,512.1,405.1,541.2,0],[10,880.4,321.7,917.8,346.8,0]],[[1,356.9,175.6,398.3,209.3,0],[2,365.7,200.4,410.7,231.9,1],[3,881.3,152.2,918.6,185.3,1],[4,882.0,140.8,919.5,168.6,1],[5,406.0,653.8,444.1,678.5,0],[7,880.7,417.4,915.3,446.1,0],[8,358.8,510.7,397.1,539.9,0],[10,882.7,324.2,920.9,350.4,0]],[[1,353.9,170.8,395.3,204.6,0],[2,360.5,199.0,405.6,230.5,1],[4,888.0,141.7,925.5,169.5,1],[5,403.6,652.4,441.4,677.1,0],[7,890.0,422.6,925.2,451.2,0],[8,356.4,510.5,394.8,539.6,0],[10,889.4,324.4,928.2,349.3,0],[17,361.5,262.5,390.1,300.4,0]],[[1,345.5,169.3,386.5,202.9,0],[5,393.9,643.9,431.4,669.6,0],[7,894.8,422.9,929.2,451.4,0],[8,348.1,513.4,386.1,541.4,0],[10,891.4,326.4,929.6,350.6,0],[17,358.3,263.1,386.6,301.2,0]],[[1,341.7,170.0,382.8,203.5,0],[3,896.5,152.7,933.6,186.2,0],[5,387.4,644.5,424.3,670.5,0],[7,900.3,425.4,935.1,454.4,0],[8,342.2,511.4,380.8,539.7,0],[9,891.8,467.1,923.9,493.9,0],[10,894.1,325.8,932.0,350.3,0],[17,351.0,265.7,378.7,303.2,0]],[[1,339.2,172.7,380.1,206.2,0],[3,909.6,147.2,946.6,180.6,0],[4,910.2,142.8,947.9,170.1,0],[5,380.5,645.2,418.9,671.5,0],[7,906.2,427.4,941.0,456.4,1],[8,335.2,510.5,373.7,539.9,0],[9,898.5,466.1,930.7,492.9,1],[10,902.2,328.6,940.6,354.1,0],[17,341.5,264.0,369.2,301.8,0]],[[1,331.1,172.7,372.5,205.0,0],[2,332.0,200.1,376.4,231.3,0],[3,914.5,145.7,951.2,179.4,0],[4,913.8,145.8,951.7,172.8,0],[5,375.7,643.0,413.7,668.9,0],[7,912.2,429.4,946.9,458.4,1],[8,327.2,507.8,365.9,536.0,0],[9,905.2,465.2,937.4,491.9,1],[10,911.7,328.8,950.1,353.8,0],[17,331.7,260.1,359.9,297.5,0]],[[1,323.9,172.8,366.1,204.8,0],[2,326.6,199.7,370.5,231.6,0],[3,920.3,145.3,957.7,177.4,0],[4,913.0,147.9,950.6,175.8,0],[5,370.5,638.7,409.2,664.5,0],[8,321.6,507.6,360.6,535.3,0],[10,922.7,328.3,961.1,353.1,0],[17,323.0,257.9,351.2,295.4,1]]]}}</script>
+<script>
+(() => {
+"use strict";
+const $ = id => document.getElementById(id);
+const data = JSON.parse($("preview-data").textContent);
+const canvas = $("tracking-preview"), ctx = canvas.getContext("2d");
+const timeline = $("timeline"), play = $("play"), mode = $("mode");
+let lang = "en", frame = 0, playing = false, last = 0, raf = 0;
+const translated = [...document.querySelectorAll("[data-fr]")].map(el => [el, el.innerHTML, el.dataset.fr]);
+const filters = [...document.querySelectorAll("[data-filter]")];
+let category = "all";
 
-        </svg>
-        <div><span>┄ FP32</span> <span>━ FP16 allowed</span></div>
-        <output class="gpu-help" aria-live="polite"></output>
-        <small>Batch size 1 · Inputs already on the GPU · Filtering excluded</small>
-      </figure>
-    </section>
-    <script src="gpu-data.js" defer></script>
-    <script src="gpu-chart.js" defer></script>
-    <section id="inspection" aria-labelledby="inspection-title">
-      <div>
-        <div class="eyebrow">Industrial vision / Solar inspection</div>
-        <h3 id="inspection-title">How many cells still need a human check?</h3>
-        <p>I trained a classifier on one type of solar cell and chose a cutoff to catch at least 90% of defects in validation. Then I switched to a different type of cell.</p>
-        <p>At 224 × 224 pixels, the model caught 384 of 402 defects. It also flagged 793 of 920 healthy cells. That would send nearly nine in ten cells for review.</p>
-        <a class="action" href="https://github.com/lyftium/industrial-vision-benchmark">Read the experiment</a>
-        <a href="https://github.com/lyftium/industrial-vision-benchmark/blob/main/results.json">Raw counts</a>
-      </div>
-      <div class="experiment" hidden>
-        <label>Input size <select><option value="224">224 × 224</option><option value="96">96 × 96</option></select></label>
-        <label for="cutoff">Flag scores at or above <strong></strong></label>
-        <input type="range" id="cutoff" min="0" max="100" step="1">
-        <output aria-live="polite" for="cutoff"></output>
-        <div><div class="meter-row"><span>Missed defects</span><b></b></div>
-          <meter aria-label="Missed defects" min="0" max="402" value="0"></meter></div>
-        <div><div class="meter-row"><span>False alarms</span><b></b></div>
-          <meter aria-label="False alarms" min="0" max="920" value="0"></meter></div>
-        <button type="button">Restore validation cutoff</button>
-        <p>Lower the cutoff to catch more defects. Watch how many healthy cells would need extra review. Exploring these 1,322 test cells cannot validate a new cutoff.</p>
-      </div>
-    </section>
-    <script defer src="inspection-data.js"></script>
-    <script defer src="inspection.js"></script>
-    <section class="track" id="ml-platform">
-      <div>
-        <div class="eyebrow">03 / ML platforms</div>
-        <h3>Does quantization hold up under load?</h3>
-        <p>I benchmarked vLLM on a Tesla T4. At one sequence, the quantized model processed more tokens per second. At 128 concurrent sequences, throughput fell to half the FP16 baseline. I would size the service against its expected concurrency.</p>
-        <a class="action" href="https://github.com/lyftium/vllm-serving-benchmark-t4">Inspect the benchmark</a>
-        <a href="https://github.com/lyftium/vllm-serving-benchmark-t4/blob/main/repeats/kaggle-gpu-awq-headline/awq_headline_repeats.json">Raw repeats</a>
-      </div>
-      <div class="chart">
-        <div class="eyebrow">vLLM · AWQ throughput vs FP16</div>
-        <div class="measure">1 sequence <b>1.61×</b></div>
-        <span class="bar"><span style="--value:80.5%"></span></span>
-        <div class="measure">128 sequences <b>0.50×</b></div>
-        <span class="bar"><span style="--value:25%"></span></span>
-        <p class="hint">Scale 0–2×. One run per setting on Qwen2.5-1.5B, Tesla T4. Three subsequent runs confirmed the direction of the change.</p>
-        <p class="hint">Three repeats per setting gave 1.45–1.52× at one sequence and 0.50–0.51× at 128.</p>
-      </div>
-    </section>
-    <section id="handoff">
-      <div class="eyebrow">From prototype to workflow</div>
-      <h2>What happens after a reviewer disagrees?</h2>
-      <p>In VERICAD, the reviewer can reject a highlight while keeping the original drawing. My Python compiler turns the rejected region into a negative example and keeps pages from the same document in one split to avoid leakage.</p>
-      <a href="vericad.html#checklist">Inspect a review →</a>
-      <a href="https://github.com/lyftium/VERICAD#open-source-compiler">Run the compiler →</a>
-      <a href="https://github.com/lyftium/VERICAD/tree/main/tests">Read the tests →</a>
-    </section>
-    <h2>More projects</h2>
-    <p><a href="https://github.com/lyftium/VERICAD">VERICAD</a> · <a href="https://github.com/lyftium/yolo-onnx-edge-benchmark">YOLO edge benchmark</a> · <a href="https://github.com/lyftium/agent-gateway-stack">Agent gateway</a> · <a href="https://github.com/lyftium/drawing-review-service">Drawing review API</a> · <a href="https://github.com/lyftium/vllm-serving-benchmark-t4">vLLM GPU serving</a> · <a href="https://github.com/lyftium/lora-finetune-recipe">LoRA fine-tuning</a></p>
-    <details><summary>Explore project methods and results</summary>
-    <ul>
-      <li>
-        <div class="work-head">
-          <a class="work-title" href="https://github.com/lyftium/yolo-onnx-edge-benchmark">yolo-onnx-edge-benchmark</a>
-          <a class="demo" href="https://github.com/lyftium/yolo-onnx-edge-benchmark/blob/main/results/edge_benchmark.json">Results</a>
-          <a class="demo" href="https://github.com/lyftium/yolo-onnx-edge-benchmark/blob/main/results/distillation_benchmark.json">KD Ablation</a>
-          <a class="demo" href="https://github.com/lyftium/yolo-onnx-edge-benchmark/blob/main/results/mlflow_runs_export.json">MLflow</a>
-          <a class="demo" href="https://github.com/lyftium/yolo-onnx-edge-benchmark/blob/main/results/model_registry.json">Registry</a>
-        </div>
-        <span class="copy">At 640 px, the quantized model produced nearly identical output vectors (cosine similarity 0.9984) but lost all five detections in a small smoke test. That failure motivated the larger paired evaluation above.</span>
-        <div class="vericad-shots">
-          <a href="https://github.com/lyftium/yolo-onnx-edge-benchmark">
-            <img src="https://raw.githubusercontent.com/lyftium/yolo-onnx-edge-benchmark/main/assets/edge-benchmark-chart.svg" alt="YOLO11n latency for CPU FP32, mixed INT8 QDQ, CoreML, and Kalman tracking" loading="lazy" />
-            <em>YOLO11n latency: CPU FP32, mixed INT8 QDQ, CoreML, and tracking</em>
-          </a>
-        </div>
-      </li>
-      <li>
-        <div class="work-head">
-          <a class="work-title" href="https://github.com/lyftium/agent-gateway-stack">agent-gateway-stack</a>
-          <a class="demo" href="https://github.com/lyftium/agent-gateway-stack#readme">README</a>
-          <a class="demo" href="https://github.com/lyftium/agent-gateway-stack/blob/main/docs/DEMO.md">Demo</a>
-          <a class="demo" href="https://github.com/lyftium/agent-gateway-stack/blob/main/results/rag-eval.json">RAG Eval</a>
-          <a class="demo" href="https://github.com/lyftium/agent-gateway-stack/blob/main/results/scifact-rag-eval.json">SciFact eval</a>
-          <a class="demo" href="https://github.com/lyftium/agent-gateway-stack/blob/main/results/tool-eval-qwen25-1.5b-q4.json">Tool eval</a>
-          <a class="demo" href="https://github.com/lyftium/agent-gateway-stack/tree/main/ts-client">TS SDK</a>
-          <a class="demo" href="https://github.com/lyftium/agent-gateway-stack/tree/main/deploy/charts/agent-gateway-stack">Helm</a>
-        </div>
-        <span class="copy">On 300 SciFact queries, hybrid retrieval ranked relevant passages highest (nDCG@10 of 0.6561). TF-IDF found more relevant passages in the top ten (recall of 0.8067 versus 0.7838). I would choose based on which errors the user can tolerate.</span>
-      </li>
-      <li>
-        <div class="work-head">
-          <a class="work-title" href="https://github.com/lyftium/drawing-review-service">drawing-review-service</a>
-          <a class="demo" href="https://github.com/lyftium/drawing-review-service/blob/main/docs/DEMO.md">Demo</a>
-          <a class="demo" href="https://github.com/lyftium/drawing-review-service/blob/main/docs/evidence/README.md">Evidence</a>
-          <a class="demo" href="https://github.com/lyftium/drawing-review-service/blob/main/results/heldout-agent-eval-qwen25-1.5b-q4.json">Held-out eval</a>
-          <a class="demo" href="https://github.com/lyftium/drawing-review-service/blob/main/results/eval-tesseract-golden.json">Tesseract eval</a>
-        </div>
-        <span class="copy">On 12 synthetic drawings, injected noise left detection recall and text error within limits. Defect recall still fell to 83.3%, below the 95% release threshold. I kept the business check as a separate release gate.</span>
-      </li>
-      <li>
-        <div class="work-head">
-          <a class="work-title" href="https://github.com/lyftium/vllm-serving-benchmark-t4">vllm-serving-benchmark-t4</a>
-          <a class="demo" href="https://github.com/lyftium/vllm-serving-benchmark-t4/blob/main/docs/DEMO.md">Demo</a>
-          <a class="demo" href="https://github.com/lyftium/vllm-serving-benchmark-t4/blob/main/repeats/kaggle-gpu-awq-headline/awq_headline_repeats.json">Kaggle repeats</a>
-        </div>
-        <span class="copy">On Qwen2.5-1.5B at 128 sequences, quantization cut throughput in half. Exact match also fell from 98% to 94% in a separate 50-prompt check.</span>
-      </li>
-      <li>
-        <div class="work-head">
-          <a class="work-title" href="https://github.com/lyftium/lora-finetune-recipe">lora-finetune-recipe</a>
-          <a class="demo" href="https://github.com/lyftium/lora-finetune-recipe/blob/main/docs/DEMO.md">Demo</a>
-        </div>
-        <span class="copy">On 100 synthetic examples, an adapter improved exact match from 80% to 96% when both models received a schema and three examples. The unprompted baseline scored zero, making it a poor comparison for the adapter.</span>
-      </li>
-      <li>
-        <div class="work-head">
-          <a class="work-title" href="https://github.com/lyftium/road-damage-yolo-evaluation">road-damage-yolo-evaluation</a>
-          <a class="demo" href="https://github.com/lyftium/road-damage-yolo-evaluation/blob/main/BENCHMARK.md">Benchmark</a>
-          <a class="demo" href="https://github.com/lyftium/road-damage-yolo-evaluation/blob/main/results/independent_test_summary.json">Independent test</a>
-        </div>
-        <span class="copy">With thresholds selected on validation data, YOLO11n scored 0.512 mAP@50 on 302 independent test images. Cracks proved harder to detect than manholes. The random image split leaves performance in new locations unresolved.</span>
-      </li>
-      <li>
-        <div class="work-head">
-          <a class="work-title" href="https://github.com/lyftium/off-policy-bandit-evaluation">off-policy-bandit-evaluation</a>
-          <a class="demo" href="https://github.com/lyftium/off-policy-bandit-evaluation/blob/main/docs/DEMO.md">Demo</a>
-          <a class="demo" href="https://github.com/lyftium/off-policy-bandit-evaluation/blob/main/sql/RESULTS.md">SQL results</a>
-        </div>
-        <span class="copy">Across 1,374,327 random rounds, the direct estimator gave a narrow confidence interval that missed the independently logged click rate. Three estimators using propensity weights covered it.</span>
-      </li>
-    </ul>
+function legacyRedirect() {
+  const legacy = ["reviewers", "reviewers-heading", "surface-inspection", "surface-inspection-heading", "recent-projects", "recent-projects-heading", "new-tracking", "new-inspection", "new-cad", "new-mcp", "vericad", "vericad-heading", "work", "applied-ai", "vision", "comparison", "per-image", "pair-heading", "frame-budget", "budget-title", "gpu-replay", "gpu-title", "inspection", "inspection-title", "cutoff", "ml-platform", "handoff", "scores"];
+  const hash = location.hash.slice(1);
+  if (legacy.includes(hash)) { location.replace("experiments.html#" + encodeURIComponent(hash)); return true; }
+  return false;
+}
+if (legacyRedirect()) return;
+window.addEventListener("hashchange", legacyRedirect);
 
-    </details>
-    <h2 id="scores">Published scores</h2>
-    <details><summary>Compare benchmark protocols and limits</summary>
-    <p class="section-lead">Each result is tied to a specific dataset and evaluation method.</p>
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th scope="col">Work</th>
-            <th scope="col">Measured</th>
-            <th scope="col">Limit</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td data-label="Work"><a href="https://github.com/lyftium/lora-finetune-recipe">lora-finetune-recipe</a></td>
-            <td class="score" data-label="Measured">Three-shot exact match 0.8 base vs 0.96 adapter</td>
-            <td class="limit-cell" data-label="Limit">Synthetic annotation-to-JSON, 100 held-out examples. Adapter weights from this run are not published. QLoRA 7B was not run.</td>
-          </tr>
-          <tr>
-            <td data-label="Work"><a href="https://github.com/lyftium/vllm-serving-benchmark-t4">vllm-serving-benchmark-t4</a></td>
-            <td class="score" data-label="Measured">1.5B AWQ 1.61× fp16 at one sequence; 0.50× at 128</td>
-            <td class="limit-cell" data-label="Limit">Original campaign, one run per cell. Later Kaggle repeats 1.45× to 1.52× and 0.50× to 0.51× do not replace those figures. Not a cluster SLO.</td>
-          </tr>
-          <tr>
-            <td data-label="Work"><a href="https://github.com/lyftium/agent-gateway-stack/blob/main/results/scifact-rag-eval.json">SciFact retrieval</a></td>
-            <td class="score" data-label="Measured">hybrid_rrf R@1 0.5267; nDCG@10 0.6561; n=300</td>
-            <td class="limit-cell" data-label="Limit">Ranking metrics on a public claim-retrieval set. Not the 24-passage product corpus, not LLM answer faithfulness, not a production RAG score. The 24-passage lexical 1.00 R@1 set is tiny.</td>
-          </tr>
-          <tr>
-            <td data-label="Work"><a href="https://github.com/lyftium/off-policy-bandit-evaluation">off-policy-bandit-evaluation</a></td>
-            <td class="score" data-label="Measured">DM missed logged BTS CTR; IPW, SNIPW, and DR covered it</td>
-            <td class="limit-cell" data-label="Limit">1,374,327 uniform-random rounds. Offline estimates only, not observed A/B lift. Fashion logs.</td>
-          </tr>
-          <tr>
-            <td data-label="Work"><a href="https://github.com/lyftium/off-policy-bandit-evaluation/blob/main/sql/RESULTS.md">SQL on the same logs</a></td>
-            <td class="score" data-label="Measured">random/all CTR 0.0034693344; bts/all CTR 0.0049532256</td>
-            <td class="limit-cell" data-label="Limit">Observed log summaries. They do not replace the estimator campaign.</td>
-          </tr>
-          <tr>
-            <td data-label="Work"><a href="https://github.com/lyftium/agent-gateway-stack">agent-gateway-stack</a></td>
-            <td class="score" data-label="Measured">Six-task tool eval 6/6; mock overhead +1.65 ms p50 at concurrency 1</td>
-            <td class="limit-cell" data-label="Limit">n=6, one CPU run, temperature 0. Not a production tool-calling score. Overhead is an instant mock on one Apple M1 Pro, not inference latency.</td>
-          </tr>
-          <tr>
-            <td data-label="Work"><a href="https://github.com/lyftium/yolo-onnx-edge-benchmark">yolo-onnx-edge-benchmark</a></td>
-            <td class="score" data-label="Measured">Full-graph INT8 QDQ: cosine 0.9984, 0/5 detections; FP32 head recovered 5/5</td>
-            <td class="limit-cell" data-label="Limit">Single-image calibration on bus.jpg. Mixed INT8 at 2.46× CPU speedup, IoU 0.971. Not a production INT8 release.</td>
-          </tr>
-          <tr>
-            <td data-label="Work"><a href="https://github.com/lyftium/drawing-review-service">drawing-review-service</a></td>
-            <td class="score" data-label="Measured">Noisy stubs: defect recall 0.8333; detection recall 0.9419; OCR CER 0.0233; false-alarm 0.75</td>
-            <td class="limit-cell" data-label="Limit">Release gate Fail. Detection recall passes ≥ 0.9; OCR CER passes ≤ 0.05; defect recall fails ≥ 0.95; false-alarm fails ≤ 0.1. Stub harness on 12 synthetic drawings.</td>
-          </tr>
-          <tr>
-            <td data-label="Work"><a href="https://github.com/lyftium/drawing-review-service/blob/main/results/heldout-agent-eval-qwen25-1.5b-q4.json">Held-out drawing agent</a></td>
-            <td class="score" data-label="Measured">12/12 on n=12, seed 22</td>
-            <td class="limit-cell" data-label="Limit">Retrieved each drawing and called apply_published_rules. Evidence was generator region text. Not a vision score or a production agent score.</td>
-          </tr>
-          <tr>
-            <td data-label="Work"><a href="https://github.com/lyftium/drawing-review-service/blob/main/results/eval-tesseract-golden.json">Tesseract 5.3.4</a></td>
-            <td class="score" data-label="Measured">OCR CER 0.2045; defect recall 0.5</td>
-            <td class="limit-cell" data-label="Limit">Release gate Fail (CER ≤ 0.05, defect recall ≥ 0.95). Detection recall 1.0 is stub localization, not YOLO. Not a LLaVA score.</td>
-          </tr>
-          <tr>
-            <td data-label="Work"><a href="https://github.com/lyftium/road-damage-yolo-evaluation/blob/main/results/independent_test_summary.json">Independent road-damage test</a></td>
-            <td class="score" data-label="Measured">mAP@50 0.512 and mAP@50-95 0.219 on 302 images</td>
-            <td class="limit-cell" data-label="Limit">70/15/15 split; thresholds chosen on val only. Still random by image. Not a drawing or production benchmark.</td>
-          </tr>
-          <tr>
-            <td data-label="Work"><a href="https://github.com/lyftium/road-damage-yolo-evaluation">road-damage-yolo-evaluation</a></td>
-            <td class="score" data-label="Measured">YOLO11n mAP@50 0.526 on 402 held-out images</td>
-            <td class="limit-cell" data-label="Limit">80/20 split is random by image and also tunes thresholds, so those results are optimistic. Not a drawing or production benchmark.</td>
-          </tr>
-          <tr>
-            <td data-label="Work"><a href="https://github.com/lyftium/drawing-review-service/blob/main/results/eval-yolo-heldout.json">drawing-review-service YOLOv8n</a></td>
-            <td class="score" data-label="Measured">Recall 0.7613; precision 0.8551; F1 0.8055 (n=12 held-out)</td>
-            <td class="limit-cell" data-label="Limit">Release gate Fail (recall ≥ 0.90). Trained from scratch on CPU on 64 synthetic drawings, evaluated on 12 held-out synthetic drawings (seed 7). Not a production detector score.</td>
-          </tr>
-          <tr>
-            <td data-label="Work"><a href="vericad.html">Drawing-sheet agent loop</a></td>
-            <td class="score" data-label="Measured">n=1, pass 0/1</td>
-            <td class="limit-cell" data-label="Limit">Turn-1 box [454, 234, 545, 319] failed the frozen [0, 1] parser, so part-number turn 2 never ran. Not a YOLO or LLaVA score, not a production CAD-agent score.</td>
-          </tr>
-          <tr>
-            <td data-label="Work"><a href="vericad.html">Drawing-sheet agent loop rerun</a></td>
-            <td class="score" data-label="Measured">n=1, pass 0/1</td>
-            <td class="limit-cell" data-label="Limit">Turn 1 copied the prompt example {"bbox":[0.10,0.20,0.40,0.55]}. The parser accepted that box. Turn 2 returned item numbers 1–14, not the 14 gold part numbers. Does not rewrite the first 0/1. Not a YOLO, LLaVA, or production CAD-agent score.</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
+function applyFilter(value) {
+  category = value;
+  filters.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.filter === value)));
+  let count = 0;
+  document.querySelectorAll("[data-category]").forEach(el => {
+    el.hidden = value !== "all" && !el.dataset.category.split(" ").includes(value);
+    if (!el.hidden) count++;
+  });
+  $("filter-status").textContent = lang === "fr" ? count + " projets affichés" : count + " projects shown";
+}
+filters.forEach(b => b.addEventListener("click", () => applyFilter(b.dataset.filter)));
 
-    <p class="fr">Data scientist et ingénieur IA · Paris · FR/EN · ouvert à un CDI.</p>
-    <p class="stack">Python / TypeScript · C++17 / Rust · PyTorch / LoRA · RAG / Tool-calling · vLLM (AWQ) · ONNX INT8 / YOLO · FastAPI · Docker / K8s / Helm / Argo CD · MLflow</p>
+function setLanguage(value) {
+  lang = value;
+  document.documentElement.lang = value;
+  translated.forEach(([el,en,fr]) => { el.innerHTML = value === "fr" ? fr : en; });
+  $("language").textContent = value === "fr" ? "EN" : "FR";
+  $("lora-explorer-link").href = value === "fr" ? "demos/lora-explorer/index.html?lang=fr" : "demos/lora-explorer/index.html";
+  $("language").setAttribute("aria-label", value === "fr" ? "Switch to English" : "Passer en français");
+  mode.options[0].textContent = value === "fr" ? "Apparence + mouvement" : "Appearance + motion";
+  mode.options[1].textContent = value === "fr" ? "Mouvement seul" : "Motion only";
+  canvas.setAttribute("aria-label", value === "fr" ? "Relecture animée du suivi d’objets dans une scène aérienne simulée" : "Animated replay of objects tracked across a simulated aerial scene");
+  updatePlay();
+}
+$("language").addEventListener("click", () => {
+  setLanguage(lang === "en" ? "fr" : "en");
+  const url = new URL(location.href);
+  url.searchParams.set("lang", lang);
+  history.replaceState(null, "", url);
+});
 
-    </details>
-    <div class="connect">
-      <h2>Let’s talk about applied AI.</h2>
-      <p>I’m looking for a permanent AI engineering or data science role in Paris. I work in English and French.</p>
-      <a class="action" href="mailto:contact@lyftium.com">contact@lyftium.com ↗</a>
-      <a href="lyftium.pdf">One-page portfolio PDF ↓</a>
-    </div>
-    <footer><a href="https://www.kaggle.com/lyftium">Kaggle</a> · Paris · French &amp; English · Liora / Mines Paris - PSL · <a href="https://github.com/lyftium">GitHub profile</a></footer>
-  </main>
+function updatePlay() {
+  play.textContent = playing ? (lang === "fr" ? "Pause" : "Pause") : (lang === "fr" ? "Lecture" : "Play");
+  play.setAttribute("aria-pressed", String(playing));
+}
+const colors = ["#d8f58b","#ffb38a","#8ed8e8","#e6c5ff","#f5df8b"];
+function draw() {
+  const w=canvas.width,h=canvas.height;
+  ctx.fillStyle="#0e211b";ctx.fillRect(0,0,w,h);
+  ctx.strokeStyle="#ffffff0c";ctx.lineWidth=1;
+  for(let x=0;x<=w;x+=64){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,h);ctx.stroke();}
+  for(let y=0;y<=h;y+=64){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke();}
+  ctx.save();
+  const frames=data.modes[mode.value], scale=Math.min(w/data.width,h/data.height), sx=scale, sy=scale;
+  ctx.translate((w-data.width*scale)/2,(h-data.height*scale)/2);
+  for(const t of frames[frame]) {
+    const [id,x1,y1,x2,y2,coasting]=t;
+    const color=colors[(id-1)%colors.length];
+    ctx.strokeStyle=color;ctx.fillStyle=color;ctx.lineWidth=3;
+    ctx.beginPath();
+    let started=false;
+    for(let j=Math.max(0,frame-22);j<=frame;j++){
+      const p=frames[j].find(q=>q[0]===id);
+      if(!p)continue;
+      const x=(p[1]+p[3])/2*sx,y=(p[2]+p[4])/2*sy;
+      if(!started){ctx.moveTo(x,y);started=true;}else ctx.lineTo(x,y);
+    }
+    ctx.globalAlpha=.5;ctx.stroke();ctx.globalAlpha=1;
+    ctx.setLineDash(coasting?[8,7]:[]);
+    ctx.strokeRect(x1*sx-7,y1*sy-7,(x2-x1)*sx+14,(y2-y1)*sy+14);
+    ctx.setLineDash([]);
+    ctx.font="22px ui-monospace, monospace";
+    ctx.fillText(String(id).padStart(2,"0"),x1*sx-7,y1*sy-16);
+  }
+  ctx.restore();
+  timeline.value=String(frame);
+}
+function tick(now) {
+  if(!playing)return;
+  if(!last)last=now;
+  const step=1000/data.fps;
+  if(now-last>=step){
+    frame=(frame+Math.floor((now-last)/step))%data.modes[mode.value].length;
+    last=now-((now-last)%step);
+    draw();
+  }
+  raf=requestAnimationFrame(tick);
+}
+function setPlaying(value) {
+  playing=value;cancelAnimationFrame(raf);last=0;updatePlay();
+  if(value)raf=requestAnimationFrame(tick);
+}
+play.addEventListener("click",()=>setPlaying(!playing));
+timeline.max=String(data.modes.appearance.length-1);
+timeline.addEventListener("input",()=>{setPlaying(false);frame=Number(timeline.value);draw();});
+mode.addEventListener("change",draw);
+document.addEventListener("visibilitychange",()=>{if(document.hidden)setPlaying(false);});
+
+$("theme").addEventListener("click",()=>{
+  const current=document.documentElement.dataset.theme || (matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");
+  document.documentElement.dataset.theme=current==="dark"?"light":"dark";
+});
+setLanguage(new URLSearchParams(location.search).get("lang")==="fr"?"fr":"en");
+frame=Math.min(20,data.modes.appearance.length-1);
+draw();
+})();
+</script>
+<script>
+document.addEventListener("click",event=>{
+ const a=event.target.closest("a[data-case]");
+ if(!a)return;
+ const url=new URL(a.getAttribute("href"),location.href);
+ if(document.documentElement.lang==="fr")url.searchParams.set("lang","fr");else url.searchParams.delete("lang");
+ if(document.documentElement.dataset.theme)url.searchParams.set("theme",document.documentElement.dataset.theme);
+ else url.searchParams.delete("theme");
+ a.setAttribute("href",url.pathname.split("/").pop()+url.search+url.hash);
+});
+</script>
 </body>
 </html>

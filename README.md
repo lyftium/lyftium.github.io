@@ -37,3 +37,20 @@ git diff --exit-code -- paired-data.js
 ```
 
 The generator checks the file digest, rejects calibration images and verifies the object count for each model.
+
+## Hosted browser demos
+
+- `demos/vericad/index.html`: simplified browser demo comparing synthetic drawings, CAD geometry, and specifications, with designer approval.
+
+- `demos/tracking/index.html`: static export from `edge-uav-tracker-rt` commit `b44ffd2`, with a relative sample download and a link back to the portfolio. Two synthetic values that coincided with privacy markers were adjusted slightly: one detection score by 0.001 and one bounding-box coordinate by 0.1.
+- `demos/cad-repair/index.html`: static export from `agent-gateway-stack` commit `977a28ee`, with a link back to the portfolio. The agent is scripted.
+- `demos/maintenance-assistant/index.html`: static export from `agent-gateway-stack` commit `a8553d0a`, with a link back to the portfolio. The assistant is scripted.
+- `experiments.html`: preserves the previous homepage and its detailed experiments. Old homepage section links redirect there.
+
+Serve the repository with `python3 -m http.server 8000` to preview the site locally.
+
+## Case studies
+
+- [Tracking objects through occlusions](case-tracking.html)
+- [Checking parts before approving a design](case-design-review.html)
+- [Verifying an agent's changes to a CAD part](case-cad-repair.html)
