@@ -66,6 +66,8 @@
 - https://lyftium.github.io/case-design-review.html — Checking parts before approving a design
 - https://lyftium.github.io/case-cad-repair.html — Verifying an agent's changes to a CAD part
 - https://lyftium.github.io/demos/lora-explorer/index.html — recorded LoRA fine-tuning run on synthetic data, with an interactive answer scorer
+- https://lyftium.github.io/demos/cad-repair-3d/index.html — Explore five synthetic CAD parts in 3D before and after repair, and download the corresponding STEP files.
+- https://lyftium.github.io/demos/design-review/index.html — Interactive VERICAD demo comparing a synthetic drawing with a CAD model and reviewing a proposed correction.
 - https://lyftium.github.io/demos/inspection/index.html — Bilingual inspection of synthetic industrial parts.
 - https://lyftium.github.io/demos/perception/index.html — Interactive replays of object tracking, 3D sensor fusion, and flight navigation.
 - https://lyftium.github.io/demos/perception/fusion/index.html — Compare 3D tracking with sensor fusion on a public KITTI sequence and synthetic scenes, with simulated camera and range measurements.
