@@ -419,8 +419,7 @@ $("export-dxf").addEventListener("click",()=>{
   download("mounting-plate.dxf",out.join("\n")+"\n","application/dxf");
 });
 
-$("mode").textContent=mode==="mistral" ? "Mistral · online" :
-  mode==="static" ? "Browser demo · scripted agent, not an LLM" : "Offline demo · scripted agent, not an LLM";
+$("mode").textContent=mode==="static" ? "Browser demo · scripted agent, not an LLM" : "Local service · check model settings";
 if(mode==="static") $("back").hidden=false;
 action(async()=>{
   data=mode==="static" ? STATIC_DATA : await api("/api/cad/scenarios");

@@ -10,7 +10,7 @@ Portfolio for `lyftium` — Data scientist & AI engineer · Paris · FR/EN · op
 
 The [React retriever comparison](agent.html#retrievers) uses a local snapshot of the [SciFact test results](https://github.com/lyftium/agent-gateway-stack/blob/main/results/scifact-rag-eval.json). Rebuild the static bundle with `cd ui && npm ci && npm run build`. No API credentials are required. React and React DOM are distributed under [MIT](ui/LICENSE-react.txt).
 
-Airport photograph by Richard Bartz (Makro Freak), [source and author](https://commons.wikimedia.org/wiki/File:Munich_Airport_plane_handling_at_sunset.jpg), [CC BY-SA 2.5](https://creativecommons.org/licenses/by-sa/2.5/). The overlay and crop use the same license. The schematic turbofan illustration is original and illustrative. Geist is bundled under its [font license](assets/geist-license.txt).
+Airport photograph by Richard Bartz (Makro Freak), [source and author](https://commons.wikimedia.org/wiki/File:Munich_Airport_plane_handling_at_sunset.jpg), [CC BY-SA 2.5](https://creativecommons.org/licenses/by-sa/2.5/). The overlay and crop use the same license. The two homepages and the projects page share the same [simulated tracking replay](assets/tracking.js). Geist is bundled under its [font license](assets/geist-license.txt).
 
 ## Selected demonstrations
 

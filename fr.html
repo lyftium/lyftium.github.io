@@ -50,7 +50,26 @@ addEventListener('hashchange',followStudyLink);
         <a class="paper" href="lyftium.pdf">Portfolio PDF <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 2v11m-4-4 4 4 4-4M3 13v4h14v-4"/></svg></a>
       </div>
     </div>
-    <img class="rotor" src="assets/turbofan.webp" width="780" height="570" alt="Schéma de turboréacteur avec soufflante, compresseur et tuyère">
+    <div class="tracker">
+      <div class="track-head"><strong>Suivi d’objets</strong><span>Simulation</span></div>
+      <a class="track-view" href="demos/tracking/index.html">
+        <img id="replay-cover" width="1280" height="720" src="assets/crossing.png" alt="Trajectoires simulées de plusieurs objets qui se croisent">
+        <canvas hidden id="tracking-preview" width="1280" height="720" role="img" aria-label="Trajectoires simulées de plusieurs objets qui se croisent"></canvas>
+      </a>
+      <div hidden id="replay-controls">
+        <button type="button" id="play">Lecture</button>
+        <input type="range" id="timeline" aria-label="Position de lecture" min="0" step="1" value="46">
+        <span id="frame-number"></span>
+      </div>
+      <div class="track-foot">
+        <select id="mode" aria-label="Méthode de suivi">
+          <option value="appearance">Mouvement + apparence</option>
+          <option value="motion">Mouvement seul</option>
+        </select>
+        <a href="demos/tracking/index.html">Démo complète ↗</a>
+      </div>
+    </div>
+    <script defer src="assets/tracking.js"></script>
   </div>
   <section id="work">
     <div class="section-title" id="reviewers"><h2>Projets choisis</h2><a href="projects.html?lang=fr#projects">Autres projets <span aria-hidden="true">↗</span></a></div>
