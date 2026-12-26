@@ -375,7 +375,7 @@
       <a href="#work">Projects</a>
       <a href="#scores">Benchmarks</a>
       <a href="https://github.com/lyftium">GitHub</a>
-      <a class="pdf" href="lyftium.pdf">Portfolio PDF ↓</a>
+      <a class="pdf" href="lyftium.pdf">One-page portfolio PDF ↓</a>
       <a class="contact" href="mailto:contact@lyftium.com">Contact ↗</a>
     </nav>
   </header>
@@ -387,8 +387,8 @@
       </div>
       <div>
         <p class="finding">I’m an aircraft designer and data scientist. I build AI tools that help engineers check drawings and decide when to question a model.</p>
-        <a class="brief" href="#inspection">Try the solar inspection test ↓</a><br>
-        <a class="brief" download="lyftium.pdf" href="lyftium.pdf">Download my one-page portfolio ↓</a>
+        <a class="brief" href="#reviewers">Explore VERICAD &amp; reviewer paths ↓</a><br>
+        <a class="brief" download="lyftium.pdf" href="lyftium.pdf">One-page portfolio PDF ↓</a>
       </div>
     </div>
     <nav class="routes" aria-label="Explore by engineering role">
@@ -396,7 +396,60 @@
       <a href="#vision"><b>Computer vision ↘</b><span>Compare detectors on 512 images</span></a>
       <a href="#ml-platform"><b>ML platforms ↘</b><span>Inspect GPU throughput under load</span></a>
     </nav>
-    <section id="vericad" aria-labelledby="vericad-heading">
+    <section id="reviewers" aria-labelledby="reviewers-heading">
+  <div class="eyebrow">For reviewers &nbsp; / &nbsp; Three paths</div>
+  <h2 id="reviewers-heading">Pick the path closest to your team</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Path</th>
+          <th scope="col">Start here</th>
+          <th scope="col">Then</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td data-label="Path"><b>Edge perception, quantization &amp; ML CI</b><br>
+            <span class="copy">What a faster detector gives up, measured on the same images, and how a regression gets caught.</span></td>
+          <td data-label="Start here"><a href="index.html#vision">Compare detectors on 512 images</a></td>
+          <td data-label="Then">
+            <a href="https://github.com/lyftium/yolo-onnx-edge-benchmark/blob/main/docs/paired-coco.md">Paired COCO protocol ↗</a> ·
+            <a href="https://github.com/lyftium/yolo-onnx-edge-benchmark/blob/main/docs/gpu.md">TensorRT on a Tesla T4 ↗</a> ·
+            <a href="https://github.com/lyftium/yolo-onnx-edge-benchmark/blob/main/results/distillation_benchmark.json">Distillation ablation ↗</a> ·
+            <a href="https://github.com/lyftium/yolo-onnx-edge-benchmark/blob/main/results/model_registry.json">Model registry gates ↗</a> ·
+            <a href="index.html#frame-budget">C++ frame budget</a>
+          </td>
+        </tr>
+        <tr>
+          <td data-label="Path"><b>Industrial inspection, domain shift &amp; offline deployment</b><br>
+            <span class="copy">How many parts still need a human check when the material changes, and whether the review service runs without a network.</span></td>
+          <td data-label="Start here"><a href="index.html#inspection">Solar inspection test</a></td>
+          <td data-label="Then">
+            <a href="https://github.com/lyftium/industrial-vision-benchmark">industrial-vision-benchmark ↗</a> ·
+            <a href="https://github.com/lyftium/drawing-review-service/blob/main/docs/evidence/README.md">Drawing review evidence ↗</a> ·
+            <a href="https://github.com/lyftium/drawing-review-service/blob/main/docs/SUPPLY_CHAIN.md">Supply-chain and offline notes ↗</a> ·
+            <a href="vericad.html">Local drawing review</a>
+          </td>
+        </tr>
+        <tr>
+          <td data-label="Path"><b>Drawing understanding, verifiers &amp; inference evals</b><br>
+            <span class="copy">From a callout to a part number, where a vision-language model failed, and when an agent should stop.</span></td>
+          <td data-label="Start here"><a href="vericad.html">From a callout to a part number</a></td>
+          <td data-label="Then">
+            <a href="https://github.com/lyftium/VERICAD#reproduce-the-example">Reproduce the 14-item extraction ↗</a> ·
+            <a href="https://github.com/lyftium/VERICAD/tree/main/results">Recorded agent trials, 0/1 ↗</a> ·
+            <a href="agent.html">Agent approval replay</a> ·
+            <a href="index.html#ml-platform">Quantized serving under load</a> ·
+            <a href="https://github.com/lyftium/lora-finetune-recipe">LoRA fine-tuning recipe ↗</a>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="vericad" aria-labelledby="vericad-heading">
       <div class="project-intro">
         <div class="eyebrow">Featured project &nbsp; / &nbsp; Local AI</div>
         <h2 id="vericad-heading">VERICAD</h2>
@@ -616,45 +669,9 @@
       <a href="https://github.com/lyftium/VERICAD/tree/main/tests">Read the tests →</a>
     </section>
     <h2>More projects</h2>
-    <p><a href="https://github.com/lyftium/drawing-review-service">Drawing review API</a> · <a href="https://github.com/lyftium/agent-gateway-stack">LLM gateway</a> · <a href="https://github.com/lyftium/lora-finetune-recipe">LoRA fine-tuning</a> · <a href="https://github.com/lyftium/vllm-serving-benchmark-t4">GPU inference</a></p>
+    <p><a href="https://github.com/lyftium/VERICAD">VERICAD</a> · <a href="https://github.com/lyftium/yolo-onnx-edge-benchmark">YOLO edge benchmark</a> · <a href="https://github.com/lyftium/agent-gateway-stack">Agent gateway</a> · <a href="https://github.com/lyftium/drawing-review-service">Drawing review API</a> · <a href="https://github.com/lyftium/vllm-serving-benchmark-t4">vLLM GPU serving</a> · <a href="https://github.com/lyftium/lora-finetune-recipe">LoRA fine-tuning</a></p>
     <details><summary>Explore project methods and results</summary>
     <ul>
-      <li>
-        <div class="work-head">
-          <a class="work-title" href="https://github.com/lyftium/off-policy-bandit-evaluation">off-policy-bandit-evaluation</a>
-          <a class="demo" href="https://github.com/lyftium/off-policy-bandit-evaluation/blob/main/docs/DEMO.md">Demo</a>
-          <a class="demo" href="https://github.com/lyftium/off-policy-bandit-evaluation/blob/main/sql/RESULTS.md">SQL results</a>
-        </div>
-        <span class="copy">Across 1,374,327 random rounds, the direct estimator gave a narrow confidence interval that missed the independently logged click rate. Three estimators using propensity weights covered it.</span>
-      </li>
-      <li>
-        <div class="work-head">
-          <a class="work-title" href="https://github.com/lyftium/agent-gateway-stack">agent-gateway-stack</a>
-          <a class="demo" href="https://github.com/lyftium/agent-gateway-stack#readme">README</a>
-          <a class="demo" href="https://github.com/lyftium/agent-gateway-stack/blob/main/docs/DEMO.md">Demo</a>
-          <a class="demo" href="https://github.com/lyftium/agent-gateway-stack/blob/main/results/rag-eval.json">RAG Eval</a>
-          <a class="demo" href="https://github.com/lyftium/agent-gateway-stack/blob/main/results/scifact-rag-eval.json">SciFact eval</a>
-          <a class="demo" href="https://github.com/lyftium/agent-gateway-stack/blob/main/results/tool-eval-qwen25-1.5b-q4.json">Tool eval</a>
-          <a class="demo" href="https://github.com/lyftium/agent-gateway-stack/tree/main/ts-client">TS SDK</a>
-          <a class="demo" href="https://github.com/lyftium/agent-gateway-stack/tree/main/deploy/charts/agent-gateway-stack">Helm</a>
-        </div>
-        <span class="copy">On 300 SciFact queries, hybrid retrieval ranked relevant passages highest (nDCG@10 of 0.6561). TF-IDF found more relevant passages in the top ten (recall of 0.8067 versus 0.7838). I would choose based on which errors the user can tolerate.</span>
-      </li>
-      <li>
-        <div class="work-head">
-          <a class="work-title" href="https://github.com/lyftium/lora-finetune-recipe">lora-finetune-recipe</a>
-          <a class="demo" href="https://github.com/lyftium/lora-finetune-recipe/blob/main/docs/DEMO.md">Demo</a>
-        </div>
-        <span class="copy">On 100 synthetic examples, an adapter improved exact match from 80% to 96% when both models received a schema and three examples. The unprompted baseline scored zero, making it a poor comparison for the adapter.</span>
-      </li>
-      <li>
-        <div class="work-head">
-          <a class="work-title" href="https://github.com/lyftium/vllm-serving-benchmark-t4">vllm-serving-benchmark-t4</a>
-          <a class="demo" href="https://github.com/lyftium/vllm-serving-benchmark-t4/blob/main/docs/DEMO.md">Demo</a>
-          <a class="demo" href="https://github.com/lyftium/vllm-serving-benchmark-t4/blob/main/repeats/kaggle-gpu-awq-headline/awq_headline_repeats.json">Kaggle repeats</a>
-        </div>
-        <span class="copy">On Qwen2.5-1.5B at 128 sequences, quantization cut throughput in half. Exact match also fell from 98% to 94% in a separate 50-prompt check.</span>
-      </li>
       <li>
         <div class="work-head">
           <a class="work-title" href="https://github.com/lyftium/yolo-onnx-edge-benchmark">yolo-onnx-edge-benchmark</a>
@@ -673,6 +690,19 @@
       </li>
       <li>
         <div class="work-head">
+          <a class="work-title" href="https://github.com/lyftium/agent-gateway-stack">agent-gateway-stack</a>
+          <a class="demo" href="https://github.com/lyftium/agent-gateway-stack#readme">README</a>
+          <a class="demo" href="https://github.com/lyftium/agent-gateway-stack/blob/main/docs/DEMO.md">Demo</a>
+          <a class="demo" href="https://github.com/lyftium/agent-gateway-stack/blob/main/results/rag-eval.json">RAG Eval</a>
+          <a class="demo" href="https://github.com/lyftium/agent-gateway-stack/blob/main/results/scifact-rag-eval.json">SciFact eval</a>
+          <a class="demo" href="https://github.com/lyftium/agent-gateway-stack/blob/main/results/tool-eval-qwen25-1.5b-q4.json">Tool eval</a>
+          <a class="demo" href="https://github.com/lyftium/agent-gateway-stack/tree/main/ts-client">TS SDK</a>
+          <a class="demo" href="https://github.com/lyftium/agent-gateway-stack/tree/main/deploy/charts/agent-gateway-stack">Helm</a>
+        </div>
+        <span class="copy">On 300 SciFact queries, hybrid retrieval ranked relevant passages highest (nDCG@10 of 0.6561). TF-IDF found more relevant passages in the top ten (recall of 0.8067 versus 0.7838). I would choose based on which errors the user can tolerate.</span>
+      </li>
+      <li>
+        <div class="work-head">
           <a class="work-title" href="https://github.com/lyftium/drawing-review-service">drawing-review-service</a>
           <a class="demo" href="https://github.com/lyftium/drawing-review-service/blob/main/docs/DEMO.md">Demo</a>
           <a class="demo" href="https://github.com/lyftium/drawing-review-service/blob/main/docs/evidence/README.md">Evidence</a>
@@ -683,11 +713,34 @@
       </li>
       <li>
         <div class="work-head">
+          <a class="work-title" href="https://github.com/lyftium/vllm-serving-benchmark-t4">vllm-serving-benchmark-t4</a>
+          <a class="demo" href="https://github.com/lyftium/vllm-serving-benchmark-t4/blob/main/docs/DEMO.md">Demo</a>
+          <a class="demo" href="https://github.com/lyftium/vllm-serving-benchmark-t4/blob/main/repeats/kaggle-gpu-awq-headline/awq_headline_repeats.json">Kaggle repeats</a>
+        </div>
+        <span class="copy">On Qwen2.5-1.5B at 128 sequences, quantization cut throughput in half. Exact match also fell from 98% to 94% in a separate 50-prompt check.</span>
+      </li>
+      <li>
+        <div class="work-head">
+          <a class="work-title" href="https://github.com/lyftium/lora-finetune-recipe">lora-finetune-recipe</a>
+          <a class="demo" href="https://github.com/lyftium/lora-finetune-recipe/blob/main/docs/DEMO.md">Demo</a>
+        </div>
+        <span class="copy">On 100 synthetic examples, an adapter improved exact match from 80% to 96% when both models received a schema and three examples. The unprompted baseline scored zero, making it a poor comparison for the adapter.</span>
+      </li>
+      <li>
+        <div class="work-head">
           <a class="work-title" href="https://github.com/lyftium/road-damage-yolo-evaluation">road-damage-yolo-evaluation</a>
           <a class="demo" href="https://github.com/lyftium/road-damage-yolo-evaluation/blob/main/BENCHMARK.md">Benchmark</a>
           <a class="demo" href="https://github.com/lyftium/road-damage-yolo-evaluation/blob/main/results/independent_test_summary.json">Independent test</a>
         </div>
         <span class="copy">With thresholds selected on validation data, YOLO11n scored 0.512 mAP@50 on 302 independent test images. Cracks proved harder to detect than manholes. The random image split leaves performance in new locations unresolved.</span>
+      </li>
+      <li>
+        <div class="work-head">
+          <a class="work-title" href="https://github.com/lyftium/off-policy-bandit-evaluation">off-policy-bandit-evaluation</a>
+          <a class="demo" href="https://github.com/lyftium/off-policy-bandit-evaluation/blob/main/docs/DEMO.md">Demo</a>
+          <a class="demo" href="https://github.com/lyftium/off-policy-bandit-evaluation/blob/main/sql/RESULTS.md">SQL results</a>
+        </div>
+        <span class="copy">Across 1,374,327 random rounds, the direct estimator gave a narrow confidence interval that missed the independently logged click rate. Three estimators using propensity weights covered it.</span>
       </li>
     </ul>
 
@@ -705,16 +758,6 @@
           </tr>
         </thead>
         <tbody>
-          <tr>
-            <td data-label="Work"><a href="vericad.html">Drawing-sheet agent loop</a></td>
-            <td class="score" data-label="Measured">n=1, pass 0/1</td>
-            <td class="limit-cell" data-label="Limit">Turn-1 box [454, 234, 545, 319] failed the frozen [0, 1] parser, so part-number turn 2 never ran. Not a YOLO or LLaVA score, not a production CAD-agent score.</td>
-          </tr>
-          <tr>
-            <td data-label="Work"><a href="vericad.html">Drawing-sheet agent loop rerun</a></td>
-            <td class="score" data-label="Measured">n=1, pass 0/1</td>
-            <td class="limit-cell" data-label="Limit">Turn 1 copied the prompt example {"bbox":[0.10,0.20,0.40,0.55]}. The parser accepted that box. Turn 2 returned item numbers 1–14, not the 14 gold part numbers. Does not rewrite the first 0/1. Not a YOLO, LLaVA, or production CAD-agent score.</td>
-          </tr>
           <tr>
             <td data-label="Work"><a href="https://github.com/lyftium/lora-finetune-recipe">lora-finetune-recipe</a></td>
             <td class="score" data-label="Measured">Three-shot exact match 0.8 base vs 0.96 adapter</td>
@@ -775,19 +818,34 @@
             <td class="score" data-label="Measured">YOLO11n mAP@50 0.526 on 402 held-out images</td>
             <td class="limit-cell" data-label="Limit">80/20 split is random by image and also tunes thresholds, so those results are optimistic. Not a drawing or production benchmark.</td>
           </tr>
+          <tr>
+            <td data-label="Work"><a href="https://github.com/lyftium/drawing-review-service/blob/main/results/eval-yolo-heldout.json">drawing-review-service YOLOv8n</a></td>
+            <td class="score" data-label="Measured">Recall 0.7613; precision 0.8551; F1 0.8055 (n=12 held-out)</td>
+            <td class="limit-cell" data-label="Limit">Release gate Fail (recall ≥ 0.90). Trained from scratch on CPU on 64 synthetic drawings, evaluated on 12 held-out synthetic drawings (seed 7). Not a production detector score.</td>
+          </tr>
+          <tr>
+            <td data-label="Work"><a href="vericad.html">Drawing-sheet agent loop</a></td>
+            <td class="score" data-label="Measured">n=1, pass 0/1</td>
+            <td class="limit-cell" data-label="Limit">Turn-1 box [454, 234, 545, 319] failed the frozen [0, 1] parser, so part-number turn 2 never ran. Not a YOLO or LLaVA score, not a production CAD-agent score.</td>
+          </tr>
+          <tr>
+            <td data-label="Work"><a href="vericad.html">Drawing-sheet agent loop rerun</a></td>
+            <td class="score" data-label="Measured">n=1, pass 0/1</td>
+            <td class="limit-cell" data-label="Limit">Turn 1 copied the prompt example {"bbox":[0.10,0.20,0.40,0.55]}. The parser accepted that box. Turn 2 returned item numbers 1–14, not the 14 gold part numbers. Does not rewrite the first 0/1. Not a YOLO, LLaVA, or production CAD-agent score.</td>
+          </tr>
         </tbody>
       </table>
     </div>
 
     <p class="fr">Data scientist et ingénieur IA · Paris · FR/EN · ouvert à un CDI.</p>
-    <p class="stack">Python / TypeScript · C++17 / Rust · PyTorch / LoRA · RAG / MCP · vLLM (AWQ) · ONNX INT8 / YOLO · FastAPI · Docker / K8s / Helm / Argo CD · MLflow</p>
+    <p class="stack">Python / TypeScript · C++17 / Rust · PyTorch / LoRA · RAG / Tool-calling · vLLM (AWQ) · ONNX INT8 / YOLO · FastAPI · Docker / K8s / Helm / Argo CD · MLflow</p>
 
     </details>
     <div class="connect">
       <h2>Let’s talk about applied AI.</h2>
       <p>I’m looking for a permanent AI engineering or data science role in Paris. I work in English and French.</p>
       <a class="action" href="mailto:contact@lyftium.com">contact@lyftium.com ↗</a>
-      <a href="lyftium.pdf">One-page PDF ↓</a>
+      <a href="lyftium.pdf">One-page portfolio PDF ↓</a>
     </div>
     <footer><a href="https://www.kaggle.com/lyftium">Kaggle</a> · Paris · French &amp; English · Liora / Mines Paris - PSL · <a href="https://github.com/lyftium">GitHub profile</a></footer>
   </main>
