@@ -51,6 +51,7 @@ The generator checks the file digest, rejects calibration images and verifies th
 - `demos/vericad/index.html`: simplified browser demo comparing synthetic drawings, CAD geometry, and specifications, with designer approval.
 
 - `demos/tracking/index.html`: static export from `edge-uav-tracker-rt` commit `b44ffd2`, with a relative sample download and a link back to the portfolio. Two synthetic values that coincided with privacy markers were adjusted slightly: one detection score by 0.001 and one bounding-box coordinate by 0.1.
+- `demos/perception/`: static export from `edge-uav-tracker-rt` commit `adb3639`, with 3D sensor fusion, 2D tracking, and flight navigation. The KITTI replay data is licensed under CC BY-NC-SA 3.0; see `demos/perception/KITTI-NOTICE.txt`. Some numeric literals have an added trailing zero because they coincided with privacy markers; their numeric values are unchanged.
 - `demos/cad-repair/index.html`: static export from `agent-gateway-stack` commit `977a28ee`, with a link back to the portfolio. The agent is scripted.
 - `demos/maintenance-assistant/index.html`: static export from `agent-gateway-stack` commit `a8553d0a`, with a link back to the portfolio. The assistant is scripted.
 - `experiments.html`: preserves the previous homepage and its detailed experiments. Old homepage section links redirect there.

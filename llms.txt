@@ -1,6 +1,6 @@
 # lyftium.github.io
 
-> Aircraft designer and data scientist based in Paris. Selected work covers edge detection, language model serving and VERICAD drawing review. Public results include hardware, datasets and evaluation limits.
+> Aerospace engineer and data scientist based in Paris. Selected work covers edge detection, language model serving and VERICAD drawing review. Public results include hardware, datasets and evaluation limits.
 
 ## Primary
 
@@ -66,3 +66,7 @@
 - https://lyftium.github.io/case-design-review.html — Checking parts before approving a design
 - https://lyftium.github.io/case-cad-repair.html — Verifying an agent's changes to a CAD part
 - https://lyftium.github.io/demos/lora-explorer/index.html — recorded LoRA fine-tuning run on synthetic data, with an interactive answer scorer
+- https://lyftium.github.io/demos/perception/index.html — Interactive replays of object tracking, 3D sensor fusion, and flight navigation.
+- https://lyftium.github.io/demos/perception/fusion/index.html — Compare 3D tracking with sensor fusion on a public KITTI sequence and synthetic scenes, with simulated camera and range measurements.
+- https://lyftium.github.io/demos/perception/navigation/index.html — Explore flight navigation when inertial, altitude, optical-flow, or GNSS measurements become unreliable.
+- https://lyftium.github.io/demos/perception/tracking/index.html — Compare appearance-assisted and motion-only object tracking and inspect object identities.

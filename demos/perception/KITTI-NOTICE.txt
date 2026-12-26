@@ -1,0 +1,2 @@
+KITTI Tracking Benchmark, Andreas Geiger, Philip Lenz and Raquel Urtasun. https://www.cvlibs.net/datasets/kitti/ — CC BY-NC-SA 3.0 https://creativecommons.org/licenses/by-nc-sa/3.0/
+Derived KITTI replay data is provided under the same license.
