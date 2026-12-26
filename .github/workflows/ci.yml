@@ -17,6 +17,9 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Install pdftotext
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends poppler-utils
+
       - name: Verify HTML, sitemap, links, dark mode, and privacy
         run: |
           TMP_PROOF="$(mktemp -d)"
