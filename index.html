@@ -375,7 +375,7 @@
       <a href="#work">Projects</a>
       <a href="#scores">Benchmarks</a>
       <a href="https://github.com/lyftium">GitHub</a>
-      <a class="pdf" href="lyftium.pdf">Portfolio PDF ↓</a>
+      <a class="pdf" href="lyftium.pdf">One-page portfolio PDF ↓</a>
       <a class="contact" href="mailto:contact@lyftium.com">Contact ↗</a>
     </nav>
   </header>
@@ -387,8 +387,8 @@
       </div>
       <div>
         <p class="finding">I’m an aircraft designer and data scientist. I build AI tools that help engineers check drawings and decide when to question a model.</p>
-        <a class="brief" href="#inspection">Try the solar inspection test ↓</a><br>
-        <a class="brief" download="lyftium.pdf" href="lyftium.pdf">Download my one-page portfolio ↓</a>
+        <a class="brief" href="#reviewers">Explore VERICAD &amp; reviewer paths ↓</a><br>
+        <a class="brief" download="lyftium.pdf" href="lyftium.pdf">One-page portfolio PDF ↓</a>
       </div>
     </div>
     <nav class="routes" aria-label="Explore by engineering role">
@@ -759,16 +759,6 @@
         </thead>
         <tbody>
           <tr>
-            <td data-label="Work"><a href="vericad.html">Drawing-sheet agent loop</a></td>
-            <td class="score" data-label="Measured">n=1, pass 0/1</td>
-            <td class="limit-cell" data-label="Limit">Turn-1 box [454, 234, 545, 319] failed the frozen [0, 1] parser, so part-number turn 2 never ran. Not a YOLO or LLaVA score, not a production CAD-agent score.</td>
-          </tr>
-          <tr>
-            <td data-label="Work"><a href="vericad.html">Drawing-sheet agent loop rerun</a></td>
-            <td class="score" data-label="Measured">n=1, pass 0/1</td>
-            <td class="limit-cell" data-label="Limit">Turn 1 copied the prompt example {"bbox":[0.10,0.20,0.40,0.55]}. The parser accepted that box. Turn 2 returned item numbers 1–14, not the 14 gold part numbers. Does not rewrite the first 0/1. Not a YOLO, LLaVA, or production CAD-agent score.</td>
-          </tr>
-          <tr>
             <td data-label="Work"><a href="https://github.com/lyftium/lora-finetune-recipe">lora-finetune-recipe</a></td>
             <td class="score" data-label="Measured">Three-shot exact match 0.8 base vs 0.96 adapter</td>
             <td class="limit-cell" data-label="Limit">Synthetic annotation-to-JSON, 100 held-out examples. Adapter weights from this run are not published. QLoRA 7B was not run.</td>
@@ -828,19 +818,34 @@
             <td class="score" data-label="Measured">YOLO11n mAP@50 0.526 on 402 held-out images</td>
             <td class="limit-cell" data-label="Limit">80/20 split is random by image and also tunes thresholds, so those results are optimistic. Not a drawing or production benchmark.</td>
           </tr>
+          <tr>
+            <td data-label="Work"><a href="https://github.com/lyftium/drawing-review-service/blob/main/results/eval-yolo-heldout.json">drawing-review-service YOLOv8n</a></td>
+            <td class="score" data-label="Measured">Recall 0.7613; precision 0.8551; F1 0.8055 (n=12 held-out)</td>
+            <td class="limit-cell" data-label="Limit">Release gate Fail (recall ≥ 0.90). Trained from scratch on CPU on 64 synthetic drawings, evaluated on 12 held-out synthetic drawings (seed 7). Not a production detector score.</td>
+          </tr>
+          <tr>
+            <td data-label="Work"><a href="vericad.html">Drawing-sheet agent loop</a></td>
+            <td class="score" data-label="Measured">n=1, pass 0/1</td>
+            <td class="limit-cell" data-label="Limit">Turn-1 box [454, 234, 545, 319] failed the frozen [0, 1] parser, so part-number turn 2 never ran. Not a YOLO or LLaVA score, not a production CAD-agent score.</td>
+          </tr>
+          <tr>
+            <td data-label="Work"><a href="vericad.html">Drawing-sheet agent loop rerun</a></td>
+            <td class="score" data-label="Measured">n=1, pass 0/1</td>
+            <td class="limit-cell" data-label="Limit">Turn 1 copied the prompt example {"bbox":[0.10,0.20,0.40,0.55]}. The parser accepted that box. Turn 2 returned item numbers 1–14, not the 14 gold part numbers. Does not rewrite the first 0/1. Not a YOLO, LLaVA, or production CAD-agent score.</td>
+          </tr>
         </tbody>
       </table>
     </div>
 
     <p class="fr">Data scientist et ingénieur IA · Paris · FR/EN · ouvert à un CDI.</p>
-    <p class="stack">Python / TypeScript · C++17 / Rust · PyTorch / LoRA · RAG / MCP · vLLM (AWQ) · ONNX INT8 / YOLO · FastAPI · Docker / K8s / Helm / Argo CD · MLflow</p>
+    <p class="stack">Python / TypeScript · C++17 / Rust · PyTorch / LoRA · RAG / Tool-calling · vLLM (AWQ) · ONNX INT8 / YOLO · FastAPI · Docker / K8s / Helm / Argo CD · MLflow</p>
 
     </details>
     <div class="connect">
       <h2>Let’s talk about applied AI.</h2>
       <p>I’m looking for a permanent AI engineering or data science role in Paris. I work in English and French.</p>
       <a class="action" href="mailto:contact@lyftium.com">contact@lyftium.com ↗</a>
-      <a href="lyftium.pdf">One-page PDF ↓</a>
+      <a href="lyftium.pdf">One-page portfolio PDF ↓</a>
     </div>
     <footer><a href="https://www.kaggle.com/lyftium">Kaggle</a> · Paris · French &amp; English · Liora / Mines Paris - PSL · <a href="https://github.com/lyftium">GitHub profile</a></footer>
   </main>
