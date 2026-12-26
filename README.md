@@ -1,6 +1,6 @@
 # lyftium.github.io
 
-Portfolio for `lyftium` — Data scientist & AI engineer · Paris · FR/EN · open to CDI.
+Portfolio for `lyftium` — Data scientist & AI engineer · Flexible on location · FR/EN · open to CDI.
 
 [Portfolio](https://lyftium.github.io/) · [One-page PDF](lyftium.pdf) · [GitHub profile](https://github.com/lyftium/lyftium#readme)
 

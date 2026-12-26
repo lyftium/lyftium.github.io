@@ -1,6 +1,6 @@
 # lyftium.github.io
 
-> Aerospace engineer and data scientist based in Paris. Selected work covers edge detection, language model serving and VERICAD drawing review. Public results include hardware, datasets and evaluation limits.
+> Aerospace engineer and data scientist, flexible on location. Selected work covers edge detection, language model serving and VERICAD drawing review. Public results include hardware, datasets and evaluation limits.
 
 ## Primary
 
