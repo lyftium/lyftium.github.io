@@ -35,13 +35,19 @@
     footer{margin-top:1rem;border-top:1px solid var(--line)}
     @media(max-width:760px){.deck{grid-template-columns:1fr;gap:.8rem;margin:1rem 0}.options{grid-template-columns:1fr 1fr}button{font-size:.88rem;padding:.7rem .45rem}header,main,footer{padding:1rem}nav{font-size:.88rem}}
   </style>
+<link rel="icon" href="assets/mark.svg">
+<link rel="stylesheet" href="case.css">
 </head>
 <body>
-<header><a href="index.html"><b>lyftium</b></a><nav aria-label="Primary"><a href="index.html#applied-ai">Portfolio</a><a href="https://github.com/lyftium/agent-gateway-stack">GitHub</a><a href="mailto:contact@lyftium.com">Contact</a></nav></header>
+<header class="mast">
+  <a class="wordmark" href="index.html"><img src="assets/mark.svg" width="34" height="32" alt="">lyftium</a>
+  <nav aria-label="Main"><a href="index.html#work">Work</a><a href="experiments.html">Experiments</a><a href="mailto:contact@lyftium.com">Contact</a></nav>
+</header>
 <main>
   <div class="kicker">Applied AI / Recorded evaluation</div>
-  <h1>When should an agent stop?</h1>
+  <h1>Six tool calls through an approval gateway</h1>
   <p>I built a FastAPI agent that checks a model’s proposed action before running a tool. Choose a request to see how the system handled it. This replay uses saved results and never submits a job.</p>
+  <noscript><style>.deck{display:none}</style><p>The simulation request paused for approval. The tool rejected a conversion from mass to length and an altitude outside its range. The remaining three calculations succeeded.</p></noscript>
   <div class="deck">
     <div class="options" role="group" aria-label="Recorded requests">
       <button type="button" data-id="approval-cfd">Submit a simulation</button>
@@ -66,6 +72,14 @@
   <p>Three calculations ran, two invalid calls were rejected by the tool layer and one request stopped for review. A rejected call can still count as a completed conversation. That distinction matters when measuring agent behavior.</p>
   <p class="note">Qwen2.5-1.5B-Instruct Q4_K_M, CPU, temperature zero. One run per hand-written task. The checks concern tool behavior. They do not certify every word of the generated explanations. The altitude limit belongs to this tool.</p>
   <p><a href="https://github.com/lyftium/agent-gateway-stack/blob/fcf987fa8bb8afa2a0bf042137b801f8ff8776c0/results/tool-eval-qwen25-1.5b-q4.json">Original run</a> · <a href="https://github.com/lyftium/agent-gateway-stack/blob/main/docs/tool-eval.md">Scoring rules</a> · <a href="https://github.com/lyftium/agent-gateway-stack/tree/main/src/agent_stack">Python implementation</a></p>
+<section id="retrievers">
+  <h2>Retrieval quality depends on the objective</h2>
+  <p>For a separate search experiment, I compared four retrievers on 300 SciFact queries against 5,183 passages. A reader who needs a single answer has different priorities from someone gathering a set of sources.</p>
+  <div id="retrieval"><p>Hybrid fusion led on ranking quality (nDCG@10 of 0.6561). TF-IDF retrieved the largest share of relevant evidence within ten results (recall of 0.8067).</p></div>
+  <p class="note">These are observed differences on one test split. They measure retrieval only. The experiment did not evaluate generated answers.</p>
+  <p><a href="https://github.com/lyftium/agent-gateway-stack/blob/main/results/scifact-rag-eval.json">SciFact measurements</a> · <a href="https://github.com/lyftium/lyftium.github.io/blob/main/ui/retrieval.jsx">React source</a> · <a href="https://github.com/lyftium/agent-gateway-stack/tree/main/ts-client">TypeScript client</a></p>
+</section>
+<script src="assets/retrieval.js" defer></script>
 </main>
 <footer><span>Paris · FR / EN · Open to CDI</span><a href="mailto:contact@lyftium.com">contact@lyftium.com</a></footer>
 <script id="records" type="application/json">[

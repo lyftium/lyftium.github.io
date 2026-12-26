@@ -152,7 +152,7 @@ def _check_html_pages() -> dict[str, Any]:
     page_results: dict[str, dict[str, Any]] = {}
     all_ok = True
 
-    for page_name in ("index.html", "agent.html", "vericad.html", "gollamc.html",
+    for page_name in ("index.html", "fr.html", "projects.html", "agent.html", "vericad.html", "gollamc.html",
                       "experiments.html", "case-tracking.html", "case-design-review.html", "case-cad-repair.html", "demos/vericad/index.html",
                       "demos/tracking/index.html", "demos/cad-repair/index.html", "demos/maintenance-assistant/index.html", "demos/lora-explorer/index.html"):
         path = REPO_ROOT / page_name
@@ -183,12 +183,12 @@ def _check_html_pages() -> dict[str, Any]:
             issues.append("Empty <title>")
         if len(inspector.canonicals) != 1:
             issues.append(f"Expected 1 canonical link, found {len(inspector.canonicals)}")
-        if page_name in ("index.html", "agent.html", "vericad.html"):
+        if page_name in ("index.html", "fr.html", "projects.html", "agent.html", "vericad.html"):
             if not inspector.descriptions:
                 issues.append("Missing meta description")
             if "@media (prefers-color-scheme: dark)" not in style_text:
                 issues.append("Missing dark mode media query")
-        elif page_name.startswith("case-"):
+        elif page_name == "experiments.html" or page_name.startswith("case-"):
             if not inspector.descriptions:
                 issues.append("Missing meta description")
             if "@media (prefers-color-scheme: dark)" not in style_text:

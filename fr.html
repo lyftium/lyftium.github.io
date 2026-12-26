@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>lyftium · Vision par ordinateur et systèmes d’IA</title>
+<meta name="description" content="Concepteur aéronautique et data scientist à Paris. Projets en vision par ordinateur, inférence sur GPU et vérification de plans.">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://lyftium.github.io/fr.html">
+<meta property="og:title" content="lyftium · Vision par ordinateur et systèmes d’IA">
+<meta property="og:description" content="Conception aéronautique, vision par ordinateur et inférence à Paris.">
+<meta property="og:image" content="https://lyftium.github.io/assets/munich.jpg">
+<link rel="alternate" hreflang="en" href="https://lyftium.github.io/">
+<link rel="preload" href="assets/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="assets/mark.svg">
+<link rel="stylesheet" href="studio.css">
+<style>@media (prefers-color-scheme: dark){:root{color-scheme:dark}}</style>
+<script>
+function followStudyLink(){
+  const sections=['new-tracking','new-mcp','new-cad','new-inspection','surface-inspection','surface-inspection-heading','recent-projects','recent-projects-heading','pair-heading','budget-title','gpu-title','inspection-title','cutoff','per-image','frame-budget','gpu-replay','inspection','handoff','scores','comparison'];
+  if (location.hash==="#projects" || location.hash==="#reviewers-heading") location.replace("#work");
+  if (location.hash==="#more") location.replace("projects.html#more");
+  if (location.hash==="#applied-ai") location.replace("agent.html");
+  if (sections.includes(location.hash.slice(1))) location.replace('experiments.html'+location.hash);
+}
+followStudyLink();
+addEventListener('hashchange',followStudyLink);
+</script>
+</head>
+<body>
+<a class="skip" href="#content">Aller au contenu</a>
+<header class="top wrap">
+  <a class="logo" href="fr.html"><img src="assets/mark.svg" alt="" width="34" height="32">lyftium</a>
+  <nav aria-label="Navigation">
+    <a href="#work">Projets</a>
+    <a href="#about">Parcours</a>
+    <a href="https://github.com/lyftium">GitHub <span aria-hidden="true">↗</span></a>
+    <a class="locale" lang="en" hreflang="en" href="index.html" aria-label="EN · English version">EN</a>
+    <a class="contact" href="#contact">Contact</a>
+  </nav>
+</header>
+<main id="content" class="wrap">
+  <div class="intro">
+    <div>
+      <div class="where"><i></i> Paris, France <span>/</span> Disponible en CDI</div>
+      <h1>Vision &amp; IA<br>appliquée<span>.</span></h1>
+      <p>Concepteur aéronautique et data scientist, je développe des outils de vérification de plans et je mesure les pertes de précision quand on accélère un modèle.</p>
+      <div class="actions">
+        <a class="primary" href="#work">Voir les projets <span aria-hidden="true">↓</span></a>
+        <a class="paper" href="lyftium.pdf">Portfolio PDF <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 2v11m-4-4 4 4 4-4M3 13v4h14v-4"/></svg></a>
+      </div>
+    </div>
+    <img class="rotor" src="assets/turbofan.webp" width="780" height="570" alt="Schéma de turboréacteur avec soufflante, compresseur et tuyère">
+  </div>
+  <section id="work">
+    <div class="section-title" id="reviewers"><h2>Projets choisis</h2><a href="projects.html?lang=fr#projects">Autres projets <span aria-hidden="true">↗</span></a></div>
+    <div class="work-grid">
+      <article id="vision">
+        <a class="preview airport" href="experiments.html#airport">
+          <img alt="Voiture devant un avion au coucher du soleil" width="2000" height="1333" src="assets/munich.jpg">
+          <span class="box"><span>auto 0,31</span></span>
+          <span class="film">YOLO11n &nbsp;/&nbsp; FP32</span>
+        </a>
+        <h3><a href="experiments.html#vision">Détection sur processeur <span aria-hidden="true">↗</span></a></h3>
+        <p>Sur 512 images, le modèle INT8 mixte réduit le temps médian de calcul de 36 % et manque 175 objets de plus que le modèle FP32.</p>
+        <div class="stack">C++17 · ONNX Runtime · TensorRT</div>
+      </article>
+      <article id="ml-platform">
+        <a class="preview chart" href="experiments.html#ml-platform">
+          <svg viewBox="0 0 560 340" role="img" aria-label="Débit relatif au FP16 de 1,61 pour une séquence et de 0,50 pour 128 séquences.">
+            <defs><pattern id="lines" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(36)"><path d="M0 0V6" stroke="#ff7945" stroke-width="3"/></pattern></defs>
+            <text x="35" y="41" font-size="19" font-weight="500">Débit AWQ par rapport au FP16</text>
+            <g stroke="#414448" stroke-dasharray="3 4"><path d="M90 82H525M90 135H525M90 241H525"/></g>
+            <path d="M90 188H525" stroke="#a4a6a7"/><path d="M90 294H525" stroke="#67696b"/>
+            <g fill="#c5c6c7" font-size="15" text-anchor="end"><text x="74" y="88">2.0×</text><text x="74" y="141">1.5×</text><text x="74" y="194">1.0×</text><text x="74" y="247">0.5×</text><text x="74" y="299">0</text></g>
+            <path fill="#ff6934" d="M155 123.34H266V294H155Z"/>
+            <path fill="url(#lines)" d="M352 241H463V294H352Z"/>
+            <g font-size="20" text-anchor="middle" font-weight="550"><text x="210" y="111">1,61×</text><text x="408" y="230">0,50×</text></g>
+            <g font-size="16" text-anchor="middle"><text x="210" y="320">1 séquence</text><text x="408" y="320">128 séquences</text></g>
+          </svg>
+        </a>
+        <h3><a href="experiments.html#ml-platform">Inférence de modèles de langage <span aria-hidden="true">↗</span></a></h3>
+        <p>Sur Tesla T4, Qwen2.5-1.5B en 4 bits génère 61 % de jetons en plus par seconde pour une séquence, mais deux fois moins pour 128.</p>
+        <div class="stack">vLLM · AWQ · NVIDIA Tesla T4</div>
+      </article>
+    </div>
+    <article id="vericad" class="feature">
+      <a href="vericad.html"><img src="assets/vericad-evidence.png" width="2025" height="1124" loading="lazy" alt="Interface VERICAD avec le détail et le plan d’ensemble"></a>
+      <div>
+        <h3><a href="vericad.html">VERICAD <span aria-hidden="true">↗</span></a></h3>
+        <p>Le plan montre deux repères pour quatre écrous. Mon outil relie les repères à la nomenclature pour que le vérificateur puisse contrôler la quantité.</p>
+        <a class="textlink" href="vericad.html">Vérifier le repère 13 →</a>
+      </div>
+    </article>
+  </section>
+  <section class="bio" id="about">
+    <h2>Mon parcours</h2>
+    <div>
+      <p>En conception aéronautique, je travaille sur CATIA et je vérifie la cohérence des plans avec les nomenclatures. VERICAD est né de ce besoin de voir le détail signalé sans perdre de vue le plan.</p>
+      <p>J’ai développé l’interface de revue et les démonstrations de ce site. Vous pouvez rejouer un suivi, examiner les actions proposées par un agent et consulter les mesures derrière chaque graphique.</p>
+      <div class="deep"><a href="agent.html#retrievers">Évaluation de la recherche</a><a href="case-tracking.html?lang=fr">Suivi d’objets</a><a href="agent.html">Actions de l’agent</a><a href="experiments.html">Expériences</a></div>
+      <dl>
+        <dt>Métier</dt><dd>Conception aéronautique, CATIA et mise en plan</dd>
+        <dt>Formation</dt><dd>Data science · Liora / Mines Paris – PSL</dd>
+        <dt>Langues</dt><dd>Français et anglais</dd>
+      </dl>
+    </div>
+  </section>
+  <section id="contact" class="bio">
+    <h2>Contact</h2>
+    <div><p>Je recherche un CDI à Paris en vision par ordinateur, en inférence ou en IA appliquée.</p>
+      <a class="email" href="mailto:contact@lyftium.com">contact@lyftium.com <span aria-hidden="true">↗</span></a>
+    </div>
+  </section>
+</main>
+<footer class="wrap"><a href="fr.html">lyftium</a><a href="https://github.com/lyftium">GitHub ↗</a><a href="https://www.kaggle.com/lyftium">Kaggle ↗</a><a href="experiments.html#credits">Crédit photo</a></footer>
+</body>
+</html>

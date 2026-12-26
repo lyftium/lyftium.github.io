@@ -6,8 +6,9 @@ Static portfolio website (`index.html`, `vericad.html`, `llms.txt`, `sitemap.xml
 
 | File | Role |
 |---|---|
-| `index.html` | Bilingual hiring homepage with interactive tracking preview and project filters |
-| `experiments.html` | Previous portfolio content, detailed experiments and results |
+| `index.html` | English hiring homepage. French version in `fr.html` |
+| `projects.html` | Interactive tracking preview and project filters |
+| `experiments.html` | Detailed experiments with a link to `RESULTS.md` |
 | `vericad.html` | VERICAD local on-prem drawing checks for aerospace and mechanical drawings |
 | `gollamc.html` | `noindex` redirect page preserving legacy URL compatibility |
 | `sitemap.xml` / `robots.txt` / `llms.txt` | Crawler & LLM discovery indexes |

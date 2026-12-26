@@ -1,8 +1,13 @@
 # lyftium.github.io
 
-> Applied AI and computer vision portfolio of @lyftium, Paris, FR/EN, open to CDI. VERICAD is a local engineering drawing review workbench. The interactive case study links 14 assembly drawing items to their parts list using known PDF regions. Public artifacts include a dataset compiler, screenshots and two single-page Qwen2-VL trials, each scoring 0/1.
+> Aircraft designer and data scientist based in Paris. Selected work covers edge detection, language model serving and VERICAD drawing review. Public results include hardware, datasets and evaluation limits.
 
 ## Primary
+
+- https://lyftium.github.io/fr.html
+- https://lyftium.github.io/projects.html
+- https://lyftium.github.io/experiments.html
+- https://github.com/lyftium/lyftium.github.io/blob/main/RESULTS.md
 
 - https://lyftium.github.io/agent.html
 

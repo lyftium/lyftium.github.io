@@ -225,25 +225,22 @@
     #interface,figure[id] {scroll-margin-top:6rem}
     figure a img {cursor:zoom-in}
   </style>
+<link rel="icon" href="assets/mark.svg">
+<link rel="stylesheet" href="case.css">
 </head>
 <body>
-  <header class="site-header">
-    <a class="brand" href="index.html">lyftium</a>
-    <nav aria-label="Primary">
-      <a href="index.html">Index</a>
-      <a href="https://github.com/lyftium/VERICAD">GitHub</a>
-      <a href="https://github.com/lyftium/VERICAD/blob/main/docs/CAD_AI_ARCHITECTURE.md">CAD architecture</a>
-      <a href="mailto:contact@lyftium.com">Contact</a>
-    </nav>
-  </header>
+  <header class="mast">
+  <a class="wordmark" href="index.html"><img src="assets/mark.svg" width="34" height="32" alt="">lyftium</a>
+  <nav aria-label="Main"><a href="index.html#work">Work</a><a href="experiments.html">Experiments</a><a href="mailto:contact@lyftium.com">Contact</a></nav>
+</header>
   <main>
     <div class="eyebrow">VERICAD / Aerospace drawing review</div>
     <h1>From a callout to a part number</h1>
     <section class="feature" aria-label="Interactive assembly drawing">
       <div class="selection">
-        <h2>Which part is this?</h2>
+        <h2>Find a part</h2>
         <p>Choose an item to highlight its callouts in section A–A and read the quantity from the bill of materials.</p>
-        <div class="parts" role="group" aria-label="Item number"><button type="button" aria-pressed="false">1</button><button type="button" aria-pressed="false">2</button><button type="button" aria-pressed="false">3</button><button type="button" aria-pressed="false">4</button><button type="button" aria-pressed="false">5</button><button type="button" aria-pressed="false">6</button><button type="button" aria-pressed="false">7</button><button type="button" aria-pressed="false">8</button><button type="button" aria-pressed="false">9</button><button type="button" aria-pressed="false">10</button><button type="button" aria-pressed="false">11</button><button type="button" aria-pressed="false">12</button><button type="button" aria-pressed="true">13</button><button type="button" aria-pressed="false">14</button></div>
+        <noscript><style>.parts{display:none}</style><p>Item 13 is shown below. Enable JavaScript to highlight other parts.</p></noscript><div class="parts" role="group" aria-label="Item number"><button type="button" aria-pressed="false">1</button><button type="button" aria-pressed="false">2</button><button type="button" aria-pressed="false">3</button><button type="button" aria-pressed="false">4</button><button type="button" aria-pressed="false">5</button><button type="button" aria-pressed="false">6</button><button type="button" aria-pressed="false">7</button><button type="button" aria-pressed="false">8</button><button type="button" aria-pressed="false">9</button><button type="button" aria-pressed="false">10</button><button type="button" aria-pressed="false">11</button><button type="button" aria-pressed="false">12</button><button type="button" aria-pressed="true">13</button><button type="button" aria-pressed="false">14</button></div>
         <div class="readout" aria-live="polite" aria-atomic="true"><strong>MS20500-1214</strong>Item 13 · 2 callouts in this view · 4 required</div>
         <div class="context"><p>Item 13 illustrates the trap. The drawing labels the nut twice. The parts list calls for four. I keep the label count separate from the assembly quantity.</p>
         <p class="hint">This interactive example uses precomputed PDF text and positions from a public engineering manual, PDF page 92. All 14 part numbers match the reference for this sheet.</p>
