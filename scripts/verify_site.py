@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 from html.parser import HTMLParser
 import json
 from pathlib import Path
@@ -307,6 +308,26 @@ def _check_drawing_example() -> dict[str, Any]:
     return {"ok": ok, "labels": count, "different_counts": different}
 
 
+def _check_formation() -> dict[str, Any]:
+    """Validate the published recording against the claims on the flight study page."""
+    assets = REPO_ROOT / "assets"
+    try:
+        data = json.loads((assets / "formation.json").read_text(encoding="utf-8"))
+        digest = hashlib.sha256((assets / "formation.mp4").read_bytes()).hexdigest()
+        frames = data["frames"]
+        ok = (
+            digest == data["video"]
+            and (assets / "formation.webm").stat().st_size > 0
+            and len(frames) == 300
+            and (data["width"], data["height"], data["fps"]) == (1152, 648, 30)
+            and all(len(f["d"]) == 4 and sorted(t[0] for t in f["t"]) == [1, 2, 3, 4]
+                    for f in frames)
+        )
+        return {"ok": ok, "frames": len(frames)}
+    except (OSError, KeyError, ValueError, TypeError, IndexError) as exc:
+        return {"ok": False, "error": str(exc)}
+
+
 def _check_fixture_names() -> dict[str, Any]:
     hits: list[str] = []
     for path in sorted(REPO_ROOT.rglob("*")):
@@ -330,6 +351,7 @@ def main(argv: list[str] | None = None) -> int:
         "agents_md": _check_agents_md(),
         "html_pages": _check_html_pages(),
         "drawing_example": _check_drawing_example(),
+        "airshow_replay": _check_formation(),
         "sitemap_and_meta": _check_sitemap_and_meta(),
         "privacy": _check_privacy(),
         "fixture_names": _check_fixture_names(),

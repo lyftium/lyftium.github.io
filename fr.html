@@ -28,6 +28,7 @@ function followStudyLink(){
 followStudyLink();
 addEventListener('hashchange',followStudyLink);
 </script>
+<link rel="stylesheet" href="flight.css">
 </head>
 <body>
 <a class="skip" href="#content">Aller au contenu</a>
@@ -46,31 +47,44 @@ addEventListener('hashchange',followStudyLink);
     <div>
       <div class="where"><i></i> Mobilité géographique <span>/</span> Disponible en CDI</div>
       <h1>Vision &amp; IA<br>appliquée<span>.</span></h1>
-      <p>Je conçois des pièces aéronautiques sur CATIA. J’ai créé VERICAD pour faciliter la relecture des plans. Je mesure aussi ce que les modèles de vision manquent quand on accélère les calculs.</p>
+      <p>Ingénieur aéronautique, je développe des outils de vision par ordinateur. Mes projets vont du suivi vidéo d’avions à VERICAD, mon outil de relecture de plans issus de CATIA.</p>
       <div class="actions">
         <a class="primary" href="#vericad">Voir VERICAD <span aria-hidden="true">↓</span></a>
         <a class="paper" href="lyftium.pdf">Portfolio PDF <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 2v11m-4-4 4 4 4-4M3 13v4h14v-4"/></svg></a>
       </div>
     </div>
-    <div class="tracker">
-      <div class="track-head"><strong>Suivi d’objets</strong><span>Simulation</span></div>
-      <a class="track-view" href="demos/tracking/index.html">
-        <img id="replay-cover" width="1280" height="720" src="assets/crossing.png" alt="Trajectoires simulées de plusieurs objets qui se croisent">
-        <canvas hidden id="tracking-preview" width="1280" height="720" role="img" aria-label="Trajectoires simulées de plusieurs objets qui se croisent"></canvas>
-      </a>
-      <div hidden id="replay-controls">
-        <button type="button" id="play">Lecture</button>
-        <input type="range" id="timeline" aria-label="Position de lecture" min="0" step="1" value="46">
-        <span id="frame-number"></span>
-      </div>
-      <div class="track-foot">
-        <select id="mode" aria-label="Méthode de suivi">
-          <option value="appearance">Mouvement + apparence</option>
-          <option value="motion">Mouvement seul</option>
-        </select>
-        <a href="demos/tracking/index.html">Démo complète ↗</a>
-      </div>
+    <div id="flight" class="flight">
+  <div class="flight-head">
+    <strong><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 8V3h5m10 0h5v5M2 16v5h5m10 0h5v-5M5 14l7-7 7 7-7-3zM9 17l3-2 3 2"/></svg>Suivi aérien</strong>
+    <span class="flight-status" id="flight-status">TORONTO / 2023</span>
+  </div>
+  <div class="flight-feed">
+    <video id="formation" width="1152" height="648" muted playsinline preload="metadata" loop controls aria-label="Quatre avions en formation serrée au meeting de Toronto">
+      <source src="assets/formation.mp4" type="video/mp4">
+      <source src="assets/formation.webm" type="video/webm">
+      <a href="assets/formation.mp4">Ouvrir la vidéo</a>
+    </video>
+    <canvas id="tracking-preview" width="1152" height="648" aria-hidden="true"></canvas>
+    <div class="flight-overlay" hidden aria-hidden="true">
+      <span>TORONTO <i></i> 2023</span><span>30 FPS</span>
+      <span id="fcounter">001 / 300</span><span>2D · MOT</span>
     </div>
+  </div>
+  <div id="replay-controls" hidden>
+    <button id="play" type="button" aria-label="Lecture"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 2.5 17 10 5 17.5Z"/></svg></button>
+    <input id="timeline" type="range" min="0" max="299" step="1" value="0" aria-label="Position de lecture">
+    <span id="frame-number">0:00 / 0:10</span>
+    <button id="enlarge" type="button" aria-label="Plein écran"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 8V2h6m4 0h6v6M2 12v6h6m4 0h6v-6" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+  </div>
+  <div class="flight-foot">
+    <div class="layers" role="group" hidden aria-label="Affichage">
+      <button type="button" data-layer="video" aria-pressed="false">Vidéo</button>
+      <button type="button" data-layer="d" aria-pressed="false">YOLO11n</button>
+      <button type="button" data-layer="t" aria-pressed="true">Suivi</button>
+    </div>
+    <a id="flight-link" href="case-tracking.html?lang=fr#flight-study">Méthode ↗</a>
+  </div>
+</div>
     <script defer src="assets/tracking.js"></script>
   </div>
   <section id="work">
