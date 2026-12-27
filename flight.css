@@ -69,16 +69,17 @@ body:has(.flight.expanded){overflow:hidden}
 .motion-line{width:19%;max-height:42px;overflow:visible}
 @container(max-width:580px){
  .motion-line{display:none}
- .analysis-strip{padding:10px 12px;gap:8px;flex-wrap:wrap}
- .track-ids{gap:4px}
+ .analysis-strip{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"ids type" "speed alt";align-items:center;padding:10px 12px;gap:8px 12px}
+ .track-ids{grid-area:ids;gap:4px}
+ .read-type{grid-area:type;text-align:right}
+ .read-speed{grid-area:speed;min-width:0}
+ .read-alt{grid-area:alt;min-width:0;text-align:right}
  .track-ids button{min-width:30px;font-size:12px}
- .analysis-strip span{font-size:9px}.analysis-strip strong{font-size:13px}
- .read-speed{min-width:78px}.read-alt{min-width:68px}
+ .analysis-strip span{font-size:10px}.analysis-strip strong{font-size:14px}
 }
 @container(max-width:340px){
  .track-ids button{min-width:26px}
- .analysis-strip{padding:8px 8px;gap:6px}
- .read-speed{min-width:70px}.read-alt{min-width:60px}
+ .analysis-strip{padding:8px;gap:6px 8px}
 }
 .flight:is(:fullscreen,.expanded)>*{width:min(100vw,calc((100dvh - 232px)*16/9))}
 @media(max-height:530px) and (orientation:landscape){

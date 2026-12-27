@@ -128,7 +128,8 @@ function draw(){
   ctx.stroke();ctx.globalAlpha=1;
  }
  for(const ref of f.reference){const [x,y]=xy(ref.position);circle(ctx,x,y,9,null,"#e5edf8");}
- for(const t of f.tracks){const [x,y]=xy(t.position);circle(ctx,x,y,5,t.coasting?null:color(t.id),color(t.id),t.coasting);ctx.fillStyle=color(t.id);ctx.font="11px ui-monospace,monospace";const aFt=Math.round(t.position[2]*3.28084);ctx.fillText(`T${t.id} ${Math.round(t.speed*1.943844)}kt ${aFt>=0?"+":""}${aFt}ft`,x+10,y-8);}
+ const placedLabels=[];
+ for(const t of f.tracks){const [x,y]=xy(t.position);circle(ctx,x,y,5,t.coasting?null:color(t.id),color(t.id),t.coasting);ctx.fillStyle=color(t.id);ctx.font="11px ui-monospace,monospace";const aFt=Math.round(t.position[2]*3.28084);const tag=`T${t.id} ${Math.round(t.speed*1.943844)}kt ${aFt>=0?"+":""}${aFt}ft`;const tw=ctx.measureText(tag).width;let lx=x+10,ly=y-8;if(lx+tw>w-8)lx=x-10-tw;const hit=()=>placedLabels.some(r=>lx<r[2]+4&&lx+tw>r[0]-4&&Math.abs(ly-r[1])<13);let tries=0;while(hit()&&tries<8){ly+=(tries%2===0?14:-14)*(Math.floor(tries/2)+1);tries++;}ly=Math.max(28,Math.min(h-8,ly));placedLabels.push([lx,ly,lx+tw]);ctx.strokeStyle=color(t.id);ctx.globalAlpha=.45;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(lx<x?lx+tw:lx,ly-3);ctx.stroke();ctx.globalAlpha=1;ctx.fillText(tag,lx,ly);}
  const [ox,oy]=xy(f.observer);ctx.fillStyle="#ffffff";ctx.fillRect(ox-6,oy-6,12,12);ctx.fillText("Observer",ox+10,oy+4);
  const cam=setupCanvas($("camera"));
  const cs=Math.min(cam.w/r.width,cam.h/r.height),left=(cam.w-r.width*cs)/2,top=(cam.h-r.height*cs)/2;
