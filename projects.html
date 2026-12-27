@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -87,6 +87,7 @@ footer{padding:28px 0;display:flex;justify-content:space-between;gap:20px;flex-w
 </style>
 <link rel="icon" href="assets/mark.svg"><style>@font-face{font-family:Geist;src:url(assets/geist.woff2);font-weight:100 900;font-display:swap}body{font-family:Geist,sans-serif}h1{font-size:clamp(40px,5.7vw,75px)}:root:not([data-theme=dark]){--accent:#d3470a;--dark:#222422;--lime:#ffb38c} :root[data-theme=light]{--bg:#faf9f5;--fg:#1c1e1d;--accent-text:#ac3207}@media(prefers-color-scheme:light){:root:not([data-theme=dark]){--bg:#faf9f5;--fg:#1c1e1d;--accent-text:#ac3207}}</style><style>@media(max-width:560px){.preview-controls{flex-wrap:wrap;min-width:0}.preview-controls>*{min-width:0;max-width:100%}#mode{width:100%}}</style>
 <link rel="stylesheet" href="flight.css">
+<link rel="stylesheet" href="study.css">
 </head>
 <body>
 <a class="skip" href="#content"><span data-fr="Aller au contenu">Skip to content</span></a>
@@ -116,11 +117,11 @@ footer{padding:28px 0;display:flex;justify-content:space-between;gap:20px;flex-w
 </div>
 <div id="flight" class="flight">
   <div class="flight-head">
-    <strong><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 8V3h5m10 0h5v5M2 16v5h5m10 0h5v-5M5 14l7-7 7 7-7-3zM9 17l3-2 3 2"/></svg><span data-fr="Suivi aérien">Aircraft tracking</span></strong>
+    <strong><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M2 8V3h5m10 0h5v5M2 16v5h5m10 0h5v-5M5 14l7-7 7 7-7-3zM9 17l3-2 3 2"/></svg>F/A-18 Super Hornet</strong>
     <span class="flight-status" id="flight-status">TORONTO / 2023</span>
   </div>
   <div class="flight-feed">
-    <video id="formation" width="1152" height="648" autoplay muted playsinline preload="auto" loop controls aria-label="Four aircraft flying in close formation at the Toronto air show">
+    <video id="formation" width="1152" height="648" muted playsinline preload="auto" loop controls aria-label="Four aircraft flying in close formation at the Toronto air show">
       <source src="assets/formation.mp4" type="video/mp4">
       <source src="assets/formation.webm" type="video/webm">
       <a href="assets/formation.mp4"><span data-fr="Ouvrir la vidéo">Open the recording</span></a>

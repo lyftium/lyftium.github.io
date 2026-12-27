@@ -315,8 +315,19 @@ def _check_formation() -> dict[str, Any]:
         data = json.loads((assets / "formation.json").read_text(encoding="utf-8"))
         digest = hashlib.sha256((assets / "formation.mp4").read_bytes()).hexdigest()
         frames = data["frames"]
+        types = json.loads((assets / "airshow-types.json").read_text(encoding="utf-8"))
+        votes = types["votes"]
         ok = (
-            digest == data["video"]
+            digest == data["video"] == types["video"]
+            and types["step"] == 15
+            and len(types["classes"]) == len(set(types["classes"])) == 5
+            and set(votes) == {"1", "2", "3", "4"}
+            and all(
+                len(votes[str(i)]) == 20
+                and votes[str(i)].count("fighter jet") == count
+                and votes[str(i)].count("propeller airplane") == 20 - count
+                for i, count in enumerate((20, 17, 16, 17), 1)
+            )
             and (assets / "formation.webm").stat().st_size > 0
             and len(frames) == 300
             and (data["width"], data["height"], data["fps"]) == (1152, 648, 30)
@@ -324,6 +335,27 @@ def _check_formation() -> dict[str, Any]:
                     for f in frames)
         )
         return {"ok": ok, "frames": len(frames)}
+    except (OSError, KeyError, ValueError, TypeError, IndexError) as exc:
+        return {"ok": False, "error": str(exc)}
+
+
+def _check_fusion() -> dict[str, Any]:
+    """Keep the study's lightweight comparison in sync with the published replay."""
+    def payload(path: str, element: str) -> Any:
+        text = (REPO_ROOT / path).read_text(encoding="utf-8")
+        script = re.search(rf'<script [^>]*id="{element}"[^>]*>(.*?)</script>', text, re.S)
+        if script is None:
+            raise ValueError(f"Missing {element} in {path}")
+        return json.loads(script.group(1))
+
+    try:
+        replay = payload("demos/perception/fusion/index.html", "data")["replays"][:3]
+        study = payload("case-tracking.html", "bench-data")
+        expected = [[r["modes"][key]["metrics"] for key in ("camera", "fused")] for r in replay]
+        labels = ["All sensors", "Camera interruption", "Range outliers and GNSS interruption"]
+        ok = (study == expected and [r["scenario"] for r in replay] == labels
+              and all(m["reference"] == 710 for row in study for m in row))
+        return {"ok": ok, "scenarios": len(study)}
     except (OSError, KeyError, ValueError, TypeError, IndexError) as exc:
         return {"ok": False, "error": str(exc)}
 
@@ -352,6 +384,7 @@ def main(argv: list[str] | None = None) -> int:
         "html_pages": _check_html_pages(),
         "drawing_example": _check_drawing_example(),
         "airshow_replay": _check_formation(),
+        "fusion_comparison": _check_fusion(),
         "sitemap_and_meta": _check_sitemap_and_meta(),
         "privacy": _check_privacy(),
         "fixture_names": _check_fixture_names(),

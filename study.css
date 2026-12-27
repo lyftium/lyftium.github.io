@@ -1,0 +1,11 @@
+:root[data-theme=dark]{color-scheme:dark;--bg:#060b12;--fg:#eff6ff;--muted:#b5c5d5;--line:#2a4152;--card:#0c1825;--accent:#66eaff;--accent-text:#74eaff;--dark:#0b1c2b;--lime:#66eaff;--soft:#152b40}
+:root[data-theme=light]{color-scheme:light}
+#compare span{display:block;margin-bottom:6px;color:var(--muted)}
+#scenario{padding:.7em;max-width:100%;border:1px solid var(--accent);background:var(--card);color:var(--fg);border-radius:5px;font:inherit;font-size:15px}
+#bench{border-collapse:collapse;width:100%;margin:1rem 0;font-size:clamp(13px,2.4vw,16px);font-variant-numeric:tabular-nums}
+#bench th,#bench td{border-bottom:1px solid var(--line);text-align:right;padding:.6em .35em}
+#bench th{font-weight:500}
+#bench th:first-child{text-align:left;padding-left:0}
+#bench tr>:last-child{color:var(--accent);background:var(--card)}
+#trade{border-left:2px solid var(--accent);padding-left:.9em}
+#fusion>div{min-width:0}#scenario{width:100%}

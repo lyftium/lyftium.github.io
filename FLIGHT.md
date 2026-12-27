@@ -4,6 +4,14 @@
 
 The camera pans with four aircraft in close formation. Select **Video** to inspect the source, **YOLO11n** to see detections with rounded model scores, or **Tracks** to see the identities carried forward by the tracker. Pause and scrub the timeline to compare the same frame. The trails show image coordinates over up to 45 frames. Camera motion contributes to those paths.
 
+## Reading an aircraft
+
+Select a track number or click an aircraft. The percentage on a selected box is the score of the overlapping YOLO11n airplane detection. The CLIP vote count under the film summarizes the whole track. The aircraft model in the header is an editorial annotation from the [Blue Angels fleet history](https://www.blueangels.navy.mil/history/) and the [Toronto show dates](https://www.dvidshub.net/news/printable/410628). The team transitioned to the F/A-18 Super Hornet in 2021.
+
+I sampled every fifteenth frame starting with frame zero. For each track I compared the cropped box to five fixed text prompts using [CLIP ViT-B/32](https://huggingface.co/openai/clip-vit-base-patch32). It ranked fighter jet first on 20, 17, 16 and 17 of 20 crops. All ten remaining votes went to propeller airplane. Similar images, paint schemes, adjacent aircraft in a crop and the choice of prompts can bias this result. This is a single formation of one aircraft type. The counts show agreement across crops, not classification accuracy on unseen aircraft. [Inspect the votes](assets/airshow-types.json).
+
+The plot covers ten seconds. Each point is the distance between box centres six frames before and six frames after the selected frame, divided by the elapsed seconds. Endpoints use a shorter window clipped to the recording. Units are source pixels per second at 1152 × 648. The short arrows show movement over three frames with length clipped for legibility. The camera pans with the jets. Neither the arrows nor this speed estimate gives physical airspeed, altitude or heading.
+
 ## Evidence and scope
 
 - A single 10-second recording at 30 frames per second, with 300 frames and 1,200 aircraft detections. Four track IDs persist in the output from the first frame to the last.
@@ -19,6 +27,8 @@ From this repository root in a Python 3.11 virtual environment, use a local copy
 python -m pip install ultralytics==8.4.188 torch==2.14.1 opencv-python==5.0.0.93
 python -m pip install git+https://github.com/lyftium/edge-uav-tracker-rt.git@c02f822d2ff1955ae18f908f1ac6b5c4300a44cb
 python scripts/formation_replay.py /path/to/yolo11n.pt
+python -m pip install transformers==4.57.6 pillow==13.0.0
+python scripts/airshow_types.py
 ```
 
 The recorded OpenCV runtime reported 5.1.0 (headless build 5.1.0.95). The source for inference is the committed 1152 × 648 MP4. Decoder and dependency versions can change numerical outputs. Each frame contains detector rows `d = [left, top, right, bottom, score_percent]` and tracker rows `t = [id, left, top, right, bottom]` in pixels. Use a local HTTP server to preview the static site.

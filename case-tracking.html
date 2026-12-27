@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <title>Aircraft tracking and occlusion tests | lyftium</title>
-<meta name="description" content="Drone Tracking Studio follows multiple objects and lets you compare two ways of keeping their identities when paths cross or detections disappear.">
+<meta name="description" content="Four aircraft fly across the screen. Can the tracker keep their identities straight? I use a real air show to inspect the output and controlled tests to measure errors.">
 <link rel="canonical" href="https://lyftium.github.io/case-tracking.html">
 <style>
 :root{color-scheme:light dark;--bg:#f4f3ec;--fg:#17251f;--muted:#526057;--line:#d5d8cc;--card:#fffef8;--accent:#a83c15;--dark:#142c25;--lime:#d8f58b}
@@ -33,11 +33,12 @@ footer{border-top:1px solid var(--line);padding:28px 0 48px}.next{display:grid;g
 @media(max-width:700px){header,main,footer{width:calc(100% - 32px)}.hero{padding:40px 0 30px}.intro{font-size:18px}section{grid-template-columns:1fr;gap:14px;padding:28px 0}.next{grid-template-columns:1fr}ol li{padding:16px 16px 16px 52px}ol li:before{left:16px}}
 </style>
 <link rel="icon" type="image/svg+xml" href="assets/lyftium-logo.svg">
+<link rel="stylesheet" href="study.css">
 </head>
 <body>
 <header><a data-localized href="index.html#projects">← <svg class="lyftium-logo" xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 38 34" aria-hidden="true" focusable="false" style="display:inline-block;flex:none;vertical-align:middle" fill="#f2531c"><path d="M0 24 13 1h8L8 24zm11 0L24 1h8L19 24zM5 33l4-7h28l-4 7z"/></svg> <span data-fr="Retour au portfolio">Back to portfolio</span></a><div class="controls"><button id="language" type="button" aria-label="Passer en français">FR</button><button id="theme" type="button"><span data-fr="Thème">Theme</span></button></div></header>
 <main>
-<div class="hero"><span class="eyebrow" data-fr="Vision par ordinateur et fusion de capteurs">Computer vision and sensor fusion</span><h1 data-fr="Du vol en formation aux occultations">Aircraft tracking and occlusion tests</h1><p class="intro" data-fr="Drone Tracking Studio suit plusieurs objets et permet de comparer deux méthodes pour conserver leur identité lorsque les trajectoires se croisent ou que des détections manquent.">Drone Tracking Studio follows multiple objects and lets you compare two ways of keeping their identities when paths cross or detections disappear.</p>
+<div class="hero"><span class="eyebrow" data-fr="Vision par ordinateur et fusion de capteurs">Computer vision and sensor fusion</span><h1 data-fr="Du vol en formation aux occultations">Aircraft tracking and occlusion tests</h1><p class="intro" data-fr="Quatre avions traversent l’image. Le suivi conserve-t-il leurs identités ? J’examine le résultat sur un vol filmé et je mesure les erreurs sur des essais contrôlés.">Four aircraft fly across the screen. Can the tracker keep their identities straight? I use a real air show to inspect the output and controlled tests to measure errors.</p>
 <div class="actions"><a class="btn" href="demos/perception/fusion/index.html"><span data-fr="Ouvrir la démo de suivi 3D">Open the 3D tracking demo</span> →</a><a class="btn" href="demos/tracking/index.html"><span data-fr="Ouvrir la démo de suivi 2D">Open the 2D tracking demo</span></a><a class="btn" href="demos/perception/navigation/index.html"><span data-fr="Explorer la navigation">Explore navigation</span></a></div>
 <p class="note" data-fr="La démo 3D utilise la séquence publique KITTI 0000 avec des mesures de capteurs simulées, ainsi que des scènes synthétiques. La démo 2D distincte rejoue quatre scènes aériennes synthétiques.">The 3D demo uses the public KITTI sequence 0000 with simulated sensor measurements, along with synthetic scenes. The separate 2D demo replays four synthetic aerial scenes.</p></div>
 <section id="flight-study">
@@ -45,11 +46,41 @@ footer{border-top:1px solid var(--line);padding:28px 0 48px}.next{display:grid;g
 <div>
 <p data-fr="J’ai traité les 300 images d’un vol des Blue Angels à Toronto. YOLO11n repère les quatre avions sur chaque image. Mon système de suivi conserve quatre identifiants pendant les dix secondes de la séquence.">I ran YOLO11n on all 300 frames of a Blue Angels display in Toronto. It detected four aircraft in each frame. My tracker kept four IDs throughout the ten-second clip.</p>
 <p data-fr="Un filtre de Kalman prédit la position de chaque avion dans l’image. L’algorithme hongrois associe les détections aux pistes. Les trajectoires incluent le mouvement de la caméra.">A Kalman filter predicts each aircraft’s position in the image. Hungarian assignment pairs the new detections with existing tracks. Camera movement contributes to the trails.</p>
+<h3 data-fr="Quel avion reconnaît le modèle ?">What can the model identify?</h3>
+<p data-fr="Toutes les 15 images, CLIP compare chaque avion à cinq descriptions. La catégorie « avion de chasse » arrive en tête sur 20, 17, 16 et 17 extraits sur 20 pour les pistes 01 à 04. Les dix autres votes vont à l’avion à hélice. Ces votes mesurent la cohérence du classement sur un seul vol.">Every 15 frames, CLIP compares each aircraft crop with five descriptions. Fighter jet wins 20, 17, 16 and 17 of 20 votes for tracks 01 to 04. The other ten votes go to propeller airplane. These counts describe consistency on one flight.</p>
+<p><span data-fr="Le type F/A-18 Super Hornet vient de l’historique de la patrouille.">The F/A-18 Super Hornet label comes from the team’s aircraft history.</span> <a href="https://www.blueangels.navy.mil/history/" data-fr="Source officielle">Team history</a> · <a href="assets/airshow-types.json" data-fr="Votes par extrait">Per-crop votes</a></p>
+<h3 data-fr="Que mesure la vitesse ?">What does speed mean here?</h3>
+<p data-fr="Cliquez sur un avion ou son numéro. La courbe suit la vitesse du centre du cadre dans l’image d’origine, en pixels par seconde. Une caméra qui suit parfaitement l’avion peut ramener cette vitesse à zéro. La vidéo seule ne donne pas sa vitesse de vol. Le pourcentage affiché sur le cadre est le score de détection de YOLO11n.">Pick a plane or its number. The plot shows how fast the centre of its box moves in the original image, in pixels per second. A perfect camera pan can bring this reading to zero. Flight speed is unknown. The percentage on the box is the YOLO11n detection score.</p>
 <p data-fr="La vidéo rejoue des résultats calculés hors ligne. Les 30 images par seconde décrivent le film. La formation reste stable et les identités ne sont pas annotées indépendamment. Cette séquence ne mesure donc ni la précision ni les performances embarquées.">The browser replays offline results. The 30 fps figure describes the recording. The formation stays stable and there are no independent identity labels, so this clip cannot establish tracking accuracy or embedded performance.</p>
 <div class="links"><a id="watch-flight" href="index.html#flight" data-fr="Revoir le vol">Replay flight</a><a href="https://github.com/lyftium/lyftium.github.io/blob/main/FLIGHT.md" data-fr="Méthode et code">Method and code</a><a href="assets/formation.json" data-fr="Données par image">Frame data</a><a href="demos/perception/fusion/index.html" data-fr="Étude 3D distincte">Separate 3D study</a></div>
 <p class="note" style="margin-top:1rem"><a href="https://commons.wikimedia.org/wiki/File:USAF_Blue_Angels_in_close_formation.webm">Blue Angels in close formation</a> · Lucastphotography · Toronto 2023 · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <span data-fr="Vidéo redimensionnée et transcodée, avec filtre et annotations au choix.">Resized and transcoded, with optional grading and overlays.</span></p>
 </div>
 </section>
+<section id="identity"><h2 data-fr="Suivi 2D">2D tracking</h2>
+<div><h3 data-fr="23 changements d’identité, puis 6">From 23 identity switches to 6</h3>
+<p data-fr="J’ai rejoué les mêmes détections sur quatre scènes synthétiques. En ajoutant l’apparence au mouvement, le nombre de changements d’identité passe de 23 à 6. Le score moyen IDF1, qui mesure la continuité des identités, passe de 90,11 % à 92,42 %.">I replayed identical detections in four synthetic scenes. Adding appearance to motion reduced identity switches from 23 to 6. Mean IDF1, a measure of identity consistency, rose from 90.11% to 92.42%.</p>
+<div class="links"><a href="demos/tracking/index.html" data-fr="Comparer les pistes">Compare tracks</a><a href="https://github.com/lyftium/edge-uav-tracker-rt/blob/c02f822d2ff1955ae18f908f1ac6b5c4300a44cb/results/bench_receipt.json" data-fr="Résultats bruts">Raw results</a></div></div></section>
+<section id="fusion"><h2 data-fr="Fusion 3D">3D fusion</h2>
+<div><h3 data-fr="Une meilleure position peut masquer des erreurs de suivi">Lower position error can hide tracking failures</h3>
+<p data-fr="Sur KITTI 0000, les positions de référence viennent d’une séquence routière. Les mesures de caméra et de distance sont simulées. Changez de scénario pour comparer les mêmes 710 observations de référence.">KITTI 0000 provides reference positions from a road sequence. Camera and range measurements are simulated. Switch scenarios to compare the same 710 reference observations.</p>
+<label hidden id="compare"><span data-fr="Scénario">Scenario</span> <select id="scenario">
+<option data-fr="Tous les capteurs">All sensors</option>
+<option data-fr="Coupure de caméra">Camera interruption</option>
+<option data-fr="Distances bruitées et perte GNSS">Range outliers and GNSS interruption</option>
+</select></label>
+<table id="bench"><thead><tr><th scope="col" data-fr="Mesure">Metric</th><th scope="col" data-fr="Caméra">Camera</th><th scope="col" data-fr="Fusion">Fused</th></tr></thead>
+<tbody>
+<tr><th scope="row" data-fr="Erreur 3D (RMSE)">3D error (RMSE)</th><td>0.987 m</td><td>0.224 m</td></tr>
+<tr><th scope="row" data-fr="Associations">Matches</th><td>689</td><td>695</td></tr>
+<tr><th scope="row" data-fr="Rappel">Recall</th><td>97.0%</td><td>97.9%</td></tr>
+<tr><th scope="row" data-fr="Précision">Precision</th><td>96.1%</td><td>83.7%</td></tr>
+<tr><th scope="row" data-fr="Changements d’identité">ID switches</th><td>0</td><td>6</td></tr>
+</tbody></table>
+<p id="trade" aria-live="polite">Fusion finds six more matches and introduces six identity switches.</p>
+<p class="note" data-fr="La racine de l’erreur quadratique moyenne (RMSE) ne porte que sur les associations à moins de 3 m. Elle exclut les objets manqués. Le rappel mesure la part des références retrouvées et la précision celle des prédictions associées. Évaluation simplifiée, hors classement officiel.">Root mean square error (RMSE) only counts matches within 3 m. Missed objects are excluded. Recall measures the share of references found, precision the share of predictions matched. This is a simplified evaluation outside the official leaderboard.</p>
+<div class="links"><a href="demos/perception/fusion/index.html" data-fr="Examiner le suivi 3D">Inspect 3D tracks</a><a href="demos/perception/KITTI-NOTICE.txt" data-fr="Source et licence KITTI">KITTI data and licence</a></div>
+</div></section>
+<script type="application/json" id="bench-data">[[{"rmse_m":0.987,"recall":0.9704,"precision":0.9609,"id_switches":0,"matched":689,"reference":710},{"rmse_m":0.224,"recall":0.9789,"precision":0.8373,"id_switches":6,"matched":695,"reference":710}],[{"rmse_m":1.026,"recall":0.8493,"precision":0.9481,"id_switches":3,"matched":603,"reference":710},{"rmse_m":0.253,"recall":0.9789,"precision":0.8313,"id_switches":13,"matched":695,"reference":710}],[{"rmse_m":1.026,"recall":0.8493,"precision":0.9481,"id_switches":3,"matched":603,"reference":710},{"rmse_m":0.246,"recall":0.8648,"precision":0.7912,"id_switches":7,"matched":614,"reference":710}]]</script>
 <section><h2 data-fr="Le problème">The problem</h2><div><p data-fr="Les détections ne disent pas, à elles seules, si un objet d’une image est le même que dans l’image suivante. Lorsque des objets se croisent, disparaissent brièvement ou sont confondus avec de fausses détections, le suivi peut échanger leurs identités.">Detections alone do not tell you whether an object in one frame is the same object in the next. When objects cross, leave the camera&#x27;s view briefly, or are confused with false detections, a tracker can switch their identities.</p></div></section>
 <section><h2 data-fr="Architecture">Architecture</h2><div><ol><li><h3 data-fr="Lire les détections">Read detections</h3><p data-fr="Lire une séquence simulée ou importer les détections d’un autre système.">Read a simulated sequence or import detections from another system.</p></li><li><h3 data-fr="Prédire le mouvement">Predict motion</h3><p data-fr="Un filtre de Kalman prédit la position suivante de chaque objet suivi.">A Kalman filter predicts where each tracked object should appear next.</p></li><li><h3 data-fr="Associer les détections">Associate detections</h3><p data-fr="L’algorithme hongrois associe les détections aux trajectoires selon le mouvement et, en option, l’apparence.">Hungarian assignment matches detections to tracks using motion, and optionally appearance.</p></li><li><h3 data-fr="Comparer et exporter">Compare and export</h3><p data-fr="Rejouer les deux méthodes, examiner les zones surveillées et exporter les trajectoires.">Replay both trackers, inspect monitored areas, and export tracks.</p></li></ol></div></section>
 <section><h2 data-fr="Choix techniques">Technical choices</h2><div><div class="choice"><h3 data-fr="Comparer sur les mêmes données">Compare on identical inputs</h3><p data-fr="Les deux méthodes reçoivent les mêmes détections. On voit ainsi plus facilement si l’apparence aide lorsque les objets se croisent.">Both trackers receive the same detections. This makes it easier to see whether appearance information helps when objects cross.</p></div><div class="choice"><h3 data-fr="Séparer le suivi de la détection">Keep tracking separate from detection</h3><p data-fr="L’application accepte les détections d’un détecteur externe, notamment au format MOTChallenge. Le visiteur peut superposer les trajectoires à une vidéo locale sans envoyer cette vidéo.">The application accepts detections from an external detector, including MOTChallenge files. A visitor can overlay tracks on a local video without uploading that video.</p></div><div class="choice"><h3 data-fr="Étendre le suivi à la troisième dimension">Extend tracking to three dimensions</h3><p data-fr="L’extension 3D estime la position de l’observateur à partir de données inertielles et GNSS, puis transforme les mesures de caméra et de distance en coordonnées du monde. Le visualiseur permet de comparer les résultats lors d’interruptions de caméra ou de défauts de mesure de distance ou de GNSS.">The 3D extension estimates the observer&#x27;s position from inertial and GNSS data, then transforms camera and range measurements into world coordinates. The viewer allows comparisons with camera interruptions and range or GNSS faults.</p></div></div></section>
@@ -67,12 +98,31 @@ const theme=document.getElementById("theme");
 let lang=new URLSearchParams(location.search).get("lang")==="fr"?"fr":"en";
 let selected=new URLSearchParams(location.search).get("theme");
 if(selected==="dark"||selected==="light")document.documentElement.dataset.theme=selected;
+const scenarios=JSON.parse(document.getElementById("bench-data").textContent);
+const picker=document.getElementById("scenario");
+function compare(){
+ const pair=scenarios[picker.selectedIndex];
+ const fmt=(v,d)=>v.toFixed(d).replace(".",lang==="fr"?",":".");
+ const cells=document.querySelectorAll("#bench td");
+ pair.forEach((m,i)=>{
+  const values=[fmt(m.rmse_m,3)+" m",m.matched,fmt(100*m.recall,1)+"%",fmt(100*m.precision,1)+"%",m.id_switches];
+  values.forEach((v,k)=>{cells[2*k+i].textContent=v;});
+ });
+ const matches=pair[1].matched-pair[0].matched;
+ const switches=pair[1].id_switches-pair[0].id_switches;
+ document.getElementById("trade").textContent=lang==="fr"?
+  `La fusion ajoute ${matches} associations et ${switches} changements d’identité. La précision baisse.`:
+  `Fusion adds ${matches} matches and ${switches} identity switches. Precision falls.`;
+}
+document.getElementById("compare").hidden=false;
+picker.addEventListener("change",compare);
 function apply(){
+ compare();
  document.documentElement.lang=lang;
  document.getElementById("watch-flight").href=(lang==="fr"?"fr.html":"index.html")+"#flight";
  entries.forEach(([e,en,fr])=>e.textContent=lang==="fr"?fr:en);
  language.textContent=lang==="fr"?"EN":"FR";
- language.setAttribute("aria-label",lang==="fr"?"Switch to English":"Passer en français");
+ language.setAttribute("aria-label",lang==="fr"?"EN · Switch to English":"FR · Passer en français");
  document.querySelectorAll("[data-localized]").forEach(a=>{
    const url=new URL(a.getAttribute("href"),location.href);
    if(lang==="fr")url.searchParams.set("lang","fr");else url.searchParams.delete("lang");

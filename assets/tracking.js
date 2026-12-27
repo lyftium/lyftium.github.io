@@ -56,6 +56,81 @@
     return score;
   }
 
+  // Offline replay only. A centred 0.4 s window smooths box jitter and never
+  // bridges the loop seam. All positions use the unscaled 1152 x 648 frame.
+  const ids = frames[0].t.map(row => row[0]);
+  const tracks = ids.map(id => frames.map(f => f.t.find(box => box[0] === id)));
+  const speeds = tracks.map(track => track.map((box, i) => {
+    const lo = Math.max(0, i-6), hi = Math.min(last, i+6);
+    const a = track[lo], b = track[hi];
+    if (!box || !a || !b || hi === lo) return null;
+    return Math.hypot(b[1]+b[3]-a[1]-a[3], b[2]+b[4]-a[2]-a[4]) * fps / (2*(hi-lo));
+  }));
+  const peak = Math.max(1, ...speeds.flat().filter(Number.isFinite));
+  let selected = 0, types;
+  const panel = document.createElement("div");
+  panel.className = "analysis-strip";
+  panel.innerHTML = `
+    <div class="track-ids" role="group"></div>
+    <div class="read-type"><span></span><strong></strong></div>
+    <div class="read-speed"><span></span><strong></strong></div>
+    <svg class="motion-line" viewBox="0 0 120 36" aria-hidden="true">
+      <path d="M0 34H120" stroke="#365060"/>
+      <polyline fill="none" stroke="currentColor" stroke-width="1.5"/>
+      <line y1="0" y2="36" stroke="white"/>
+      <circle r="3" fill="currentColor" stroke="#041321"/>
+    </svg>`;
+  const layerNote = document.createElement("div");
+  layerNote.className = "layer-note";
+  panel.append(layerNote);
+  player.insertBefore(panel, $("replay-controls"));
+  const idsGroup = panel.querySelector(".track-ids");
+  const graph = panel.querySelector("svg");
+  const speed = panel.querySelector(".read-speed strong");
+  const type = panel.querySelector(".read-type strong");
+  const sx = i => 120*i/last, sy = v => 32-28*v/peak;
+  const choices = ids.map((id, i) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = pad(id);
+    button.style.setProperty("--ink", inks[i]);
+    button.onclick = () => { selected = i; select(); render(video.currentTime, true); };
+    idsGroup.append(button);
+    return button;
+  });
+  function select() {
+    idsGroup.setAttribute("aria-label",words("Inspect an aircraft","Choisir un avion"));
+    choices.forEach((btn, i) => {
+      btn.setAttribute("aria-pressed", String(i === selected));
+      btn.setAttribute("aria-label", words("Track ","Piste ")+pad(ids[i]));
+    });
+    panel.style.setProperty("--track", inks[selected]);
+    panel.querySelector(".read-speed span").textContent = words("Image speed","Vitesse image");
+    const votes = types?.votes[ids[selected]] || [];
+    const count = votes.filter(v => v === "fighter jet").length;
+    const majority = count > votes.length/2;
+    panel.querySelector(".read-type span").textContent = majority ?
+      "CLIP · "+count+"/"+votes.length : "YOLO11n";
+    type.textContent = majority ? words("Fighter jet","Chasseur") : words("Aircraft","Avion");
+    graph.querySelector("polyline").setAttribute("points",
+      speeds[selected].map((v,i) => sx(i).toFixed(1)+","+sy(v).toFixed(1)).join(" "));
+  }
+  function updatePanel(n) {
+    if (mode !== "t") return;
+    const v = speeds[selected][n];
+    speed.textContent = v == null ? "—" : Math.round(v)+" px/s";
+    const line = graph.querySelector("line"), dot = graph.querySelector("circle");
+    line.setAttribute("x1", sx(n)); line.setAttribute("x2", sx(n));
+    dot.setAttribute("cx", sx(n)); dot.setAttribute("cy", sy(v));
+  }
+  select();
+  document.addEventListener("preview-language", select);
+  fetch("assets/airshow-types.json").then(r => r.ok ? r.json() : null).then(result => {
+    if (result?.video !== data.video || !ids.every(id => Array.isArray(result?.votes?.[id]))) return;
+    types = result;
+    select();
+  }).catch(() => { /* The detector class remains available without the optional votes. */ });
+
   function grid() {
     ctx.fillStyle=background;
     ctx.fillRect(0,0,width,height);
@@ -229,9 +304,15 @@
     timeline.setAttribute("aria-valuetext",words("Frame ","Image ")+(n+1)+" / "+frames.length);
     $("frame-number").textContent="0:"+pad(Math.floor(n/fps))+" / 0:"+pad(Math.round(frames.length/fps));
     $("fcounter").textContent=String(n+1).padStart(3,"0")+" / "+frames.length;
+    if (force && mode !== "t") {
+      layerNote.textContent = mode === "video"
+        ? words("Original view · Toronto air show, 2023", "Vue originale · Meeting de Toronto, 2023")
+        : words("Airplane · YOLO11n detection scores", "Avion · Scores de détection YOLO11n");
+    }
+    updatePanel(n);
     $("flight-status").textContent=mode==="video"?"TORONTO / 2023":
-      (mode==="t"?words("LOCK · ","VERROU · ")+pad(rows.length)+" TGT":pad(rows.length)+words(" detections"," détections"));
-    if(modeSpan) modeSpan.textContent=mode==="t"?("2D · MOT · LOCK "+rows.length+"/"+frames[0].t.length):"YOLO11n · DET";
+      pad(rows.length)+(mode==="t"?words(" tracks"," pistes"):words(" detections"," détections"));
+    if(modeSpan) modeSpan.textContent=mode==="t"?words("TRACK ","PISTE ")+pad(ids[selected]):"YOLO11n";
     ctx.clearRect(0,0,width,height);
     if(mode==="video") return;
     if(mode==="t") grid();
@@ -243,12 +324,15 @@
     for(const [id,x,y,r,b] of boxes) {
       const ink=mode==="t"?inks[(id-1)%inks.length]:"#ffdb73";
       if(mode==="t") {
+        ctx.save();
+        if (id !== ids[selected]) ctx.globalAlpha = .83;
         trace(id,ink);
         corners(x,y,r,b,ink);
         velocityArrow(id,(x+r)/2,(y+b)/2,ink);
         const sc=matchScore([x,y,r,b],dets);
-        const tag=sc!==null ? ("ID "+pad(id)+" · "+Math.round(sc)+"%") : ("ID "+pad(id));
+        const tag=sc!==null && id===ids[selected] && player.clientWidth>=500 ? ("ID "+pad(id)+" · "+Math.round(sc)+"%") : ("ID "+pad(id));
         label(x,y,r,b,tag,ink,cx,cy);
+        ctx.restore();
       } else {
         ctx.strokeStyle=ink;ctx.lineWidth=3;ctx.strokeRect(x,y,r-x,b-y);
         label(x,y,r,b,id+"%",ink,cx,cy);
@@ -279,6 +363,21 @@
     try { await video.play(); } catch { controls(); }
   }
   function toggle() {wanted=video.paused;sync();}
+  // Pick the nearest centre in overlapping boxes. Empty sky toggles playback.
+  video.addEventListener("click", event => {
+    if (mode !== "t" || frame < 0) return toggle();
+    const rect = video.getBoundingClientRect();
+    const x = (event.clientX-rect.left)*width/rect.width;
+    const y = (event.clientY-rect.top)*height/rect.height;
+    let best = Infinity, pick = -1;
+    tracks.forEach((track, i) => {
+      const box = track[frame];
+      if (!box || x<box[1] || x>box[3] || y<box[2] || y>box[4]) return;
+      const dist = Math.hypot(x-(box[1]+box[3])/2, y-(box[2]+box[4])/2);
+      if (dist < best) { pick=i; best=dist; }
+    });
+    if (pick < 0) toggle(); else choices[pick].click();
+  });
   // Simple static servers can play sequentially but reject time seeks, including loop resets.
   // Cache only this short local recording in memory if the browser exposes no seekable range.
   async function ensureSeekable() {
@@ -320,7 +419,7 @@
   video.addEventListener("timeupdate",()=>{if(video.paused && !video.seeking) render(video.currentTime);});
   video.addEventListener("loadeddata",()=>render(video.currentTime,true));
   play.addEventListener("click",toggle);
-  video.addEventListener("click",toggle);
+
   timeline.addEventListener("input",()=>{
     const target = Number(timeline.value)/fps;
     wanted=false;video.pause();video.currentTime=target;render(target,true);
