@@ -51,7 +51,7 @@ footer{padding-top:7px;margin-top:4px;border-top:2px solid #1c1e1d;font-size:8.6
   <div class="chart">
     <span><b>23.03 → 14.76 ms</b>YOLO11n mixed INT8 CPU (−36%, missed 175 more objects on 512 COCO); TensorRT T4 FP16 1.70 → 1.38 ms</span>
     <span><b>0.875 / 0.916 µs</b>C++17 &amp; Rust Kalman p50 (0 IDSW, 12k frames, 6 targets); MLflow run export</span>
-    <span><b>9.88 µs · 8e-8 px</b>Zero-crate Rust VIO (<code>forbid(unsafe_code)</code>): Brown-Conrady + 40/40 obstruction (synthetic CPU)</span>
+    <span><b>0.417 µs · 0.217 m</b>C++17 VIO/stereo/EKF (200/200 45 m spoofs rejected vs 23.188 m ungated); Rust VIO 9.88 µs (synthetic CPU)</span>
   </div>
   <p class="links"><a href="https://lyftium.github.io/#flight">lyftium.github.io/#flight</a> &nbsp;·&nbsp; <a href="https://lyftium.github.io/case-tracking.html#vio-frontend">case-tracking.html#vio-frontend</a> &nbsp;·&nbsp; <a href="https://github.com/lyftium/yolo-onnx-edge-benchmark">yolo-onnx-edge-benchmark</a> &nbsp;·&nbsp; <a href="https://github.com/lyftium/edge-uav-tracker-rt">edge-uav-tracker-rt</a></p>
 </section>
