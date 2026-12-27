@@ -1,6 +1,6 @@
-# lyftium.github.io
+# @lyftium — Engineering Portfolio (lyftium.github.io)
 
-> Aerospace engineer and data scientist, flexible on location. Selected work covers edge detection, language model serving and VERICAD drawing review. Public results include hardware, datasets and evaluation limits.
+> Engineering portfolio of @lyftium — aircraft structural designer in CATIA V5 and AI & computer vision engineer, flexible on location. Selected work covers VERICAD local drawing review, C++17/Rust tracking & VIO, GPU inference benchmarks and verified tool-calling agents. Public results include hardware, datasets and evaluation limits.
 
 ## Primary
 
