@@ -147,7 +147,14 @@ function draw(){
  $("timeline").value=String(index);
  $("time").textContent=f.t.toFixed(2)+" s";
  $("status").textContent=f.status;
- $("current").textContent="Position: "+f.protected.map(v=>v.toFixed(1)).join(", ")+" m · Position uncertainty: "+f.uncertainty.toFixed(2)+" m (RMS standard deviation)";
+ const lo=Math.max(0,index-2),hi=Math.min(frames.length-1,index+2),dt=Math.max(1e-3,frames[hi].t-frames[lo].t);
+ const dx=frames[hi].protected[0]-frames[lo].protected[0],dy=frames[hi].protected[1]-frames[lo].protected[1];
+ const dz=frames[hi].protected[2]-frames[lo].protected[2];
+ const gsMs=Math.hypot(dx,dy,dz)/dt,gsKt=gsMs*1.943844;
+ const altM=f.protected[2],altFt=altM*3.28084;
+ const hdgDeg=((Math.atan2(dx,dy)*180/Math.PI)+360)%360;
+ const hdgStr=String(Math.round(hdgDeg)%360).padStart(3,"0");
+ $("current").textContent=`ALT ${altFt.toFixed(0)} ft (${altM.toFixed(1)} m) · GS ${gsKt.toFixed(1)} kt (${gsMs.toFixed(1)} m/s) · HDG ${hdgStr}° · Pos (${f.protected[0].toFixed(1)}, ${f.protected[1].toFixed(1)}) m · σ ${f.uncertainty.toFixed(2)} m`;
  let {ctx,w,h}=canvas("map");
  let minX=Infinity,maxX=-Infinity,minY=Infinity,maxY=-Infinity;
  for(const row of frames)for(const key of ["truth","protected","baseline","gnss"]){
@@ -183,7 +190,20 @@ function draw(){
    }
    ctx.stroke();
  }
- ctx.fillStyle=colors.protected;ctx.beginPath();ctx.arc(X(f.protected[0]),Y(f.protected[1]),5,0,Math.PI*2);ctx.fill();
+ // Directional aircraft heading marker
+ const ax=X(f.protected[0]),ay=Y(f.protected[1]),hrad=hdgDeg*Math.PI/180;
+ ctx.save();ctx.translate(ax,ay);ctx.rotate(hrad);
+ ctx.fillStyle=colors.protected;ctx.strokeStyle="#08111e";ctx.lineWidth=1.5;
+ ctx.beginPath();ctx.moveTo(0,-10);ctx.lineTo(7,7);ctx.lineTo(0,3);ctx.lineTo(-7,7);ctx.closePath();
+ ctx.fill();ctx.stroke();ctx.restore();
+ // Top-right aviation telemetry pill
+ const hudTxt=`ALT ${altFt.toFixed(0)} FT · GS ${gsKt.toFixed(1)} KT · HDG ${hdgStr}°`;
+ ctx.save();ctx.font="600 12px ui-monospace,SFMono-Regular,Consolas,monospace";
+ const hw=Math.ceil(ctx.measureText(hudTxt).width)+20,hh=26,hx=w-hw-12,hy=10;
+ ctx.fillStyle="#08111ee0";ctx.fillRect(hx,hy,hw,hh);
+ ctx.fillStyle=colors.protected;ctx.fillRect(hx,hy,3,hh);
+ ctx.fillStyle="#e8f8f5";ctx.textBaseline="middle";ctx.fillText(hudTxt,hx+11,hy+hh/2+0.5);
+ ctx.restore();
 
  ({ctx,w,h}=canvas("chart"));
  if(!replay.metrics.reference_samples){
