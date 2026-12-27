@@ -202,11 +202,14 @@
     const left=(x+right)/2 < cx, up=(y+bottom)/2 < cy;
     const side=left?-1:1, rise=up?-1:1;
     const a=left?x:right, b=up?y:bottom;
-    const font=player.clientWidth<500 ? 36 : 27;
+    const mobile=player.clientWidth<500;
+    const font=mobile ? 36 : 27;
     ctx.font="bold "+font+"px ui-monospace,monospace";
     const w=Math.ceil(ctx.measureText(text).width)+22, h=font+11;
-    const lx=Math.max(6,Math.min(width-w-6,a+side*44-(left?w:0)));
-    const ly=Math.max(8,Math.min(height-h-8,b+rise*33-h/2));
+    const minX=mobile ? 48 : 6, maxX=width-w-(mobile ? 48 : 6);
+    const minY=mobile ? 58 : 8, maxY=height-h-(mobile ? 48 : 8);
+    const lx=Math.max(minX,Math.min(maxX,a+side*44-(left?w:0)));
+    const ly=Math.max(minY,Math.min(maxY,b+rise*33-h/2));
     ctx.strokeStyle=ink;
     ctx.lineWidth=2.5;
     ctx.beginPath();ctx.moveTo(a,b);ctx.lineTo(a+side*24,ly+h/2);ctx.lineTo(lx+(left?w:0),ly+h/2);ctx.stroke();
