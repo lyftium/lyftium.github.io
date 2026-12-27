@@ -80,6 +80,31 @@
   <p><a href="https://github.com/lyftium/agent-gateway-stack/blob/main/results/scifact-rag-eval.json">SciFact measurements</a> · <a href="https://github.com/lyftium/lyftium.github.io/blob/main/ui/retrieval.jsx">React source</a> · <a href="https://github.com/lyftium/agent-gateway-stack/tree/main/ts-client">TypeScript client</a></p>
 </section>
 <script src="assets/retrieval.js" defer></script>
+<section id="grounding">
+  <h2>Citation grounding and numeric checks</h2>
+  <p>A deterministic stdlib verifier (<code>citation_verifier.py</code>) inspects inline <code>[doc-id]</code> tags, numeric literals, and lexical overlap against the retrieved passages before an answer is returned. Select a case to inspect its verdict.</p>
+  <noscript><p>On 24 synthetic cases over the 24-passage corpus, the verifier matched all 24 expected statuses (0.0 false-accept rate, 0.0 false-reject rate, p50 38.0 µs, p95 75.0 µs).</p></noscript>
+  <div class="deck">
+    <div class="options" role="group" aria-label="Citation grounding cases">
+      <button type="button" data-gid="g01" aria-pressed="true">Grounded ISA answer</button>
+      <button type="button" data-gid="f01" aria-pressed="false">Fabricated citation ID</button>
+      <button type="button" data-gid="n03" aria-pressed="false">Altered number</button>
+      <button type="button" data-gid="u01" aria-pressed="false">Off-passage claim</button>
+      <button type="button" data-gid="g06" aria-pressed="false">Clean abstention</button>
+    </div>
+    <article aria-live="polite" aria-atomic="true">
+      <span class="status" id="g-status">grounded</span>
+      <h3 id="g-title">Grounded ISA answer</h3>
+      <dl>
+        <dt>01 / Retrieved passage</dt><dd id="g-passage"></dd>
+        <dt>02 / Candidate answer</dt><dd id="g-answer"></dd>
+        <dt>03 / Verifier output</dt><dd><pre id="g-decision"></pre></dd>
+      </dl>
+    </article>
+  </div>
+  <p class="note">Measured on 24 hand-constructed cases over the 24-passage corpus (25 latency repeats): 24/24 exact status accuracy, 0.0 false-accept rate, 0.0 false-reject rate, p50 38.0 µs, p95 75.0 µs. Deterministic lexical and numeric check only — not a semantic NLI model and not an end-to-end LLM faithfulness benchmark.</p>
+  <p><a href="https://github.com/lyftium/agent-gateway-stack/blob/main/results/citation-grounding-eval.json">Grounding receipt</a> · <a href="https://github.com/lyftium/agent-gateway-stack/blob/main/src/agent_stack/agent/citation_verifier.py">Python verifier</a> · <a href="https://github.com/lyftium/agent-gateway-stack/blob/main/bench/citation_grounding_eval.py">Eval harness</a></p>
+</section>
 </main>
 <footer><span>Flexible on location · FR / EN · Open to CDI</span><a href="mailto:contact@lyftium.com">contact@lyftium.com</a></footer>
 <script id="records" type="application/json">[
@@ -237,6 +262,95 @@
   buttons.forEach(button => button.addEventListener('click', () => { location.hash = button.dataset.id; }));
   window.addEventListener('hashchange', show);
   show();
+</script>
+<script id="grounding-records" type="application/json">[
+  {
+    "id": "g01",
+    "label": "Grounded ISA answer",
+    "passage": "[isa-01] Standard sea-level atmosphere (0 m geopotential altitude) defines temperature 288.15 K, pressure 101325.0 Pa, air density 1.2250 kg/m3, and specific gas constant R = 287.05287 J/(kg*K).\n[isa-02] From 0 m up to the tropopause at 11000 m, ISA temperature decreases linearly at a lapse rate of -0.0065 K/m with gravitational acceleration g0 = 9.80665 m/s2.",
+    "answer": "At sea level, ISA defines temperature 288.15 K and pressure 101325.0 Pa [isa-01].",
+    "output": {
+      "status": "grounded",
+      "abstain_recommended": false,
+      "cited_doc_ids": ["isa-01"],
+      "unknown_doc_ids": [],
+      "unsupported_numbers": [],
+      "grounded_sentence_ratio": 1.0
+    }
+  },
+  {
+    "id": "f01",
+    "label": "Fabricated citation ID",
+    "passage": "[isa-01] Standard sea-level atmosphere (0 m geopotential altitude) defines temperature 288.15 K, pressure 101325.0 Pa, air density 1.2250 kg/m3, and specific gas constant R = 287.05287 J/(kg*K).",
+    "answer": "Standard sea-level air density is 1.2250 kg/m3 [isa-99].",
+    "output": {
+      "status": "fabricated_citation",
+      "abstain_recommended": true,
+      "cited_doc_ids": ["isa-99"],
+      "unknown_doc_ids": ["isa-99"],
+      "unsupported_numbers": [],
+      "grounded_sentence_ratio": 0.0
+    }
+  },
+  {
+    "id": "n03",
+    "label": "Altered number",
+    "passage": "[isa-03] Between 11000 m and 20000 m geopotential altitude, the ISA lower stratosphere is isothermal at 216.65 K (22632.0 Pa and density 0.36392 kg/m3 at 11000 m) with exponential pressure decay.",
+    "answer": "The lower stratosphere is isothermal at 240.65 K between 11000 m and 20000 m [isa-03].",
+    "output": {
+      "status": "numeric_mismatch",
+      "abstain_recommended": true,
+      "cited_doc_ids": ["isa-03"],
+      "unknown_doc_ids": [],
+      "unsupported_numbers": ["240.65"],
+      "grounded_sentence_ratio": 0.0
+    }
+  },
+  {
+    "id": "u01",
+    "label": "Off-passage claim",
+    "passage": "[isa-01] Standard sea-level atmosphere (0 m geopotential altitude) defines temperature 288.15 K, pressure 101325.0 Pa, air density 1.2250 kg/m3, and specific gas constant R = 287.05287 J/(kg*K).",
+    "answer": "Turbine blade film cooling improves thermal margin during takeoff climb [isa-01].",
+    "output": {
+      "status": "ungrounded_claim",
+      "abstain_recommended": true,
+      "cited_doc_ids": ["isa-01"],
+      "unknown_doc_ids": [],
+      "unsupported_numbers": [],
+      "grounded_sentence_ratio": 0.0
+    }
+  },
+  {
+    "id": "g06",
+    "label": "Clean abstention",
+    "passage": "[gw-01] The AI gateway identifies tenants exclusively by SHA-256 hashes of Bearer API keys and enforces per-tenant model allowlists and max_tokens caps before forwarding upstream.",
+    "answer": "I cannot verify FlexNet license ports because that is not in the provided passages.",
+    "output": {
+      "status": "grounded",
+      "abstain_recommended": true,
+      "cited_doc_ids": [],
+      "unknown_doc_ids": [],
+      "unsupported_numbers": [],
+      "grounded_sentence_ratio": 1.0
+    }
+  }
+]</script>
+<script>
+  (() => {
+    const gRecords = JSON.parse(document.getElementById('grounding-records').textContent);
+    const gButtons = [...document.querySelectorAll('[data-gid]')];
+    function showGrounding(id) {
+      const row = gRecords.find(item => item.id === id) || gRecords[0];
+      gButtons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.gid === row.id)));
+      document.getElementById('g-status').textContent = row.output.status;
+      document.getElementById('g-title').textContent = row.label;
+      document.getElementById('g-passage').textContent = row.passage;
+      document.getElementById('g-answer').textContent = row.answer;
+      document.getElementById('g-decision').textContent = JSON.stringify(row.output, null, 2);
+    }
+    gButtons.forEach(btn => btn.addEventListener('click', () => showGrounding(btn.dataset.gid)));
+    showGrounding('g01');
+  })();
 </script>
 </body>
 </html>

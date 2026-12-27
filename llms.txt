@@ -28,6 +28,7 @@
 - https://github.com/lyftium/agent-gateway-stack
 - https://github.com/lyftium/agent-gateway-stack#readme
 - https://github.com/lyftium/agent-gateway-stack/blob/main/results/rag-eval.json
+- https://github.com/lyftium/agent-gateway-stack/blob/main/results/citation-grounding-eval.json
 - https://github.com/lyftium/agent-gateway-stack/blob/main/results/scifact-rag-eval.json
 - https://github.com/lyftium/agent-gateway-stack/blob/main/results/tool-eval-qwen25-1.5b-q4.json
 - https://github.com/lyftium/lora-finetune-recipe
@@ -46,6 +47,8 @@
 ## Recent synthetic benchmarks
 
 - https://github.com/lyftium/edge-uav-tracker-rt
+- https://github.com/lyftium/edge-uav-tracker-rt/blob/main/results/vio_frontend_receipt.json
+- https://github.com/lyftium/edge-uav-tracker-rt/blob/main/results/rust_vio_receipt.json
 - https://github.com/lyftium/aero-ndt-anomaly-eval
 - https://github.com/lyftium/agentic-cad-verifier
 - https://github.com/lyftium/cad-verifier-mcp
@@ -63,6 +66,8 @@
 ## Case studies
 
 - https://lyftium.github.io/case-tracking.html — Tracking objects through occlusions
+- https://lyftium.github.io/case-tracking.html#vio-frontend — Zero-dependency VIO front-end and Rust microbenchmark
+- https://lyftium.github.io/agent.html#grounding — Deterministic citation-grounding and numeric verifier replay
 - https://lyftium.github.io/case-design-review.html — Checking parts before approving a design
 - https://lyftium.github.io/case-cad-repair.html — Verifying an agent's changes to a CAD part
 - https://lyftium.github.io/demos/lora-explorer/index.html — recorded LoRA fine-tuning run on synthetic data, with an interactive answer scorer
