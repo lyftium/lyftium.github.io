@@ -11,8 +11,6 @@ a{color:inherit;text-decoration:none;text-underline-offset:.23em}
 .top,.logo,nav,.actions,.actions a,.where,.section-title,footer{display:flex;align-items:center}
 .top{justify-content:space-between;min-height:88px;border-bottom:1px solid var(--edge)}
 .logo{font-size:27px;letter-spacing:-.06em;font-weight:670;gap:10px}
-.logo-tag{font:500 12px/1 var(--mono);color:var(--secondary);letter-spacing:.06em;text-transform:uppercase;margin-left:2px;padding:3px 7px;border:1px solid var(--edge);border-radius:4px}
-@media(max-width:600px){.logo-tag{display:none}}
 nav{gap:clamp(18px,3.1vw,44px);font-size:15px;font-weight:500}
 nav a,.primary,.paper,.textlink,.deep a{transition:color .16s ease,background-color .16s ease,border-color .16s ease,transform .22s ease,box-shadow .22s ease}
 nav .contact{border:1px solid currentColor;padding:7px 19px;border-radius:30px}
