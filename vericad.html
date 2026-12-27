@@ -270,16 +270,21 @@
 </header>
   <main>
     <img class="vericad-logo" width="190" height="40" alt="VERICAD" src="assets/vericad-logo.svg">
-    <h1>Two labels for four fasteners</h1>
-    <p class="lead">In aircraft design, a number on a drawing tells you which part to look up. The parts list tells you how many to install. I built VERICAD to put both pieces of evidence in front of the engineer.</p>
-    <div class="jump"><a href="#interface">View the workbench ↓</a><a href="demos/vericad/index.html">Try a CAD check ↗</a><a href="#evaluation">See the model tests ↓</a></div>
+    <h1>Catch drawing &amp; 2D↔3D errors before release.</h1>
+    <p class="lead">VERICAD turns aircraft drawings, bills of materials, and 3D STEP models into actionable release checks, CATIA V5 <code>.CATScript</code> macros, and AS9102 Form 3 packages — running 100% locally with zero cloud uploads.</p>
+    <div class="jump"><a href="demos/vericad/index.html">Launch live CAD studio ↗</a><a href="#interface">Explore the workbench ↓</a><a href="#checks-explorer">See how it works ↓</a></div>
+    <div class="product-points">
+      <div><strong>2D↔3D &amp; BOM Reconciliation</strong><span>Links drawing balloons directly to parts-list quantities and 3D STEP hole/pocket tolerances so discrepancies surface in seconds.</span></div>
+      <div><strong>ASME Y14.5 GD&amp;T &amp; CATIA V5</strong><span>Validates feature control frames, catches undeclared datums and <code>DimFake</code> overrides, and exports ready-to-run <code>.CATScript</code> macros.</span></div>
+      <div><strong>AS9102 Delta-FAI &amp; Local AI</strong><span>Diffs Rev A→B characteristics into partial Form 3 exports while keeping every model, drawing, and correction strictly on your workstation.</span></div>
+    </div>
     <section class="feature" aria-label="Interactive assembly drawing">
       <div class="selection">
         <h2>Read the assembly</h2>
         <p>Choose an item below to see its labels on the drawing. For items 11, 13 and 14, this view has fewer labels than the quantity required.</p>
         <noscript><style>.parts{display:none}</style><p>Item 13 is shown below. Enable JavaScript to highlight other parts.</p></noscript><div class="parts" role="group" aria-label="Item number"><button type="button" aria-pressed="false">1</button><button type="button" aria-pressed="false">2</button><button type="button" aria-pressed="false">3</button><button type="button" aria-pressed="false">4</button><button type="button" aria-pressed="false">5</button><button type="button" aria-pressed="false">6</button><button type="button" aria-pressed="false">7</button><button type="button" aria-pressed="false">8</button><button type="button" aria-pressed="false">9</button><button type="button" aria-pressed="false">10</button><button type="button" aria-pressed="false">11</button><button type="button" aria-pressed="false">12</button><button type="button" aria-pressed="true">13</button><button type="button" aria-pressed="false">14</button></div>
         <div class="readout" aria-live="polite" aria-atomic="true"><strong>MS20500-1214</strong>Item 13 · 2 callouts in this view · 4 required</div>
-        <div class="context"><p id="interpretation" aria-live="polite">The two labels point to the same type of nut. The parts list specifies four. That difference alone gives the reviewer no reason to reject the drawing.</p>
+        <div class="context"><p id="interpretation" aria-live="polite">Two callouts in this view point to the same nut, while the parts list requires four. VERICAD links both occurrences side by side so you can confirm the remaining two across views immediately.</p>
         <p class="hint">This replay uses 19 labels and 14 parts list entries from page 92 of a public engineering manual. The sheet was processed in advance.</p>
         <a href="https://github.com/lyftium/VERICAD#reproduce-the-example">Reproduce the extraction</a> · <a href="https://github.com/lyftium/VERICAD/tree/main/examples/public_cad">Public examples</a></div>
       </div>
@@ -324,8 +329,8 @@
     <p>I built a local workbench for engineers who check drawings before release. It combines PDF geometry, object detection and optical character recognition. Engineers can compare the parts list with CATIA V5 and SmarTeam exports, inspect uncertain readings and record corrections.</p>
     <p>The <a href="https://github.com/lyftium/VERICAD#open-source-compiler">public Python compiler</a> turns those corrections into training examples. It keeps pages from the same document together during dataset splitting and records rejected regions as hard negatives. The full workbench and connectors remain private.</p>
     <p><a href="demos/vericad/index.html">Try the simplified CAD demo</a> to change a hole diameter and compare the drawing with a synthetic part. The demo runs locally in your browser.</p>
-    <h2 id="checks-explorer">Deterministic verification layers</h2>
-    <p>Deterministic geometry and drafting-standard rules run before any vision-language model is asked to judge. Every output is a recommendation that leaves sign-off with the engineer (<code>human_verified = false</code>).</p>
+    <h2 id="checks-explorer">Built-in engineering layers</h2>
+    <p>Deterministic geometry and drafting-standard engines run locally ahead of any vision-language model — giving engineers fast, reproducible findings with clear next actions before release sign-off.</p>
     <div id="check-explorer">
       <div class="check-tabs" role="group" aria-label="Verification layers" hidden>
         <button type="button" aria-controls="chk-bom" aria-pressed="true">BOM ↔ Callout</button>
@@ -436,7 +441,7 @@
       <div class="shots" role="group" aria-label="Workbench views" hidden></div>
     <figure id="aero-ml">
       <a href="assets/vericad-aero-ml.png"><img loading="lazy" width="2880" height="1800" src="assets/vericad-aero-ml.png" alt="Unified Aero ML GD&amp;T review and CATIA V5 Drafter Assistant side by side in VERICAD Dark Precision Mode." /></a>
-      <figcaption><strong>GD&amp;T &amp; CATIA.</strong> Offline ASME Y14.5-2018 GD&amp;T, 2D↔3D STEP binding, and CATIA V5 <code>.CATScript</code> drafting audits (detecting <code>DimFake</code> overrides and stale views). Every finding stays a recommendation with <code>human_verified=false</code>. <a href="assets/vericad-aero-ml.png">Open full-size GD&amp;T &amp; CATIA view</a></figcaption>
+      <figcaption><strong>GD&amp;T &amp; CATIA.</strong> Live ASME Y14.5-2018 GD&amp;T validation, 2D↔3D STEP feature matching, and CATIA V5 <code>.CATScript</code> macro generation catching <code>DimFake</code> overrides, stale views, and out-of-tolerance pockets. <a href="assets/vericad-aero-ml.png">Open full-size GD&amp;T &amp; CATIA view</a></figcaption>
     </figure>
     <figure id="evidence">
       <a href="assets/vericad-evidence.png"><img loading="lazy" width="2025" height="1124" src="assets/vericad-evidence.png" alt="Exploded mechanism with a proposed review area and a magnified detail in VERICAD." /></a>

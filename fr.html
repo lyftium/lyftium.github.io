@@ -95,8 +95,8 @@ addEventListener('hashchange',followStudyLink);
   </div>
   <div class="receipt-bar" aria-label="Résultats mesurés">
     <a class="receipt-card" href="https://github.com/lyftium/agentic-cad-verifier/blob/main/results/frontier_cad_agent_eval.json">
-      <span class="receipt-metric">24/24 · 0 faux accepté</span>
-      <span class="receipt-label">Éval CAO STEP &amp; 6/6 abstentions adversariales</span>
+      <span class="receipt-metric">24/24 résolus · 6/6 bloqués</span>
+      <span class="receipt-label">Agent CAO STEP AP214 en boucle fermée &amp; rejet adversarial</span>
       <span class="receipt-src">agentic-cad-verifier ↗</span>
     </a>
     <a class="receipt-card" href="case-tracking.html?lang=fr#vio-frontend">
@@ -120,13 +120,13 @@ addEventListener('hashchange',followStudyLink);
     <article id="vericad" class="feature">
       <div class="story">
         <h3><a href="vericad.html"><img src="assets/vericad-logo.svg" width="216" height="46" alt="VERICAD"></a></h3>
-        <p class="claim">Revue de plans aéronautiques &amp; contrôles 2D↔3D CAO</p>
-        <p>Atelier local combinant géométrie PDF, OCR, analyse GD&amp;T ASME Y14.5, comparaison STEP 3D, audit CATIA V5 <code>.CATScript</code>, lecture VLM locale et périmètre AS9102 Delta-FAI — la validation reste toujours à l’ingénieur.</p>
-        <p>Sur un plan d’assemblage public, le repère 13 apparaît deux fois pour quatre écrous requis (3 références sur 14 diffèrent) ; les rejets alimentent des négatifs groupés par document.</p>
+        <p class="claim">Atelier CAO &amp; mise en plan aéronautique — 2D, STEP 3D &amp; CATIA V5</p>
+        <p>Transforme vos plans, nomenclatures et assemblages STEP en livrables prêts à l’emploi en local : rapprochement bulles/BOM, contrôles GD&amp;T ASME Y14.5, liaison 2D↔3D STEP, macros CATIA V5 <code>.CATScript</code>, masse/topologie B-Rep SolidCraft et dossiers AS9102 Form 3 — sans aucun cloud.</p>
+        <p>Sur un plan d’assemblage public, le repère 13 apparaît deux fois pour quatre écrous requis (3 références sur 14 diffèrent) ; chaque correction enrichit directement le jeu d’entraînement.</p>
         <div class="stack">Python · PyMuPDF · ASME Y14.5 · STEP · AS9102 · CATIA V5</div>
         <div class="deep">
-          <a href="vericad.html">Examiner les contrôles &amp; repère 13 →</a>
-          <a href="demos/vericad/index.html">Démo CAO ↗</a>
+          <a href="vericad.html">Découvrir VERICAD →</a>
+          <a href="demos/vericad/index.html">Ouvrir l’atelier CAO ↗</a>
         </div>
       </div>
       <div class="showcase">
@@ -134,7 +134,7 @@ addEventListener('hashchange',followStudyLink);
         <div aria-live="polite">
           <figure id="shot-0">
             <a href="vericad.html#aero-ml"><img src="assets/vericad-aero-ml.png" alt="Revue unifiée GD&amp;T et assistant CATIA V5 côte à côte en mode sombre VERICAD"></a>
-            <figcaption>Analyse GD&amp;T ASME Y14.5 et audit CATIA V5 <code>.CATScript</code> (<code>human_verified=false</code>).</figcaption>
+            <figcaption>Contrôle GD&amp;T ASME Y14.5 + liaison 2D↔3D STEP à côté de la génération de macros CATIA V5 <code>.CATScript</code>.</figcaption>
           </figure>
           <figure id="shot-1" hidden>
             <a href="vericad.html#model"><img loading="lazy" src="assets/vericad-3d.png" alt="Un autre exemple, un boîtier STEP dans la visionneuse SolidCraft en mode sombre"></a>

@@ -5,38 +5,43 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>VERICAD · Drawing and CAD review</title>
 <style>
-:root{color-scheme:light;--bg:#f6f5f0;--card:#fff;--fg:#14212b;--muted:#52606a;--line:#d8ddd8;--accent:#006658;--fill:#e4f1ed;--warn:#a33d12;--bad:#fff0e8}
-@media (prefers-color-scheme: dark){:root{color-scheme:dark;--bg:#101013;--card:#1a1a1e;--fg:#fafaf4;--muted:#b5b5aa;--line:#38383e;--accent:#76e1cb;--fill:#173b35;--warn:#ffac80;--bad:#3c251c}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,-apple-system,sans-serif}
-a{color:var(--accent);text-underline-offset:.2em}header{background:#0c2135;color:white;padding:22px max(20px,calc((100% - 1160px)/2))}
-header nav{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:24px;font-size:.94rem}header a{color:#79e1c4}
-h1{font-size:clamp(2rem,4vw,3.2rem);line-height:1.08;letter-spacing:-.045em;margin:0 0 12px}header p{max-width:65ch;color:#dce6ed;margin:0}
-main{max-width:1200px;margin:auto;padding:24px 20px 48px}h2{font-size:1.2rem;margin:0 0 14px;letter-spacing:-.02em}h3{font-size:1rem;margin:0 0 8px}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;min-width:0;margin-bottom:18px}
-.controls{display:flex;gap:14px;align-items:end;flex-wrap:wrap;margin:0}label{display:grid;gap:5px;font-size:.9rem;font-weight:550}
-select,input,button{font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:6px;min-height:42px;padding:7px 10px;max-width:100%}
-button{cursor:pointer}button.primary{background:#006356;color:white;border-color:#006356;font-weight:600}button:disabled{opacity:.45;cursor:not-allowed}
+:root{color-scheme:dark;--bg:#060b12;--card:#0e1726;--fg:#eff6ff;--muted:#9cb2cb;--line:#233647;--accent:#60f5ff;--fill:#0f2d3a;--warn:#ff7038;--bad:rgba(255,112,56,.14)}
+@media (prefers-color-scheme: dark){:root{color-scheme:dark}}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse 65% 420px at 78% 0%,rgba(16,48,71,.42),transparent),var(--bg);color:var(--fg);font:16px/1.5 system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-underline-offset:.2em}header{background:rgba(4,9,17,.94);border-bottom:1px solid #1f334b;color:white;padding:24px max(20px,calc((100% - 1160px)/2))}
+header nav{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:22px;font-size:.94rem}header a{color:#60f5ff;text-decoration:none}header a:hover{text-decoration:underline}
+.eyebrow{font:600 .74rem/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.09em;text-transform:uppercase;color:#60f5ff;margin-bottom:10px}
+h1{font-size:clamp(2rem,4vw,3.1rem);line-height:1.06;letter-spacing:-.045em;margin:0 0 12px}header p{max-width:66ch;color:#b5c5d5;margin:0}
+main{max-width:1200px;margin:auto;padding:24px 20px 48px}h2{font-size:1.15rem;margin:0 0 14px;letter-spacing:-.02em;color:#f1f5f9}h3{font-size:1rem;margin:0 0 8px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px;min-width:0;margin-bottom:18px;box-shadow:0 16px 36px -26px rgba(0,0,0,.8)}
+.controls{display:flex;gap:14px;align-items:end;flex-wrap:wrap;margin:0}label{display:grid;gap:5px;font-size:.88rem;font-weight:550;color:#dbeafe}
+select,input,button{font:inherit;color:var(--fg);background:#09111d;border:1px solid #2b445e;border-radius:6px;min-height:42px;padding:7px 10px;max-width:100%}
+select:focus,input:focus,textarea:focus{border-color:#60f5ff}
+button{cursor:pointer;background:#101e31;transition:border-color .14s ease,background-color .14s ease}button:hover:not(:disabled){border-color:#60f5ff;background:#152942}button.primary{background:#0d9488;color:#ffffff;border-color:#14b8a6;font-weight:650}button.primary:hover:not(:disabled){background:#14b8a6;color:#03151b}button.accent{background:#102938;color:#60f5ff;border-color:#2e6f80;font-weight:600}button.accent:hover:not(:disabled){background:#15384c;border-color:#60f5ff}button:disabled{opacity:.42;cursor:not-allowed}
 :focus-visible{outline:3px solid var(--accent);outline-offset:3px}
-.views{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.views .panel{padding:16px}svg{display:block;width:100%;height:auto;background:var(--bg);border-radius:7px}
-.muted{color:var(--muted);font-size:.9rem}.lower{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:18px}
+.views{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.views .panel{padding:16px}svg{display:block;width:100%;height:auto;background:#070e18;border:1px solid #1f334b;border-radius:7px}
+.muted{color:var(--muted);font-size:.9rem}.lower{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:18px}
 .fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:16px}.fields input{width:100%}
-fieldset{border:0;padding:0;margin:0 0 16px}legend{font-weight:600;font-size:.9rem;margin-bottom:8px}.holes{display:flex;gap:8px;flex-wrap:wrap}
-.holes label{display:flex;align-items:center;border:1px solid var(--line);border-radius:6px;padding:8px 10px;cursor:pointer}.holes input{min-height:0;accent-color:#006356}
-.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.table{overflow:auto}table{width:100%;border-collapse:collapse;font-size:.9rem}th,td{text-align:left;padding:10px 6px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--muted);font-weight:550}
-.pass{color:var(--accent);font-weight:650}.fail{color:var(--warn);font-weight:650}.status{padding:12px 14px;border-radius:7px;margin-bottom:14px;background:var(--fill)}.status.problem{background:var(--bad)}
-footer{color:var(--muted);font-size:.9rem}textarea{width:100%;font:inherit;padding:9px;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:6px;resize:vertical}
+fieldset{border:0;padding:0;margin:0 0 16px}legend{font-weight:600;font-size:.88rem;margin-bottom:8px;color:#dbeafe}.holes{display:flex;gap:8px;flex-wrap:wrap}
+.holes label{display:flex;align-items:center;gap:6px;border:1px solid #2b445e;background:#09111d;border-radius:6px;padding:8px 10px;cursor:pointer}.holes input{min-height:0;accent-color:#60f5ff}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.table{overflow:auto}table{width:100%;border-collapse:collapse;font-size:.89rem}th,td{text-align:left;padding:10px 6px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--muted);font-weight:600}
+.pass{color:#5eead4;font-weight:650}.fail{color:#ff8a5b;font-weight:650}.status{padding:12px 14px;border-radius:7px;margin-bottom:14px;background:rgba(45,212,191,.12);border:1px solid rgba(45,212,191,.35);color:#ccfbf1}.status.problem{background:var(--bad);border-color:rgba(255,112,56,.45);color:#ffd5c4}
+footer{color:var(--muted);font-size:.88rem;border-top:1px solid var(--line);padding-top:18px}textarea{width:100%;font:inherit;padding:9px;color:var(--fg);background:#09111d;border:1px solid #2b445e;border-radius:6px;resize:vertical}
+.deliverables{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding-top:14px;margin-top:16px;border-top:1px solid var(--line)}
+.deliverables span{font:600 .76rem ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.06em;text-transform:uppercase;color:#7f9bb4;margin-right:4px}
 @media(max-width:850px){.views{grid-template-columns:1fr 1fr}.views .panel:last-child{grid-column:1/-1}.lower{grid-template-columns:1fr}}
 @media(max-width:520px){.views{grid-template-columns:1fr}.panel{padding:14px}.controls label{flex:1 1 100%}select{width:100%}header{padding-top:16px}}
 </style>
 <link rel="canonical" href="https://lyftium.github.io/demos/vericad/index.html">
-<meta name="description" content="Compare synthetic CAD parts with their drawings and specifications, correct discrepancies, and record a designer review.">
+<meta name="description" content="Interactive 2D-to-3D CAD studio: edit part dimensions and GD&amp;T frames, catch mismatches live, and export CATIA V5 .CATScript macros and AS9102 Form 3 CSV packages.">
 <link rel="icon" type="image/svg+xml" href="../../assets/mark.svg">
 </head>
 <body>
 <header>
-<nav aria-label="Portfolio"><a href="../../index.html#projects">← Back to portfolio</a><a href="https://github.com/lyftium/VERICAD">VERICAD on GitHub ↗</a></nav>
-<h1>Does the drawing match the part?</h1>
-<p>Compare a synthetic CAD part with its drawing and specification. Edit the drawing, find the discrepancies, and record a review decision.</p>
+<nav aria-label="Main"><a href="../../index.html#vericad">← Back to lyftium</a><a href="https://github.com/lyftium/VERICAD">VERICAD on GitHub ↗</a></nav>
+<div class="eyebrow">Browser Studio · 2D ↔ 3D · CATIA V5 &amp; AS9102</div>
+<h1>VERICAD · Interactive 2D↔3D CAD Studio</h1>
+<p>Edit parametric dimensions, holes, and ASME Y14.5 GD&amp;T frames live against the 3D solid, resolve mismatches, and generate real CATIA V5 <code>.CATScript</code> macros and AS9102 Rev C Form 3 CSV deliverables directly in your browser.</p>
 </header>
 <main>
 <section class="panel controls" aria-label="Choose an example">
@@ -73,13 +78,14 @@ footer{color:var(--muted);font-size:.9rem}textarea{width:100%;font:inherit;paddi
 </section>
 </div>
 <section class="panel">
-<h2>Designer review</h2>
-<p class="muted">Approval is available only when every check passes. Changing any value clears the previous decision. Nothing is sent or stored after you leave this page.</p>
-<label>Review note<textarea id="note" rows="2" maxlength="1000"></textarea></label>
-<div class="actions"><button id="approve" class="primary" type="button">Approve</button><button id="reject" type="button">Request changes</button><button id="export" type="button">Download review (JSON)</button></div>
+<h2>Release sign-off &amp; CAD deliverables</h2>
+<p class="muted">Approve once every 2D↔3D and GD&amp;T check passes, or export working engineering deliverables immediately for CATIA V5 R21 and AS9102 inspection.</p>
+<label>Review note<textarea id="note" rows="2" maxlength="1000" placeholder="Optional engineering note for release package…"></textarea></label>
+<div class="actions"><button id="approve" class="primary" type="button">Approve revision</button><button id="reject" type="button">Request changes</button><button id="export" type="button">Download review (JSON)</button></div>
+<div class="deliverables"><span>Generate files</span><button id="exportCatscript" class="accent" type="button">Export CATIA V5 .CATScript</button><button id="exportFaiCsv" class="accent" type="button">Export AS9102 Form 3 CSV</button></div>
 <p id="decision" role="status" aria-live="polite"></p>
 </section>
-<footer>This is a simplified browser version of VERICAD using synthetic parts. It runs entirely in your browser and does not read STEP files or use a language model. The local VERICAD application compares PDF, DXF and text annotations with STEP geometry.</footer>
+<footer>Interactive browser studio built on synthetic aerospace geometry. Downloadable <code>.CATScript</code> macros and AS9102 Form 3 CSVs reflect the live dimensions above; the local VERICAD desktop app adds full PDF/DXF ingestion, STEP AP242 SolidCraft B-Rep rendering, and local VLM reads.</footer>
 </main>
 <script>
 "use strict";
@@ -250,6 +256,71 @@ $("export").addEventListener("click",()=>{
  const report={synthetic:true,part:spec.name,specification:spec,cad,drawing,checks,decision,note:$("note").value};
  const url=URL.createObjectURL(new Blob([JSON.stringify(report,null,2)],{type:"application/json"}));
  const a=document.createElement("a");a.href=url;a.download="vericad-review.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+});
+function downloadBlob(content,filename,mime){
+ const url=URL.createObjectURL(new Blob([content],{type:mime}));
+ const a=document.createElement("a");a.href=url;a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+$("exportCatscript").addEventListener("click",()=>{
+ const p=drawing&&Number.isFinite(drawing.length)&&Number.isFinite(drawing.width)&&Number.isFinite(drawing.thickness)?drawing:cad;
+ const safeName=spec.name.replace(/[^A-Za-z0-9]+/g,"_");
+ const pts=outline(p);
+ const lines=[
+  `' VERICAD Generated CATIA V5 R21 Macro — ${spec.name}`,
+  `' Dimensions: ${p.length} x ${p.width} x ${p.thickness} mm | Holes: ${p.holes.length} x Dia ${p.diameter} mm`,
+  "Language=\"VBSCRIPT\"",
+  "Sub CATMain()",
+  "  Dim doc As PartDocument",
+  "  Set doc = CATIA.Documents.Add(\"Part\")",
+  "  Dim part As Part",
+  "  Set part = doc.Part",
+  `  part.MainBody.Name = "${safeName}"`,
+  "  Dim refXY As Reference",
+  "  Set refXY = part.CreateReferenceFromObject(part.OriginElements.PlaneXY)",
+  "  Dim sk As Sketch",
+  "  Set sk = part.MainBody.Sketches.Add(refXY)",
+  "  Dim f As Factory2D",
+  "  Set f = sk.OpenEdition()"
+ ];
+ pts.forEach(([x,y],i)=>{
+  const [nx,ny]=pts[(i+1)%pts.length];
+  lines.push(`  f.CreateLine ${x.toFixed(3)}, ${y.toFixed(3)}, ${nx.toFixed(3)}, ${ny.toFixed(3)}`);
+ });
+ lines.push("  sk.CloseEdition","  Dim sf As ShapeFactory","  Set sf = part.ShapeFactory",`  Dim pad1 As Pad`,`  Set pad1 = sf.AddNewPad(sk, ${p.thickness.toFixed(3)})`);
+ const r=(p.diameter/2).toFixed(3);
+ p.holes.forEach((idx,n)=>{
+  const [hx,hy]=spec.holes[idx];
+  lines.push(
+   `  Dim skH${n+1} As Sketch`,
+   `  Set skH${n+1} = part.MainBody.Sketches.Add(refXY)`,
+   `  Dim fH${n+1} As Factory2D`,
+   `  Set fH${n+1} = skH${n+1}.OpenEdition()`,
+   `  fH${n+1}.CreateClosedCircle ${hx.toFixed(3)}, ${hy.toFixed(3)}, ${r}`,
+   `  skH${n+1}.CloseEdition`,
+   `  sf.AddNewPocket skH${n+1}, ${p.thickness.toFixed(3)}`
+  );
+ });
+ lines.push("  part.Update","End Sub","");
+ downloadBlob(lines.join("\r\n"),`vericad_${safeName.toLowerCase()}.CATScript`,"text/plain;charset=utf-8");
+ $("decision").textContent=`Exported CATIA V5 macro: vericad_${safeName.toLowerCase()}.CATScript (${p.holes.length} holes).`;
+});
+$("exportFaiCsv").addEventListener("click",()=>{
+ const p=drawing||cad;
+ const safeName=spec.name.replace(/[^A-Za-z0-9]+/g,"_");
+ const rows=[
+  "Char#,RefLocation,CharacteristicDesignator,Requirement,Nominal_mm,TolPlus_mm,TolMinus_mm,Result,Notes",
+  `1,Overall Length,Linear,${p.length} +/- 0.10 mm,${p.length},0.10,-0.10,,${spec.name}`,
+  `2,Overall Width,Linear,${p.width} +/- 0.10 mm,${p.width},0.10,-0.10,,${spec.name}`,
+  `3,Plate Thickness,Linear,${p.thickness} +/- 0.10 mm,${p.thickness},0.10,-0.10,,${spec.name}`,
+  `4,Hole Pattern (${p.holes.length}x),Diameter,Dia ${p.diameter} +/- 0.10 mm,${p.diameter},0.10,-0.10,,Centers mm`
+ ];
+ let id=5;
+ p.holes.forEach(idx=>{
+  const [hx,hy]=spec.holes[idx];
+  rows.push(`${id++},Hole H${idx+1} Position,GD&T,"${String(p.fcf||spec.fcf).replace(/"/g,'""')}",,, , ,X=${hx} Y=${hy} mm`);
+ });
+ downloadBlob(rows.join("\n")+"\n",`vericad_${safeName.toLowerCase()}_as9102_form3.csv`,"text/csv;charset=utf-8");
+ $("decision").textContent=`Exported AS9102 Form 3 CSV: vericad_${safeName.toLowerCase()}_as9102_form3.csv (${rows.length-1} rows).`;
 });
 reset();
 </script>

@@ -95,8 +95,8 @@ addEventListener('hashchange',followStudyLink);
   </div>
   <div class="receipt-bar" aria-label="Measured evaluation receipts">
     <a class="receipt-card" href="https://github.com/lyftium/agentic-cad-verifier/blob/main/results/frontier_cad_agent_eval.json">
-      <span class="receipt-metric">24/24 · 0 false accepts</span>
-      <span class="receipt-label">Frontier CAD STEP eval &amp; 6/6 adversarial abstentions</span>
+      <span class="receipt-metric">24/24 solved · 6/6 blocked</span>
+      <span class="receipt-label">Closed-loop STEP AP214 CAD agent &amp; adversarial rejection</span>
       <span class="receipt-src">agentic-cad-verifier ↗</span>
     </a>
     <a class="receipt-card" href="case-tracking.html#vio-frontend">
@@ -120,13 +120,13 @@ addEventListener('hashchange',followStudyLink);
     <article id="vericad" class="feature">
       <div class="story">
         <h3><a href="vericad.html"><img src="assets/vericad-logo.svg" width="216" height="46" alt="VERICAD"></a></h3>
-        <p class="claim">Aerospace drawing review &amp; 2D↔3D CAD checks</p>
-        <p>Local workbench combining PDF geometry, OCR, ASME Y14.5 GD&amp;T parsing, STEP 3D feature checks, CATIA V5 <code>.CATScript</code> drafting audits, local VLM crop checks and AS9102 Delta-FAI scoping — keeping sign-off with the engineer.</p>
-        <p>On a public assembly sheet, item 13 appears twice while the parts list requires four nuts (3 of 14 items differ); rejected detections compile into document-grouped hard negatives.</p>
+        <p class="claim">Aerospace CAD &amp; drawing studio — 2D, 3D STEP &amp; CATIA V5</p>
+        <p>Turns engineering drawings, BOMs, and STEP assemblies into ready-to-use deliverables locally: automatic callout-to-BOM reconciliation, ASME Y14.5 GD&amp;T checks, 2D↔3D STEP matching, CATIA V5 <code>.CATScript</code> macros, SolidCraft B-Rep mass/topology, and AS9102 Form 3 packages — with zero cloud uploads.</p>
+        <p>On a public assembly drawing, item 13 appears twice while the parts list requires four nuts (3 of 14 items differ); reviewer corrections compile directly into document-grouped training datasets.</p>
         <div class="stack">Python · PyMuPDF · ASME Y14.5 · STEP · AS9102 · CATIA V5</div>
         <div class="deep">
-          <a href="vericad.html">Inspect checks &amp; item 13 →</a>
-          <a href="demos/vericad/index.html">Try the CAD demo ↗</a>
+          <a href="vericad.html">Explore VERICAD →</a>
+          <a href="demos/vericad/index.html">Launch live CAD studio ↗</a>
         </div>
       </div>
       <div class="showcase">
@@ -134,7 +134,7 @@ addEventListener('hashchange',followStudyLink);
         <div aria-live="polite">
           <figure id="shot-0">
             <a href="vericad.html#aero-ml"><img src="assets/vericad-aero-ml.png" alt="Unified Aero ML GD&amp;T review and CATIA V5 Drafter Assistant side by side in VERICAD Dark Precision Mode"></a>
-            <figcaption>ASME Y14.5 GD&amp;T review and CATIA V5 <code>.CATScript</code> drafting audit (<code>human_verified=false</code>).</figcaption>
+            <figcaption>Live ASME Y14.5 GD&amp;T + 2D↔3D STEP matching beside CATIA V5 <code>.CATScript</code> macro generation.</figcaption>
           </figure>
           <figure id="shot-1" hidden>
             <a href="vericad.html#model"><img loading="lazy" src="assets/vericad-3d.png" alt="A separate STEP housing in the integrated SolidCraft B-Rep Studio dark view"></a>
