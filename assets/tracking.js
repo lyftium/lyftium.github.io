@@ -58,6 +58,11 @@
 
   // Offline replay only. A centred 0.4 s window smooths box jitter and never
   // bridges the loop seam. All positions use the unscaled 1152 x 648 frame.
+  // Aviation estimates (kt, relative ft) derive strictly from box geometry using
+  // a 16.0 m oblique F/A-18E/F span reference (13.62 m wingspan / 18.31 m length).
+  const REF_SPAN_M = 16.0, MPS_TO_KT = 1.943844, M_TO_FT = 3.28084;
+  const F_PX_EST = (height / 2) / Math.tan(17.5 * Math.PI / 180);
+  const mPerPx = box => REF_SPAN_M / Math.max(box[3] - box[1], box[4] - box[2], 1);
   const ids = frames[0].t.map(row => row[0]);
   const tracks = ids.map(id => frames.map(f => f.t.find(box => box[0] === id)));
   const speeds = tracks.map(track => track.map((box, i) => {
@@ -66,14 +71,37 @@
     if (!box || !a || !b || hi === lo) return null;
     return Math.hypot(b[1]+b[3]-a[1]-a[3], b[2]+b[4]-a[2]-a[4]) * fps / (2*(hi-lo));
   }));
+  const speedsKt = tracks.map((track, ti) => track.map((box, i) => {
+    const v = speeds[ti][i];
+    return (!box || v == null) ? null : v * mPerPx(box) * MPS_TO_KT;
+  }));
+  const formRef = frames.map(f => {
+    const ts = f.t || [];
+    if (!ts.length) return {cy: height / 2, scale: REF_SPAN_M / 195};
+    const cy = ts.reduce((s, t) => s + (t[2] + t[4]) / 2, 0) / ts.length;
+    const scale = ts.reduce((s, t) => s + mPerPx(t), 0) / ts.length;
+    return {cy, scale};
+  });
+  const relAltFt = tracks.map(track => track.map((box, i) => {
+    if (!box) return null;
+    const cy = (box[2] + box[4]) / 2;
+    return (formRef[i].cy - cy) * formRef[i].scale * M_TO_FT;
+  }));
+  const estRangeM = tracks.map(track => track.map(box => {
+    if (!box) return null;
+    const spanPx = Math.max(box[3] - box[1], box[4] - box[2], 1);
+    return F_PX_EST * REF_SPAN_M / spanPx;
+  }));
   const peak = Math.max(1, ...speeds.flat().filter(Number.isFinite));
-  let selected = 0, types;
+  const peakKt = Math.max(1, ...speedsKt.flat().filter(Number.isFinite));
+  let selected = 0, unit = "kt", types;
   const panel = document.createElement("div");
   panel.className = "analysis-strip";
   panel.innerHTML = `
     <div class="track-ids" role="group"></div>
     <div class="read-type"><span></span><strong></strong></div>
-    <div class="read-speed"><span></span><strong></strong></div>
+    <div class="read-speed"><div class="read-speed-head"><span></span><button type="button" class="unit-toggle"></button></div><strong></strong></div>
+    <div class="read-alt"><span></span><strong></strong></div>
     <svg class="motion-line" viewBox="0 0 120 36" aria-hidden="true">
       <path d="M0 34H120" stroke="#365060"/>
       <polyline fill="none" stroke="currentColor" stroke-width="1.5"/>
@@ -87,8 +115,22 @@
   const idsGroup = panel.querySelector(".track-ids");
   const graph = panel.querySelector("svg");
   const speed = panel.querySelector(".read-speed strong");
+  const unitBtn = panel.querySelector(".unit-toggle");
+  const altEl = panel.querySelector(".read-alt strong");
   const type = panel.querySelector(".read-type strong");
-  const sx = i => 120*i/last, sy = v => 32-28*v/peak;
+  const sx = i => 120*i/last;
+  const sy = (v, maxV) => 32-28*(v ?? 0)/maxV;
+  const fmtAlt = ft => ft == null ? "—" : (ft >= 0 ? "+" : "") + Math.round(ft) + " ft";
+  const fmtSpd = (i, n) => {
+    const v = unit === "kt" ? speedsKt[i][n] : speeds[i][n];
+    if (v == null) return "—";
+    return unit === "kt" ? v.toFixed(1) + " kt" : Math.round(v) + " px/s";
+  };
+  unitBtn.addEventListener("click", () => {
+    unit = unit === "kt" ? "px" : "kt";
+    select();
+    render(video.currentTime, true);
+  });
   const choices = ids.map((id, i) => {
     const button = document.createElement("button");
     button.type = "button";
@@ -105,23 +147,35 @@
       btn.setAttribute("aria-label", words("Track ","Piste ")+pad(ids[i]));
     });
     panel.style.setProperty("--track", inks[selected]);
-    panel.querySelector(".read-speed span").textContent = words("Image speed","Vitesse image");
+    panel.querySelector(".read-speed span").textContent = unit === "kt"
+      ? words("REL SPD (est.)","VIT. REL. (est.)")
+      : words("Image speed","Vitesse image");
+    unitBtn.textContent = unit === "kt" ? "kt" : "px/s";
+    unitBtn.setAttribute("aria-label", unit === "kt"
+      ? words("Switch speed unit to pixels per second","Passer la vitesse en pixels par seconde")
+      : words("Switch speed unit to estimated knots","Passer la vitesse en nœuds estimés"));
+    panel.querySelector(".read-alt span").textContent = words("REL ALT (est.)","ALT. REL. (est.)");
     const votes = types?.votes[ids[selected]] || [];
     const count = votes.filter(v => v === "fighter jet").length;
     const majority = count > votes.length/2;
     panel.querySelector(".read-type span").textContent = majority ?
       "CLIP · "+count+"/"+votes.length : "YOLO11n";
     type.textContent = majority ? words("Fighter jet","Chasseur") : words("Aircraft","Avion");
+    const series = unit === "kt" ? speedsKt[selected] : speeds[selected];
+    const maxV = unit === "kt" ? peakKt : peak;
     graph.querySelector("polyline").setAttribute("points",
-      speeds[selected].map((v,i) => sx(i).toFixed(1)+","+sy(v).toFixed(1)).join(" "));
+      series.map((v,i) => sx(i).toFixed(1)+","+sy(v, maxV).toFixed(1)).join(" "));
   }
   function updatePanel(n) {
     if (mode !== "t") return;
-    const v = speeds[selected][n];
-    speed.textContent = v == null ? "—" : Math.round(v)+" px/s";
+    const series = unit === "kt" ? speedsKt[selected] : speeds[selected];
+    const maxV = unit === "kt" ? peakKt : peak;
+    const v = series[n];
+    speed.textContent = fmtSpd(selected, n);
+    altEl.textContent = fmtAlt(relAltFt[selected][n]);
     const line = graph.querySelector("line"), dot = graph.querySelector("circle");
     line.setAttribute("x1", sx(n)); line.setAttribute("x2", sx(n));
-    dot.setAttribute("cx", sx(n)); dot.setAttribute("cy", sy(v));
+    dot.setAttribute("cx", sx(n)); dot.setAttribute("cy", sy(v, maxV));
   }
   select();
   document.addEventListener("preview-language", select);
@@ -161,6 +215,46 @@
     ctx.moveTo(m,height-m-k);ctx.lineTo(m,height-m);ctx.lineTo(m+k,height-m);
     ctx.moveTo(width-m-k,height-m);ctx.lineTo(width-m,height-m);ctx.lineTo(width-m,height-m-k);
     ctx.stroke();
+    ctx.restore();
+  }
+
+  function drawTelemetryPills(n) {
+    if (player.clientWidth < 500) return;
+    const spdTxt = unit === "kt"
+      ? (speedsKt[selected][n] == null ? "SPD —" : "SPD " + speedsKt[selected][n].toFixed(1) + " KT")
+      : (speeds[selected][n] == null ? "SPD —" : "SPD " + Math.round(speeds[selected][n]) + " PX/S");
+    const altVal = relAltFt[selected][n];
+    const altTxt = "ΔALT " + (altVal == null ? "—" : (altVal >= 0 ? "+" : "") + Math.round(altVal) + " FT");
+    const rngVal = estRangeM[selected][n];
+    const rngTxt = rngVal == null ? "" : " · RNG ~" + Math.round(rngVal) + "M";
+    const ink = inks[selected];
+    ctx.save();
+    ctx.font = "600 18px ui-monospace,monospace";
+    ctx.textBaseline = "middle";
+    // Left SPD pill beside tick ladder
+    const lw = Math.ceil(ctx.measureText(spdTxt).width) + 22, ph = 32;
+    const py = Math.round(height / 2 - ph / 2);
+    ctx.fillStyle = "#04111ee0";
+    ctx.fillRect(50, py, lw, ph);
+    ctx.fillStyle = ink;
+    ctx.fillRect(50, py, 3, ph);
+    ctx.fillStyle = "#e0fbff";
+    ctx.fillText(spdTxt, 61, py + ph / 2 + 1);
+    // Right ΔALT pill beside tick ladder
+    const rw = Math.ceil(ctx.measureText(altTxt).width) + 22;
+    const rx = width - 50 - rw;
+    ctx.fillStyle = "#04111ee0";
+    ctx.fillRect(rx, py, rw, ph);
+    ctx.fillStyle = ink;
+    ctx.fillRect(rx + rw - 3, py, 3, ph);
+    ctx.fillStyle = "#e0fbff";
+    ctx.fillText(altTxt, rx + 10, py + ph / 2 + 1);
+    // Bottom-center honest scale reference indicator
+    const foot = "SPAN REF 16m · MONOCULAR EST" + rngTxt;
+    ctx.font = "500 15px ui-monospace,monospace";
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#8bf4ffbf";
+    ctx.fillText(foot, width / 2, height - 30);
     ctx.restore();
   }
 
@@ -320,17 +414,30 @@
     const boxes=rows.map(row => mode==="t" ? row : [row[4], ...row.slice(0,4)]);
     const cx=boxes.length?boxes.reduce((sum,b)=>sum+(b[1]+b[3])/2,0)/boxes.length:width/2;
     const cy=boxes.length?boxes.reduce((sum,b)=>sum+(b[2]+b[4])/2,0)/boxes.length:height/2;
-    if(mode==="t") drawFormationGeometry(boxes,cx,cy);
+    if(mode==="t") {
+      drawFormationGeometry(boxes,cx,cy);
+      drawTelemetryPills(n);
+    }
     for(const [id,x,y,r,b] of boxes) {
       const ink=mode==="t"?inks[(id-1)%inks.length]:"#ffdb73";
       if(mode==="t") {
         ctx.save();
-        if (id !== ids[selected]) ctx.globalAlpha = .83;
+        const isSel = id === ids[selected];
+        if (!isSel) ctx.globalAlpha = .83;
         trace(id,ink);
         corners(x,y,r,b,ink);
+        if (isSel) {
+          ctx.save();
+          ctx.strokeStyle = ink;
+          ctx.globalAlpha = 0.45;
+          ctx.lineWidth = 1.5;
+          ctx.setLineDash([5, 5]);
+          ctx.strokeRect(x - 7, y - 7, (r - x) + 14, (b - y) + 14);
+          ctx.restore();
+        }
         velocityArrow(id,(x+r)/2,(y+b)/2,ink);
         const sc=matchScore([x,y,r,b],dets);
-        const tag=sc!==null && id===ids[selected] && player.clientWidth>=500 ? ("ID "+pad(id)+" · "+Math.round(sc)+"%") : ("ID "+pad(id));
+        const tag=sc!==null && isSel && player.clientWidth>=500 ? ("ID "+pad(id)+" · "+Math.round(sc)+"%") : ("ID "+pad(id));
         label(x,y,r,b,tag,ink,cx,cy);
         ctx.restore();
       } else {

@@ -52,7 +52,7 @@ select{width:100%;min-width:0;max-width:100%;text-overflow:ellipsis}
 <div>
 <section class="panel"><h2>Camera projection</h2><canvas id="camera" aria-label="Tracks projected into the camera image"></canvas>
 <div class="legend">Projected track centers; camera images are not included.</div></section>
-<section class="panel"><h2>Current objects</h2><div id="objects"><table><thead><tr><th>Track</th><th>East (m)</th><th>North (m)</th><th>Up (m)</th><th>Speed (m/s)</th><th>Updated by</th></tr></thead><tbody id="rows"></tbody></table></div></section>
+<section class="panel"><h2>Current objects</h2><div id="objects"><table><thead><tr><th>Track</th><th>East (m)</th><th>North (m)</th><th>Alt (ft / m)</th><th>Speed (kt / m/s)</th><th>Updated by</th></tr></thead><tbody id="rows"></tbody></table></div></section>
 </div></div>
 <section class="panel"><h2>Comparison over the complete recording</h2><div class="scroll"><table>
 <thead><tr><th>Method</th><th>Position RMSE (m)</th><th>Recall</th><th>Precision</th><th>ID switches</th></tr></thead><tbody id="metrics"></tbody>
@@ -128,7 +128,7 @@ function draw(){
   ctx.stroke();ctx.globalAlpha=1;
  }
  for(const ref of f.reference){const [x,y]=xy(ref.position);circle(ctx,x,y,9,null,"#e5edf8");}
- for(const t of f.tracks){const [x,y]=xy(t.position);circle(ctx,x,y,5,t.coasting?null:color(t.id),color(t.id),t.coasting);ctx.fillStyle=color(t.id);ctx.font="12px system-ui";ctx.fillText(String(t.id),x+10,y-8);}
+ for(const t of f.tracks){const [x,y]=xy(t.position);circle(ctx,x,y,5,t.coasting?null:color(t.id),color(t.id),t.coasting);ctx.fillStyle=color(t.id);ctx.font="11px ui-monospace,monospace";const aFt=Math.round(t.position[2]*3.28084);ctx.fillText(`T${t.id} ${Math.round(t.speed*1.943844)}kt ${aFt>=0?"+":""}${aFt}ft`,x+10,y-8);}
  const [ox,oy]=xy(f.observer);ctx.fillStyle="#ffffff";ctx.fillRect(ox-6,oy-6,12,12);ctx.fillText("Observer",ox+10,oy+4);
  const cam=setupCanvas($("camera"));
  const cs=Math.min(cam.w/r.width,cam.h/r.height),left=(cam.w-r.width*cs)/2,top=(cam.h-r.height*cs)/2;
@@ -139,7 +139,7 @@ function draw(){
   cam.ctx.fillStyle=color(t.id);cam.ctx.fillText(String(t.id),x+7,y-6);
  }
  $("rows").replaceChildren();
- for(const t of f.tracks){const row=document.createElement("tr");[t.id,...t.position.map(v=>v.toFixed(1)),t.speed.toFixed(1),t.sensors.join(" + ")||"Prediction only"].forEach(v=>cell(row,v));$("rows").appendChild(row);}
+ for(const t of f.tracks){const row=document.createElement("tr");[t.id,t.position[0].toFixed(1),t.position[1].toFixed(1),`${(t.position[2]*3.28084).toFixed(0)} ft (${t.position[2].toFixed(1)} m)`,`${(t.speed*1.943844).toFixed(1)} kt (${t.speed.toFixed(1)} m/s)`,t.sensors.join(" + ")||"Prediction only"].forEach(v=>cell(row,v));$("rows").appendChild(row);}
 }
 function summary(){
  const r=current();$("metrics").replaceChildren();
@@ -172,8 +172,8 @@ $("method").addEventListener("change",()=>{summary();draw();});
 $("timeline").addEventListener("input",()=>{stop();frame=Number($("timeline").value);draw();});
 $("play").addEventListener("click",play);
 $("csv").addEventListener("click",()=>{
- const lines=["frame,time_s,track_id,east_m,north_m,up_m,speed_m_s,coasting"];
- mode().frames.forEach((f,i)=>f.tracks.forEach(t=>lines.push([i,(i/current().fps).toFixed(3),t.id,...t.position,t.speed,t.coasting?1:0].join(","))));
+ const lines=["frame,time_s,track_id,east_m,north_m,up_m,altitude_ft,speed_m_s,speed_kt,coasting"];
+ mode().frames.forEach((f,i)=>f.tracks.forEach(t=>lines.push([i,(i/current().fps).toFixed(3),t.id,...t.position,(t.position[2]*3.28084).toFixed(1),t.speed,(t.speed*1.943844).toFixed(2),t.coasting?1:0].join(","))));
  const url=URL.createObjectURL(new Blob([lines.join("\n")+"\n"],{type:"text/csv"}));
  const a=document.createElement("a");a.href=url;a.download="tracking-3d.csv";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
 });
