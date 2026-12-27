@@ -53,10 +53,9 @@ addEventListener('hashchange',followStudyLink);
         <a class="paper" href="lyftium.pdf">Summary PDF <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 2v11m-4-4 4 4 4-4M3 13v4h14v-4"/></svg></a>
       </div>
       <div class="study-links">
-        <a href="case-cad-repair.html#evaluation">CAD evaluation</a>
-        <a href="case-tracking.html#identity">Tracking</a>
-        <a href="agent.html">Agent replay</a>
-        <a href="experiments.html#frame-budget">CPU timing</a>
+        <a href="vericad.html#assembly">Inspect item 13</a>
+        <a href="experiments.html#frame-budget">Test CPU latency</a>
+        <a href="case-tracking.html#fusion">3D fusion</a>
       </div>
     </div>
     <div id="flight" class="flight">
@@ -93,39 +92,37 @@ addEventListener('hashchange',followStudyLink);
 </div>
     <script defer src="assets/tracking.js"></script>
   </div>
-  <div class="receipt-bar" aria-label="Selected results">
-    <a class="receipt-card" href="case-cad-repair.html#evaluation">
-      <span class="receipt-metric">24/24 solved · 6/6 blocked</span>
-      <span class="receipt-label">Closed-loop STEP AP214 CAD agent stops on all six impossible cases.</span>
-      <span class="receipt-src">Synthetic CAD tests <span aria-hidden="true">↗</span></span>
-    </a>
-    <a class="receipt-card" href="case-tracking.html#identity">
-      <span class="receipt-metric">23 → 6</span>
-      <span class="receipt-label">Fewer identity swaps when the tracker also uses appearance, across four synthetic scenes.</span>
-      <span class="receipt-src">Compare trackers <span aria-hidden="true">↗</span></span>
-    </a>
-    <a class="receipt-card" href="experiments.html#frame-budget">
-      <span class="receipt-metric">−36%</span>
-      <span class="receipt-label">Median CPU time fell with mixed INT8. The detector missed 175 more objects on 512 images.</span>
-      <span class="receipt-src">Test a frame budget <span aria-hidden="true">↗</span></span>
-    </a>
-    <a class="receipt-card" href="agent.html">
-      <span class="receipt-metric">6 requests</span>
-      <span class="receipt-label">Three tool calls ran, two had invalid inputs and one needed human approval.</span>
-      <span class="receipt-src">Replay tool calls <span aria-hidden="true">↗</span></span>
-    </a>
-  </div>
+  <ul class="studies" aria-label="Case studies and source code">
+    <li>
+      <strong><span aria-hidden="true">01</span>CAD evaluation</strong>
+      <p>Two methods solved 24 feasible CAD tasks. Only one stopped on all six impossible requests in this synthetic test.</p>
+      <div><a href="case-cad-repair.html#evaluation">Compare methods <span aria-hidden="true">→</span></a>
+        <a href="https://github.com/lyftium/agentic-cad-verifier" aria-label="CAD evaluation · GitHub">GitHub <span aria-hidden="true">↗</span></a></div>
+    </li>
+    <li>
+      <strong><span aria-hidden="true">02</span>Computer vision</strong>
+      <p>Adding appearance cues reduced identity swaps from 23 to 6 across four synthetic tracking scenes.</p>
+      <div><a href="case-tracking.html#identity">Inspect the tracks <span aria-hidden="true">→</span></a>
+        <a href="https://github.com/lyftium/edge-uav-tracker-rt" aria-label="Computer vision · GitHub">GitHub <span aria-hidden="true">↗</span></a></div>
+    </li>
+    <li>
+      <strong><span aria-hidden="true">03</span>AI agents</strong>
+      <p>Of six recorded requests, three ran, two failed input checks and one needed human approval.</p>
+      <div><a href="agent.html">Replay requests <span aria-hidden="true">→</span></a>
+        <a href="https://github.com/lyftium/agent-gateway-stack" aria-label="AI agents · GitHub">GitHub <span aria-hidden="true">↗</span></a></div>
+    </li>
+  </ul>
   <section id="work">
     <div class="section-title" id="reviewers"><h2>Selected work</h2><a href="projects.html#projects">More projects <span aria-hidden="true">↗</span></a></div>
     <article id="vericad" class="feature">
       <div class="story">
         <h3><a href="vericad.html"><img src="assets/vericad-logo.svg" width="216" height="46" alt="VERICAD"></a></h3>
-        <p class="claim">Aerospace CAD &amp; drawing studio — 2D, 3D STEP &amp; CATIA V5</p>
-        <p>Turns engineering drawings, BOMs, and STEP assemblies into ready-to-use deliverables locally: automatic callout-to-BOM reconciliation, ASME Y14.5 GD&amp;T checks, 2D↔3D STEP matching, CATIA V5 <code>.CATScript</code> macros, SolidCraft B-Rep mass/topology, and AS9102 Form 3 packages — with zero cloud uploads.</p>
-        <p>On a public assembly drawing, item 13 appears twice while the parts list requires four nuts (3 of 14 items differ); reviewer corrections compile directly into document-grouped training datasets.</p>
+        <p class="claim">A second look at an aircraft drawing</p>
+        <p>Two labels on the drawing, four nuts in the parts list. Is anything missing? One label can cover several parts. I built VERICAD to show both sources together so the reviewer can decide.</p>
+        <p>The local workbench also checks tolerances against STEP geometry, generates CATIA V5 macros and prepares AS9102 inspection reports. Reviewers can save their corrections as training examples.</p>
         <div class="stack">Python · PyMuPDF · ASME Y14.5 · STEP · AS9102 · CATIA V5</div>
         <div class="deep">
-          <a href="vericad.html">Explore VERICAD →</a>
+          <a href="vericad.html#assembly">Check item 13 →</a>
           <a href="demos/vericad/index.html">Launch live CAD studio ↗</a>
         </div>
       </div>
@@ -220,21 +217,21 @@ addEventListener('hashchange',followStudyLink);
       </article>
       <article id="adaptation">
         <a class="preview chart" href="demos/lora-explorer/index.html">
-          <svg viewBox="0 0 560 340" role="img" aria-label="Prompt-matched LoRA exact match rose from 80 percent to 96 percent on 100 synthetic cases; NDT split-conformal risk control reached zero false negatives with higher abstention under shift.">
-            <text x="35" y="41" font-size="19" font-weight="500">Prompt-matched LoRA · 100 cases</text>
-            <g stroke="#414448" stroke-dasharray="3 4"><path d="M90 88H510M90 140H510M90 192H510"/></g>
-            <path d="M90 244H510" stroke="#67696b"/>
-            <g fill="#c5c6c7" font-size="14" text-anchor="end"><text x="74" y="93">100%</text><text x="74" y="145">67%</text><text x="74" y="197">33%</text><text x="74" y="249">0%</text></g>
-            <rect x="160" y="119" width="98" height="125" fill="#4f545a"/>
-            <rect x="330" y="94" width="98" height="150" fill="#ff6934"/>
-            <g font-size="19" text-anchor="middle" font-weight="550"><text x="209" y="108">80%</text><text x="379" y="84">96%</text></g>
-            <g font-size="15" text-anchor="middle" fill="#c5c6c7"><text x="209" y="272">Base (3-shot)</text><text x="379" y="272">LoRA (3-shot)</text></g>
-            <text x="35" y="314" font-size="14" fill="#c5c6c7">NDT split-conformal gate: 0 FN on 90 defects · 66.5% abstain under OOD shift</text>
+          <svg viewBox="0 0 560 340" role="img" aria-label="Exact matches out of 100 synthetic cases. With the schema alone, base 3, LoRA 4. With three examples, base 80, LoRA 96.">
+            <text x="30" y="40" font-size="21" font-weight="550">Exact matches out of 100</text>
+            <g font-size="17"><circle cx="37" cy="71" r="6" fill="#aec5d9"/><text x="51" y="77">Base model</text><circle cx="237" cy="71" r="6" fill="#ff6934"/><text x="251" y="77">LoRA</text></g>
+            <path d="M74 112H514M74 197H514M74 282H514" stroke="#606973" stroke-dasharray="3 5"/>
+            <g font-size="16" text-anchor="end"><text x="58" y="118">100</text><text x="58" y="203">50</text><text x="58" y="288">0</text></g>
+            <rect x="115" y="276.9" width="64" height="5.1" fill="#aec5d9"/><text x="147" y="266.9" font-size="19" font-weight="600" text-anchor="middle">3</text>
+            <rect x="193" y="275.2" width="64" height="6.8" fill="#ff6934"/><text x="225" y="265.2" font-size="19" font-weight="600" text-anchor="middle">4</text>
+            <rect x="333" y="146" width="64" height="136" fill="#aec5d9"/><text x="365" y="136" font-size="19" font-weight="600" text-anchor="middle">80</text>
+            <rect x="411" y="118.8" width="64" height="163.2" fill="#ff6934"/><text x="443" y="108.8" font-size="19" font-weight="600" text-anchor="middle">96</text>
+            <g font-size="18" text-anchor="middle"><text x="186" y="314">Schema only</text><text x="404" y="314">Three examples</text></g>
           </svg>
         </a>
-        <h3><a href="demos/lora-explorer/index.html">LoRA &amp; conformal NDT <span aria-hidden="true">↗</span></a></h3>
-        <p>With the same 3 examples, LoRA raised exact match from 80% to 96% on 100 synthetic cases. In surface inspection, split-conformal gating escalates uncertain OOD patches instead of passing them.</p>
-        <div class="stack">PyTorch · LoRA · Split-Conformal · Rust</div>
+        <h3><a href="demos/lora-explorer/index.html">What did LoRA add?&nbsp;<span aria-hidden="true">↗</span></a></h3>
+        <p>On 100 synthetic cases, fine-tuning added one exact match with the schema alone. With the same three examples in both prompts, it added 16.</p>
+        <div class="stack">PyTorch · LoRA · <a class="textlink" href="https://github.com/lyftium/lora-finetune-recipe/blob/main/BENCHMARK.md">Test protocol ↗</a></div>
       </article>
     </div>
   </section>
@@ -276,7 +273,7 @@ addEventListener('hashchange',followStudyLink);
         <dt>Languages</dt><dd>French and English · Flexible on location</dd>
         <dt>Tools</dt><dd>Python, C++17, Rust, PyTorch, FastAPI, TypeScript</dd>
       </dl>
-      <details><summary>More projects and results</summary><div class="deep"><a href="demos/cad-repair-3d/index.html">CAD repair in 3D</a><a href="demos/design-review/index.html">Correct and review a part</a><a href="demos/inspection/index.html">Industrial inspection</a><a href="demos/perception/index.html">3D tracking and navigation demos</a><a href="agent.html#retrievers">Retrieval evaluation</a><a href="agent.html#grounding">Citation grounding</a><a href="case-tracking.html#vio-frontend">C++17 / Rust VIO &amp; EKF</a><a href="case-tracking.html">Tracking study</a><a href="agent.html">Agent replay</a><a href="experiments.html">Experiments</a></div></details>
+      <details><summary>More projects and results</summary><div class="deep"><a href="https://github.com/lyftium/aero-ndt-anomaly-eval">Surface defect detection</a><a href="demos/cad-repair-3d/index.html">CAD repair in 3D</a><a href="demos/design-review/index.html">Correct and review a part</a><a href="demos/inspection/index.html">Industrial inspection</a><a href="demos/perception/index.html">3D tracking and navigation demos</a><a href="agent.html#retrievers">Retrieval evaluation</a><a href="agent.html#grounding">Citation grounding</a><a href="case-tracking.html#vio-frontend">C++17 / Rust VIO &amp; EKF</a><a href="case-tracking.html">Tracking study</a><a href="agent.html">Agent replay</a><a href="experiments.html">Experiments</a></div></details>
     </div>
   </section>
   <section id="contact" class="bio">
