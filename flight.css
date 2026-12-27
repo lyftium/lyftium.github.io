@@ -91,3 +91,47 @@ body:has(.flight.expanded){overflow:hidden}
 .flight[data-layer=t] .layer-note{display:none}
 .flight:not([data-layer=t]) .analysis-strip>:not(.layer-note){visibility:hidden}
 .layer-note{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:#c1d6e6;padding-inline:12px;font:500 13px/1.35 var(--code)}
+
+/* Recorded flight data and video are mutually exclusive sources. */
+.flight.archive-open>:not(#telemetry){display:none!important}
+.flight-head:has(.archive-switch) .flight-status{display:none}
+.flight .archive-switch{padding:0 10px;border:1px solid #255760;font:550 13px Geist,sans-serif;color:var(--cyan);background:#103039}
+#telemetry{width:100%}
+.archive-map{position:relative}
+.archive-map canvas{display:block;width:100%;height:auto;background:#050c17}
+.map-label,.map-scale{position:absolute;left:4%;right:4%;display:flex;justify-content:space-between;color:#cce7f9;letter-spacing:.065em;font:500 clamp(10px,2.3cqw,14px) var(--code)}
+.map-label{top:5%}.map-scale{bottom:5%}
+.archive-stats{padding:0 18px;background:#091522}
+.aircraft-record{display:grid;align-items:center;grid-template-columns:1.15fr 1fr 1fr .52fr;border-top:1px solid var(--hair);font-size:clamp(13px,3cqw,18px);padding:9px 0;letter-spacing:-.025em}
+.aircraft-record strong{color:var(--signal);font-size:.93em}
+.aircraft-record small,.aircraft-record b{display:block;font-variant-numeric:tabular-nums}
+.aircraft-record small{font:500 clamp(10px,2cqw,12px) var(--code);color:#b7cadc;white-space:nowrap}
+.archive-controls{display:flex;gap:12px;align-items:center;padding:8px 14px;border-top:1px solid var(--hair);font-size:14px}
+.archive-controls input{flex:1;min-width:0;accent-color:var(--cyan);cursor:pointer}
+.archive-controls select{color:var(--cyan);font:inherit;padding:4px;background:#0b2533;border:1px solid #355568;border-radius:4px}
+.archive-controls button{color:var(--cyan);font-size:18px}
+@container(max-width:445px){
+ .flight .archive-switch{font-size:12px;padding:0 6px}
+ .flight-head strong{font-size:13px}
+ .flight-head svg{display:none}
+ .archive-stats{padding:0 9px}
+ .aircraft-record{grid-template-columns:1.12fr 1fr 1fr .5fr}
+ .archive-controls{padding-inline:7px;gap:6px;font-size:12px}
+}
+@container(max-width:333px){
+ .flight-head strong{font-size:12px}.flight .archive-switch{font-size:11px}
+ .aircraft-record{font-size:12px}.aircraft-record small{font-size:9px}
+}
+.flight:is(:fullscreen,.expanded) .archive-switch{display:none}
+
+.flight .clip-review{color:#ffb678;font:550 13px Geist,Arial,sans-serif;padding:0 5px}
+.analysis-strip.inspect .read-type strong{color:#ffb678}
+@container(max-width:420px){
+ .flight .flight-foot{padding-inline:7px;gap:2px}
+ .flight .layers button,.flight .clip-review,.flight #flight-link{font-size:12px;padding-inline:4px}
+}
+@container(max-width:329px){
+ .flight .layers button,.flight .clip-review,.flight #flight-link{font-size:11px;padding-inline:2px}
+}
+.analysis-strip .unit-toggle{min-width:26px;min-height:24px;font-size:11px}
+@container(min-width:581px) and (max-width:625px){.motion-line{width:14%}.analysis-strip{gap:5px;padding-inline:12px}}

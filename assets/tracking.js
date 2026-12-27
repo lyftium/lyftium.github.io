@@ -95,6 +95,35 @@
   const peak = Math.max(1, ...speeds.flat().filter(Number.isFinite));
   const peakKt = Math.max(1, ...speedsKt.flat().filter(Number.isFinite));
   let selected = 0, unit = "kt", types;
+  const review = document.createElement("button");
+  review.className = "clip-review";
+  review.type = "button";
+  review.hidden = true;
+  player.querySelector(".flight-foot").insertBefore(review,$("flight-link"));
+  let misses = [], cursor = -1;
+  function describeReview() {
+    const current = misses[cursor];
+    const inspecting = mode==="t" && current && current.track===selected && current.frame===frame && video.paused;
+    review.textContent = inspecting ? (cursor+1)+"/"+misses.length+" →" :
+      words("Errors","Erreurs")+" · "+misses.length;
+    review.setAttribute("aria-label",review.textContent+words(" · Inspect next CLIP error"," · Voir l’erreur CLIP suivante"));
+    panel.classList.toggle("inspect",Boolean(inspecting));
+    if (inspecting) {
+      panel.querySelector(".read-type span").textContent = words("CLIP · error","CLIP · erreur");
+      type.textContent = words("Prop plane","À hélice");
+    }
+  }
+  review.onclick = () => {
+    wanted = false;
+    video.pause();
+    cursor = (cursor+1)%misses.length;
+    const item = misses[cursor];
+    if(mode !== "t") player.querySelector("button[data-layer=t]").click();
+    selected = item.track;
+    select();
+    video.currentTime = item.frame/fps;
+    render(video.currentTime,true);
+  };
   const panel = document.createElement("div");
   panel.className = "analysis-strip";
   panel.innerHTML = `
@@ -148,13 +177,13 @@
     });
     panel.style.setProperty("--track", inks[selected]);
     panel.querySelector(".read-speed span").textContent = unit === "kt"
-      ? words("REL SPD (est.)","VIT. REL. (est.)")
+      ? words("Camera est.","Caméra est.")
       : words("Image speed","Vitesse image");
     unitBtn.textContent = unit === "kt" ? "kt" : "px/s";
-    unitBtn.setAttribute("aria-label", unit === "kt"
+    unitBtn.setAttribute("aria-label", unitBtn.textContent+" · "+(unit === "kt"
       ? words("Switch speed unit to pixels per second","Passer la vitesse en pixels par seconde")
-      : words("Switch speed unit to estimated knots","Passer la vitesse en nœuds estimés"));
-    panel.querySelector(".read-alt span").textContent = words("REL ALT (est.)","ALT. REL. (est.)");
+      : words("Switch speed unit to estimated knots","Passer la vitesse en nœuds estimés")));
+    panel.querySelector(".read-alt span").textContent = words("ΔY est.","Écart Y est.");
     const votes = types?.votes[ids[selected]] || [];
     const count = votes.filter(v => v === "fighter jet").length;
     const majority = count > votes.length/2;
@@ -167,6 +196,10 @@
       series.map((v,i) => sx(i).toFixed(1)+","+sy(v, maxV).toFixed(1)).join(" "));
   }
   function updatePanel(n) {
+    if (misses.length && (panel.classList.contains("inspect") || (cursor >= 0 && video.paused))) {
+      if (panel.classList.contains("inspect")) select();
+      describeReview();
+    }
     if (mode !== "t") return;
     const series = unit === "kt" ? speedsKt[selected] : speeds[selected];
     const maxV = unit === "kt" ? peakKt : peak;
@@ -178,10 +211,16 @@
     dot.setAttribute("cx", sx(n)); dot.setAttribute("cy", sy(v, maxV));
   }
   select();
-  document.addEventListener("preview-language", select);
+  document.addEventListener("preview-language", () => { select(); describeReview(); });
   fetch("assets/airshow-types.json").then(r => r.ok ? r.json() : null).then(result => {
     if (result?.video !== data.video || !ids.every(id => Array.isArray(result?.votes?.[id]))) return;
     types = result;
+    // Each vote belongs to one crop, including different aircraft in the same frame.
+    misses = ids.flatMap((id,track)=>types.votes[id].map((vote,i)=>
+      vote==="propeller airplane" ? {track,frame:i*types.step} : null
+    )).filter(Boolean).sort((a,b)=>a.frame-b.frame);
+    review.hidden = !misses.length;
+    describeReview();
     select();
   }).catch(() => { /* The detector class remains available without the optional votes. */ });
 
@@ -221,10 +260,10 @@
   function drawTelemetryPills(n) {
     if (player.clientWidth < 500) return;
     const spdTxt = unit === "kt"
-      ? (speedsKt[selected][n] == null ? "SPD —" : "SPD " + speedsKt[selected][n].toFixed(1) + " KT")
+      ? (speedsKt[selected][n] == null ? "SPD —" : "IMG ≈" + speedsKt[selected][n].toFixed(1) + " KT")
       : (speeds[selected][n] == null ? "SPD —" : "SPD " + Math.round(speeds[selected][n]) + " PX/S");
     const altVal = relAltFt[selected][n];
-    const altTxt = "ΔALT " + (altVal == null ? "—" : (altVal >= 0 ? "+" : "") + Math.round(altVal) + " FT");
+    const altTxt = "ΔY ≈" + (altVal == null ? "—" : (altVal >= 0 ? "+" : "") + Math.round(altVal) + " FT");
     const rngVal = estRangeM[selected][n];
     const rngTxt = rngVal == null ? "" : " · RNG ~" + Math.round(rngVal) + "M";
     const ink = inks[selected];
@@ -250,10 +289,10 @@
     ctx.fillStyle = "#e0fbff";
     ctx.fillText(altTxt, rx + 10, py + ph / 2 + 1);
     // Bottom-center honest scale reference indicator
-    const foot = "SPAN REF 16m · MONOCULAR EST" + rngTxt;
-    ctx.font = "500 15px ui-monospace,monospace";
+    const foot = words("CAMERA EST. · 16 m REF", "EST. CAMÉRA · RÉF. 16 m") + rngTxt;
+    ctx.font = "500 18px ui-monospace,monospace";
     ctx.textAlign = "center";
-    ctx.fillStyle = "#8bf4ffbf";
+    ctx.fillStyle = "#b4f4ff";
     ctx.fillText(foot, width / 2, height - 30);
     ctx.restore();
   }
@@ -466,7 +505,7 @@
     } else task=requestAnimationFrame(()=>{render(video.currentTime);schedule();});
   }
   async function sync() {
-    if(!wanted || !inView || document.hidden) return video.pause();
+    if(!wanted || !inView || document.hidden || player.classList.contains("archive-open")) return video.pause();
     try { await video.play(); } catch { controls(); }
   }
   function toggle() {wanted=video.paused;sync();}
@@ -553,6 +592,7 @@
   });
   document.addEventListener("fullscreenchange",controls);
   document.addEventListener("preview-language",()=>{controls();render(video.currentTime,true);});
+  player.addEventListener("flight-view",sync);
   document.addEventListener("visibilitychange",sync);
   motion.addEventListener("change",()=>{wanted=!motion.matches;sync();});
   if("IntersectionObserver" in window) new IntersectionObserver(([entry])=>{

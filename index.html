@@ -47,7 +47,7 @@ addEventListener('hashchange',followStudyLink);
     <div>
       <div class="where"><i></i> Flexible on location <span>/</span> Open to CDI</div>
       <h1>Aerospace AI &amp;<br><em>computer vision</em><span>.</span></h1>
-      <p>Aircraft structural designer in CATIA V5 and AI &amp; vision engineer. I build local CAD drawing-review tools (VERICAD), C++17/Rust multi-object tracking &amp; VIO pipelines, and measured GPU inference &amp; agent stacks.</p>
+      <p>I design aircraft structures in CATIA V5. I also build computer vision tools to review engineering drawings and track aircraft in video.</p>
       <div class="actions">
         <a class="primary" href="#vericad">Explore VERICAD <span aria-hidden="true">↓</span></a>
         <a class="paper" href="lyftium.pdf">Summary PDF <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 2v11m-4-4 4 4 4-4M3 13v4h14v-4"/></svg></a>
@@ -241,26 +241,26 @@ addEventListener('hashchange',followStudyLink);
   <section class="bio" id="about">
     <h2>About me</h2>
     <div>
-      <p>Designing aircraft parts in CATIA meant going back and forth between numbered callouts and a parts list. I built VERICAD to put those two pieces of evidence side by side for the reviewer.</p>
-      <p>My vision experiments start with a failure I can measure. Does a tracker keep the right identity when two objects cross? If I speed up a detector on a CPU, which objects does it miss?</p>
-      <p>I also test camera calibration, visual odometry, sensor fusion and GPU inference. My <a href="https://github.com/lyftium/lyftium.github.io/blob/main/RESULTS.md">benchmark notes</a> cover the test conditions and limits.</p>
-      <div class="deep"><a href="demos/cad-repair-3d/index.html">CAD repair in 3D</a><a href="demos/design-review/index.html">Correct and review a part</a><a href="demos/inspection/index.html">Industrial inspection</a><a href="demos/perception/index.html">3D tracking and navigation demos</a><a href="agent.html#retrievers">Retrieval evaluation</a><a href="agent.html#grounding">Citation grounding</a><a href="case-tracking.html#vio-frontend">C++17 / Rust VIO &amp; EKF</a><a href="case-tracking.html">Tracking study</a><a href="agent.html">Agent replay</a><a href="experiments.html">Experiments</a></div>
+      <p class="lead">I’m an aerospace engineer and data scientist working on computer vision for engineering teams.</p>
+      <p>Designing parts in CATIA taught me to check a detail against more than one view. That habit led to <a href="vericad.html">VERICAD</a>. Click a number on a drawing and you can check it against the parts list.</p>
+      <p>I use Python and C++ to measure what changes when a model runs on a smaller compute budget. On 512 images, mixed INT8 cut median CPU inference time by 36% but missed 175 more objects than FP32. <a href="experiments.html#frame-budget">Try the benchmark</a> to see what fits your frame budget and what the faster model misses.</p>
+      <p>I’m looking for a full-time computer vision role, especially in video tracking and inference on devices with limited compute.</p>
       <dl>
-        <dt>Design</dt><dd>Aircraft components, CATIA and technical drawings</dd>
-        <dt>Stack</dt><dd>Python, C++17, Rust, PyTorch, ONNX Runtime, TensorRT, vLLM, MLflow, FastAPI, Docker/K8s, TypeScript</dd>
         <dt>Training</dt><dd>Data science · Liora / Mines Paris – PSL</dd>
-        <dt>Location</dt><dd>Flexible on location</dd>
-        <dt>Languages</dt><dd>French and English</dd>
+        <dt>Languages</dt><dd>French and English · Flexible on location</dd>
+        <dt>Tools</dt><dd>Python, C++17, Rust, PyTorch, ONNX Runtime, TensorRT</dd>
       </dl>
+      <details><summary>More projects and results</summary><div class="deep"><a href="demos/cad-repair-3d/index.html">CAD repair in 3D</a><a href="demos/design-review/index.html">Correct and review a part</a><a href="demos/inspection/index.html">Industrial inspection</a><a href="demos/perception/index.html">3D tracking and navigation demos</a><a href="agent.html#retrievers">Retrieval evaluation</a><a href="agent.html#grounding">Citation grounding</a><a href="case-tracking.html#vio-frontend">C++17 / Rust VIO &amp; EKF</a><a href="case-tracking.html">Tracking study</a><a href="agent.html">Agent replay</a><a href="experiments.html">Experiments</a></div></details>
     </div>
   </section>
   <section id="contact" class="bio">
     <h2>Contact</h2>
-    <div><p>I’m looking for a permanent role in computer vision, inference or applied AI, and I’m flexible on location.</p>
+    <div><p>Have a perception problem you’re working on? I’d be glad to discuss it in English or French.</p>
       <a class="email" href="mailto:contact@lyftium.com">contact@lyftium.com <span aria-hidden="true">↗</span></a>
     </div>
   </section>
 </main>
 <footer class="wrap"><a href="./">lyftium</a><a href="https://github.com/lyftium">GitHub ↗</a><a href="https://www.kaggle.com/lyftium">Kaggle ↗</a><a href="experiments.html#credits">Image credit</a></footer>
+<script defer src="assets/archive.js"></script>
 </body>
 </html>

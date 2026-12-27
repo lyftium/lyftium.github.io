@@ -339,6 +339,26 @@ def _check_formation() -> dict[str, Any]:
         return {"ok": False, "error": str(exc)}
 
 
+def _check_pair() -> dict[str, Any]:
+    """Pin the 301 paired timestamps and their source units."""
+    assets = REPO_ROOT / "assets"
+    try:
+        raw = (assets / "flight-pair.json").read_bytes()
+        data = json.loads(raw)
+        a, b = data["tracks"]
+        ok = (
+            hashlib.sha256(raw).hexdigest() == "aa531fc7dc57c3b3e720b2ebea8863289e812fb71ef4f16ad68bd69ba22e0c0c"
+            and data["utc"] == 1512141540
+            and data["fields"] == ["latitude", "longitude", "groundspeed", "altitude", "track"]
+            and len(a) == len(b) == 301
+            and a[180][2:] == [262, 10087, 32] and b[180][2:] == [213, 10075, 337]
+            and "Xavier Olive" in (assets / "traffic-license.txt").read_text()
+        )
+        return {"ok": ok, "paired_seconds": len(a)}
+    except (OSError, ValueError, KeyError, IndexError, TypeError) as exc:
+        return {"ok": False, "error": str(exc)}
+
+
 def _check_fusion() -> dict[str, Any]:
     """Keep the study's lightweight comparison in sync with the published replay."""
     def payload(path: str, element: str) -> Any:
@@ -384,6 +404,7 @@ def main(argv: list[str] | None = None) -> int:
         "html_pages": _check_html_pages(),
         "drawing_example": _check_drawing_example(),
         "airshow_replay": _check_formation(),
+        "flight_pair": _check_pair(),
         "fusion_comparison": _check_fusion(),
         "sitemap_and_meta": _check_sitemap_and_meta(),
         "privacy": _check_privacy(),
