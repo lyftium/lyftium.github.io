@@ -1,19 +1,20 @@
 /* Shared recording player. All overlays use the source video's coordinate system. */
-.flight{--cyan:#62f7ec;--panel:#09131e;--hair:#263b49;--code:ui-monospace,SFMono-Regular,Consolas,monospace;color-scheme:dark;background:var(--panel);color:#eefaff;width:100%;min-width:0;border:1px solid #2a4554;border-radius:13px;box-shadow:0 17px 38px -16px #06162366;overflow:hidden;font:500 15px/1.4 Geist,Arial,sans-serif;position:relative;isolation:isolate}
+.flight{--cyan:#00f0ff;--panel:#060d15;--hair:#1c3645;--code:ui-monospace,SFMono-Regular,Consolas,monospace;color-scheme:dark;background:var(--panel);color:#eefaff;width:100%;min-width:0;border:1px solid #1c4254;border-radius:13px;box-shadow:0 20px 48px -14px rgba(0,14,24,.65),0 0 0 1px rgba(0,240,255,.14);overflow:hidden;font:500 15px/1.4 Geist,Arial,sans-serif;position:relative;isolation:isolate}
 .intro>.flight{width:97%;justify-self:end}
 .flight [hidden]{display:none!important}
 .flight-head,.flight-head strong,.flight-foot,.flight #replay-controls,.flight .layers,.flight-status{display:flex;align-items:center}
 .flight-head,.flight-foot,.flight #replay-controls{justify-content:space-between;gap:12px;padding:0 18px}
-.flight-head{min-height:49px;background:linear-gradient(105deg,#102533,#08111e);border-bottom:1px solid #385461}
+.flight-head{min-height:49px;background:linear-gradient(105deg,#0c1f2e,#060d15);border-bottom:1px solid rgba(0,240,255,.22)}
 .flight-head strong{font-size:16px;font-weight:560;letter-spacing:-.025em;gap:10px}
 .flight-head svg{color:var(--cyan)}
 .flight-status,.flight-overlay,.flight #frame-number{font:500 12px/1.1 var(--code);letter-spacing:.035em;font-variant-numeric:tabular-nums}
 .flight-status{color:var(--cyan);gap:8px;text-transform:uppercase}
-.flight-status:before{content:'';background:currentColor;border-radius:50%;width:6px;height:6px;box-shadow:0 0 9px var(--cyan)}
-.flight-feed{position:relative;aspect-ratio:16/9;overflow:hidden;background:#101f30}
+.flight-status:before{content:'';background:#2df598;border-radius:50%;width:7px;height:7px;box-shadow:0 0 10px #2df598;animation:flight-pulse 1.8s ease-in-out infinite}
+@keyframes flight-pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.82)}}
+.flight-feed{position:relative;aspect-ratio:16/9;overflow:hidden;background:#08131f}
 .flight-feed video,.flight-feed canvas,.flight-overlay{display:block;position:absolute;inset:0;width:100%;height:100%;border-radius:0;background:transparent;aspect-ratio:16/9}
 .flight-feed canvas,.flight-overlay{pointer-events:none}
-.flight[data-layer=t] video{filter:contrast(1.24) brightness(.88) saturate(.91)}
+.flight[data-layer=t] video{filter:contrast(1.28) brightness(.86) saturate(.9) hue-rotate(-5deg)}
 .flight-overlay{display:grid;grid-template-columns:1fr auto;grid-template-rows:1fr auto;padding:2.9% 3%;background:linear-gradient(#07111e9c,transparent 19%,transparent 79%,#07111eaa);color:#e0fbff;text-shadow:0 1px 3px #03101d;font-size:11px}
 .flight-overlay span:nth-child(2n){text-align:right}
 .flight-overlay i{display:inline-block;height:8px;border-left:1px solid #9cd9ed;margin:0 5px}
@@ -48,3 +49,4 @@ body:has(.flight.expanded){overflow:hidden}
  .flight button{min-width:28px}.flight #replay-controls{padding-block:3px}
 }
 @media(max-width:360px){.flight .layers button{padding-inline:5px}.flight-status{letter-spacing:0}.flight-head svg{display:none}}
+@media(prefers-reduced-motion:reduce){.flight-status:before{animation:none}}
