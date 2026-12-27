@@ -10,7 +10,7 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="lyftium · Vision par ordinateur et systèmes d’IA">
 <meta property="og:description" content="Ingénierie aéronautique, vision par ordinateur et inférence.">
-<meta property="og:image" content="https://lyftium.github.io/assets/munich.jpg">
+<meta property="og:image" content="https://lyftium.github.io/assets/vericad-evidence.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="alternate" hreflang="en" href="https://lyftium.github.io/">
 <link rel="preload" href="assets/geist.woff2" as="font" type="font/woff2" crossorigin>
@@ -44,11 +44,11 @@ addEventListener('hashchange',followStudyLink);
 <main id="content" class="wrap">
   <div class="intro">
     <div>
-      <div class="where"><i></i> Flexible sur le lieu de travail <span>/</span> Disponible en CDI</div>
+      <div class="where"><i></i> Mobilité géographique <span>/</span> Disponible en CDI</div>
       <h1>Vision &amp; IA<br>appliquée<span>.</span></h1>
-      <p>Ingénieur aéronautique et data scientist, je développe des outils de vérification de plans et je mesure les pertes de précision quand on accélère un modèle.</p>
+      <p>Je conçois des pièces aéronautiques sur CATIA. J’ai créé VERICAD pour faciliter la relecture des plans. Je mesure aussi ce que les modèles de vision manquent quand on accélère les calculs.</p>
       <div class="actions">
-        <a class="primary" href="#work">Voir les projets <span aria-hidden="true">↓</span></a>
+        <a class="primary" href="#vericad">Voir VERICAD <span aria-hidden="true">↓</span></a>
         <a class="paper" href="lyftium.pdf">Portfolio PDF <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 2v11m-4-4 4 4 4-4M3 13v4h14v-4"/></svg></a>
       </div>
     </div>
@@ -75,6 +75,48 @@ addEventListener('hashchange',followStudyLink);
   </div>
   <section id="work">
     <div class="section-title" id="reviewers"><h2>Projets choisis</h2><a href="projects.html?lang=fr#projects">Autres projets <span aria-hidden="true">↗</span></a></div>
+    <article id="vericad" class="feature">
+      <div class="story">
+        <h3><a href="vericad.html"><img src="assets/vericad-logo.svg" width="216" height="46" alt="VERICAD"></a></h3>
+        <p class="claim">Relecture de plans industriels</p>
+        <p>J’ai créé un outil local qui relie chaque repère du plan à la liste des pièces. L’ingénieur peut vérifier la lecture et la corriger.</p>
+        <p>Sur un plan public, le repère 13 apparaît deux fois pour quatre écrous à monter. Ce type d’écart concerne 3 des 14 références.</p>
+        <div class="stack">Python · PyMuPDF · STEP · CATIA V5</div>
+        <div class="deep">
+          <a href="vericad.html">Examiner le repère 13 →</a>
+          <a href="demos/vericad/index.html">Démo CAO ↗</a>
+        </div>
+      </div>
+      <div class="showcase">
+        <div class="view-switch" role="group" aria-label="Captures de VERICAD" hidden><button type="button" aria-controls="shot-0" aria-pressed="true">Plan</button><button type="button" aria-controls="shot-1" aria-pressed="false">Nomenclature</button><button type="button" aria-controls="shot-2" aria-pressed="false">3D</button></div>
+        <div aria-live="polite">
+          <figure id="shot-0">
+            <a href="vericad.html#evidence"><img src="assets/vericad-evidence.png" alt="Vue éclatée et détail agrandi dans VERICAD"></a>
+            <figcaption>Vérifier la zone proposée sur le plan d’origine.</figcaption>
+          </figure>
+          <figure id="shot-1" hidden>
+            <a href="vericad.html#checklist"><img loading="lazy" src="assets/vericad-checklist.png" alt="Repère 13 avec deux étiquettes pour quatre écrous"></a>
+            <figcaption>Le repère 13 apparaît deux fois pour quatre écrous à monter.</figcaption>
+          </figure>
+          <figure id="shot-2" hidden>
+            <a href="vericad.html#model"><img loading="lazy" src="assets/vericad-3d.png" alt="Un autre exemple, un boîtier STEP dans la visionneuse SolidCraft"></a>
+            <figcaption>Examiner un autre exemple, un modèle STEP dans SolidCraft.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </article>
+    <script>
+      const views = document.querySelector('.view-switch');
+      views.querySelectorAll('button').forEach(button => {
+        button.addEventListener('click', () => {
+          for (const option of views.querySelectorAll('button')) {
+            option.setAttribute('aria-pressed', String(option === button));
+            document.getElementById(option.getAttribute('aria-controls')).hidden = option !== button;
+          }
+        });
+      });
+      views.hidden = false;
+    </script>
     <div class="work-grid">
       <article id="vision">
         <a class="preview airport" href="experiments.html#airport">
@@ -149,15 +191,6 @@ addEventListener('hashchange',followStudyLink);
         <div class="stack">PyTorch · LoRA · Split-Conformal · Rust</div>
       </article>
     </div>
-    <article id="vericad" class="feature">
-      <a href="vericad.html"><img src="assets/vericad-evidence.png" width="2025" height="1124" loading="lazy" alt="Interface VERICAD avec le détail et le plan d’ensemble"></a>
-      <div>
-        <h3><a href="vericad.html">VERICAD <span aria-hidden="true">↗</span></a></h3>
-        <p>Le plan montre deux repères pour quatre écrous. Mon outil relie les repères à la nomenclature pour que le vérificateur puisse contrôler la quantité.</p>
-        <div class="stack" style="margin-bottom:16px">Python · PyMuPDF · STEP · CATIA V5</div>
-        <a class="textlink" href="vericad.html">Vérifier le repère 13 →</a>
-      </div>
-    </article>
   </section>
   <section class="bio" id="about">
     <h2>Mon parcours</h2>
@@ -169,7 +202,7 @@ addEventListener('hashchange',followStudyLink);
         <dt>Métier</dt><dd>Ingénierie aéronautique, CATIA et mise en plan</dd>
         <dt>Stack</dt><dd>Python, C++17, Rust, PyTorch, ONNX Runtime, TensorRT, vLLM, FastAPI, Docker/K8s, TypeScript</dd>
         <dt>Formation</dt><dd>Data science · Liora / Mines Paris – PSL</dd>
-        <dt>Localisation</dt><dd>Flexible sur le lieu de travail</dd>
+        <dt>Localisation</dt><dd>Mobilité géographique</dd>
         <dt>Langues</dt><dd>Français et anglais</dd>
       </dl>
     </div>

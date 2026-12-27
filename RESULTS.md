@@ -4,6 +4,7 @@ The rows below measure different tasks. Use the linked methods to check the spli
 
 | Project | Measurement | Scope and limits |
 |---|---|---|
+| [VERICAD assembly review](vericad.html) | 19 labels across 14 entries. Items 11, 13 and 14 have fewer visible labels than the required quantity. | [Extracted rows, PDF page 92](https://github.com/lyftium/VERICAD#reproduce-the-example). Count differences alone do not establish defects. |
 | [lora-finetune-recipe](https://github.com/lyftium/lora-finetune-recipe) | Three-shot exact match 0.8 base vs 0.96 adapter | Synthetic annotation-to-JSON, 100 held-out examples. Adapter weights from this run are not published. QLoRA 7B was not run. |
 | [vllm-serving-benchmark-t4](https://github.com/lyftium/vllm-serving-benchmark-t4) | 1.5B AWQ 1.61× fp16 at one sequence. 0.50× at 128 | Original campaign, one run per cell. Later Kaggle repeats 1.45× to 1.52× and 0.50× to 0.51× do not replace those figures. Not a cluster SLO. |
 | [SciFact retrieval](https://github.com/lyftium/agent-gateway-stack/blob/main/results/scifact-rag-eval.json) | hybrid_rrf R@1 0.5267. nDCG@10 0.6561. n=300 | Ranking metrics on a public claim-retrieval set. Not the 24-passage product corpus, not LLM answer faithfulness, not a production RAG score. The 24-passage lexical 1.00 R@1 set is tiny. |

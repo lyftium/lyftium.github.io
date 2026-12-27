@@ -13,9 +13,6 @@
   <meta property="og:image" content="https://lyftium.github.io/assets/vericad-evidence.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="canonical" href="https://lyftium.github.io/vericad.html" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet" />
   <style>
     :root {
       color-scheme: light dark;
@@ -224,6 +221,26 @@
     :focus-visible {outline:3px solid var(--ink);outline-offset:4px}
     #interface,figure[id] {scroll-margin-top:6rem}
     figure a img {cursor:zoom-in}
+    .vericad-logo{height:auto;width:clamp(160px,17vw,216px);margin:1.3rem 0 1.8rem}
+    .lead{font-size:clamp(1.05rem,1.55vw,1.25rem);color:var(--muted);max-width:70ch}
+    .jump,.shots:not([hidden]){display:flex;flex-wrap:wrap;gap:.75rem 1.6rem}
+    .jump{margin:1.5rem 0 2.2rem;font-size:.96rem;font-weight:550;padding-bottom:1.5rem;border-bottom:1px solid var(--line)}
+    .parts .different{text-decoration:underline;text-decoration-color:#ee632c;text-decoration-thickness:3px;text-underline-offset:.3rem}
+    .shots{margin:0 0 1rem}
+    .shots button{color:var(--muted);font:550 .94rem Geist,sans-serif;background:none;padding:.5rem 0;border:0;border-bottom:2px solid transparent;cursor:pointer}
+    main .shots button[aria-pressed=true]{background:transparent;color:var(--fg);border-color:#ef5922}
+    .shots button:hover{color:var(--accent)}
+    .gallery figure{margin:0 0 1.5rem;border-radius:8px;background:var(--card)}
+    .gallery figure img{width:100%;height:auto;max-height:72vh;object-fit:contain;background:white}
+    #interpretation{min-height:4.7em}
+    @media(max-width:740px){
+      .selection > p{display:block;font-size:.92rem;margin:0 0 .5rem}
+      .jump,.shots:not([hidden]){gap:.45rem 1rem}
+      .jump{margin:1rem 0;padding-bottom:1rem}
+      .shots button,.jump a{font-size:.88rem}
+      #interpretation{margin-top:1rem}
+    }
+    @media print{.gallery figure[hidden]{display:block}.gallery figure{break-inside:avoid}.shots:not([hidden]){display:none}}
   </style>
 <link rel="icon" href="assets/mark.svg">
 <link rel="stylesheet" href="case.css">
@@ -234,17 +251,19 @@
   <nav aria-label="Main"><a href="index.html#work">Work</a><a href="experiments.html">Experiments</a><a href="mailto:contact@lyftium.com">Contact</a></nav>
 </header>
   <main>
-    <div class="eyebrow">VERICAD / Aerospace drawing review</div>
-    <h1>From a callout to a part number</h1>
+    <img class="vericad-logo" width="190" height="40" alt="VERICAD" src="assets/vericad-logo.svg">
+    <h1>Two labels for four fasteners</h1>
+    <p class="lead">In aircraft design, a number on a drawing tells you which part to look up. The parts list tells you how many to install. I built VERICAD to put both pieces of evidence in front of the engineer.</p>
+    <div class="jump"><a href="#interface">View the workbench ↓</a><a href="demos/vericad/index.html">Try a CAD check ↗</a><a href="#evaluation">See the model tests ↓</a></div>
     <section class="feature" aria-label="Interactive assembly drawing">
       <div class="selection">
-        <h2>Find a part</h2>
-        <p>Choose an item to highlight its callouts in section A–A and read the quantity from the bill of materials.</p>
+        <h2>Read the assembly</h2>
+        <p>Choose an item below to see its labels on the drawing. For items 11, 13 and 14, this view has fewer labels than the quantity required.</p>
         <noscript><style>.parts{display:none}</style><p>Item 13 is shown below. Enable JavaScript to highlight other parts.</p></noscript><div class="parts" role="group" aria-label="Item number"><button type="button" aria-pressed="false">1</button><button type="button" aria-pressed="false">2</button><button type="button" aria-pressed="false">3</button><button type="button" aria-pressed="false">4</button><button type="button" aria-pressed="false">5</button><button type="button" aria-pressed="false">6</button><button type="button" aria-pressed="false">7</button><button type="button" aria-pressed="false">8</button><button type="button" aria-pressed="false">9</button><button type="button" aria-pressed="false">10</button><button type="button" aria-pressed="false">11</button><button type="button" aria-pressed="false">12</button><button type="button" aria-pressed="true">13</button><button type="button" aria-pressed="false">14</button></div>
         <div class="readout" aria-live="polite" aria-atomic="true"><strong>MS20500-1214</strong>Item 13 · 2 callouts in this view · 4 required</div>
-        <div class="context"><p>Item 13 illustrates the trap. The drawing labels the nut twice. The parts list calls for four. I keep the label count separate from the assembly quantity.</p>
-        <p class="hint">This interactive example uses precomputed PDF text and positions from a public engineering manual, PDF page 92. All 14 part numbers match the reference for this sheet.</p>
-        <a href="https://github.com/lyftium/VERICAD#reproduce-the-example">Reproduce the extraction</a> · <a href="https://github.com/lyftium/VERICAD/tree/main/examples/public_cad">Source files</a></div>
+        <div class="context"><p id="interpretation" aria-live="polite">The two labels point to the same type of nut. The parts list specifies four. That difference alone gives the reviewer no reason to reject the drawing.</p>
+        <p class="hint">This replay uses 19 labels and 14 parts list entries from page 92 of a public engineering manual. The sheet was processed in advance.</p>
+        <a href="https://github.com/lyftium/VERICAD#reproduce-the-example">Reproduce the extraction</a> · <a href="https://github.com/lyftium/VERICAD/tree/main/examples/public_cad">Public examples</a></div>
       </div>
       <div class="sheet">
         <div style="position:relative"><img src="assets/assembly-section.png" width="900" height="1140" alt="Example assembly, section A–A, with numbered part callouts" />
@@ -255,6 +274,12 @@
     <script>
       const parts = [{"item":1,"quantity":1,"part":"GD1416678","points":[[69.21,93.97]]},{"item":2,"quantity":2,"part":"GC1416680","points":[[74.89,86.83],[25.01,86.45]]},{"item":3,"quantity":3,"part":"GC1416640","points":[[75.29,48.24],[84.57,79.79],[15.37,79.79]]},{"item":4,"quantity":2,"part":"GC1416681","points":[[92.21,63.78],[8.33,63.4]]},{"item":5,"quantity":1,"part":"GD1416679","points":[[89.25,54.14]]},{"item":6,"quantity":1,"part":"GC1416638","points":[[85.61,44.01]]},{"item":7,"quantity":1,"part":"GC1416637","points":[[79.17,39.59]]},{"item":8,"quantity":1,"part":"GC1416636","points":[[73.49,15.87]]},{"item":9,"quantity":1,"part":"GC1416635-1","points":[[18.65,50.58]]},{"item":10,"quantity":1,"part":"GC1416639-1","points":[[12.65,45.74]]},{"item":11,"quantity":2,"part":"MS35308-314","points":[[77.89,22.66]]},{"item":12,"quantity":1,"part":"MS20500-1018","points":[[69.17,8.73]]},{"item":13,"quantity":4,"part":"MS20500-1214","points":[[86.41,67.98],[8.13,71.26]]},{"item":14,"quantity":4,"part":"MS20500-428","points":[[85.17,22.66]]}];
       const buttons = document.querySelectorAll(".parts button");
+      const initialNote = document.getElementById("interpretation").textContent;
+      parts.forEach((row, i) => {
+        const different = row.points.length !== row.quantity;
+        buttons[i].classList.toggle("different", different);
+        buttons[i].setAttribute("aria-label", "Item " + row.item + (different ? ", counts differ" : ""));
+      });
       buttons.forEach((button, i) => button.addEventListener("click", () => {
         const row = parts[i];
         buttons.forEach(b => b.setAttribute("aria-pressed", String(b === button)));
@@ -268,15 +293,23 @@
         const part = document.createElement("strong");
         part.textContent = row.part;
         const n = row.points.length;
+        document.getElementById("interpretation").textContent = row.item === 13 ? initialNote :
+          n === row.quantity ?
+            "The counts agree for this item. The parts list remains the source for the required quantity." :
+            "Counting labels would understate the quantity by " + (row.quantity - n) +
+            ". Check the parts list before flagging a possible error.";
         document.querySelector(".readout").replaceChildren(part, "Item " + row.item + " · " + n +
           (n === 1 ? " callout" : " callouts") + " in this view · " + row.quantity + " required");
       }));
     </script>
-    <h2>What I built</h2>
+    <h2>How the checks work</h2>
     <p>I built a local workbench for engineers who check drawings before release. It combines PDF geometry, object detection and optical character recognition. Engineers can compare the parts list with CATIA V5 and SmarTeam exports, inspect uncertain readings and record corrections.</p>
     <p>The <a href="https://github.com/lyftium/VERICAD#open-source-compiler">public Python compiler</a> turns those corrections into training examples. It keeps pages from the same document together during dataset splitting and records rejected regions as hard negatives. The full workbench and connectors remain private.</p>
+    <p><a href="demos/vericad/index.html">Try the simplified CAD demo</a> to change a hole diameter and compare the drawing with a synthetic part. The demo runs locally in your browser.</p>
     <h2 id="interface">Inside the local workbench</h2>
-    <p>I ran the English interface on three public drawing examples and a separate STEP model. Explore the <a href="#shuttle">shuttle dimension</a>, <a href="#checklist">parts list</a> or <a href="#model">3D viewer</a>. The <a href="https://github.com/lyftium/VERICAD#2-findings-on-the-drawing">source notes</a> identify each excerpt.</p>
+    <p>These screenshots show three public drawing examples and a separate STEP model. Select a view, then open the image to inspect the details.</p>
+    <div class="gallery" id="workbench">
+      <div class="shots" role="group" aria-label="Workbench views" hidden></div>
     <figure id="evidence">
       <a href="assets/vericad-evidence.png"><img loading="lazy" width="2025" height="1124" src="assets/vericad-evidence.png" alt="Exploded mechanism with a proposed review area and a magnified detail in VERICAD." /></a>
       <figcaption><strong>Assembly.</strong> Where should the engineer look? VERICAD places the proposed region beside the source detail. The reviewer can reject the location before it becomes training data. <a href="assets/vericad-evidence.png">Open full-size assembly</a></figcaption>
@@ -305,9 +338,46 @@
       <a href="assets/vericad-precheck.png"><img loading="lazy" width="1935" height="1142" src="assets/vericad-precheck.png" alt="Exploded mechanical schematic in the local drawing preview." /></a>
       <figcaption><strong>Drawing library.</strong> The reviewer inspects a magnified drawing before running the local checks. <a href="assets/vericad-precheck.png">Open full-size drawing library</a></figcaption>
     </figure>
-    <h2>What failed in the vision model?</h2>
+    </div>
+    <script>
+      const gallery = document.getElementById("workbench");
+      const controls = gallery.querySelector(".shots");
+      const labels = {evidence: "Assembly", checklist: "Parts list", shuttle: "Dimensions", model: "STEP model", geometry: "Geometry", export: "Feedback", precheck: "Library"};
+      const shots = Array.from(gallery.querySelectorAll("figure"));
+      function showShot(id) {
+        shots.forEach((shot, index) => {
+          shot.hidden = shot.id !== id;
+          controls.children[index].setAttribute("aria-pressed", String(!shot.hidden));
+        });
+      }
+      for (const shot of shots) {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.textContent = labels[shot.id];
+        button.setAttribute("aria-controls", shot.id);
+        button.addEventListener("click", () => {
+          showShot(shot.id);
+          history.replaceState(null, "", "#" + shot.id);
+        });
+        controls.append(button);
+      }
+      controls.hidden = false;
+      function followScreenshot() {
+        const hash = location.hash.slice(1);
+        if (shots.some(shot => shot.id === hash)) {
+          showShot(hash);
+          document.getElementById("interface").scrollIntoView();
+        } else if (!hash || hash === "interface") {
+          showShot("evidence");
+        }
+      }
+      showShot("evidence");
+      followScreenshot();
+      addEventListener("hashchange", followScreenshot);
+    </script>
+    <h2 id="evaluation">What the model misread</h2>
     <p>On the parts list example from page 92, I tested whether Qwen2-VL-2B could first locate the table and then read part numbers. In the <a href="https://github.com/lyftium/VERICAD/tree/main/results">first trial</a>, pixel coordinates failed the normalized coordinate check. In the <a href="https://github.com/lyftium/VERICAD/tree/main/results">rerun</a>, the model returned item numbers 1 to 14 instead of the part numbers. Each trial scored 0/1 on its own rule.</p>
-    <p>The interactive example above uses known column positions and the same text layer as the reference. Its 14 matches demonstrate how the fields relate on this sheet. A test of new layouts or scans would require independent labels.</p>
+    <p>A separate Python extractor matched all 14 part numbers on this sheet using known column positions. The reference and the extractor share the same PDF text layer. To measure performance on new layouts or scans, I would need independently labelled sheets.</p>
     <footer><a href="mailto:contact@lyftium.com">contact@lyftium.com</a> ·
       Data scientist &amp; AI engineer · Flexible on location · FR/EN · open to CDI · <a href="index.html">Back to portfolio index</a>
     </footer>

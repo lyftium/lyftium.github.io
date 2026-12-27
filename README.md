@@ -6,13 +6,15 @@ Portfolio for `lyftium` — Data scientist & AI engineer · Flexible on location
 
 ## Portfolio structure
 
-[English](index.html) and [French](fr.html) share a three-project overview. [Projects](projects.html) keeps the interactive demos and case studies. [Experiments](experiments.html) contains the measured comparisons and links to [results and limits](RESULTS.md).
+[English](index.html) and [French](fr.html) lead with [VERICAD](vericad.html) and four engineering studies. [Projects](projects.html) keeps the interactive demos and case studies. [Experiments](experiments.html) contains the measured comparisons and links to [results and limits](RESULTS.md).
 
 The [React retriever comparison](agent.html#retrievers) uses a local snapshot of the [SciFact test results](https://github.com/lyftium/agent-gateway-stack/blob/main/results/scifact-rag-eval.json). Rebuild the static bundle with `cd ui && npm ci && npm run build`. No API credentials are required. React and React DOM are distributed under [MIT](ui/LICENSE-react.txt).
 
 Airport photograph by Richard Bartz (Makro Freak), [source and author](https://commons.wikimedia.org/wiki/File:Munich_Airport_plane_handling_at_sunset.jpg), [CC BY-SA 2.5](https://creativecommons.org/licenses/by-sa/2.5/). The overlay and crop use the same license. The two homepages and the projects page share the same [simulated tracking replay](assets/tracking.js). Geist is bundled under its [font license](assets/geist-license.txt).
 
 ## Selected demonstrations
+
+Start with [item 13](vericad.html), [open the workbench screenshots](vericad.html#interface) or [edit a drawing](demos/vericad/index.html). The public examples use recorded data or synthetic geometry. The private workbench stays local.
 
 - [Review a drawing](https://lyftium.github.io/vericad.html). Compare two visible labels with the four nuts required by the parts list. The example uses precomputed PDF regions on a single public sheet.
 - [Replay an approval request](https://lyftium.github.io/agent.html#approval-cfd). Inspect model output, tool validation and the point where a person must decide.

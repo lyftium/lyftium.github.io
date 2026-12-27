@@ -284,6 +284,29 @@ def _check_privacy() -> dict[str, Any]:
     return {"ok": proc.returncode == 0 and not hits, "matches": hits}
 
 
+def _check_drawing_example() -> dict[str, Any]:
+    """Keep the public assembly example consistent with the claims on both homepages."""
+    html = (REPO_ROOT / "vericad.html").read_text(encoding="utf-8")
+    data = re.search(r"const parts = (.*?);", html, re.DOTALL)
+    if not data:
+        return {"ok": False, "error": "Missing drawing example"}
+    try:
+        rows = json.loads(data.group(1))
+        keys = [row["item"] for row in rows]
+        count = sum(len(row["points"]) for row in rows)
+        different = [row["item"] for row in rows if len(row["points"]) != row["quantity"]]
+        ok = (
+            keys == list(range(1, 15))
+            and count == 19
+            and different == [11, 13, 14]
+            and rows[12]["quantity"] == 4
+            and len(rows[12]["points"]) == 2
+        )
+    except (KeyError, TypeError, ValueError) as exc:
+        return {"ok": False, "error": str(exc)}
+    return {"ok": ok, "labels": count, "different_counts": different}
+
+
 def _check_fixture_names() -> dict[str, Any]:
     hits: list[str] = []
     for path in sorted(REPO_ROOT.rglob("*")):
@@ -306,6 +329,7 @@ def main(argv: list[str] | None = None) -> int:
     checks = {
         "agents_md": _check_agents_md(),
         "html_pages": _check_html_pages(),
+        "drawing_example": _check_drawing_example(),
         "sitemap_and_meta": _check_sitemap_and_meta(),
         "privacy": _check_privacy(),
         "fixture_names": _check_fixture_names(),
