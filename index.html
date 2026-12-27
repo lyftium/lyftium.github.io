@@ -10,7 +10,7 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="lyftium · Aerospace AI &amp; Computer Vision">
 <meta property="og:description" content="VERICAD local drawing review, C++17/Rust multi-object tracking &amp; VIO, vLLM/TensorRT benchmarks and verified tool-calling agents.">
-<meta property="og:image" content="https://lyftium.github.io/assets/vericad-evidence.png">
+<meta property="og:image" content="https://lyftium.github.io/assets/vericad-aero-ml.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="alternate" hreflang="fr" href="https://lyftium.github.io/fr.html">
 <link rel="preload" href="assets/geist.woff2" as="font" type="font/woff2" crossorigin>
@@ -93,13 +93,35 @@ addEventListener('hashchange',followStudyLink);
 </div>
     <script defer src="assets/tracking.js"></script>
   </div>
+  <div class="receipt-bar" aria-label="Measured evaluation receipts">
+    <a class="receipt-card" href="https://github.com/lyftium/agentic-cad-verifier/blob/main/results/frontier_cad_agent_eval.json">
+      <span class="receipt-metric">24/24 · 0 false accepts</span>
+      <span class="receipt-label">Frontier CAD STEP eval &amp; 6/6 adversarial abstentions</span>
+      <span class="receipt-src">agentic-cad-verifier ↗</span>
+    </a>
+    <a class="receipt-card" href="case-tracking.html#vio-frontend">
+      <span class="receipt-metric">0.875 µs · 0 ID switches</span>
+      <span class="receipt-label">C++17/Rust Kalman &amp; 0.417 µs spoof-gated VIO/EKF</span>
+      <span class="receipt-src">edge-uav-tracker-rt ↗</span>
+    </a>
+    <a class="receipt-card" href="experiments.html#frame-budget">
+      <span class="receipt-metric">70.3× KD · 46.2× speedup</span>
+      <span class="receipt-label">Synthetic EO/IR distillation &amp; INT8 TensorRT timing</span>
+      <span class="receipt-src">yolo-onnx-edge-benchmark ↗</span>
+    </a>
+    <a class="receipt-card" href="agent.html#governance">
+      <span class="receipt-metric">10/10 RBAC · 0.6561 nDCG</span>
+      <span class="receipt-label">MCP gateway, SHA-256 audit, PSI drift &amp; SciFact RAG</span>
+      <span class="receipt-src">agent-gateway-stack ↗</span>
+    </a>
+  </div>
   <section id="work">
     <div class="section-title" id="reviewers"><h2>Selected work</h2><a href="projects.html#projects">More projects <span aria-hidden="true">↗</span></a></div>
     <article id="vericad" class="feature">
       <div class="story">
         <h3><a href="vericad.html"><img src="assets/vericad-logo.svg" width="216" height="46" alt="VERICAD"></a></h3>
         <p class="claim">Aerospace drawing review &amp; 2D↔3D CAD checks</p>
-        <p>Local workbench combining PDF geometry, OCR, ASME Y14.5 GD&amp;T parsing, STEP 3D feature checks and AS9102 Delta-FAI revision scoping — keeping every approval with the engineer.</p>
+        <p>Local workbench combining PDF geometry, OCR, ASME Y14.5 GD&amp;T parsing, STEP 3D feature checks, CATIA V5 <code>.CATScript</code> drafting audits, local VLM crop checks and AS9102 Delta-FAI scoping — keeping sign-off with the engineer.</p>
         <p>On a public assembly sheet, item 13 appears twice while the parts list requires four nuts (3 of 14 items differ); rejected detections compile into document-grouped hard negatives.</p>
         <div class="stack">Python · PyMuPDF · ASME Y14.5 · STEP · AS9102 · CATIA V5</div>
         <div class="deep">
@@ -108,19 +130,23 @@ addEventListener('hashchange',followStudyLink);
         </div>
       </div>
       <div class="showcase">
-        <div class="view-switch" role="group" aria-label="Workbench screenshots" hidden><button type="button" aria-controls="shot-0" aria-pressed="true">Drawing</button><button type="button" aria-controls="shot-1" aria-pressed="false">Parts list</button><button type="button" aria-controls="shot-2" aria-pressed="false">3D</button></div>
+        <div class="view-switch" role="group" aria-label="Workbench screenshots" hidden><button type="button" aria-controls="shot-0" aria-pressed="true">GD&amp;T &amp; CATIA</button><button type="button" aria-controls="shot-1" aria-pressed="false">3D B-Rep</button><button type="button" aria-controls="shot-2" aria-pressed="false">Drawing</button><button type="button" aria-controls="shot-3" aria-pressed="false">Parts list</button></div>
         <div aria-live="polite">
           <figure id="shot-0">
-            <a href="vericad.html#evidence"><img src="assets/vericad-evidence.png" alt="Exploded assembly and a magnified detail in the VERICAD interface"></a>
-            <figcaption>Check a suggested location against the original drawing.</figcaption>
+            <a href="vericad.html#aero-ml"><img src="assets/vericad-aero-ml.png" alt="Unified Aero ML GD&amp;T review and CATIA V5 Drafter Assistant side by side in VERICAD Dark Precision Mode"></a>
+            <figcaption>ASME Y14.5 GD&amp;T review and CATIA V5 <code>.CATScript</code> drafting audit (<code>human_verified=false</code>).</figcaption>
           </figure>
           <figure id="shot-1" hidden>
-            <a href="vericad.html#checklist"><img loading="lazy" src="assets/vericad-checklist.png" alt="Item 13 with two labels and four nuts required"></a>
-            <figcaption>Item 13 appears twice. The assembly needs four nuts.</figcaption>
+            <a href="vericad.html#model"><img loading="lazy" src="assets/vericad-3d.png" alt="A separate STEP housing in the integrated SolidCraft B-Rep Studio dark view"></a>
+            <figcaption>Inspect a separate STEP housing in SolidCraft B-Rep Studio with mass estimates across six alloys.</figcaption>
           </figure>
           <figure id="shot-2" hidden>
-            <a href="vericad.html#model"><img loading="lazy" src="assets/vericad-3d.png" alt="A separate STEP housing in the integrated SolidCraft viewer"></a>
-            <figcaption>Inspect a separate STEP model in SolidCraft.</figcaption>
+            <a href="vericad.html#evidence"><img loading="lazy" src="assets/vericad-evidence.png" alt="Exploded assembly and a magnified detail in the VERICAD interface"></a>
+            <figcaption>Check a suggested location against the original drawing.</figcaption>
+          </figure>
+          <figure id="shot-3" hidden>
+            <a href="vericad.html#checklist"><img loading="lazy" src="assets/vericad-checklist.png" alt="Item 13 with two labels and four nuts required"></a>
+            <figcaption>Item 13 appears twice. The assembly needs four nuts.</figcaption>
           </figure>
         </div>
       </div>

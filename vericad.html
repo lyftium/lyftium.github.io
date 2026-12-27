@@ -10,7 +10,7 @@
   <meta property="og:type" content="website" />
   <meta property="og:title" content="VERICAD | Aerospace drawing review &amp; 2D↔3D CAD checks" />
   <meta property="og:description" content="VERICAD pairs PDF callout-to-BOM reconciliation with ASME Y14.5 GD&amp;T checks, 2D-to-3D STEP comparison, AS9102 Delta-FAI scoping and human-verified active learning." />
-  <meta property="og:image" content="https://lyftium.github.io/assets/vericad-evidence.png" />
+  <meta property="og:image" content="https://lyftium.github.io/assets/vericad-aero-ml.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="canonical" href="https://lyftium.github.io/vericad.html" />
   <style>
@@ -249,7 +249,7 @@
       .check-tabs button{font-size:.86rem}
     }
     .gallery figure{margin:0 0 1.5rem;border-radius:8px;background:var(--card)}
-    .gallery figure img{width:100%;height:auto;max-height:72vh;object-fit:contain;background:white}
+    .gallery figure img{width:100%;height:auto;max-height:72vh;object-fit:contain;background:#070d17}
     #interpretation{min-height:4.7em}
     @media(max-width:740px){
       .selection > p{display:block;font-size:.92rem;margin:0 0 .5rem}
@@ -434,6 +434,10 @@
     <p>These screenshots show three public drawing examples and a separate STEP model. Select a view, then open the image to inspect the details.</p>
     <div class="gallery" id="workbench">
       <div class="shots" role="group" aria-label="Workbench views" hidden></div>
+    <figure id="aero-ml">
+      <a href="assets/vericad-aero-ml.png"><img loading="lazy" width="2880" height="1800" src="assets/vericad-aero-ml.png" alt="Unified Aero ML GD&amp;T review and CATIA V5 Drafter Assistant side by side in VERICAD Dark Precision Mode." /></a>
+      <figcaption><strong>GD&amp;T &amp; CATIA.</strong> Offline ASME Y14.5-2018 GD&amp;T, 2D↔3D STEP binding, and CATIA V5 <code>.CATScript</code> drafting audits (detecting <code>DimFake</code> overrides and stale views). Every finding stays a recommendation with <code>human_verified=false</code>. <a href="assets/vericad-aero-ml.png">Open full-size GD&amp;T &amp; CATIA view</a></figcaption>
+    </figure>
     <figure id="evidence">
       <a href="assets/vericad-evidence.png"><img loading="lazy" width="2025" height="1124" src="assets/vericad-evidence.png" alt="Exploded mechanism with a proposed review area and a magnified detail in VERICAD." /></a>
       <figcaption><strong>Assembly.</strong> Where should the engineer look? VERICAD places the proposed region beside the source detail. The reviewer can reject the location before it becomes training data. <a href="assets/vericad-evidence.png">Open full-size assembly</a></figcaption>
@@ -466,7 +470,7 @@
     <script>
       const gallery = document.getElementById("workbench");
       const controls = gallery.querySelector(".shots");
-      const labels = {evidence: "Assembly", checklist: "Parts list", shuttle: "Dimensions", model: "STEP model", geometry: "Geometry", export: "Feedback", precheck: "Library"};
+      const labels = {"aero-ml": "GD&T & CATIA", evidence: "Assembly", checklist: "Parts list", shuttle: "Dimensions", model: "STEP model", geometry: "Geometry", export: "Feedback", precheck: "Library"};
       const shots = Array.from(gallery.querySelectorAll("figure"));
       function showShot(id) {
         shots.forEach((shot, index) => {

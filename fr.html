@@ -10,7 +10,7 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="lyftium · IA aéronautique &amp; vision par ordinateur">
 <meta property="og:description" content="VERICAD (revue locale de plans), suivi multi-objets &amp; VIO C++17/Rust, benchmarks vLLM/TensorRT et agents à appel d’outils.">
-<meta property="og:image" content="https://lyftium.github.io/assets/vericad-evidence.png">
+<meta property="og:image" content="https://lyftium.github.io/assets/vericad-aero-ml.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="alternate" hreflang="en" href="https://lyftium.github.io/">
 <link rel="preload" href="assets/geist.woff2" as="font" type="font/woff2" crossorigin>
@@ -93,13 +93,35 @@ addEventListener('hashchange',followStudyLink);
 </div>
     <script defer src="assets/tracking.js"></script>
   </div>
+  <div class="receipt-bar" aria-label="Résultats mesurés">
+    <a class="receipt-card" href="https://github.com/lyftium/agentic-cad-verifier/blob/main/results/frontier_cad_agent_eval.json">
+      <span class="receipt-metric">24/24 · 0 faux accepté</span>
+      <span class="receipt-label">Éval CAO STEP &amp; 6/6 abstentions adversariales</span>
+      <span class="receipt-src">agentic-cad-verifier ↗</span>
+    </a>
+    <a class="receipt-card" href="case-tracking.html?lang=fr#vio-frontend">
+      <span class="receipt-metric">0,875 µs · 0 switch ID</span>
+      <span class="receipt-label">Kalman C++17/Rust &amp; EKF/VIO 0,417 µs anti-spoofing</span>
+      <span class="receipt-src">edge-uav-tracker-rt ↗</span>
+    </a>
+    <a class="receipt-card" href="experiments.html#frame-budget">
+      <span class="receipt-metric">70,3× KD · 46,2× plus rapide</span>
+      <span class="receipt-label">Distillation EO/IR synthétique &amp; latence INT8 TensorRT</span>
+      <span class="receipt-src">yolo-onnx-edge-benchmark ↗</span>
+    </a>
+    <a class="receipt-card" href="agent.html#governance">
+      <span class="receipt-metric">10/10 RBAC · 0,6561 nDCG</span>
+      <span class="receipt-label">Passerelle MCP, audit SHA-256, drift PSI &amp; RAG SciFact</span>
+      <span class="receipt-src">agent-gateway-stack ↗</span>
+    </a>
+  </div>
   <section id="work">
     <div class="section-title" id="reviewers"><h2>Projets choisis</h2><a href="projects.html?lang=fr#projects">Autres projets <span aria-hidden="true">↗</span></a></div>
     <article id="vericad" class="feature">
       <div class="story">
         <h3><a href="vericad.html"><img src="assets/vericad-logo.svg" width="216" height="46" alt="VERICAD"></a></h3>
         <p class="claim">Revue de plans aéronautiques &amp; contrôles 2D↔3D CAO</p>
-        <p>Atelier local combinant géométrie PDF, OCR, analyse GD&amp;T ASME Y14.5, comparaison de géométrie STEP 3D et périmètre AS9102 Delta-FAI — la validation reste toujours à l’ingénieur.</p>
+        <p>Atelier local combinant géométrie PDF, OCR, analyse GD&amp;T ASME Y14.5, comparaison STEP 3D, audit CATIA V5 <code>.CATScript</code>, lecture VLM locale et périmètre AS9102 Delta-FAI — la validation reste toujours à l’ingénieur.</p>
         <p>Sur un plan d’assemblage public, le repère 13 apparaît deux fois pour quatre écrous requis (3 références sur 14 diffèrent) ; les rejets alimentent des négatifs groupés par document.</p>
         <div class="stack">Python · PyMuPDF · ASME Y14.5 · STEP · AS9102 · CATIA V5</div>
         <div class="deep">
@@ -108,19 +130,23 @@ addEventListener('hashchange',followStudyLink);
         </div>
       </div>
       <div class="showcase">
-        <div class="view-switch" role="group" aria-label="Captures de VERICAD" hidden><button type="button" aria-controls="shot-0" aria-pressed="true">Plan</button><button type="button" aria-controls="shot-1" aria-pressed="false">Nomenclature</button><button type="button" aria-controls="shot-2" aria-pressed="false">3D</button></div>
+        <div class="view-switch" role="group" aria-label="Captures de VERICAD" hidden><button type="button" aria-controls="shot-0" aria-pressed="true">GD&amp;T &amp; CATIA</button><button type="button" aria-controls="shot-1" aria-pressed="false">3D B-Rep</button><button type="button" aria-controls="shot-2" aria-pressed="false">Plan</button><button type="button" aria-controls="shot-3" aria-pressed="false">Nomenclature</button></div>
         <div aria-live="polite">
           <figure id="shot-0">
-            <a href="vericad.html#evidence"><img src="assets/vericad-evidence.png" alt="Vue éclatée et détail agrandi dans VERICAD"></a>
-            <figcaption>Vérifier la zone proposée sur le plan d’origine.</figcaption>
+            <a href="vericad.html#aero-ml"><img src="assets/vericad-aero-ml.png" alt="Revue unifiée GD&amp;T et assistant CATIA V5 côte à côte en mode sombre VERICAD"></a>
+            <figcaption>Analyse GD&amp;T ASME Y14.5 et audit CATIA V5 <code>.CATScript</code> (<code>human_verified=false</code>).</figcaption>
           </figure>
           <figure id="shot-1" hidden>
-            <a href="vericad.html#checklist"><img loading="lazy" src="assets/vericad-checklist.png" alt="Repère 13 avec deux étiquettes pour quatre écrous"></a>
-            <figcaption>Le repère 13 apparaît deux fois pour quatre écrous à monter.</figcaption>
+            <a href="vericad.html#model"><img loading="lazy" src="assets/vericad-3d.png" alt="Un autre exemple, un boîtier STEP dans la visionneuse SolidCraft en mode sombre"></a>
+            <figcaption>Examiner un boîtier STEP dans SolidCraft B-Rep Studio avec estimation de masse sur six alliages.</figcaption>
           </figure>
           <figure id="shot-2" hidden>
-            <a href="vericad.html#model"><img loading="lazy" src="assets/vericad-3d.png" alt="Un autre exemple, un boîtier STEP dans la visionneuse SolidCraft"></a>
-            <figcaption>Examiner un autre exemple, un modèle STEP dans SolidCraft.</figcaption>
+            <a href="vericad.html#evidence"><img loading="lazy" src="assets/vericad-evidence.png" alt="Vue éclatée et détail agrandi dans VERICAD"></a>
+            <figcaption>Vérifier la zone proposée sur le plan d’origine.</figcaption>
+          </figure>
+          <figure id="shot-3" hidden>
+            <a href="vericad.html#checklist"><img loading="lazy" src="assets/vericad-checklist.png" alt="Repère 13 avec deux étiquettes pour quatre écrous"></a>
+            <figcaption>Le repère 13 apparaît deux fois pour quatre écrous à monter.</figcaption>
           </figure>
         </div>
       </div>
