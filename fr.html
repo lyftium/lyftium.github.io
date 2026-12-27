@@ -53,10 +53,9 @@ addEventListener('hashchange',followStudyLink);
         <a class="paper" href="lyftium.pdf">Résumé PDF <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 2v11m-4-4 4 4 4-4M3 13v4h14v-4"/></svg></a>
       </div>
       <div class="study-links">
-        <a href="case-cad-repair.html?lang=fr#evaluation">Tests CAO</a>
-        <a href="case-tracking.html?lang=fr#identity">Suivi vidéo</a>
-        <a href="agent.html">Agents IA</a>
-        <a href="experiments.html#frame-budget">Latence CPU</a>
+        <a href="vericad.html#assembly">Voir le repère 13</a>
+        <a href="experiments.html#frame-budget">Tester la latence</a>
+        <a href="case-tracking.html?lang=fr#fusion">Fusion 3D</a>
       </div>
     </div>
     <div id="flight" class="flight">
@@ -93,39 +92,37 @@ addEventListener('hashchange',followStudyLink);
 </div>
     <script defer src="assets/tracking.js"></script>
   </div>
-  <div class="receipt-bar" aria-label="Résultats choisis">
-    <a class="receipt-card" href="case-cad-repair.html?lang=fr#evaluation">
-      <span class="receipt-metric">24/24 résolus · 6/6 bloqués</span>
-      <span class="receipt-label">Agent CAO STEP AP214 en boucle fermée qui s’arrête sur les six cas impossibles.</span>
-      <span class="receipt-src">Tests CAO synthétiques <span aria-hidden="true">↗</span></span>
-    </a>
-    <a class="receipt-card" href="case-tracking.html?lang=fr#identity">
-      <span class="receipt-metric">23 → 6</span>
-      <span class="receipt-label">Moins de confusions entre objets quand le suivi tient compte de leur apparence sur quatre scènes simulées.</span>
-      <span class="receipt-src">Comparer les suivis <span aria-hidden="true">↗</span></span>
-    </a>
-    <a class="receipt-card" href="experiments.html#frame-budget">
-      <span class="receipt-metric">−36 %</span>
-      <span class="receipt-label">Le temps médian sur processeur baisse en INT8 mixte. Sur 512 images, le modèle rate 175 objets de plus.</span>
-      <span class="receipt-src">Choisir un délai <span aria-hidden="true">↗</span></span>
-    </a>
-    <a class="receipt-card" href="agent.html">
-      <span class="receipt-metric">6 requêtes</span>
-      <span class="receipt-label">Trois appels exécutés, deux bloqués pour arguments invalides et un en attente de validation humaine.</span>
-      <span class="receipt-src">Revoir les appels <span aria-hidden="true">↗</span></span>
-    </a>
-  </div>
+  <ul class="studies" aria-label="Études de cas et code source">
+    <li>
+      <strong><span aria-hidden="true">01</span>Évaluation CAO</strong>
+      <p>Sur 30 cas synthétiques, deux méthodes résolvent les 24 cas réalisables. Une seule s’arrête sur les six autres.</p>
+      <div><a href="case-cad-repair.html?lang=fr#evaluation">Comparer <span aria-hidden="true">→</span></a>
+        <a href="https://github.com/lyftium/agentic-cad-verifier" aria-label="Évaluation CAO · GitHub">GitHub <span aria-hidden="true">↗</span></a></div>
+    </li>
+    <li>
+      <strong><span aria-hidden="true">02</span>Vision par ordinateur</strong>
+      <p>En tenant compte de l’apparence des objets, le suivi passe de 23 à 6 confusions sur quatre scènes simulées.</p>
+      <div><a href="case-tracking.html?lang=fr#identity">Voir le suivi <span aria-hidden="true">→</span></a>
+        <a href="https://github.com/lyftium/edge-uav-tracker-rt" aria-label="Vision par ordinateur · GitHub">GitHub <span aria-hidden="true">↗</span></a></div>
+    </li>
+    <li>
+      <strong><span aria-hidden="true">03</span>Agents IA</strong>
+      <p>Sur six requêtes enregistrées, trois ont abouti, deux ont été bloquées et une a nécessité un accord humain.</p>
+      <div><a href="agent.html">Revoir les tests <span aria-hidden="true">→</span></a>
+        <a href="https://github.com/lyftium/agent-gateway-stack" aria-label="Agents IA · GitHub">GitHub <span aria-hidden="true">↗</span></a></div>
+    </li>
+  </ul>
   <section id="work">
     <div class="section-title" id="reviewers"><h2>Projets choisis</h2><a href="projects.html?lang=fr#projects">Autres projets <span aria-hidden="true">↗</span></a></div>
     <article id="vericad" class="feature">
       <div class="story">
         <h3><a href="vericad.html"><img src="assets/vericad-logo.svg" width="216" height="46" alt="VERICAD"></a></h3>
-        <p class="claim">Atelier CAO &amp; mise en plan aéronautique — 2D, STEP 3D &amp; CATIA V5</p>
-        <p>Transforme vos plans, nomenclatures et assemblages STEP en livrables prêts à l’emploi en local : rapprochement bulles/BOM, contrôles GD&amp;T ASME Y14.5, liaison 2D↔3D STEP, macros CATIA V5 <code>.CATScript</code>, masse/topologie B-Rep SolidCraft et dossiers AS9102 Form 3 — sans aucun cloud.</p>
-        <p>Sur un plan d’assemblage public, le repère 13 apparaît deux fois pour quatre écrous requis (3 références sur 14 diffèrent) ; chaque correction enrichit directement le jeu d’entraînement.</p>
+        <p class="claim">Un second regard sur les plans aéronautiques</p>
+        <p>Deux repères sur le plan, quatre écrous dans la nomenclature. Manque-t-il des pièces ? Un repère peut en désigner plusieurs. J’ai créé VERICAD pour que le vérificateur puisse comparer les deux sources.</p>
+        <p>L’outil local compare aussi les tolérances à la géométrie STEP, génère des macros CATIA V5 et prépare les rapports de contrôle AS9102. Les corrections peuvent servir d’exemples d’apprentissage.</p>
         <div class="stack">Python · PyMuPDF · ASME Y14.5 · STEP · AS9102 · CATIA V5</div>
         <div class="deep">
-          <a href="vericad.html">Découvrir VERICAD →</a>
+          <a href="vericad.html#assembly">Vérifier le repère 13 →</a>
           <a href="demos/vericad/index.html">Ouvrir l’atelier CAO ↗</a>
         </div>
       </div>
@@ -220,21 +217,21 @@ addEventListener('hashchange',followStudyLink);
       </article>
       <article id="adaptation">
         <a class="preview chart" href="demos/lora-explorer/index.html">
-          <svg viewBox="0 0 560 340" role="img" aria-label="Score exact LoRA à prompt identique passant de 80 pour cent à 96 pour cent sur 100 cas synthétiques.">
-            <text x="35" y="41" font-size="19" font-weight="500">LoRA à prompt identique · 100 cas</text>
-            <g stroke="#414448" stroke-dasharray="3 4"><path d="M90 88H510M90 140H510M90 192H510"/></g>
-            <path d="M90 244H510" stroke="#67696b"/>
-            <g fill="#c5c6c7" font-size="14" text-anchor="end"><text x="74" y="93">100%</text><text x="74" y="145">67%</text><text x="74" y="197">33%</text><text x="74" y="249">0%</text></g>
-            <rect x="160" y="119" width="98" height="125" fill="#4f545a"/>
-            <rect x="330" y="94" width="98" height="150" fill="#ff6934"/>
-            <g font-size="19" text-anchor="middle" font-weight="550"><text x="209" y="108">80%</text><text x="379" y="84">96%</text></g>
-            <g font-size="15" text-anchor="middle" fill="#c5c6c7"><text x="209" y="272">Base (3 ex.)</text><text x="379" y="272">LoRA (3 ex.)</text></g>
-            <text x="35" y="314" font-size="14" fill="#c5c6c7">NDT conforme : 0 FN sur 90 défauts · 66,5 % abstention OOD</text>
+          <svg viewBox="0 0 560 340" role="img" aria-label="Réponses exactes sur 100 cas synthétiques. Avec le schéma seul, 3 pour le modèle de base et 4 après adaptation. Avec trois exemples, 80 et 96.">
+            <text x="30" y="40" font-size="21" font-weight="550">Réponses exactes sur 100</text>
+            <g font-size="17"><circle cx="37" cy="71" r="6" fill="#aec5d9"/><text x="51" y="77">Modèle de base</text><circle cx="237" cy="71" r="6" fill="#ff6934"/><text x="251" y="77">LoRA</text></g>
+            <path d="M74 112H514M74 197H514M74 282H514" stroke="#606973" stroke-dasharray="3 5"/>
+            <g font-size="16" text-anchor="end"><text x="58" y="118">100</text><text x="58" y="203">50</text><text x="58" y="288">0</text></g>
+            <rect x="115" y="276.9" width="64" height="5.1" fill="#aec5d9"/><text x="147" y="266.9" font-size="19" font-weight="600" text-anchor="middle">3</text>
+            <rect x="193" y="275.2" width="64" height="6.8" fill="#ff6934"/><text x="225" y="265.2" font-size="19" font-weight="600" text-anchor="middle">4</text>
+            <rect x="333" y="146" width="64" height="136" fill="#aec5d9"/><text x="365" y="136" font-size="19" font-weight="600" text-anchor="middle">80</text>
+            <rect x="411" y="118.8" width="64" height="163.2" fill="#ff6934"/><text x="443" y="108.8" font-size="19" font-weight="600" text-anchor="middle">96</text>
+            <g font-size="18" text-anchor="middle"><text x="186" y="314">Schéma seul</text><text x="404" y="314">Trois exemples</text></g>
           </svg>
         </a>
-        <h3><a href="demos/lora-explorer/index.html">LoRA &amp; NDT conforme <span aria-hidden="true">↗</span></a></h3>
-        <p>À exemples identiques, LoRA porte le score exact de 80 % à 96 % sur 100 cas synthétiques. En inspection NDT, la calibration conforme escalade les cas ambigus au lieu de valider à tort.</p>
-        <div class="stack">PyTorch · LoRA · Split-Conformal · Rust</div>
+        <h3><a href="demos/lora-explorer/index.html">L’effet de LoRA&nbsp;<span aria-hidden="true">↗</span></a></h3>
+        <p>Sur 100 cas synthétiques, l’adaptation du modèle apporte une réponse exacte de plus avec le schéma seul. Avec les mêmes trois exemples dans les deux consignes, elle en apporte 16.</p>
+        <div class="stack">PyTorch · LoRA · <a class="textlink" href="https://github.com/lyftium/lora-finetune-recipe/blob/main/BENCHMARK.md">Protocole ↗</a></div>
       </article>
     </div>
   </section>
