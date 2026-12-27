@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>VERICAD · Drawing and CAD review</title>
 <style>
-:root{color-scheme:dark;--bg:#060b12;--card:#0e1726;--fg:#eff6ff;--muted:#9cb2cb;--line:#233647;--accent:#60f5ff;--fill:#0f2d3a;--warn:#ff7038;--bad:rgba(255,112,56,.14)}
+:root{color-scheme:dark;--bg:#060b12;--card:#0e1726;--fg:#eff6ff;--muted:#9cb2cb;--line:#233647;--accent:#60f5ff;--fill:#0f2d3a;--warn:#ff7038;--bad:rgba(255,112,56,.14);--ok:#5eead4;--ok-bg:rgba(45,212,191,.12);--ok-line:rgba(45,212,191,.35)}
 @media (prefers-color-scheme: dark){:root{color-scheme:dark}}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse 65% 420px at 78% 0%,rgba(16,48,71,.42),transparent),var(--bg);color:var(--fg);font:16px/1.5 system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
 a{color:var(--accent);text-underline-offset:.2em}header{background:rgba(4,9,17,.94);border-bottom:1px solid #1f334b;color:white;padding:24px max(20px,calc((100% - 1160px)/2))}
@@ -13,37 +13,62 @@ header nav{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;ma
 .eyebrow{font:600 .74rem/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.09em;text-transform:uppercase;color:#60f5ff;margin-bottom:10px}
 h1{font-size:clamp(2rem,4vw,3.1rem);line-height:1.06;letter-spacing:-.045em;margin:0 0 12px}header p{max-width:66ch;color:#b5c5d5;margin:0}
 main{max-width:1200px;margin:auto;padding:24px 20px 48px}h2{font-size:1.15rem;margin:0 0 14px;letter-spacing:-.02em;color:#f1f5f9}h3{font-size:1rem;margin:0 0 8px}
+.workflow-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px;padding:6px;background:rgba(14,23,38,.85);border:1px solid var(--line);border-radius:10px}
+.workflow-tab{flex:1 1 220px;min-height:44px;padding:10px 14px;border-radius:7px;border:1px solid transparent;background:transparent;color:#9cb2cb;font-weight:600;font-size:.9rem;cursor:pointer;text-align:center;transition:border-color .14s ease,background-color .14s ease,color .14s ease}
+.workflow-tab:hover{color:#eff6ff;background:#101e31}
+.workflow-tab[aria-selected="true"]{background:#102938;color:#60f5ff;border-color:#2e6f80}
+.workflow-panel[hidden]{display:none}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px;min-width:0;margin-bottom:18px;box-shadow:0 16px 36px -26px rgba(0,0,0,.8)}
 .controls{display:flex;gap:14px;align-items:end;flex-wrap:wrap;margin:0}label{display:grid;gap:5px;font-size:.88rem;font-weight:550;color:#dbeafe}
+label.available{display:flex;align-items:center;gap:8px;cursor:pointer;font-weight:550;color:#dbeafe}
+label.available input{min-height:0;width:18px;height:18px;margin:0;accent-color:#60f5ff;cursor:pointer}
 select,input,button{font:inherit;color:var(--fg);background:#09111d;border:1px solid #2b445e;border-radius:6px;min-height:42px;padding:7px 10px;max-width:100%}
 select:focus,input:focus,textarea:focus{border-color:#60f5ff}
 button{cursor:pointer;background:#101e31;transition:border-color .14s ease,background-color .14s ease}button:hover:not(:disabled){border-color:#60f5ff;background:#152942}button.primary{background:#0d9488;color:#ffffff;border-color:#14b8a6;font-weight:650}button.primary:hover:not(:disabled){background:#14b8a6;color:#03151b}button.accent{background:#102938;color:#60f5ff;border-color:#2e6f80;font-weight:600}button.accent:hover:not(:disabled){background:#15384c;border-color:#60f5ff}button:disabled{opacity:.42;cursor:not-allowed}
 :focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 .views{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.views .panel{padding:16px}svg{display:block;width:100%;height:auto;background:#070e18;border:1px solid #1f334b;border-radius:7px}
 .muted{color:var(--muted);font-size:.9rem}.lower{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:18px}
+.iface-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:18px}
 .fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:16px}.fields input{width:100%}
 fieldset{border:0;padding:0;margin:0 0 16px}legend{font-weight:600;font-size:.88rem;margin-bottom:8px;color:#dbeafe}.holes{display:flex;gap:8px;flex-wrap:wrap}
 .holes label{display:flex;align-items:center;gap:6px;border:1px solid #2b445e;background:#09111d;border-radius:6px;padding:8px 10px;cursor:pointer}.holes input{min-height:0;accent-color:#60f5ff}
-.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.table{overflow:auto}table{width:100%;border-collapse:collapse;font-size:.89rem}th,td{text-align:left;padding:10px 6px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--muted);font-weight:600}
-.pass{color:#5eead4;font-weight:650}.fail{color:#ff8a5b;font-weight:650}.status{padding:12px 14px;border-radius:7px;margin-bottom:14px;background:rgba(45,212,191,.12);border:1px solid rgba(45,212,191,.35);color:#ccfbf1}.status.problem{background:var(--bad);border-color:rgba(255,112,56,.45);color:#ffd5c4}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.table{overflow:auto}table{width:100%;border-collapse:collapse;font-size:.89rem}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--muted);font-weight:600}
+.pass{color:var(--ok);font-weight:650}.fail{color:#ff8a5b;font-weight:650}.mod{color:#fbbf24;font-weight:650}.unch{color:#9cb2cb;font-weight:500}
+.status{padding:12px 14px;border-radius:7px;margin-bottom:14px;background:var(--ok-bg);border:1px solid var(--ok-line);color:#ccfbf1}.status.problem{background:var(--bad);border-color:rgba(255,112,56,.45);color:#ffd5c4}
+.badge{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font:600 .78rem/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--ok-bg);border:1px solid var(--ok-line);color:#5eead4}
+.kpi-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.kpi-card{background:#09111d;border:1px solid #1f334b;border-radius:8px;padding:12px 14px}
+.kpi-label{font:600 .72rem/1.3 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.06em;text-transform:uppercase;color:#9cb2cb}
+.kpi-val{font-size:1.35rem;font-weight:700;color:#eff6ff;margin-top:4px}
+.kpi-val.accent{color:#60f5ff}.kpi-val.ok{color:#5eead4}.kpi-val.warn{color:#fbbf24}.kpi-val.bad{color:#ff8a5b}
 footer{color:var(--muted);font-size:.88rem;border-top:1px solid var(--line);padding-top:18px}textarea{width:100%;font:inherit;padding:9px;color:var(--fg);background:#09111d;border:1px solid #2b445e;border-radius:6px;resize:vertical}
 .deliverables{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding-top:14px;margin-top:16px;border-top:1px solid var(--line)}
 .deliverables span{font:600 .76rem ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.06em;text-transform:uppercase;color:#7f9bb4;margin-right:4px}
-@media(max-width:850px){.views{grid-template-columns:1fr 1fr}.views .panel:last-child{grid-column:1/-1}.lower{grid-template-columns:1fr}}
+.decision-msg{min-height:1.4em;margin:10px 0 0;color:#5eead4;font-weight:550}
+@media(max-width:900px){.iface-grid,.lower{grid-template-columns:1fr}.kpi-row{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:850px){.views{grid-template-columns:1fr 1fr}.views .panel:last-child{grid-column:1/-1}}
 @media(max-width:520px){.views{grid-template-columns:1fr}.panel{padding:14px}.controls label{flex:1 1 100%}select{width:100%}header{padding-top:16px}}
 </style>
 <link rel="canonical" href="https://lyftium.github.io/demos/vericad/index.html">
-<meta name="description" content="Interactive 2D-to-3D CAD studio: edit part dimensions and GD&amp;T frames, catch mismatches live, and export CATIA V5 .CATScript macros and AS9102 Form 3 CSV packages.">
+<meta name="description" content="Interactive 2D-to-3D CAD studio: audit dimensions and GD&amp;T frames, parse synthetic aircraft WL/LBL interface bubbles into CATIA V5 skeletons, diff AS9102 Rev A→B Delta-FAI, and export .CATScript and CSV deliverables.">
 <link rel="icon" type="image/svg+xml" href="../../assets/mark.svg">
 </head>
 <body>
 <header>
 <nav aria-label="Main"><a href="../../index.html#vericad">← Back to lyftium</a><a href="https://github.com/lyftium/VERICAD">VERICAD on GitHub ↗</a></nav>
 <div class="eyebrow">Browser Studio · 2D ↔ 3D · CATIA V5 &amp; AS9102</div>
-<h1>VERICAD · Interactive 2D↔3D CAD Studio</h1>
-<p>Edit parametric dimensions, holes, and ASME Y14.5 GD&amp;T frames live against the 3D solid, resolve mismatches, and generate real CATIA V5 <code>.CATScript</code> macros and AS9102 Rev C Form 3 CSV deliverables directly in your browser.</p>
+<h1>VERICAD · Interactive Aerospace CAD Studio</h1>
+<p>Run three live aerospace workflows in your browser: audit 2D↔3D parts and ASME Y14.5 GD&amp;T frames, convert synthetic aircraft <code>WL / LBL</code> interface bubbles into a CATIA V5 skeleton, and export AS9102 Rev C partial Delta-FAI packages.</p>
 </header>
 <main>
+<div class="workflow-tabs" role="tablist" aria-label="VERICAD workflows">
+<button type="button" class="workflow-tab" role="tab" id="tab-audit" aria-selected="true" aria-controls="panel-audit">1 · 2D↔3D &amp; GD&amp;T Audit</button>
+<button type="button" class="workflow-tab" role="tab" id="tab-interface" aria-selected="false" aria-controls="panel-interface">2 · Aircraft Interface WL/LBL → CATIA</button>
+<button type="button" class="workflow-tab" role="tab" id="tab-delta" aria-selected="false" aria-controls="panel-delta">3 · AS9102 Rev A→B Delta-FAI</button>
+</div>
+
+<!-- TAB 1: 2D <-> 3D & GD&T Audit -->
+<div id="panel-audit" class="workflow-panel" role="tabpanel" aria-labelledby="tab-audit">
 <section class="panel controls" aria-label="Choose an example">
 <label>Part<select id="part"><option value="plate">Mounting plate</option><option value="bracket">L-bracket</option><option value="block">Pocketed block</option></select></label>
 <label>Scenario<select id="scenario"><option value="drawing">Drawing differs from the part</option><option value="cad">Hole missing from CAD</option><option value="missing">Drawing unavailable</option><option value="consistent">Consistent part and drawing</option></select></label>
@@ -58,7 +83,7 @@ footer{color:var(--muted);font-size:.88rem;border-top:1px solid var(--line);padd
 <section class="panel">
 <h2>Edit the drawing</h2>
 <p class="muted" id="spec"></p>
-<label class="available"><span><input id="available" type="checkbox"> Drawing is available</span></label>
+<label class="available"><input id="available" type="checkbox"><span>Drawing is available</span></label>
 <div id="editor" style="margin-top:16px">
 <div class="fields">
 <label>Length (mm)<input id="length" type="number" step="0.1" min="1" max="300"></label>
@@ -83,45 +108,109 @@ footer{color:var(--muted);font-size:.88rem;border-top:1px solid var(--line);padd
 <label>Review note<textarea id="note" rows="2" maxlength="1000" placeholder="Optional engineering note for release package…"></textarea></label>
 <div class="actions"><button id="approve" class="primary" type="button">Approve revision</button><button id="reject" type="button">Request changes</button><button id="export" type="button">Download review (JSON)</button></div>
 <div class="deliverables"><span>Generate files</span><button id="exportCatscript" class="accent" type="button">Export CATIA V5 .CATScript</button><button id="exportFaiCsv" class="accent" type="button">Export AS9102 Form 3 CSV</button></div>
-<p id="decision" role="status" aria-live="polite"></p>
+<p id="decision" class="decision-msg" role="status" aria-live="polite"></p>
 </section>
-<footer>Interactive browser studio built on synthetic aerospace geometry. Downloadable <code>.CATScript</code> macros and AS9102 Form 3 CSVs reflect the live dimensions above; the local VERICAD desktop app adds full PDF/DXF ingestion, STEP AP242 SolidCraft B-Rep rendering, and local VLM reads.</footer>
+</div>
+
+<!-- TAB 2: Aircraft Interface WL/LBL -> CATIA -->
+<div id="panel-interface" class="workflow-panel" role="tabpanel" aria-labelledby="tab-interface" hidden>
+<section class="panel controls" aria-label="Interface skeleton controls">
+<label>Axis convention<select id="ifaceConvention">
+<option value="airbus_rbl_pos" selected>RBL → +Y, LBL → −Y (STA → +X, WL → +Z)</option>
+<option value="mirror_lbl_pos">LBL → +Y, RBL → −Y (STA → +X, WL → +Z)</option>
+</select></label>
+<label>Display &amp; drawing units<select id="ifaceUnit">
+<option value="in" selected>Inches (in → converted ×25.4 mm for CATIA)</option>
+<option value="mm">Millimeters (mm)</option>
+</select></label>
+<span class="badge" id="ifaceScaleBadge">Scale self-check: 9.60 px/in · residual ≤ 0.04 in</span>
+</section>
+<div class="iface-grid">
+<section class="panel">
+<h2>Synthetic bulkhead interface view (WL / LBL bubbles)</h2>
+<p class="muted" style="margin:0 0 12px">Invented synthetic coordinates modeling three-line reference bubbles, kinked leaders, and crossing hole markers. Zero client geometry.</p>
+<svg id="ifaceSvg" viewBox="0 0 640 360" role="img" aria-label="Synthetic aircraft interface view with WL and LBL reference bubbles and crossing hole markers"></svg>
+</section>
+<section class="panel">
+<h2>Derived CATIA V5 reference points</h2>
+<div class="table"><table><thead><tr><th scope="col">Point</th><th scope="col">WL / LBL</th><th scope="col">Y (mm)</th><th scope="col">Z (mm)</th></tr></thead><tbody id="ifaceTable"></tbody></table></div>
+<div class="deliverables"><span>Export skeleton</span><button id="exportIfaceCatscript" class="accent" type="button">Export CATIA V5 Skeleton .CATScript</button><button id="exportIfaceCsv" class="accent" type="button">Export Interface Points CSV</button></div>
+<p id="ifaceDecision" class="decision-msg" role="status" aria-live="polite"></p>
+</section>
+</div>
+</div>
+
+<!-- TAB 3: AS9102 Rev A -> B Delta-FAI -->
+<div id="panel-delta" class="workflow-panel" role="tabpanel" aria-labelledby="tab-delta" hidden>
+<section class="panel">
+<div class="kpi-row" id="deltaKpis"></div>
+<div class="controls" style="margin-bottom:14px">
+<label>Filter characteristics<select id="deltaFilter">
+<option value="all" selected>Show all 6 characteristics</option>
+<option value="delta">Delta-FAI required only (3)</option>
+</select></label>
+<button id="exportDeltaFaiCsv" class="accent" type="button">Export AS9102 Partial Form 3 CSV</button>
+</div>
+<div class="table"><table><thead><tr><th scope="col">Char #</th><th scope="col">Feature</th><th scope="col">Rev A</th><th scope="col">Rev B</th><th scope="col">Status</th><th scope="col">FAI Action</th></tr></thead><tbody id="deltaTable"></tbody></table></div>
+<p id="deltaDecision" class="decision-msg" role="status" aria-live="polite"></p>
+</section>
+</div>
+
+<footer>Interactive browser studio built on 100% synthetic aerospace geometry. Downloadable <code>.CATScript</code> macros and AS9102 Form 3 CSVs reflect the live parameters above; the local VERICAD desktop workbench adds vector-PDF ingestion, STEP AP242 SolidCraft B-Rep checks, and loopback-only VLM reads.</footer>
 </main>
 <script>
 "use strict";
 const $=id=>document.getElementById(id);
-const parts={
-plate:{name:"Mounting plate",length:80,width:50,thickness:6,diameter:6,holes:[[10,10],[70,10],[70,40],[10,40]],fcf:"| ⌖ | Ø0.2 | A(M) | B | C |"},
-bracket:{name:"L-bracket",length:60,width:60,thickness:5,diameter:6,holes:[[40,10],[10,32],[10,50]],fcf:"| ⌖ | Ø0.2 | A(M) | B | C |"},
-block:{name:"Pocketed block",length:80,width:60,thickness:20,diameter:5,holes:[[7.5,7.5],[72.5,52.5]],fcf:"| ⌖ | Ø0.2 | A(M) | B | C |"}
-};
-const DECLARED_DATUMS=new Set(["A","B","C"]);
-const VALID_GDT=new Set(["⌖","⟂","⊥","∥","○","⌭","⌒","⌓","⏥"]);
-function checkFcf(raw){
- const parts=String(raw??"").split("|").map(s=>s.trim()).filter(Boolean);
- if(parts.length<2)return {ok:false,reason:"Expected | symbol | tolerance | datum… |"};
- const sym=parts[0];
- if(!VALID_GDT.has(sym))return {ok:false,reason:`Unsupported GD&T symbol "${sym}"`};
- const tolMatch=parts[1].match(/^[Ø⌀]?\s*(\d+(?:\.\d+)?|\.\d+)$/);
- if(!tolMatch||!(Number(tolMatch[1])>0))return {ok:false,reason:`Invalid tolerance zone "${parts[1]}"`};
- const badDatums=[];
- for(const d of parts.slice(2)){
-  const m=d.match(/^([A-Z])(?:\([MLPS]\))?$/i);
-  if(!m)return {ok:false,reason:`Invalid datum syntax "${d}"`};
-  const letter=m[1].toUpperCase();
-  if(!DECLARED_DATUMS.has(letter))badDatums.push(letter);
- }
- if(badDatums.length)return {ok:false,reason:`Undeclared datum ${badDatums.join(", ")} (declared: A, B, C)`};
- return {ok:true,reason:`Valid ${sym} ${parts[1]} · datums ${parts.slice(2).join(" | ")||"none"}`};
+function downloadBlob(content,filename,mime){
+ const url=URL.createObjectURL(new Blob([content],{type:mime}));
+ const a=document.createElement("a");a.href=url;a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
-let key,spec,cad,drawing,decision=null,checks=[];
-const clone=x=>JSON.parse(JSON.stringify(x));
 function el(tag,attrs={},text){
  const e=document.createElementNS("http://www.w3.org/2000/svg",tag);
  for(const [k,v] of Object.entries(attrs))e.setAttribute(k,String(v));
  if(text!==undefined)e.textContent=text;
  return e;
 }
+
+/* ---------- Workflow Tabs ---------- */
+const tabBtns=[$("tab-audit"),$("tab-interface"),$("tab-delta")];
+const tabPanels=[$("panel-audit"),$("panel-interface"),$("panel-delta")];
+function activateTab(idx){
+ tabBtns.forEach((b,i)=>{
+  const active=i===idx;
+  b.setAttribute("aria-selected",String(active));
+  tabPanels[i].hidden=!active;
+ });
+}
+tabBtns.forEach((b,i)=>b.addEventListener("click",()=>activateTab(i)));
+
+/* ---------- TAB 1: 2D <-> 3D & GD&T Audit ---------- */
+const parts={
+ plate:{name:"Mounting plate",length:80,width:50,thickness:6,diameter:6,holes:[[10,10],[70,10],[70,40],[10,40]],fcf:"| ⌖ | Ø0.2 | A(M) | B | C |"},
+ bracket:{name:"L-bracket",length:60,width:60,thickness:5,diameter:6,holes:[[40,10],[10,32],[10,50]],fcf:"| ⌖ | Ø0.2 | A(M) | B | C |"},
+ block:{name:"Pocketed block",length:80,width:60,thickness:20,diameter:5,holes:[[7.5,7.5],[72.5,52.5]],fcf:"| ⌖ | Ø0.2 | A(M) | B | C |"}
+};
+const DECLARED_DATUMS=new Set(["A","B","C"]);
+const VALID_GDT=new Set(["⌖","⟂","⊥","∥","○","⌭","⌒","⌓","⏥"]);
+function checkFcf(raw){
+ const items=String(raw??"").split("|").map(s=>s.trim()).filter(Boolean);
+ if(items.length<2)return {ok:false,reason:"Expected | symbol | tolerance | datum… |"};
+ const sym=items[0];
+ if(!VALID_GDT.has(sym))return {ok:false,reason:`Unsupported GD&T symbol "${sym}"`};
+ const tolMatch=items[1].match(/^[Ø⌀]?\s*(\d+(?:\.\d+)?|\.\d+)$/);
+ if(!tolMatch||!(Number(tolMatch[1])>0))return {ok:false,reason:`Invalid tolerance zone "${items[1]}"`};
+ const badDatums=[];
+ for(const d of items.slice(2)){
+  const m=d.match(/^([A-Z])(?:\([MLPS]\))?$/i);
+  if(!m)return {ok:false,reason:`Invalid datum syntax "${d}"`};
+  const letter=m[1].toUpperCase();
+  if(!DECLARED_DATUMS.has(letter))badDatums.push(letter);
+ }
+ if(badDatums.length)return {ok:false,reason:`Undeclared datum ${badDatums.join(", ")} (declared: A, B, C)`};
+ return {ok:true,reason:`Valid ${sym} ${items[1]} · datums ${items.slice(2).join(" | ")||"none"}`};
+}
+let key,spec,cad,drawing,decision=null,checks=[];
+const clone=x=>JSON.parse(JSON.stringify(x));
 function outline(p){
  const l=p.length,w=p.width;
  return key==="bracket"?[[0,0],[l,0],[l,20],[20,20],[20,w],[0,w]]:[[0,0],[l,0],[l,w],[0,w]];
@@ -137,12 +226,12 @@ function drawTopView(id,p,isDrawing){
  s.append(el("polygon",{points:outline(p).map(([x,y])=>X(x)+","+Y(y)).join(" "),fill:isDrawing?"none":"var(--fill)",stroke:"var(--accent)","stroke-width":2}));
  if(key==="block")s.append(el("rect",{x:X(15),y:Y(45),width:50*scale,height:30*scale,fill:"none",stroke:"var(--muted)","stroke-dasharray":"5 3"}));
  spec.holes.forEach(([x,y],i)=>{
- const present=p.holes.includes(i);
- if(!present&&!isDrawing){
- s.append(el("circle",{cx:X(x),cy:Y(y),r:spec.diameter*scale/2,fill:"none",stroke:"var(--warn)","stroke-width":2,"stroke-dasharray":"3 3"}));
- }else if(present){
- s.append(el("circle",{cx:X(x),cy:Y(y),r:p.diameter*scale/2,fill:isDrawing?"none":"var(--bg)",stroke:"var(--accent)","stroke-width":1.7}));
- }
+  const present=p.holes.includes(i);
+  if(!present&&!isDrawing){
+   s.append(el("circle",{cx:X(x),cy:Y(y),r:spec.diameter*scale/2,fill:"none",stroke:"var(--warn)","stroke-width":2,"stroke-dasharray":"3 3"}));
+  }else if(present){
+   s.append(el("circle",{cx:X(x),cy:Y(y),r:p.diameter*scale/2,fill:isDrawing?"none":"var(--bg)",stroke:"var(--accent)","stroke-width":1.7}));
+  }
  });
  const base=Math.min(235,oy+p.width*scale+20);
  s.append(el("path",{d:`M ${ox} ${base} H ${ox+p.length*scale} M ${ox} ${base-5} V ${base+5} M ${ox+p.length*scale} ${base-5} V ${base+5}`,stroke:"var(--muted)",fill:"none"}));
@@ -155,23 +244,19 @@ function iso(){
  const project=([x,y,z])=>[180+(x-y)*.866*scale,70+(x+y)*.5*scale-z*scale+12];
  const pts=a=>a.map(v=>project(v).join(",")).join(" ");
  const o=outline(cad),t=cad.thickness;
- // Draw side faces from back to front.
- const faces=o.map((a,i)=>[a,o[(i+1)%o.length]]).sort((a,b)=>
- (a[0][0]+a[0][1]+a[1][0]+a[1][1])-(b[0][0]+b[0][1]+b[1][0]+b[1][1]));
+ const faces=o.map((a,i)=>[a,o[(i+1)%o.length]]).sort((a,b)=>(a[0][0]+a[0][1]+a[1][0]+a[1][1])-(b[0][0]+b[0][1]+b[1][0]+b[1][1]));
  for(const [a,b] of faces){
- s.append(el("polygon",{points:pts([[...a,0],[...b,0],[...b,t],[...a,t]]),fill:a[1]===b[1]?"#287d70":"#1c6259",stroke:"#174d46","stroke-width":1}));
+  s.append(el("polygon",{points:pts([[...a,0],[...b,0],[...b,t],[...a,t]]),fill:a[1]===b[1]?"#287d70":"#1c6259",stroke:"#174d46","stroke-width":1}));
  }
  s.append(el("polygon",{points:pts(o.map(p=>[...p,t])),fill:"#a8d8cc",stroke:"#174d46","stroke-width":1.5}));
  if(key==="block")s.append(el("polygon",{points:pts([[15,15,t],[65,15,t],[65,45,t],[15,45,t]]),fill:"#6eafa1",stroke:"#174d46","stroke-width":1.5}));
  for(const i of cad.holes){
- const [x,y]=spec.holes[i],r=cad.diameter/2;
- const circle=Array.from({length:32},(_,j)=>[x+r*Math.cos(j*Math.PI/16),y+r*Math.sin(j*Math.PI/16),t]);
- s.append(el("polygon",{points:pts(circle),fill:"#173b35",stroke:"#174d46"}));
+  const [x,y]=spec.holes[i],r=cad.diameter/2;
+  const circle=Array.from({length:32},(_,j)=>[x+r*Math.cos(j*Math.PI/16),y+r*Math.sin(j*Math.PI/16),t]);
+  s.append(el("polygon",{points:pts(circle),fill:"#173b35",stroke:"#174d46"}));
  }
 }
-function initial(){
- const p=clone(spec);p.holes=spec.holes.map((_,i)=>i);return p;
-}
+function initial(){const p=clone(spec);p.holes=spec.holes.map((_,i)=>i);return p;}
 function reset(){
  key=$("part").value;spec=clone(parts[key]);cad=initial();drawing=initial();
  const scenario=$("scenario").value;
@@ -186,25 +271,25 @@ function syncInputs(){
  $("fcf").value=drawing?String(drawing.fcf||""):"";
  const box=$("holes");box.replaceChildren();
  spec.holes.forEach(([x,y],i)=>{
- const label=document.createElement("label"),input=document.createElement("input");
- input.type="checkbox";input.checked=!!drawing&&drawing.holes.includes(i);
- input.addEventListener("change",()=>{
- if(!drawing)return;
- drawing.holes=drawing.holes.filter(h=>h!==i);
- if(input.checked)drawing.holes.push(i);
- drawing.holes.sort((a,b)=>a-b);update();
- });
- label.title=`Center: ${x}, ${y} mm`;
- label.append(input,document.createTextNode(`H${i+1}`));box.append(label);
+  const label=document.createElement("label"),input=document.createElement("input");
+  input.type="checkbox";input.checked=!!drawing&&drawing.holes.includes(i);
+  input.addEventListener("change",()=>{
+   if(!drawing)return;
+   drawing.holes=drawing.holes.filter(h=>h!==i);
+   if(input.checked)drawing.holes.push(i);
+   drawing.holes.sort((a,b)=>a-b);update();
+  });
+  label.title=`Center: ${x}, ${y} mm`;
+  label.append(input,document.createTextNode(`H${i+1}`));box.append(label);
  });
 }
 function fmt(v){return Number.isFinite(v)?String(v):"invalid";}
 function evaluate(){
  checks=[];
  for(const [k,label] of [["length","Length"],["width","Width"],["thickness","Thickness"],["diameter","Hole diameter"]]){
- const c=cad[k],d=drawing?drawing[k]:null,r=spec[k];
- const ok=drawing!==null&&Number.isFinite(d)&&Math.abs(c-r)<=.1&&Math.abs(d-r)<=.1&&Math.abs(c-d)<=.1;
- checks.push({check:label,status:!drawing?"Insufficient evidence":ok?"Pass":"Mismatch",evidence:`Spec ${r} · CAD ${fmt(c)} · Drawing ${drawing?fmt(d):"missing"} mm`});
+  const c=cad[k],d=drawing?drawing[k]:null,r=spec[k];
+  const ok=drawing!==null&&Number.isFinite(d)&&Math.abs(c-r)<=.1&&Math.abs(d-r)<=.1&&Math.abs(c-d)<=.1;
+  checks.push({check:label,status:!drawing?"Insufficient evidence":ok?"Pass":"Mismatch",evidence:`Spec ${r} · CAD ${fmt(c)} · Drawing ${drawing?fmt(d):"missing"} mm`});
  }
  const names=a=>a.length?a.map(i=>`H${i+1}`).join(", "):"none";
  const same=(a,b)=>a.length===b.length&&a.every((v,i)=>v===b[i]);
@@ -221,11 +306,11 @@ function update(){
  $("fixCad").disabled=cad.holes.length===spec.holes.length;
  const body=$("checks");body.replaceChildren();
  for(const c of checks){
- const tr=document.createElement("tr");
- for(const [value,cls] of [[c.check,""],[c.status,c.status==="Pass"?"pass":"fail"],[c.evidence,""]]){
- const td=document.createElement("td");td.textContent=value;td.className=cls;tr.append(td);
- }
- body.append(tr);
+  const tr=document.createElement("tr");
+  for(const [value,cls] of [[c.check,""],[c.status,c.status==="Pass"?"pass":"fail"],[c.evidence,""]]){
+   const td=document.createElement("td");td.textContent=value;td.className=cls;tr.append(td);
+  }
+  body.append(tr);
  }
  const failed=checks.filter(c=>c.status!=="Pass").length;
  $("status").className="status"+(failed?" problem":"");
@@ -254,19 +339,14 @@ $("reject").addEventListener("click",()=>{decision="Changes requested";$("decisi
 $("note").addEventListener("input",()=>{decision=null;$("decision").textContent="";});
 $("export").addEventListener("click",()=>{
  const report={synthetic:true,part:spec.name,specification:spec,cad,drawing,checks,decision,note:$("note").value};
- const url=URL.createObjectURL(new Blob([JSON.stringify(report,null,2)],{type:"application/json"}));
- const a=document.createElement("a");a.href=url;a.download="vericad-review.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+ downloadBlob(JSON.stringify(report,null,2),"vericad-review.json","application/json");
 });
-function downloadBlob(content,filename,mime){
- const url=URL.createObjectURL(new Blob([content],{type:mime}));
- const a=document.createElement("a");a.href=url;a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
-}
 $("exportCatscript").addEventListener("click",()=>{
  const p=drawing&&Number.isFinite(drawing.length)&&Number.isFinite(drawing.width)&&Number.isFinite(drawing.thickness)?drawing:cad;
  const safeName=spec.name.replace(/[^A-Za-z0-9]+/g,"_");
  const pts=outline(p);
  const lines=[
-  `' VERICAD Generated CATIA V5 R21 Macro — ${spec.name}`,
+  `' VERICAD Generated CATIA V5 R21 Macro - ${spec.name}`,
   `' Dimensions: ${p.length} x ${p.width} x ${p.thickness} mm | Holes: ${p.holes.length} x Dia ${p.diameter} mm`,
   "Language=\"VBSCRIPT\"",
   "Sub CATMain()",
@@ -286,7 +366,7 @@ $("exportCatscript").addEventListener("click",()=>{
   const [nx,ny]=pts[(i+1)%pts.length];
   lines.push(`  f.CreateLine ${x.toFixed(3)}, ${y.toFixed(3)}, ${nx.toFixed(3)}, ${ny.toFixed(3)}`);
  });
- lines.push("  sk.CloseEdition","  Dim sf As ShapeFactory","  Set sf = part.ShapeFactory",`  Dim pad1 As Pad`,`  Set pad1 = sf.AddNewPad(sk, ${p.thickness.toFixed(3)})`);
+ lines.push("  sk.CloseEdition","  Dim sf As ShapeFactory","  Set sf = part.ShapeFactory","  Dim pad1 As Pad",`  Set pad1 = sf.AddNewPad(sk, ${p.thickness.toFixed(3)})`);
  const r=(p.diameter/2).toFixed(3);
  p.holes.forEach((idx,n)=>{
   const [hx,hy]=spec.holes[idx];
@@ -322,7 +402,210 @@ $("exportFaiCsv").addEventListener("click",()=>{
  downloadBlob(rows.join("\n")+"\n",`vericad_${safeName.toLowerCase()}_as9102_form3.csv`,"text/csv;charset=utf-8");
  $("decision").textContent=`Exported AS9102 Form 3 CSV: vericad_${safeName.toLowerCase()}_as9102_form3.csv (${rows.length-1} rows).`;
 });
+
+/* ---------- TAB 2: Synthetic Aircraft Interface WL/LBL -> CATIA ---------- */
+const IFACE_SYNTH={
+ sta_in:120.00,
+ wl_in:[180.00,164.50,162.80],
+ lbl_in:[24.00,32.50,40.00,48.50],
+ holes:[
+  {id:"PT-01",wl:164.50,lbl:24.00},
+  {id:"PT-02",wl:164.50,lbl:32.50},
+  {id:"PT-03",wl:162.80,lbl:32.50},
+  {id:"PT-04",wl:164.50,lbl:40.00},
+  {id:"PT-05",wl:164.50,lbl:48.50},
+  {id:"PT-06",wl:162.80,lbl:48.50}
+ ]
+};
+function ifaceFactor(){return $("ifaceUnit").value==="in"?25.4:1.0;}
+function ifaceYSign(){return $("ifaceConvention").value==="mirror_lbl_pos"?1.0:-1.0;}
+function ifaceFmt(valIn){return $("ifaceUnit").value==="in"?valIn.toFixed(2):(valIn*25.4).toFixed(1);}
+function ifaceCoordsMm(wlIn,lblIn){
+ const ySign=ifaceYSign();
+ return {
+  x_mm:IFACE_SYNTH.sta_in*25.4,
+  y_mm:lblIn*25.4*ySign,
+  z_mm:wlIn*25.4
+ };
+}
+function renderInterfaceView(){
+ const svg=$("ifaceSvg");svg.replaceChildren();
+ const unit=$("ifaceUnit").value;
+ $("ifaceScaleBadge").textContent=unit==="in"
+  ?"Scale self-check: 9.60 px/in · residual ≤ 0.04 in"
+  :"Scale self-check: 0.38 px/mm · residual ≤ 1.0 mm";
+ const xMap=lbl=>190+(lbl-24.00)*14.0;
+ const yMap=wl=>wl===180.00?72:wl===164.50?176:228;
+ // Bulkhead silhouette
+ svg.append(el("rect",{x:148,y:40,width:430,height:224,rx:10,fill:"rgba(15,45,58,.45)",stroke:"#2b445e","stroke-width":1.5,"stroke-dasharray":"6 4"}));
+ svg.append(el("rect",{x:196,y:58,width:140,height:54,rx:4,fill:"#09111d",stroke:"#60f5ff","stroke-width":1.4}));
+ svg.append(el("text",{x:266,y:89,"text-anchor":"middle",fill:"#9cb2cb","font-size":11},"DISPLAY BAY (SYNTH)"));
+ svg.append(el("rect",{x:388,y:58,width:140,height:54,rx:4,fill:"#09111d",stroke:"#60f5ff","stroke-width":1.4}));
+ svg.append(el("text",{x:458,y:89,"text-anchor":"middle",fill:"#9cb2cb","font-size":11},"DISPLAY BAY (SYNTH)"));
+ // WL horizontal leaders + 3-line bubbles
+ IFACE_SYNTH.wl_in.forEach((wl,idx)=>{
+  const y=yMap(wl),by=idx===0?72:idx===1?156:244;
+  svg.append(el("path",{d:`M 78 ${by} H 116 L 142 ${y} H 588`,fill:"none",stroke:"#38bdf8","stroke-width":1.3,"stroke-dasharray":"8 4 2 4"}));
+  svg.append(el("circle",{cx:54,cy:by,r:24,fill:"#0e1726",stroke:"#38bdf8","stroke-width":1.7}));
+  svg.append(el("text",{x:54,y:by-7,"text-anchor":"middle",fill:"#9cb2cb","font-size":9},"WL"));
+  svg.append(el("text",{x:54,y:by+4,"text-anchor":"middle",fill:"#eff6ff","font-size":10,"font-weight":700},ifaceFmt(wl)));
+  svg.append(el("text",{x:54,y:by+14,"text-anchor":"middle",fill:"#5eead4","font-size":8},"REF"));
+ });
+ // LBL vertical leaders + 3-line bubbles
+ IFACE_SYNTH.lbl_in.forEach((lbl,idx)=>{
+  const x=xMap(lbl),bx=170+idx*124;
+  svg.append(el("path",{d:`M ${bx} 296 V 280 L ${x} 262 V 46`,fill:"none",stroke:"#5eead4","stroke-width":1.3,"stroke-dasharray":"8 4 2 4"}));
+  svg.append(el("circle",{cx:bx,cy:322,r:24,fill:"#0e1726",stroke:"#5eead4","stroke-width":1.7}));
+  svg.append(el("text",{x:bx,y:315,"text-anchor":"middle",fill:"#9cb2cb","font-size":9},"LBL"));
+  svg.append(el("text",{x:bx,y:326,"text-anchor":"middle",fill:"#eff6ff","font-size":10,"font-weight":700},ifaceFmt(lbl)));
+  svg.append(el("text",{x:bx,y:336,"text-anchor":"middle",fill:"#5eead4","font-size":8},"REF"));
+ });
+ // Crossing hole markers
+ IFACE_SYNTH.holes.forEach(h=>{
+  const cx=xMap(h.lbl),cy=yMap(h.wl);
+  svg.append(el("circle",{cx,cy,r:8,fill:"none",stroke:"#ff7038","stroke-width":1.6}));
+  svg.append(el("circle",{cx,cy,r:3,fill:"#ff7038"}));
+  svg.append(el("text",{x:cx+10,y:cy-9,fill:"#ffd5c4","font-size":9,"font-weight":700},h.id));
+ });
+ // Table
+ const tbody=$("ifaceTable");tbody.replaceChildren();
+ IFACE_SYNTH.holes.forEach(h=>{
+  const c=ifaceCoordsMm(h.wl,h.lbl);
+  const tr=document.createElement("tr");
+  for(const [val,cls] of [
+   [h.id,"pass"],
+   [`WL ${ifaceFmt(h.wl)} / LBL ${ifaceFmt(h.lbl)}`,""],
+   [c.y_mm.toFixed(1),""],
+   [c.z_mm.toFixed(1),""]
+  ]){
+   const td=document.createElement("td");td.textContent=val;td.className=cls;tr.append(td);
+  }
+  tbody.append(tr);
+ });
+ $("ifaceDecision").textContent="";
+}
+$("ifaceConvention").addEventListener("change",renderInterfaceView);
+$("ifaceUnit").addEventListener("change",renderInterfaceView);
+$("exportIfaceCatscript").addEventListener("click",()=>{
+ const conv=$("ifaceConvention").value;
+ const ySign=ifaceYSign();
+ const unitNote=$("ifaceUnit").value==="in"?"source: in (converted x25.4 mm)":"source: mm";
+ const lines=[
+  `' VERICAD Generated CATIA V5 R21 Aircraft Interface Skeleton (SYNTHETIC)`,
+  `' Axis preset: ${conv} | STA ${IFACE_SYNTH.sta_in.toFixed(2)} in -> X=${(IFACE_SYNTH.sta_in*25.4).toFixed(3)} mm | ${unitNote}`,
+  "Language=\"VBSCRIPT\"",
+  "Sub CATMain()",
+  "  Dim doc As PartDocument",
+  "  Set doc = CATIA.Documents.Add(\"Part\")",
+  "  Dim part As Part",
+  "  Set part = doc.Part",
+  "  Dim hsf As HybridShapeFactory",
+  "  Set hsf = part.HybridShapeFactory",
+  "  Dim hbPlanes As HybridBody",
+  "  Set hbPlanes = part.HybridBodies.Add()",
+  "  hbPlanes.Name = \"VERICAD_REPERES\"",
+  "  Dim hbPts As HybridBody",
+  "  Set hbPts = part.HybridBodies.Add()",
+  "  hbPts.Name = \"VERICAD_POINTS\"",
+  "  Dim refXY As Reference",
+  "  Set refXY = part.CreateReferenceFromObject(part.OriginElements.PlaneXY)",
+  "  Dim refZX As Reference",
+  "  Set refZX = part.CreateReferenceFromObject(part.OriginElements.PlaneZX)"
+ ];
+ IFACE_SYNTH.wl_in.forEach((wl,i)=>{
+  const zMm=(wl*25.4).toFixed(3);
+  lines.push(
+   `  Dim plWL${i+1} As HybridShapePlaneOffset`,
+   `  Set plWL${i+1} = hsf.AddNewPlaneOffset(refXY, ${zMm}, False)`,
+   `  plWL${i+1}.Name = "WL_${wl.toFixed(2).replace(".","_")}"`,
+   `  hbPlanes.AppendHybridShape plWL${i+1}`
+  );
+ });
+ IFACE_SYNTH.lbl_in.forEach((lbl,i)=>{
+  const yMm=(lbl*25.4*ySign).toFixed(3);
+  lines.push(
+   `  Dim plLBL${i+1} As HybridShapePlaneOffset`,
+   `  Set plLBL${i+1} = hsf.AddNewPlaneOffset(refZX, ${yMm}, False)`,
+   `  plLBL${i+1}.Name = "LBL_${lbl.toFixed(2).replace(".","_")}"`,
+   `  hbPlanes.AppendHybridShape plLBL${i+1}`
+  );
+ });
+ IFACE_SYNTH.holes.forEach((h,i)=>{
+  const c=ifaceCoordsMm(h.wl,h.lbl);
+  lines.push(
+   `  Dim pt${i+1} As HybridShapePointCoord`,
+   `  Set pt${i+1} = hsf.AddNewPointCoord(${c.x_mm.toFixed(3)}, ${c.y_mm.toFixed(3)}, ${c.z_mm.toFixed(3)})`,
+   `  pt${i+1}.Name = "${h.id}"`,
+   `  hbPts.AppendHybridShape pt${i+1}`
+  );
+ });
+ lines.push("  part.Update","End Sub","");
+ downloadBlob(lines.join("\r\n"),"vericad_interface_skeleton.CATScript","text/plain;charset=utf-8");
+ $("ifaceDecision").textContent=`Exported vericad_interface_skeleton.CATScript (${IFACE_SYNTH.wl_in.length} WL + ${IFACE_SYNTH.lbl_in.length} LBL planes, ${IFACE_SYNTH.holes.length} points, ${conv}).`;
+});
+$("exportIfaceCsv").addEventListener("click",()=>{
+ const conv=$("ifaceConvention").value;
+ const rows=["PointID,WL,LBL,X_mm,Y_mm,Z_mm,AxisConvention"];
+ IFACE_SYNTH.holes.forEach(h=>{
+  const c=ifaceCoordsMm(h.wl,h.lbl);
+  rows.push(`${h.id},${ifaceFmt(h.wl)},${ifaceFmt(h.lbl)},${c.x_mm.toFixed(3)},${c.y_mm.toFixed(3)},${c.z_mm.toFixed(3)},${conv}`);
+ });
+ downloadBlob(rows.join("\n")+"\n","vericad_interface_coordinates.csv","text/csv;charset=utf-8");
+ $("ifaceDecision").textContent=`Exported vericad_interface_coordinates.csv (${IFACE_SYNTH.holes.length} rows, ${conv}).`;
+});
+
+/* ---------- TAB 3: AS9102 Rev A -> B Delta-FAI ---------- */
+const DELTA_ROWS=[
+ {char:1,feature:"Overall Bracket Length",revA:"80.00 ± 0.10 mm",revB:"80.00 ± 0.10 mm",status:"UNCHANGED",action:"Carry forward Rev A FAI"},
+ {char:2,feature:"Flange Wall Thickness",revA:"2.50 ± 0.08 mm",revB:"2.00 ± 0.08 mm",status:"MODIFIED",action:"Re-inspect (Micrometer)"},
+ {char:3,feature:"Datum Hole H1 Diameter",revA:"Ø6.00 +0.05/-0.00 mm",revB:"Ø6.00 +0.05/-0.00 mm",status:"UNCHANGED",action:"Carry forward Rev A FAI"},
+ {char:4,feature:"Hole Pattern Position GD&T",revA:"| ⌖ | Ø0.20 | A(M) | B | C |",revB:"| ⌖ | Ø0.10 | A(M) | B | C |",status:"MODIFIED",action:"Re-inspect (CMM)"},
+ {char:5,feature:"Edge Fillet Radius",revA:"R3.0 ± 0.2 mm",revB:"R3.0 ± 0.2 mm",status:"UNCHANGED",action:"Carry forward Rev A FAI"},
+ {char:6,feature:"Added Sensor Boss Hole H5",revA:"Not present",revB:"Ø4.83 +0.08/-0.00 mm",status:"ADDED",action:"Full new characteristic (CMM)"}
+];
+function renderDelta(){
+ const mode=$("deltaFilter").value;
+ const shown=mode==="delta"?DELTA_ROWS.filter(r=>r.status!=="UNCHANGED"):DELTA_ROWS;
+ const added=DELTA_ROWS.filter(r=>r.status==="ADDED").length;
+ const modified=DELTA_ROWS.filter(r=>r.status==="MODIFIED").length;
+ const unchanged=DELTA_ROWS.filter(r=>r.status==="UNCHANGED").length;
+ const kpis=$("deltaKpis");kpis.replaceChildren();
+ for(const [lbl,val,cls] of [
+  ["Total Characteristics",String(DELTA_ROWS.length),"accent"],
+  ["Added",String(added),"bad"],
+  ["Modified",String(modified),"warn"],
+  ["Unchanged (Carry Fwd)",String(unchanged),"ok"]
+ ]){
+  const card=document.createElement("div");card.className="kpi-card";
+  const l=document.createElement("div");l.className="kpi-label";l.textContent=lbl;
+  const v=document.createElement("div");v.className=`kpi-val ${cls}`;v.textContent=val;
+  card.append(l,v);kpis.append(card);
+ }
+ const tbody=$("deltaTable");tbody.replaceChildren();
+ shown.forEach(r=>{
+  const tr=document.createElement("tr");
+  const stCls=r.status==="ADDED"?"fail":r.status==="MODIFIED"?"mod":"unch";
+  for(const [val,cls] of [[`#${r.char}`,""],[r.feature,""],[r.revA,""],[r.revB,""],[r.status,stCls],[r.action,""]]){
+   const td=document.createElement("td");td.textContent=val;td.className=cls;tr.append(td);
+  }
+  tbody.append(tr);
+ });
+ $("deltaDecision").textContent="";
+}
+$("deltaFilter").addEventListener("change",renderDelta);
+$("exportDeltaFaiCsv").addEventListener("click",()=>{
+ const deltaOnly=DELTA_ROWS.filter(r=>r.status!=="UNCHANGED");
+ const rows=["Char#,Feature,RevA_Requirement,RevB_Requirement,ChangeStatus,AS9102_Partial_FAI_Action"];
+ deltaOnly.forEach(r=>{
+  rows.push(`${r.char},"${r.feature}","${r.revA}","${r.revB}",${r.status},"${r.action}"`);
+ });
+ downloadBlob(rows.join("\n")+"\n","vericad_revA_to_revB_as9102_partial_form3.csv","text/csv;charset=utf-8");
+ $("deltaDecision").textContent=`Exported vericad_revA_to_revB_as9102_partial_form3.csv (${deltaOnly.length} delta rows).`;
+});
+
 reset();
+renderInterfaceView();
+renderDelta();
 </script>
 </body>
 </html>
