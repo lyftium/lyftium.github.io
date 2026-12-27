@@ -71,7 +71,7 @@ footer{padding-top:7px;margin-top:4px;border-top:2px solid #1c1e1d;font-size:8.6
     <span><b>80% → 96% EM</b>Prompt-matched LoRA (3-shot, 100 synthetic cases; schema-only 3% → 4%)</span>
     <span><b>0 FN · 66.5% OOD</b>Split-conformal NDT gate (90 defects/split, synthetic OOD shift escalation)</span>
   </div>
-  <p class="limit">All synthetic benchmarks report hardware, seeds and caveats in <b>RESULTS.md</b>. CAD repair verifier lifted 24 synthetic STEP tasks from 6/24 (0.5812) to 24/24 (1.0) after one bounded numerical repair step.</p>
+  <p class="limit">All synthetic benchmarks report hardware, seeds and caveats in <b>RESULTS.md</b>. Frontier CAD eval: closed-loop MCP policy hit <b>24/24</b> solvable &amp; <b>6/6</b> adversarial abstentions (0 false accepts); EO/IR KD student hit <b>70.3×</b> compression / <b>46.2×</b> speedup (35.52 µs p50, +0.17 pp vs scratch); gateway RBAC/audit/PSI drift caught row-100 tampering (496 µs p50) and shifted load (PSI 6.48).</p>
   <p class="links"><a href="https://lyftium.github.io/experiments.html">lyftium.github.io/experiments.html</a> &nbsp;·&nbsp; <a href="https://github.com/lyftium/lyftium.github.io/blob/main/RESULTS.md">RESULTS.md</a> &nbsp;·&nbsp; <a href="https://github.com/lyftium/vllm-serving-benchmark-t4">vllm-serving-benchmark-t4</a> &nbsp;·&nbsp; <a href="https://github.com/lyftium/lora-finetune-recipe">lora-finetune-recipe</a></p>
 </section>
 

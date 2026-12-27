@@ -30,6 +30,7 @@
 - https://github.com/lyftium/agent-gateway-stack#readme
 - https://github.com/lyftium/agent-gateway-stack/blob/main/results/rag-eval.json
 - https://github.com/lyftium/agent-gateway-stack/blob/main/results/citation-grounding-eval.json
+- https://github.com/lyftium/agent-gateway-stack/blob/main/results/governance_drift_receipt.json
 - https://github.com/lyftium/agent-gateway-stack/blob/main/results/scifact-rag-eval.json
 - https://github.com/lyftium/agent-gateway-stack/blob/main/results/tool-eval-qwen25-1.5b-q4.json
 - https://github.com/lyftium/lora-finetune-recipe
@@ -38,6 +39,7 @@
 - https://github.com/lyftium/yolo-onnx-edge-benchmark
 - https://github.com/lyftium/yolo-onnx-edge-benchmark/blob/main/docs/paired-coco.md
 - https://github.com/lyftium/yolo-onnx-edge-benchmark/blob/main/results/mlflow_runs_export.json
+- https://github.com/lyftium/yolo-onnx-edge-benchmark/blob/main/results/distillation_benchmark.json
 - https://github.com/lyftium/drawing-review-service
 - https://github.com/lyftium/drawing-review-service/blob/main/docs/evidence/README.md
 - https://github.com/lyftium/drawing-review-service/blob/main/results/heldout-agent-eval-qwen25-1.5b-q4.json
@@ -54,6 +56,7 @@
 - https://github.com/lyftium/edge-uav-tracker-rt/blob/main/cpp/vio_ekf_core.hpp
 - https://github.com/lyftium/aero-ndt-anomaly-eval
 - https://github.com/lyftium/agentic-cad-verifier
+- https://github.com/lyftium/agentic-cad-verifier/blob/main/results/frontier_cad_agent_eval.json
 - https://github.com/lyftium/cad-verifier-mcp
 
 ## Interactive demos

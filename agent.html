@@ -105,6 +105,12 @@
   <p class="note">Measured on 24 hand-constructed cases over the 24-passage corpus (25 latency repeats): 24/24 exact status accuracy, 0.0 false-accept rate, 0.0 false-reject rate, p50 38.0 µs, p95 75.0 µs. Deterministic lexical and numeric check only — not a semantic NLI model and not an end-to-end LLM faithfulness benchmark.</p>
   <p><a href="https://github.com/lyftium/agent-gateway-stack/blob/main/results/citation-grounding-eval.json">Grounding receipt</a> · <a href="https://github.com/lyftium/agent-gateway-stack/blob/main/src/agent_stack/agent/citation_verifier.py">Python verifier</a> · <a href="https://github.com/lyftium/agent-gateway-stack/blob/main/bench/citation_grounding_eval.py">Eval harness</a></p>
 </section>
+<section id="governance">
+  <h2>RBAC, tamper-evident audit &amp; drift monitoring</h2>
+  <p>A zero-dependency governance module (<code>governance.py</code>) sits in front of tool execution and telemetry streams: least-privilege role ACLs (<code>viewer</code>, <code>engineer</code>, <code>approver</code>, <code>admin</code>), an append-only SQLite SHA-256 hash-chained audit ledger, per-tenant FinOps budget cutoffs, and a Population Stability Index (PSI) + p95 latency drift gate.</p>
+  <p class="note">Measured on CPU (local SQLite fsync, seed 42): <strong>10/10</strong> RBAC allow/deny cases · <strong>496.0 µs</strong> p50 audit write (1,097.3 µs p95, row-100 tamper detected via <code>entry_hash_mismatch</code>) · FinOps cap <code>$0.01</code> rejected request #4 · drift monitor separated normal (<code>PSI 0.049</code>, <code>ok</code>) from shifted load (<code>PSI 6.479</code>, <code>p95_ratio 1.676</code>, <code>alert</code>). Single-node SQLite and synthetic Gaussian latencies only.</p>
+  <p><a href="https://github.com/lyftium/agent-gateway-stack/blob/main/results/governance_drift_receipt.json">Governance receipt</a> · <a href="https://github.com/lyftium/agent-gateway-stack/blob/main/src/agent_stack/gateway/governance.py">Python module</a> · <a href="https://github.com/lyftium/agent-gateway-stack/blob/main/tests/test_governance.py">Tests</a></p>
+</section>
 </main>
 <footer><span>Flexible on location · FR / EN · Open to CDI</span><a href="mailto:contact@lyftium.com">contact@lyftium.com</a></footer>
 <script id="records" type="application/json">[
