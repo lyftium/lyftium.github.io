@@ -1,9 +1,10 @@
 # lyftium.github.io
 
-> lyftium — aircraft structural designer in CATIA V5 and AI & computer vision engineer, flexible on location. Selected work covers VERICAD local drawing review, C++17/Rust tracking & VIO, GPU inference benchmarks and verified tool-calling agents. Public results include hardware, datasets and evaluation limits.
+> lyftium is an aerospace engineer and data scientist designing aircraft structures in CATIA V5. Projects include VERICAD drawing review, CAD agent evaluation, video tracking in C++17 and Rust, and tool use with human approval. Open to permanent applied AI and computer vision roles. French and English. Contact contact@lyftium.com.
 
 ## Primary
 
+- https://lyftium.github.io/case-cad-repair.html#evaluation
 - https://lyftium.github.io/fr.html
 - https://lyftium.github.io/projects.html
 - https://lyftium.github.io/experiments.html
