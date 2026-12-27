@@ -4,6 +4,14 @@ Portfolio for `lyftium` — Data scientist & AI engineer · Flexible on location
 
 [Portfolio](https://lyftium.github.io/) · [One-page PDF](lyftium.pdf) · [GitHub profile](https://github.com/lyftium/lyftium#readme)
 
+## About me
+
+I design aircraft structures in CATIA V5 and use computer vision to make engineering decisions easier to check. I built [VERICAD](vericad.html) to connect drawing callouts with parts lists. I also work on tracking and CPU inference in Python and C++.
+
+- [Inspect a classification error](https://lyftium.github.io/#flight) by selecting **Errors** in the Toronto air show replay.
+- [Compare two recorded flights](https://lyftium.github.io/#telemetry) in ground-speed knots and feet. This French flight record is separate from the air show. [Data and methods](FLIGHT.md).
+- [Try the frame budget](https://lyftium.github.io/experiments.html#frame-budget) to see the latency and missed detections behind the model choice.
+
 ## Portfolio structure
 
 [English](index.html) and [French](fr.html) lead with [VERICAD](vericad.html) and four engineering studies. [Projects](projects.html) keeps the interactive demos and case studies. [Experiments](experiments.html) contains the measured comparisons and links to [results and limits](RESULTS.md).
