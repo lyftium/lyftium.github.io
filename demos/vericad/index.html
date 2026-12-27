@@ -62,6 +62,7 @@ footer{color:var(--muted);font-size:.9rem}textarea{width:100%;font:inherit;paddi
 <label>Hole diameter (mm)<input id="diameter" type="number" step="0.1" min="0.1" max="100"></label>
 </div>
 <fieldset><legend>Holes shown on the drawing</legend><div class="holes" id="holes"></div></fieldset>
+<label style="margin-bottom:4px">GD&amp;T FCF (declared datums: A, B, C)<input id="fcf" type="text" maxlength="80" placeholder="| ⌖ | Ø0.2 | A(M) | B | C |"></label>
 </div>
 <div class="actions"><button type="button" id="fixDrawing">Restore drawing from specification</button><button type="button" id="fixCad">Restore missing CAD holes</button></div>
 </section>
@@ -84,10 +85,29 @@ footer{color:var(--muted);font-size:.9rem}textarea{width:100%;font:inherit;paddi
 "use strict";
 const $=id=>document.getElementById(id);
 const parts={
-plate:{name:"Mounting plate",length:80,width:50,thickness:6,diameter:6,holes:[[10,10],[70,10],[70,40],[10,40]]},
-bracket:{name:"L-bracket",length:60,width:60,thickness:5,diameter:6,holes:[[40,10],[10,32],[10,50]]},
-block:{name:"Pocketed block",length:80,width:60,thickness:20,diameter:5,holes:[[7.5,7.5],[72.5,52.5]]}
+plate:{name:"Mounting plate",length:80,width:50,thickness:6,diameter:6,holes:[[10,10],[70,10],[70,40],[10,40]],fcf:"| ⌖ | Ø0.2 | A(M) | B | C |"},
+bracket:{name:"L-bracket",length:60,width:60,thickness:5,diameter:6,holes:[[40,10],[10,32],[10,50]],fcf:"| ⌖ | Ø0.2 | A(M) | B | C |"},
+block:{name:"Pocketed block",length:80,width:60,thickness:20,diameter:5,holes:[[7.5,7.5],[72.5,52.5]],fcf:"| ⌖ | Ø0.2 | A(M) | B | C |"}
 };
+const DECLARED_DATUMS=new Set(["A","B","C"]);
+const VALID_GDT=new Set(["⌖","⟂","⊥","∥","○","⌭","⌒","⌓","⏥"]);
+function checkFcf(raw){
+ const parts=String(raw??"").split("|").map(s=>s.trim()).filter(Boolean);
+ if(parts.length<2)return {ok:false,reason:"Expected | symbol | tolerance | datum… |"};
+ const sym=parts[0];
+ if(!VALID_GDT.has(sym))return {ok:false,reason:`Unsupported GD&T symbol "${sym}"`};
+ const tolMatch=parts[1].match(/^[Ø⌀]?\s*(\d+(?:\.\d+)?|\.\d+)$/);
+ if(!tolMatch||!(Number(tolMatch[1])>0))return {ok:false,reason:`Invalid tolerance zone "${parts[1]}"`};
+ const badDatums=[];
+ for(const d of parts.slice(2)){
+  const m=d.match(/^([A-Z])(?:\([MLPS]\))?$/i);
+  if(!m)return {ok:false,reason:`Invalid datum syntax "${d}"`};
+  const letter=m[1].toUpperCase();
+  if(!DECLARED_DATUMS.has(letter))badDatums.push(letter);
+ }
+ if(badDatums.length)return {ok:false,reason:`Undeclared datum ${badDatums.join(", ")} (declared: A, B, C)`};
+ return {ok:true,reason:`Valid ${sym} ${parts[1]} · datums ${parts.slice(2).join(" | ")||"none"}`};
+}
 let key,spec,cad,drawing,decision=null,checks=[];
 const clone=x=>JSON.parse(JSON.stringify(x));
 function el(tag,attrs={},text){
@@ -149,7 +169,7 @@ function initial(){
 function reset(){
  key=$("part").value;spec=clone(parts[key]);cad=initial();drawing=initial();
  const scenario=$("scenario").value;
- if(scenario==="drawing"){drawing.length+=2;drawing.holes.pop();}
+ if(scenario==="drawing"){drawing.length+=2;drawing.holes.pop();drawing.fcf="| ⌖ | Ø0.2 | A(M) | B | D |";}
  if(scenario==="cad")cad.holes.pop();
  if(scenario==="missing")drawing=null;
  $("note").value="";syncInputs();update();
@@ -157,6 +177,7 @@ function reset(){
 function syncInputs(){
  $("available").checked=drawing!==null;
  for(const k of ["length","width","thickness","diameter"])$(k).value=drawing?String(drawing[k]):"";
+ $("fcf").value=drawing?String(drawing.fcf||""):"";
  const box=$("holes");box.replaceChildren();
  spec.holes.forEach(([x,y],i)=>{
  const label=document.createElement("label"),input=document.createElement("input");
@@ -184,6 +205,8 @@ function evaluate(){
  const required=spec.holes.map((_,i)=>i);
  const ok=drawing!==null&&same(cad.holes,required)&&same(drawing.holes,required);
  checks.push({check:"Holes",status:!drawing?"Insufficient evidence":ok?"Pass":"Mismatch",evidence:`Spec ${names(required)}; CAD ${names(cad.holes)}; Drawing ${drawing?names(drawing.holes):"missing"}`});
+ const fcfRes=drawing!==null?checkFcf(drawing.fcf):null;
+ checks.push({check:"GD&T FCF",status:!drawing?"Insufficient evidence":fcfRes.ok?"Pass":"Mismatch",evidence:!drawing?"Drawing missing":`${fcfRes.reason}`});
 }
 function update(){
  decision=null;evaluate();drawTopView("cad",cad,false);drawTopView("drawing",drawing,true);iso();
@@ -208,9 +231,10 @@ for(const k of ["length","width","thickness","diameter"])$(k).addEventListener("
  if(!drawing)return;
  const raw=$(k).value.trim();drawing[k]=raw===""?NaN:Number(raw);update();
 });
+$("fcf").addEventListener("input",()=>{if(!drawing)return;drawing.fcf=$("fcf").value;update();});
 $("available").addEventListener("change",()=>{
  drawing=$("available").checked?initial():null;
- if(drawing){for(const k of ["length","width","thickness","diameter"])drawing[k]=NaN;drawing.holes=[];}
+ if(drawing){for(const k of ["length","width","thickness","diameter"])drawing[k]=NaN;drawing.holes=[];drawing.fcf="";}
  syncInputs();update();
 });
 $("part").addEventListener("change",reset);$("scenario").addEventListener("change",reset);$("reset").addEventListener("click",reset);
