@@ -7,9 +7,11 @@
 <meta name="description" content="Ingénieur aéronautique et data scientist, flexible sur le lieu de travail. Projets en vision par ordinateur, inférence sur GPU et vérification de plans.">
 <meta name="color-scheme" content="light dark">
 <link rel="canonical" href="https://lyftium.github.io/fr.html">
+<meta property="og:type" content="website">
 <meta property="og:title" content="lyftium · Vision par ordinateur et systèmes d’IA">
 <meta property="og:description" content="Ingénierie aéronautique, vision par ordinateur et inférence.">
 <meta property="og:image" content="https://lyftium.github.io/assets/munich.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="alternate" hreflang="en" href="https://lyftium.github.io/">
 <link rel="preload" href="assets/geist.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="assets/mark.svg">
@@ -102,12 +104,57 @@ addEventListener('hashchange',followStudyLink);
         <p>Sur Tesla T4, Qwen2.5-1.5B en 4 bits génère 61 % de jetons en plus par seconde pour une séquence, mais deux fois moins pour 128.</p>
         <div class="stack">vLLM · AWQ · NVIDIA Tesla T4</div>
       </article>
+      <article id="agents">
+        <a class="preview chart" href="agent.html">
+          <svg viewBox="0 0 560 340" role="img" aria-label="Six requêtes Qwen2.5 enregistrées : trois appels réussis, deux refusés à la validation et un mis en pause pour approbation humaine.">
+            <text x="35" y="41" font-size="19" font-weight="500">Agent à outils · 6 exécutions Qwen2.5</text>
+            <g font-size="15" text-anchor="middle">
+              <rect x="44" y="88" width="136" height="84" rx="8" fill="#2a2e33" stroke="#67696b"/>
+              <text x="112" y="124" font-weight="550">3 réussis</text>
+              <text x="112" y="148" fill="#c5c6c7" font-size="13">appel typé</text>
+              <rect x="212" y="88" width="136" height="84" rx="8" fill="#2a2e33" stroke="#ff7945"/>
+              <text x="280" y="124" font-weight="550" fill="#ff9265">2 refusés</text>
+              <text x="280" y="148" fill="#c5c6c7" font-size="13">arguments invalides</text>
+              <rect x="380" y="88" width="136" height="84" rx="8" fill="#ff6934"/>
+              <text x="448" y="124" font-weight="600" fill="#171817">1 en pause</text>
+              <text x="448" y="148" fill="#171817" font-size="13">accord humain</text>
+            </g>
+            <path d="M44 218H516" stroke="#414448" stroke-dasharray="3 4"/>
+            <text x="44" y="254" font-size="15" fill="#c5c6c7">Recherche hybride sur 300 requêtes SciFact</text>
+            <rect x="44" y="270" width="320" height="16" rx="4" fill="#2a2e33"/>
+            <rect x="44" y="270" width="210" height="16" rx="4" fill="#ff6934"/>
+            <text x="380" y="283" font-size="16" font-weight="550">0,6561 nDCG@10</text>
+          </svg>
+        </a>
+        <h3><a href="agent.html">Passerelle agent &amp; RAG <span aria-hidden="true">↗</span></a></h3>
+        <p>Séparation entre accès modèle et exécution des outils avec contrôle d’arguments, recherche hybride et arrêt pour approbation humaine.</p>
+        <div class="stack">Python · FastAPI · TypeScript · Helm · RAG</div>
+      </article>
+      <article id="adaptation">
+        <a class="preview chart" href="demos/lora-explorer/index.html">
+          <svg viewBox="0 0 560 340" role="img" aria-label="Score exact LoRA à prompt identique passant de 80 pour cent à 96 pour cent sur 100 cas synthétiques.">
+            <text x="35" y="41" font-size="19" font-weight="500">LoRA à prompt identique · 100 cas</text>
+            <g stroke="#414448" stroke-dasharray="3 4"><path d="M90 88H510M90 140H510M90 192H510"/></g>
+            <path d="M90 244H510" stroke="#67696b"/>
+            <g fill="#c5c6c7" font-size="14" text-anchor="end"><text x="74" y="93">100%</text><text x="74" y="145">67%</text><text x="74" y="197">33%</text><text x="74" y="249">0%</text></g>
+            <rect x="160" y="119" width="98" height="125" fill="#4f545a"/>
+            <rect x="330" y="94" width="98" height="150" fill="#ff6934"/>
+            <g font-size="19" text-anchor="middle" font-weight="550"><text x="209" y="108">80%</text><text x="379" y="84">96%</text></g>
+            <g font-size="15" text-anchor="middle" fill="#c5c6c7"><text x="209" y="272">Base (3 ex.)</text><text x="379" y="272">LoRA (3 ex.)</text></g>
+            <text x="35" y="314" font-size="14" fill="#c5c6c7">Contrôle NDT conforme : 0 FN sur 90 défauts · 66,5 % d’abstention hors distribution</text>
+          </svg>
+        </a>
+        <h3><a href="demos/lora-explorer/index.html">LoRA &amp; NDT conforme <span aria-hidden="true">↗</span></a></h3>
+        <p>À exemples identiques, LoRA porte le score exact de 80 % à 96 % sur 100 cas synthétiques. En inspection NDT, la calibration conforme escalade les cas ambigus au lieu de valider à tort.</p>
+        <div class="stack">PyTorch · LoRA · Split-Conformal · Rust</div>
+      </article>
     </div>
     <article id="vericad" class="feature">
       <a href="vericad.html"><img src="assets/vericad-evidence.png" width="2025" height="1124" loading="lazy" alt="Interface VERICAD avec le détail et le plan d’ensemble"></a>
       <div>
         <h3><a href="vericad.html">VERICAD <span aria-hidden="true">↗</span></a></h3>
         <p>Le plan montre deux repères pour quatre écrous. Mon outil relie les repères à la nomenclature pour que le vérificateur puisse contrôler la quantité.</p>
+        <div class="stack" style="margin-bottom:16px">Python · PyMuPDF · STEP · CATIA V5</div>
         <a class="textlink" href="vericad.html">Vérifier le repère 13 →</a>
       </div>
     </article>
@@ -115,11 +162,12 @@ addEventListener('hashchange',followStudyLink);
   <section class="bio" id="about">
     <h2>Mon parcours</h2>
     <div>
-      <p>Je suis ingénieur aéronautique et je développe des systèmes de vision par ordinateur et des agents IA. Mon expérience de la conception de pièces aéronautiques sur CATIA m’a conduit à créer VERICAD, qui aide les ingénieurs à comparer les plans aux nomenclatures et à examiner les éléments qui justifient chaque anomalie signalée.</p>
-      <p>Je développe aussi des systèmes de suivi d’objets et d’inférence pour des machines aux ressources limitées. J’ajuste des modèles de langage et je crée des agents qui utilisent des outils sous supervision humaine. Les démonstrations interactives de ce site vous permettent d’essayer ces projets et de comprendre leurs décisions.</p>
+      <p>Je suis ingénieur aéronautique et data scientist. Mon expérience en conception de pièces sur CATIA m’a conduit à créer VERICAD, qui relie les repères de plans 2D aux nomenclatures et aux modèles 3D pour examiner la preuve de chaque écart signalé.</p>
+      <p>Je conçois aussi des pipelines de perception embarquée (C++17, Rust, ONNX Runtime, TensorRT, suivi et fusion de capteurs), de l’inférence GPU (vLLM, AWQ), du fine-tuning LoRA, du RAG hybride et des agents supervisés. Chaque démonstration expose les mesures exactes et les limites.</p>
       <div class="deep"><a href="demos/cad-repair-3d/index.html?lang=fr">Correction CAO en 3D (en anglais)</a><a href="demos/design-review/index.html?lang=fr">Corriger et valider une pièce (en anglais)</a><a href="demos/inspection/index.html?lang=fr">Contrôle industriel</a><a href="demos/perception/index.html">Démos de suivi 3D et de navigation</a><a href="agent.html#retrievers">Évaluation de la recherche</a><a href="case-tracking.html?lang=fr">Suivi d’objets</a><a href="agent.html">Actions de l’agent</a><a href="experiments.html">Expériences</a></div>
       <dl>
         <dt>Métier</dt><dd>Ingénierie aéronautique, CATIA et mise en plan</dd>
+        <dt>Stack</dt><dd>Python, C++17, Rust, PyTorch, ONNX Runtime, TensorRT, vLLM, FastAPI, Docker/K8s, TypeScript</dd>
         <dt>Formation</dt><dd>Data science · Liora / Mines Paris – PSL</dd>
         <dt>Localisation</dt><dd>Flexible sur le lieu de travail</dd>
         <dt>Langues</dt><dd>Français et anglais</dd>

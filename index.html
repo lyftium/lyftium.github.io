@@ -7,9 +7,11 @@
 <meta name="description" content="Aerospace engineer and data scientist, flexible on location. Selected engineering work in computer vision, GPU inference and local drawing review.">
 <meta name="color-scheme" content="light dark">
 <link rel="canonical" href="https://lyftium.github.io/">
+<meta property="og:type" content="website">
 <meta property="og:title" content="lyftium · Computer vision &amp; AI systems">
 <meta property="og:description" content="Aerospace engineering, computer vision and inference benchmarks. Selected portfolio projects.">
 <meta property="og:image" content="https://lyftium.github.io/assets/munich.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="alternate" hreflang="fr" href="https://lyftium.github.io/fr.html">
 <link rel="preload" href="assets/geist.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="assets/mark.svg">
@@ -102,12 +104,57 @@ addEventListener('hashchange',followStudyLink);
         <p>On a Tesla T4, 4-bit Qwen2.5-1.5B served 61% more tokens per second for one sequence and half as many at 128.</p>
         <div class="stack">vLLM · AWQ · NVIDIA Tesla T4</div>
       </article>
+      <article id="agents">
+        <a class="preview chart" href="agent.html">
+          <svg viewBox="0 0 560 340" role="img" aria-label="Six recorded Qwen2.5 requests: three tool calls succeeded, two failed argument validation and one paused for human approval.">
+            <text x="35" y="41" font-size="19" font-weight="500">Tool-calling agent · 6 Qwen2.5 runs</text>
+            <g font-size="15" text-anchor="middle">
+              <rect x="44" y="88" width="136" height="84" rx="8" fill="#2a2e33" stroke="#67696b"/>
+              <text x="112" y="124" font-weight="550">3 succeeded</text>
+              <text x="112" y="148" fill="#c5c6c7" font-size="13">typed tool call</text>
+              <rect x="212" y="88" width="136" height="84" rx="8" fill="#2a2e33" stroke="#ff7945"/>
+              <text x="280" y="124" font-weight="550" fill="#ff9265">2 rejected</text>
+              <text x="280" y="148" fill="#c5c6c7" font-size="13">arg check failed</text>
+              <rect x="380" y="88" width="136" height="84" rx="8" fill="#ff6934"/>
+              <text x="448" y="124" font-weight="600" fill="#171817">1 paused</text>
+              <text x="448" y="148" fill="#171817" font-size="13">human approval</text>
+            </g>
+            <path d="M44 218H516" stroke="#414448" stroke-dasharray="3 4"/>
+            <text x="44" y="254" font-size="15" fill="#c5c6c7">Hybrid retrieval on 300 SciFact queries</text>
+            <rect x="44" y="270" width="320" height="16" rx="4" fill="#2a2e33"/>
+            <rect x="44" y="270" width="210" height="16" rx="4" fill="#ff6934"/>
+            <text x="380" y="283" font-size="16" font-weight="550">0.6561 nDCG@10</text>
+          </svg>
+        </a>
+        <h3><a href="agent.html">Agent gateway &amp; RAG <span aria-hidden="true">↗</span></a></h3>
+        <p>Separated model access from tool execution with argument checks, hybrid retrieval and a human approval stop. In 6 recorded runs, 3 succeeded, 2 failed checks and 1 paused.</p>
+        <div class="stack">Python · FastAPI · TypeScript · Helm · RAG</div>
+      </article>
+      <article id="adaptation">
+        <a class="preview chart" href="demos/lora-explorer/index.html">
+          <svg viewBox="0 0 560 340" role="img" aria-label="Prompt-matched LoRA exact match rose from 80 percent to 96 percent on 100 synthetic cases; NDT split-conformal risk control reached zero false negatives with higher abstention under shift.">
+            <text x="35" y="41" font-size="19" font-weight="500">Prompt-matched LoRA · 100 cases</text>
+            <g stroke="#414448" stroke-dasharray="3 4"><path d="M90 88H510M90 140H510M90 192H510"/></g>
+            <path d="M90 244H510" stroke="#67696b"/>
+            <g fill="#c5c6c7" font-size="14" text-anchor="end"><text x="74" y="93">100%</text><text x="74" y="145">67%</text><text x="74" y="197">33%</text><text x="74" y="249">0%</text></g>
+            <rect x="160" y="119" width="98" height="125" fill="#4f545a"/>
+            <rect x="330" y="94" width="98" height="150" fill="#ff6934"/>
+            <g font-size="19" text-anchor="middle" font-weight="550"><text x="209" y="108">80%</text><text x="379" y="84">96%</text></g>
+            <g font-size="15" text-anchor="middle" fill="#c5c6c7"><text x="209" y="272">Base (3-shot)</text><text x="379" y="272">LoRA (3-shot)</text></g>
+            <text x="35" y="314" font-size="14" fill="#c5c6c7">NDT split-conformal gate: 0 FN on 90 defects · 66.5% abstain under OOD shift</text>
+          </svg>
+        </a>
+        <h3><a href="demos/lora-explorer/index.html">LoRA &amp; conformal NDT <span aria-hidden="true">↗</span></a></h3>
+        <p>With the same 3 examples, LoRA raised exact match from 80% to 96% on 100 synthetic cases. In surface inspection, split-conformal gating escalates uncertain OOD patches instead of passing them.</p>
+        <div class="stack">PyTorch · LoRA · Split-Conformal · Rust</div>
+      </article>
     </div>
     <article id="vericad" class="feature">
       <a href="vericad.html"><img src="assets/vericad-evidence.png" width="2025" height="1124" loading="lazy" alt="VERICAD review workspace showing a drawing region alongside the original assembly"></a>
       <div>
         <h3><a href="vericad.html">VERICAD <span aria-hidden="true">↗</span></a></h3>
         <p>A drawing shows two labels for four nuts. My local review tool pairs each label with its parts list entry so engineers can check the quantity.</p>
+        <div class="stack" style="margin-bottom:16px">Python · PyMuPDF · STEP · CATIA V5</div>
         <a class="textlink" href="vericad.html">Inspect part 13 →</a>
       </div>
     </article>
@@ -115,11 +162,12 @@ addEventListener('hashchange',followStudyLink);
   <section class="bio" id="about">
     <h2>About me</h2>
     <div>
-      <p>I’m an aerospace engineer building computer vision systems and AI agents. My experience designing aircraft components in CATIA led me to build VERICAD, which helps engineers check drawings against parts lists and inspect the evidence behind each flagged issue.</p>
-      <p>I also develop object tracking and inference pipelines for systems with limited computing power, fine-tune language models, and build agents that use tools under human supervision. The interactive demos on this site let you try these projects and see how they make decisions.</p>
+      <p>I’m an aerospace engineer and data scientist building production computer vision systems, low-latency inference pipelines and supervised AI agents. Designing aircraft parts in CATIA led me to create VERICAD, which links 2D drawing callouts to parts lists and 3D models so engineers can audit every flagged issue.</p>
+      <p>My work spans embedded perception (C++17, Rust, ONNX Runtime, TensorRT, tracking and sensor fusion), GPU serving (vLLM, AWQ), prompt-matched LoRA fine-tuning, hybrid RAG and conformal risk control. Every interactive demo on this site exposes exact measurements and failure modes.</p>
       <div class="deep"><a href="demos/cad-repair-3d/index.html">CAD repair in 3D</a><a href="demos/design-review/index.html">Correct and review a part</a><a href="demos/inspection/index.html">Industrial inspection</a><a href="demos/perception/index.html">3D tracking and navigation demos</a><a href="agent.html#retrievers">Retrieval evaluation</a><a href="case-tracking.html">Tracking study</a><a href="agent.html">Agent replay</a><a href="experiments.html">Experiments</a></div>
       <dl>
         <dt>Design</dt><dd>Aircraft components, CATIA and technical drawings</dd>
+        <dt>Stack</dt><dd>Python, C++17, Rust, PyTorch, ONNX Runtime, TensorRT, vLLM, FastAPI, Docker/K8s, TypeScript</dd>
         <dt>Training</dt><dd>Data science · Liora / Mines Paris – PSL</dd>
         <dt>Location</dt><dd>Flexible on location</dd>
         <dt>Languages</dt><dd>French and English</dd>
