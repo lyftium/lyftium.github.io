@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="color-scheme" content="light dark" />
   <title>VERICAD | Explore an aerospace drawing with computer vision</title>
-  <meta name="description" content="Explore 14 parts on a public assembly drawing. See how I connect callouts to quantities, review visual evidence and turn engineer feedback into training data." />
+  <meta name="description" content="VERICAD pairs PDF callout-to-BOM reconciliation with ASME Y14.5 GD&amp;T checks, 2D-to-3D STEP comparison, AS9102 Delta-FAI scoping and human-verified active learning." />
   <meta name="robots" content="index,follow" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="VERICAD | Explore an aerospace drawing with computer vision" />
-  <meta property="og:description" content="Explore 14 parts on a public assembly drawing. See how I connect callouts to quantities, review visual evidence and turn engineer feedback into training data." />
+  <meta property="og:title" content="VERICAD | Aerospace drawing review &amp; 2D↔3D CAD checks" />
+  <meta property="og:description" content="VERICAD pairs PDF callout-to-BOM reconciliation with ASME Y14.5 GD&amp;T checks, 2D-to-3D STEP comparison, AS9102 Delta-FAI scoping and human-verified active learning." />
   <meta property="og:image" content="https://lyftium.github.io/assets/vericad-evidence.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="canonical" href="https://lyftium.github.io/vericad.html" />
@@ -230,6 +230,24 @@
     .shots button{color:var(--muted);font:550 .94rem Geist,sans-serif;background:none;padding:.5rem 0;border:0;border-bottom:2px solid transparent;cursor:pointer}
     main .shots button[aria-pressed=true]{background:transparent;color:var(--fg);border-color:#ef5922}
     .shots button:hover{color:var(--accent)}
+    .check-tabs:not([hidden]){display:flex;flex-wrap:wrap;gap:.45rem 1.25rem;margin:0 0 1rem;border-bottom:1px solid var(--line)}
+    .check-tabs button{color:var(--muted);font:550 .92rem Geist,Inter,ui-sans-serif,system-ui,sans-serif;background:none;padding:.55rem 0;border:0;border-bottom:2px solid transparent;cursor:pointer}
+    .check-tabs button[aria-pressed=true]{color:var(--fg);border-color:var(--accent)}
+    .check-tabs button:hover{color:var(--accent)}
+    .check-panel{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--ink);border-radius:8px;padding:1.15rem 1.25rem;margin:0 0 1.4rem}
+    .check-panel[hidden]{display:none}
+    .check-meta{display:grid;grid-template-columns:minmax(7.5rem,10.5rem) minmax(0,1fr);gap:.45rem 1rem;margin:0}
+    .check-meta dt{font:600 .78rem/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+    .check-meta dd{margin:0;font-size:.96rem;color:var(--fg)}
+    .check-meta dd code{word-break:break-word}
+    .arch-table{margin:1.25rem 0 0}
+    @media(max-width:640px){
+      .check-meta{grid-template-columns:1fr;gap:.15rem 0}
+      .check-meta dd{margin-bottom:.65rem}
+      .check-meta dd:last-child{margin-bottom:0}
+      .check-tabs:not([hidden]){gap:.35rem .9rem}
+      .check-tabs button{font-size:.86rem}
+    }
     .gallery figure{margin:0 0 1.5rem;border-radius:8px;background:var(--card)}
     .gallery figure img{width:100%;height:auto;max-height:72vh;object-fit:contain;background:white}
     #interpretation{min-height:4.7em}
@@ -306,6 +324,112 @@
     <p>I built a local workbench for engineers who check drawings before release. It combines PDF geometry, object detection and optical character recognition. Engineers can compare the parts list with CATIA V5 and SmarTeam exports, inspect uncertain readings and record corrections.</p>
     <p>The <a href="https://github.com/lyftium/VERICAD#open-source-compiler">public Python compiler</a> turns those corrections into training examples. It keeps pages from the same document together during dataset splitting and records rejected regions as hard negatives. The full workbench and connectors remain private.</p>
     <p><a href="demos/vericad/index.html">Try the simplified CAD demo</a> to change a hole diameter and compare the drawing with a synthetic part. The demo runs locally in your browser.</p>
+    <h2 id="checks-explorer">Deterministic verification layers</h2>
+    <p>Deterministic geometry and drafting-standard rules run before any vision-language model is asked to judge. Every output is a recommendation that leaves sign-off with the engineer (<code>human_verified = false</code>).</p>
+    <div id="check-explorer">
+      <div class="check-tabs" role="group" aria-label="Verification layers" hidden>
+        <button type="button" aria-controls="chk-bom" aria-pressed="true">BOM ↔ Callout</button>
+        <button type="button" aria-controls="chk-gdt" aria-pressed="false">ASME Y14.5 GD&amp;T</button>
+        <button type="button" aria-controls="chk-step" aria-pressed="false">2D ↔ 3D STEP</button>
+        <button type="button" aria-controls="chk-fai" aria-pressed="false">AS9102 Delta-FAI</button>
+      </div>
+      <div class="check-panel" id="chk-bom">
+        <dl class="check-meta">
+          <dt>Input</dt>
+          <dd><code>Item 13 · MS20500-1214 (Fig. 34, page 92)</code></dd>
+          <dt>Rule</dt>
+          <dd>PDF vector balloon geometry cross-checked against the parts-list quantity column.</dd>
+          <dt>Finding</dt>
+          <dd>2 callouts in this view vs. 4 required — flagged as a count mismatch, not an automatic rejection.</dd>
+          <dt>Human decision</dt>
+          <dd>Confirm whether the two remaining nuts appear on another view before raising an engineering change.</dd>
+        </dl>
+      </div>
+      <div class="check-panel" id="chk-gdt" hidden>
+        <dl class="check-meta">
+          <dt>Input</dt>
+          <dd><code>| ⌖ | ⌀0.2 | A(M) | B | D |</code> with declared datums <code>A, B, C</code></dd>
+          <dt>Rule</dt>
+          <dd>Deterministic ASME Y14.5-2018 Feature Control Frame parser and datum-reference validator.</dd>
+          <dt>Finding</dt>
+          <dd>Undeclared datum reference <code>D</code>; prompts verification of the <code>(M)</code> material modifier on the referenced feature of size.</dd>
+          <dt>Human decision</dt>
+          <dd>Verify the datum callout on the complete sheet; no automatic compliance status is emitted.</dd>
+        </dl>
+      </div>
+      <div class="check-panel" id="chk-step" hidden>
+        <dl class="check-meta">
+          <dt>Input</dt>
+          <dd><code>2D Ø10.00 ±0.05 mm ↔ STEP cylinder #14 (Ø10.12 mm)</code></dd>
+          <dt>Rule</dt>
+          <dd>Unit-aware nominal and tolerance reconciliation between structured 2D callouts and 3D STEP features.</dd>
+          <dt>Finding</dt>
+          <dd>Out-of-tolerance mismatch (<code>+0.12 mm &gt; +0.05 mm</code>); flagged for designer review alongside the source reference.</dd>
+          <dt>Human decision</dt>
+          <dd>Decide whether the 2D drawing or the 3D model should change. CAD geometry is never edited automatically.</dd>
+        </dl>
+      </div>
+      <div class="check-panel" id="chk-fai" hidden>
+        <dl class="check-meta">
+          <dt>Input</dt>
+          <dd>Rev A → Rev B characteristic ledger (4 synthetic balloons: 1 unchanged, 1 modified tolerance, 1 added GD&amp;T, 1 removed).</dd>
+          <dt>Rule</dt>
+          <dd>Structural AS9102-style ledger diff preserving unchanged balloon IDs to scope a partial Form 3 package.</dd>
+          <dt>Finding</dt>
+          <dd>2 rows scoped to partial Form 3 (<code>PRE-PROD</code>, <code>actuals = null</code>, <code>as9102_complete = false</code>).</dd>
+          <dt>Human decision</dt>
+          <dd>Confirm changed characteristics before entering CMM actuals or signing off a first article.</dd>
+        </dl>
+      </div>
+      <noscript><p class="hint">Showing BOM ↔ Callout. Enable JavaScript to switch between ASME Y14.5 GD&amp;T, 2D ↔ 3D STEP, and AS9102 Delta-FAI.</p></noscript>
+    </div>
+    <script>
+      (() => {
+        const root = document.getElementById("check-explorer");
+        if (!root) return;
+        const bar = root.querySelector(".check-tabs");
+        const buttons = Array.from(bar.querySelectorAll("button"));
+        const panels = buttons.map(b => document.getElementById(b.getAttribute("aria-controls")));
+        buttons.forEach((btn, idx) => {
+          btn.addEventListener("click", () => {
+            buttons.forEach((b, i) => {
+              b.setAttribute("aria-pressed", String(i === idx));
+              panels[i].hidden = i !== idx;
+            });
+          });
+        });
+        bar.hidden = false;
+      })();
+    </script>
+    <div class="table-wrap arch-table">
+      <table>
+        <thead>
+          <tr><th>Layer</th><th>Deterministic role</th><th>Public vs. private</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1. Callouts &amp; BOM</strong></td>
+            <td>Vector PDF balloon detection, OCR cross-check and parts-list quantity reconciliation.</td>
+            <td>Public replay above &amp; <a href="https://github.com/lyftium/VERICAD#reproduce-the-example">reproducible extractor</a>.</td>
+          </tr>
+          <tr>
+            <td><strong>2. GD&amp;T &amp; 2D↔3D STEP</strong></td>
+            <td>ASME Y14.5-2018 FCF syntax/datum validation plus unit-aware 2D-to-STEP tolerance matching.</td>
+            <td>Simplified <a href="demos/vericad/index.html">browser CAD demo</a>; full STEP/CATIA connectors private.</td>
+          </tr>
+          <tr>
+            <td><strong>3. AS9102 Delta-FAI &amp; CMM</strong></td>
+            <td>Revision-to-revision BoC ledger diff preserving unchanged IDs, partial Form 3 CSV, <code>actuals = null</code>.</td>
+            <td>Workflow specification in local workbench; proprietary OEM templates private.</td>
+          </tr>
+          <tr>
+            <td><strong>4. Active-learning export</strong></td>
+            <td>Reviewer rejections become hard negatives with document-level split isolation before any retraining.</td>
+            <td><a href="https://github.com/lyftium/VERICAD#open-source-compiler">Public Python compiler</a> &amp; <a href="#evaluation">logged VLM error tests</a>.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
     <h2 id="interface">Inside the local workbench</h2>
     <p>These screenshots show three public drawing examples and a separate STEP model. Select a view, then open the image to inspect the details.</p>
     <div class="gallery" id="workbench">

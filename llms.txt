@@ -17,7 +17,8 @@
 
 ## CAD
 
-- https://lyftium.github.io/vericad.html
+- https://lyftium.github.io/vericad.html — aerospace drawing review workbench combining PDF callout-to-BOM reconciliation, ASME Y14.5 GD&T validation, 2D-to-3D STEP comparison, AS9102 Delta-FAI scoping, and active-learning compiler
+- https://lyftium.github.io/vericad.html#checks-explorer — interactive explorer for the 4 deterministic verification layers (human_verified = false)
 - https://github.com/lyftium/VERICAD
 - https://github.com/lyftium/VERICAD/blob/main/docs/CAD_AI_ARCHITECTURE.md
 
