@@ -31,6 +31,18 @@ ol p,.choice p{color:var(--muted);margin:0;font-size:16px}.choice+.choice{margin
 footer{border-top:1px solid var(--line);padding:28px 0 48px}.next{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:14px}
 .next a{display:block;padding:20px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--fg);text-decoration:none;font-weight:600}
 @media(max-width:700px){header,main,footer{width:calc(100% - 32px)}.hero{padding:40px 0 30px}.intro{font-size:18px}section{grid-template-columns:1fr;gap:14px;padding:28px 0}.next{grid-template-columns:1fr}ol li{padding:16px 16px 16px 52px}ol li:before{left:16px}}
+
+#evaluation{scroll-margin-top:18px}
+#evaluation h2{font-size:clamp(23px,3vw,28px)}
+#evaluation table{width:100%;table-layout:fixed;border-collapse:collapse;font-size:clamp(14px,1.6vw,16px);line-height:1.35;font-variant-numeric:tabular-nums;margin:20px 0}
+#evaluation th,#evaluation td{border-bottom:1px solid var(--line);padding:12px 4px;text-align:right;vertical-align:middle}
+#evaluation th:first-child{text-align:left;width:42%;padding-right:10px;font-weight:500}
+#evaluation thead th{font-size:13px;color:var(--muted);overflow-wrap:anywhere}
+#evaluation tbody tr:last-child{background:var(--card);color:var(--accent);font-weight:700}
+#evaluation details{border-left:3px solid var(--accent);background:var(--card);padding:14px 18px;margin:18px 0}
+#evaluation summary{cursor:pointer;font-weight:600}
+#evaluation details p{margin-top:12px}
+@media(max-width:420px){#evaluation thead th{font-size:12px}#evaluation th:first-child{width:38%}}
 </style>
 <link rel="icon" type="image/svg+xml" href="assets/mark.svg">
 </head>
@@ -40,6 +52,32 @@ footer{border-top:1px solid var(--line);padding:28px 0 48px}.next{display:grid;g
 <div class="hero"><span class="eyebrow" data-fr="Agents et utilisation d’outils">Agents and tool use</span><h1 data-fr="Vérifier les modifications d’une pièce CAO par un agent">Verifying an agent&#x27;s changes to a CAD part</h1><p class="intro" data-fr="L’assistant de correction CAO corrige une plaque de fixation, vérifie indépendamment la géométrie proposée et attend l’accord du concepteur avant d’autoriser l’export.">CAD Repair Assistant corrects a mounting plate, checks the proposed geometry independently, and waits for the designer before allowing an export.</p>
 <div class="actions"><a class="btn" href="demos/cad-repair/index.html"><span data-fr="Ouvrir la démo de correction CAO">Open the CAD repair demo</span> →</a></div>
 <p class="note" data-fr="La démo dans le navigateur utilise un agent scripté, pas un modèle de langage.">The browser demo uses a scripted agent, not a language model.</p></div>
+<section id="evaluation">
+  <h2 data-fr="Quand faut-il s’arrêter ?">When should the agent stop?</h2>
+  <div>
+    <span class="eyebrow" data-fr="Test distinct · 30 cas synthétiques · STEP AP214">Separate benchmark · 30 synthetic cases · STEP AP214</span>
+    <p data-fr="Les deux dernières méthodes réussissent les 24 tâches réalisables. Pour les départager, j’ai ajouté six demandes qui enfreignent une contrainte imposée.">The last two methods solved all 24 feasible tasks. To tell them apart, I added six requests that conflict with a fixed constraint.</p>
+    <table>
+      <thead><tr><th scope="col" data-fr="Méthode">Method</th><th scope="col" data-fr="Tâches réussies">Tasks solved</th><th scope="col" data-fr="Arrêts justifiés">Correct stops</th></tr></thead>
+      <tbody>
+      <tr><th scope="row" data-fr="Pièce initiale">Initial design</th><td>6 / 24</td><td>0 / 6</td></tr>
+      <tr><th scope="row" data-fr="Recherche aléatoire">Random search</th><td>6 / 24</td><td>0 / 6</td></tr>
+      <tr><th scope="row" data-fr="Une correction">One repair step</th><td>24 / 24</td><td>0 / 6</td></tr>
+      <tr><th scope="row" data-fr="Vérification puis correction">Feasibility check + repair</th><td>24 / 24</td><td>6 / 6</td></tr>
+      </tbody>
+    </table>
+    <details open>
+      <summary data-fr="Exemple · Une plaque bloquée à 1,2 mm">Example · A plate locked at 1.2 mm</summary>
+      <p data-fr="La règle exige au moins 2 mm. Épaissir la plaque modifierait une cote imposée. La laisser en l’état enfreindrait la règle. Le contrôle de faisabilité signale le conflit et suspend la correction.">The rule requires at least 2 mm. Thickening the plate would change a locked dimension. Leaving it alone would break the rule. The feasibility check flags the conflict and stops the repair.</p>
+    </details>
+    <p class="note" data-fr="Les méthodes suivent des règles ou une recherche à graine fixe sur processeur. Les contraintes sont fournies au programme. Ce test mesure la décision de s’arrêter, sans évaluer de modèle de langage ni de plan industriel.">These CPU baselines use rules or seeded search. The program receives the constraints explicitly. This tests when to stop on synthetic inputs. It does not measure language model performance or industrial drawing accuracy.</p>
+    <div class="links">
+      <a href="https://github.com/lyftium/agentic-cad-verifier/blob/ef5e3180273dff1ba8f33691c17ec75135c6598f/src/agentic_cad/frontier_eval.py#L106-L116" data-fr="Voir la pièce et ses contraintes">Inspect the plate constraints</a>
+      <a href="https://github.com/lyftium/agentic-cad-verifier/blob/ef5e3180273dff1ba8f33691c17ec75135c6598f/results/frontier_cad_agent_eval.json" data-fr="Résultats bruts">Raw results</a>
+      <a href="https://github.com/lyftium/agentic-cad-verifier" data-fr="Reproduire le test">Reproduce the benchmark</a>
+    </div>
+  </div>
+</section>
 <section><h2 data-fr="Le problème">The problem</h2><div><p data-fr="Un agent peut annoncer qu’il a corrigé une pièce alors que la géométrie obtenue est incorrecte. Le concepteur doit pouvoir examiner chaque modification et s’appuyer sur un contrôle indépendant de l’évaluation de l’agent.">An agent can say that it fixed a part even when the resulting geometry is wrong. The designer needs to inspect each change and rely on a check that does not depend on the agent&#x27;s own assessment.</p></div></section>
 <section><h2 data-fr="Architecture">Architecture</h2><div><ol><li><h3 data-fr="Charger une plaque">Load a plate</h3><p data-fr="Partir d’un exemple ou fournir un modèle de plaque au format JSON.">Start from an example or provide a plate model in JSON.</p></li><li><h3 data-fr="Modifier un brouillon">Edit a draft</h3><p data-fr="L’agent modifie les dimensions et les perçages avec des outils, en conservant le modèle original pour la comparaison.">The agent changes dimensions and holes through tools, leaving the original model available for comparison.</p></li><li><h3 data-fr="Vérifier indépendamment">Verify independently</h3><p data-fr="Un contrôle géométrique distinct mesure les dimensions, les positions des perçages et les distances entre eux et avec les bords.">A separate geometric check measures dimensions, hole positions and clearances.</p></li><li><h3 data-fr="Approuver et exporter">Approve and export</h3><p data-fr="Le concepteur approuve ou refuse la proposition. Une plaque approuvée peut être exportée en OpenSCAD, DXF ou JSON.">The designer approves or rejects the proposal. An approved plate can be exported as OpenSCAD, DXF or JSON.</p></li></ol></div></section>
 <section><h2 data-fr="Choix techniques">Technical choices</h2><div><div class="choice"><h3 data-fr="Vérifier après la fin du travail de l’agent">Run verification after the agent finishes</h3><p data-fr="La plaque demandée mesure 120 × 80 × 8 mm et comporte quatre perçages de 10 mm. Le vérificateur contrôle la proposition finale, et seule une proposition conforme peut être approuvée.">The required plate is 120 × 80 × 8 mm with four 10 mm holes. The verifier checks the final proposal itself, and only a proposal that passes can be approved.</p></div><div class="choice"><h3 data-fr="Rendre la démo hors ligne reproductible">Make the offline demo reproducible</h3><p data-fr="L’agent par défaut suit un script. L’application locale peut utiliser en option un modèle distant via la passerelle IA ; dans ce mode, la plaque et les résultats des outils sont envoyés au fournisseur externe.">The default agent follows a script. The local application can optionally use a hosted model through the AI gateway; in that mode, the plate and tool results are sent to the external model provider.</p></div><div class="choice"><h3 data-fr="Permettre un essai sans serveur">Let visitors try it without a server</h3><p data-fr="La démo statique implémente la correction scriptée et les contrôles géométriques en JavaScript. Elle ne nécessite aucune clé API et n’envoie le modèle nulle part.">The static demo implements the scripted correction and geometric checks in JavaScript. It needs no API key and does not send the model anywhere.</p></div></div></section>

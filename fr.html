@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>lyftium · IA aéronautique &amp; vision par ordinateur</title>
-<meta name="description" content="lyftium — concepteur structure avion sous CATIA V5 et ingénieur IA &amp; vision. Revue locale de plans CAO (VERICAD), suivi temps réel &amp; VIO C++17/Rust, inférence GPU et agents vérifiés.">
+<meta name="description" content="Ingénieur aéronautique et data scientist, je conçois des structures sous CATIA V5. Découvrez VERICAD, mes tests d’agents CAO et le suivi d’avions en vidéo.">
 <meta name="color-scheme" content="dark">
 <link rel="canonical" href="https://lyftium.github.io/fr.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="lyftium · IA aéronautique &amp; vision par ordinateur">
-<meta property="og:description" content="VERICAD (revue locale de plans), suivi multi-objets &amp; VIO C++17/Rust, benchmarks vLLM/TensorRT et agents à appel d’outils.">
+<meta property="og:description" content="Ingénieur aéronautique et data scientist, je conçois des structures sous CATIA V5. Découvrez VERICAD, mes tests d’agents CAO et le suivi d’avions en vidéo.">
 <meta property="og:image" content="https://lyftium.github.io/assets/vericad-aero-ml.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="alternate" hreflang="en" href="https://lyftium.github.io/">
@@ -47,16 +47,16 @@ addEventListener('hashchange',followStudyLink);
     <div>
       <div class="where"><i></i> Mobilité géographique <span>/</span> Disponible en CDI</div>
       <h1>Vision &amp; IA<br><em>en aéronautique</em><span>.</span></h1>
-      <p>Je conçois des structures d’avion sous CATIA V5. J’ai créé VERICAD pour relire les plans. Mes projets de vision couvrent aussi le suivi d’avions en vidéo.</p>
+      <p>Je conçois des structures d’avion sous CATIA V5. J’ai créé VERICAD pour aider les ingénieurs à relire leurs plans. Je teste aussi des agents de CAO et des algorithmes de suivi vidéo.</p>
       <div class="actions">
         <a class="primary" href="#vericad">Voir VERICAD <span aria-hidden="true">↓</span></a>
         <a class="paper" href="lyftium.pdf">Résumé PDF <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 2v11m-4-4 4 4 4-4M3 13v4h14v-4"/></svg></a>
       </div>
       <div class="study-links">
-        <a href="case-tracking.html?lang=fr#identity">Suivi 2D</a>
-        <a href="case-tracking.html?lang=fr#fusion">Fusion 3D</a>
-        <a href="experiments.html#frame-budget">Latence C++</a>
-        <a href="case-tracking.html?lang=fr#vio-frontend">VIO &amp; EKF C++17/Rust</a>
+        <a href="case-cad-repair.html?lang=fr#evaluation">Tests CAO</a>
+        <a href="case-tracking.html?lang=fr#identity">Suivi vidéo</a>
+        <a href="agent.html">Agents IA</a>
+        <a href="experiments.html#frame-budget">Latence CPU</a>
       </div>
     </div>
     <div id="flight" class="flight">
@@ -93,26 +93,26 @@ addEventListener('hashchange',followStudyLink);
 </div>
     <script defer src="assets/tracking.js"></script>
   </div>
-  <div class="receipt-bar" aria-label="Résultats mesurés">
-    <a class="receipt-card" href="https://github.com/lyftium/agentic-cad-verifier/blob/main/results/frontier_cad_agent_eval.json">
-      <span class="receipt-metric">24/24 · 0 faux accepté</span>
-      <span class="receipt-label">Éval CAO STEP &amp; 6/6 abstentions adversariales</span>
-      <span class="receipt-src">agentic-cad-verifier ↗</span>
+  <div class="receipt-bar" aria-label="Résultats choisis">
+    <a class="receipt-card" href="case-cad-repair.html?lang=fr#evaluation">
+      <span class="receipt-metric">24 / 24</span>
+      <span class="receipt-label">Deux méthodes réussissent les 24 tâches réalisables. Une seule s’arrête sur les six cas impossibles.</span>
+      <span class="receipt-src">Tests CAO synthétiques <span aria-hidden="true">↗</span></span>
     </a>
-    <a class="receipt-card" href="case-tracking.html?lang=fr#vio-frontend">
-      <span class="receipt-metric">0,875 µs · 0 switch ID</span>
-      <span class="receipt-label">Kalman C++17/Rust &amp; EKF/VIO 0,417 µs anti-spoofing</span>
-      <span class="receipt-src">edge-uav-tracker-rt ↗</span>
+    <a class="receipt-card" href="case-tracking.html?lang=fr#identity">
+      <span class="receipt-metric">23 → 6</span>
+      <span class="receipt-label">Moins de confusions entre objets quand le suivi tient compte de leur apparence sur quatre scènes simulées.</span>
+      <span class="receipt-src">Comparer les suivis <span aria-hidden="true">↗</span></span>
     </a>
     <a class="receipt-card" href="experiments.html#frame-budget">
-      <span class="receipt-metric">70,3× KD · 46,2× plus rapide</span>
-      <span class="receipt-label">Distillation EO/IR synthétique &amp; latence INT8 TensorRT</span>
-      <span class="receipt-src">yolo-onnx-edge-benchmark ↗</span>
+      <span class="receipt-metric">−36 %</span>
+      <span class="receipt-label">Le temps médian sur processeur baisse en INT8 mixte. Sur 512 images, le modèle rate 175 objets de plus.</span>
+      <span class="receipt-src">Choisir un délai <span aria-hidden="true">↗</span></span>
     </a>
-    <a class="receipt-card" href="agent.html#governance">
-      <span class="receipt-metric">10/10 RBAC · 0,6561 nDCG</span>
-      <span class="receipt-label">Passerelle MCP, audit SHA-256, drift PSI &amp; RAG SciFact</span>
-      <span class="receipt-src">agent-gateway-stack ↗</span>
+    <a class="receipt-card" href="agent.html">
+      <span class="receipt-metric">6 requêtes</span>
+      <span class="receipt-label">Trois appels exécutés, deux bloqués pour arguments invalides et un en attente de validation humaine.</span>
+      <span class="receipt-src">Revoir les appels <span aria-hidden="true">↗</span></span>
     </a>
   </div>
   <section id="work">
@@ -120,9 +120,9 @@ addEventListener('hashchange',followStudyLink);
     <article id="vericad" class="feature">
       <div class="story">
         <h3><a href="vericad.html"><img src="assets/vericad-logo.svg" width="216" height="46" alt="VERICAD"></a></h3>
-        <p class="claim">Revue de plans aéronautiques &amp; contrôles 2D↔3D CAO</p>
-        <p>Atelier local combinant géométrie PDF, OCR, analyse GD&amp;T ASME Y14.5, comparaison STEP 3D, audit CATIA V5 <code>.CATScript</code>, lecture VLM locale et périmètre AS9102 Delta-FAI — la validation reste toujours à l’ingénieur.</p>
-        <p>Sur un plan d’assemblage public, le repère 13 apparaît deux fois pour quatre écrous requis (3 références sur 14 diffèrent) ; les rejets alimentent des négatifs groupés par document.</p>
+        <p class="claim">Deux repères pour quatre écrous. Une erreur sur le plan ?</p>
+        <p>Le repère 13 apparaît deux fois sur ce plan d’assemblage. La nomenclature prévoit quatre écrous. Or un seul repère peut désigner plusieurs pièces identiques.</p>
+        <p>J’ai créé VERICAD pour afficher le détail à côté de la ligne correspondante. Le vérificateur peut contrôler la correspondance, déplacer un repère mal situé et conserver la correction pour l’apprentissage.</p>
         <div class="stack">Python · PyMuPDF · ASME Y14.5 · STEP · AS9102 · CATIA V5</div>
         <div class="deep">
           <a href="vericad.html">Examiner les contrôles &amp; repère 13 →</a>
@@ -239,23 +239,49 @@ addEventListener('hashchange',followStudyLink);
     </div>
   </section>
   <section class="bio" id="about">
-    <h2>Mon parcours</h2>
-    <div>
-      <p class="lead">Je suis ingénieur aéronautique et data scientist. Je travaille sur la vision par ordinateur pour l’ingénierie.</p>
-      <p>En concevant des pièces sous CATIA, j’ai appris à vérifier une information sur plusieurs vues avant de la retenir. C’est ce qui m’a donné l’idée de <a href="vericad.html">VERICAD</a>. Un clic sur un repère du plan permet de retrouver la pièce dans la nomenclature.</p>
-      <p>Je développe en Python et en C++. Sur les mêmes 512 images, le modèle quantifié en précision mixte a réduit de 36 % le temps médian de calcul sur processeur, mais il a manqué 175 objets de plus que le modèle initial. <a href="experiments.html#frame-budget">Mon banc d’essai</a> permet de choisir la cadence et d’examiner ce compromis.</p>
-      <p>Je cherche un CDI en vision par ordinateur, avec un intérêt particulier pour le suivi vidéo et le déploiement sur du matériel à capacité de calcul limitée.</p>
+    <div class="about-figure">
+      <h2>Mon parcours</h2>
+      <svg class="part-views" viewBox="0 0 276 278" role="img" aria-label="Perçage borgne vu de face et en coupe. La flèche indique l’épaisseur restante sous le trou." xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <pattern id="section-lines" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <path d="M0 0V7" stroke="#698ea1" stroke-width="1.7"/>
+          </pattern>
+        </defs>
+        <g fill="none" stroke="#b6c9d6" stroke-width="1.4">
+          <path d="M30 29h174v95H30Z"/>
+          <circle cx="117" cy="76.5" r="29"/>
+          <path d="M30 163h58v35l29 17 29-17v-35h58v68H30Z" fill="url(#section-lines)"/>
+          <path d="M117 19v221M21 76.5h192" stroke="#84a2b8" stroke-dasharray="13 4 2 4" stroke-width="1"/>
+          <path d="M88 118v39m58-39v39" stroke="#55738a" stroke-dasharray="2 4" stroke-width="1"/>
+          <g stroke="#62f5ff">
+            <path d="M88 164v34l29 17 29-17v-34M117 215v16" stroke-width="2"/>
+            <path d="M123 215h111m-24 16h24m-7-36v20m0 16v17H154" stroke-width="1"/>
+            <path d="M224 207h6l-3 8Zm0 32h6l-3-8Z" fill="#62f5ff"/>
+          </g>
+        </g>
+        <g fill="#acbdcb" font-size="12" font-family="ui-monospace,monospace" letter-spacing="1">
+          <text x="30" y="15">FACE</text>
+          <text x="22" y="151">COUPE</text>
+          <text x="154" y="267" text-anchor="middle" fill="#62f5ff">ÉPAISSEUR RESTANTE</text>
+        </g>
+      </svg>
+    </div>
+    <div class="about-text">
+      <p class="lead">Je suis ingénieur aéronautique et data scientist. Quand je relis un plan, je commence par chercher ce que la première vue ne montre pas.</p>
+      <p>Sous CATIA V5, la vue de face me donne la position du perçage. Une coupe me montre l’épaisseur de matière qui reste sous la pointe du foret. Je garde ce réflexe quand je développe et teste des outils d’IA.</p>
+      <p>Pour <a href="case-cad-repair.html?lang=fr#evaluation">évaluer un agent de CAO</a>, j’ai ajouté six cas où il faut s’arrêter. Dans l’un d’eux, la plaque doit faire au moins 2 mm d’épaisseur, mais la cote est bloquée à 1,2 mm. Ces six cas départagent deux méthodes à égalité sur les 24 tâches réalisables.</p>
+      <p>Je cherche un CDI en IA appliquée ou en vision par ordinateur avec un intérêt particulier pour l’évaluation des agents et le suivi vidéo.</p>
       <dl>
         <dt>Formation</dt><dd>Data science · Liora / Mines Paris – PSL</dd>
         <dt>Langues</dt><dd>Français et anglais · Mobilité géographique</dd>
-        <dt>Outils</dt><dd>Python, C++17, Rust, PyTorch, ONNX Runtime, TensorRT</dd>
+        <dt>Outils</dt><dd>Python, C++17, Rust, PyTorch, FastAPI, TypeScript</dd>
       </dl>
       <details><summary>Autres projets et résultats</summary><div class="deep"><a href="demos/cad-repair-3d/index.html?lang=fr">Correction CAO en 3D (en anglais)</a><a href="demos/design-review/index.html?lang=fr">Corriger et valider une pièce (en anglais)</a><a href="demos/inspection/index.html?lang=fr">Contrôle industriel</a><a href="demos/perception/index.html">Démos de suivi 3D et de navigation</a><a href="agent.html#retrievers">Évaluation de la recherche</a><a href="agent.html#grounding">Vérification de citations</a><a href="case-tracking.html?lang=fr#vio-frontend">VIO &amp; EKF C++17/Rust</a><a href="case-tracking.html?lang=fr">Suivi d’objets</a><a href="agent.html">Actions de l’agent</a><a href="experiments.html">Expériences</a></div></details>
     </div>
   </section>
   <section id="contact" class="bio">
     <h2>Contact</h2>
-    <div><p>Vous travaillez sur un projet de vision par ordinateur ? Échangeons en français ou en anglais.</p>
+    <div><p>Vous recrutez en IA appliquée ou en vision par ordinateur ? Parlons du problème que votre équipe cherche à résoudre.</p>
       <a class="email" href="mailto:contact@lyftium.com">contact@lyftium.com <span aria-hidden="true">↗</span></a>
     </div>
   </section>

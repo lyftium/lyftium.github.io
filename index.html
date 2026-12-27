@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>lyftium · Aerospace AI &amp; Computer Vision</title>
-<meta name="description" content="lyftium — aircraft structural designer in CATIA V5 and AI &amp; computer vision engineer. Local CAD drawing review (VERICAD), C++17/Rust tracking &amp; VIO, GPU inference and tool-calling agents.">
+<meta name="description" content="I design aircraft structures in CATIA V5 and build AI tools for drawing review. Explore VERICAD, CAD agent evaluations and aircraft tracking in C++ and Python.">
 <meta name="color-scheme" content="dark">
 <link rel="canonical" href="https://lyftium.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="lyftium · Aerospace AI &amp; Computer Vision">
-<meta property="og:description" content="VERICAD local drawing review, C++17/Rust multi-object tracking &amp; VIO, vLLM/TensorRT benchmarks and verified tool-calling agents.">
+<meta property="og:description" content="I design aircraft structures in CATIA V5 and build AI tools for drawing review. Explore VERICAD, CAD agent evaluations and aircraft tracking in C++ and Python.">
 <meta property="og:image" content="https://lyftium.github.io/assets/vericad-aero-ml.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="alternate" hreflang="fr" href="https://lyftium.github.io/fr.html">
@@ -47,16 +47,16 @@ addEventListener('hashchange',followStudyLink);
     <div>
       <div class="where"><i></i> Flexible on location <span>/</span> Open to CDI</div>
       <h1>Aerospace AI &amp;<br><em>computer vision</em><span>.</span></h1>
-      <p>I design aircraft structures in CATIA V5. I also build computer vision tools to review engineering drawings and track aircraft in video.</p>
+      <p>I design aircraft structures in CATIA V5. I built VERICAD to help engineers check drawings. I also test CAD agents and track aircraft in video.</p>
       <div class="actions">
         <a class="primary" href="#vericad">Explore VERICAD <span aria-hidden="true">↓</span></a>
         <a class="paper" href="lyftium.pdf">Summary PDF <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 2v11m-4-4 4 4 4-4M3 13v4h14v-4"/></svg></a>
       </div>
       <div class="study-links">
-        <a href="case-tracking.html#identity">2D tracking</a>
-        <a href="case-tracking.html#fusion">3D fusion</a>
-        <a href="experiments.html#frame-budget">C++ latency</a>
-        <a href="case-tracking.html#vio-frontend">C++17 / Rust VIO &amp; EKF</a>
+        <a href="case-cad-repair.html#evaluation">CAD evaluation</a>
+        <a href="case-tracking.html#identity">Tracking</a>
+        <a href="agent.html">Agent replay</a>
+        <a href="experiments.html#frame-budget">CPU timing</a>
       </div>
     </div>
     <div id="flight" class="flight">
@@ -93,26 +93,26 @@ addEventListener('hashchange',followStudyLink);
 </div>
     <script defer src="assets/tracking.js"></script>
   </div>
-  <div class="receipt-bar" aria-label="Measured evaluation receipts">
-    <a class="receipt-card" href="https://github.com/lyftium/agentic-cad-verifier/blob/main/results/frontier_cad_agent_eval.json">
-      <span class="receipt-metric">24/24 · 0 false accepts</span>
-      <span class="receipt-label">Frontier CAD STEP eval &amp; 6/6 adversarial abstentions</span>
-      <span class="receipt-src">agentic-cad-verifier ↗</span>
+  <div class="receipt-bar" aria-label="Selected results">
+    <a class="receipt-card" href="case-cad-repair.html#evaluation">
+      <span class="receipt-metric">24 / 24</span>
+      <span class="receipt-label">Two methods solve every feasible CAD task. Only one stops on all six impossible cases.</span>
+      <span class="receipt-src">Synthetic CAD tests <span aria-hidden="true">↗</span></span>
     </a>
-    <a class="receipt-card" href="case-tracking.html#vio-frontend">
-      <span class="receipt-metric">0.875 µs · 0 ID switches</span>
-      <span class="receipt-label">C++17/Rust Kalman &amp; 0.417 µs spoof-gated VIO/EKF</span>
-      <span class="receipt-src">edge-uav-tracker-rt ↗</span>
+    <a class="receipt-card" href="case-tracking.html#identity">
+      <span class="receipt-metric">23 → 6</span>
+      <span class="receipt-label">Fewer identity swaps when the tracker also uses appearance, across four synthetic scenes.</span>
+      <span class="receipt-src">Compare trackers <span aria-hidden="true">↗</span></span>
     </a>
     <a class="receipt-card" href="experiments.html#frame-budget">
-      <span class="receipt-metric">70.3× KD · 46.2× speedup</span>
-      <span class="receipt-label">Synthetic EO/IR distillation &amp; INT8 TensorRT timing</span>
-      <span class="receipt-src">yolo-onnx-edge-benchmark ↗</span>
+      <span class="receipt-metric">−36%</span>
+      <span class="receipt-label">Median CPU time fell with mixed INT8. The detector missed 175 more objects on 512 images.</span>
+      <span class="receipt-src">Test a frame budget <span aria-hidden="true">↗</span></span>
     </a>
-    <a class="receipt-card" href="agent.html#governance">
-      <span class="receipt-metric">10/10 RBAC · 0.6561 nDCG</span>
-      <span class="receipt-label">MCP gateway, SHA-256 audit, PSI drift &amp; SciFact RAG</span>
-      <span class="receipt-src">agent-gateway-stack ↗</span>
+    <a class="receipt-card" href="agent.html">
+      <span class="receipt-metric">6 requests</span>
+      <span class="receipt-label">Three tool calls ran, two had invalid inputs and one needed human approval.</span>
+      <span class="receipt-src">Replay tool calls <span aria-hidden="true">↗</span></span>
     </a>
   </div>
   <section id="work">
@@ -120,9 +120,9 @@ addEventListener('hashchange',followStudyLink);
     <article id="vericad" class="feature">
       <div class="story">
         <h3><a href="vericad.html"><img src="assets/vericad-logo.svg" width="216" height="46" alt="VERICAD"></a></h3>
-        <p class="claim">Aerospace drawing review &amp; 2D↔3D CAD checks</p>
-        <p>Local workbench combining PDF geometry, OCR, ASME Y14.5 GD&amp;T parsing, STEP 3D feature checks, CATIA V5 <code>.CATScript</code> drafting audits, local VLM crop checks and AS9102 Delta-FAI scoping — keeping sign-off with the engineer.</p>
-        <p>On a public assembly sheet, item 13 appears twice while the parts list requires four nuts (3 of 14 items differ); rejected detections compile into document-grouped hard negatives.</p>
+        <p class="claim">Two labels, four nuts. Is the drawing wrong?</p>
+        <p>Item 13 appears twice on this assembly drawing. The parts list calls for four nuts. A single label can cover several parts, so counting labels alone could trigger a false alarm.</p>
+        <p>I built VERICAD to put the detail beside its parts list entry. The engineer can check the match, correct a misplaced label and save the correction for training.</p>
         <div class="stack">Python · PyMuPDF · ASME Y14.5 · STEP · AS9102 · CATIA V5</div>
         <div class="deep">
           <a href="vericad.html">Inspect checks &amp; item 13 →</a>
@@ -239,23 +239,49 @@ addEventListener('hashchange',followStudyLink);
     </div>
   </section>
   <section class="bio" id="about">
-    <h2>About me</h2>
-    <div>
-      <p class="lead">I’m an aerospace engineer and data scientist working on computer vision for engineering teams.</p>
-      <p>Designing parts in CATIA taught me to check a detail against more than one view. That habit led to <a href="vericad.html">VERICAD</a>. Click a number on a drawing and you can check it against the parts list.</p>
-      <p>I use Python and C++ to measure what changes when a model runs on a smaller compute budget. On 512 images, mixed INT8 cut median CPU inference time by 36% but missed 175 more objects than FP32. <a href="experiments.html#frame-budget">Try the benchmark</a> to see what fits your frame budget and what the faster model misses.</p>
-      <p>I’m looking for a full-time computer vision role, especially in video tracking and inference on devices with limited compute.</p>
+    <div class="about-figure">
+      <h2>About me</h2>
+      <svg class="part-views" viewBox="0 0 276 278" role="img" aria-label="Front and section views of a blind hole. The arrows mark the material remaining below the drill tip." xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <pattern id="section-lines" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <path d="M0 0V7" stroke="#698ea1" stroke-width="1.7"/>
+          </pattern>
+        </defs>
+        <g fill="none" stroke="#b6c9d6" stroke-width="1.4">
+          <path d="M30 29h174v95H30Z"/>
+          <circle cx="117" cy="76.5" r="29"/>
+          <path d="M30 163h58v35l29 17 29-17v-35h58v68H30Z" fill="url(#section-lines)"/>
+          <path d="M117 19v221M21 76.5h192" stroke="#84a2b8" stroke-dasharray="13 4 2 4" stroke-width="1"/>
+          <path d="M88 118v39m58-39v39" stroke="#55738a" stroke-dasharray="2 4" stroke-width="1"/>
+          <g stroke="#62f5ff">
+            <path d="M88 164v34l29 17 29-17v-34M117 215v16" stroke-width="2"/>
+            <path d="M123 215h111m-24 16h24m-7-36v20m0 16v17H154" stroke-width="1"/>
+            <path d="M224 207h6l-3 8Zm0 32h6l-3-8Z" fill="#62f5ff"/>
+          </g>
+        </g>
+        <g fill="#acbdcb" font-size="12" font-family="ui-monospace,monospace" letter-spacing="1">
+          <text x="30" y="15">FRONT</text>
+          <text x="22" y="151">SECTION</text>
+          <text x="154" y="267" text-anchor="middle" fill="#62f5ff">REMAINING THICKNESS</text>
+        </g>
+      </svg>
+    </div>
+    <div class="about-text">
+      <p class="lead">I’m an aerospace engineer and data scientist. When I review a drawing, I start by asking what I can’t see in the first view.</p>
+      <p>In CATIA V5, the front view shows where a hole sits. A section through the part tells me how much material remains below the drill tip. That second check shapes how I build and test AI tools.</p>
+      <p>For my <a href="case-cad-repair.html#evaluation">CAD benchmark</a>, I wrote six tasks where the right response is to stop. One asks for a plate at least 2 mm thick while fixing its thickness at 1.2 mm. Those six cases separated two methods that tied on all 24 solvable tasks.</p>
+      <p>I’m looking for a permanent role in applied AI or computer vision, especially in agent evaluation and video tracking.</p>
       <dl>
         <dt>Training</dt><dd>Data science · Liora / Mines Paris – PSL</dd>
         <dt>Languages</dt><dd>French and English · Flexible on location</dd>
-        <dt>Tools</dt><dd>Python, C++17, Rust, PyTorch, ONNX Runtime, TensorRT</dd>
+        <dt>Tools</dt><dd>Python, C++17, Rust, PyTorch, FastAPI, TypeScript</dd>
       </dl>
       <details><summary>More projects and results</summary><div class="deep"><a href="demos/cad-repair-3d/index.html">CAD repair in 3D</a><a href="demos/design-review/index.html">Correct and review a part</a><a href="demos/inspection/index.html">Industrial inspection</a><a href="demos/perception/index.html">3D tracking and navigation demos</a><a href="agent.html#retrievers">Retrieval evaluation</a><a href="agent.html#grounding">Citation grounding</a><a href="case-tracking.html#vio-frontend">C++17 / Rust VIO &amp; EKF</a><a href="case-tracking.html">Tracking study</a><a href="agent.html">Agent replay</a><a href="experiments.html">Experiments</a></div></details>
     </div>
   </section>
   <section id="contact" class="bio">
     <h2>Contact</h2>
-    <div><p>Have a perception problem you’re working on? I’d be glad to discuss it in English or French.</p>
+    <div><p>Hiring for applied AI or computer vision? Tell me about a problem your team is trying to solve.</p>
       <a class="email" href="mailto:contact@lyftium.com">contact@lyftium.com <span aria-hidden="true">↗</span></a>
     </div>
   </section>
