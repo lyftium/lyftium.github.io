@@ -167,6 +167,7 @@ footer{color:var(--muted);font-size:.88rem;border-top:1px solid var(--line);padd
 <label class="accent" style="cursor:pointer"><span>Local .stp / .step</span><input id="pmiFile" type="file" accept=".stp,.step,.txt" style="padding:5px;min-height:42px"></label>
 <button type="button" id="pmiRun" class="primary">Parse STEP AP242 PMI</button>
 <button type="button" id="exportPmiJson" class="accent">Export PMI Audit JSON</button>
+<button type="button" id="exportPmiQif" class="accent">Export QIF 3.0 XML (ISO 23952)</button>
 </div>
 <label style="margin-bottom:12px">ISO 10303-21 STEP AP242 content (parsed 100% locally in your browser — zero uploads)<textarea id="pmiStepInput" rows="10" style="font:13px/1.45 ui-monospace,SFMono-Regular,Menlo,monospace"></textarea></label>
 <div id="pmiStatus" class="status" role="status" aria-live="polite"></div>
@@ -795,6 +796,53 @@ $("exportPmiJson").addEventListener("click",()=>{
  if(!lastPmiAudit)runPmiInspector();
  downloadBlob(JSON.stringify(lastPmiAudit,null,2),"vericad_ap242_pmi_audit.json","application/json");
  $("pmiDecision").textContent=`Exported vericad_ap242_pmi_audit.json (${lastPmiAudit.geometric_tolerances.length} tolerances, ${lastPmiAudit.findings.length} finding(s)).`;
+});
+function xmlEsc(s){return String(s??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function pseudoUuid(seed){
+ let h1=0x811c9dc5,h2=0x9e3779b1,h3=0x85ebca6b,h4=0xc2b2ae35;
+ for(let i=0;i<seed.length;i++){const c=seed.charCodeAt(i);h1=Math.imul(h1^c,0x01000193)>>>0;h2=Math.imul(h2^(c+i),0x85ebca6b)>>>0;h3=Math.imul(h3^(c*3),0xc2b2ae35)>>>0;h4=Math.imul(h4^(c+7),0x27d4eb2f)>>>0;}
+ const hex=n=>n.toString(16).padStart(8,"0");
+ const s=hex(h1)+hex(h2)+hex(h3)+hex(h4);
+ return `${s.slice(0,8)}-${s.slice(8,12)}-5${s.slice(13,16)}-a${s.slice(17,20)}-${s.slice(20,32)}`;
+}
+function buildQif3Xml(audit,partName="PART",revision="A"){
+ const lines=['<?xml version="1.0" encoding="UTF-8"?>'];
+ let id=1;const alloc=()=>String(id++);
+ const dMap=new Map();
+ const dDefs=[];
+ for(const d of audit.datums){
+  const l=(d.letter||d.label||"").toUpperCase();if(!l||dMap.has(l))continue;
+  const did=alloc();dMap.set(l,did);
+  dDefs.push(`    <DatumDefinition id="${did}"><DatumLabel>${xmlEsc(l)}</DatumLabel><Description>${xmlEsc(`STEP ${d.entity_id} (${d.type})`)}</Description></DatumDefinition>`);
+ }
+ const cDefs=[];const cItems=[];let b=1;
+ const tolMap={position:"PositionCharacteristicDefinition",flatness:"FlatnessCharacteristicDefinition",perpendicularity:"PerpendicularityCharacteristicDefinition",parallelism:"ParallelismCharacteristicDefinition",concentricity:"ConcentricityCharacteristicDefinition",surface_profile:"SurfaceProfileCharacteristicDefinition",line_profile:"LineProfileCharacteristicDefinition",runout:"CircularRunoutCharacteristicDefinition"};
+ for(const t of audit.geometric_tolerances){
+  const did=alloc(),iid=alloc(),tag=tolMap[t.type]||"GeometricCharacteristicDefinition",nm=t.label||`${t.type}_${b}`;
+  const tVal=t.magnitude!==null?`<ToleranceValue linearUnit="millimeter">${xmlEsc(t.magnitude)}</ToleranceValue>`:"";
+  cDefs.push(`      <${tag} id="${did}"><Name>${xmlEsc(nm)}</Name>${tVal}</${tag}>`);
+  cItems.push(`      <CharacteristicItem id="${iid}"><Name>${xmlEsc(nm)}</Name><QPId>${pseudoUuid(`${partName}:${revision}:${t.entity_id}`)}</QPId><CharacteristicDefinitionId>${did}</CharacteristicDefinitionId><CharacteristicDesignator><Designator>${b++}</Designator></CharacteristicDesignator><Description>${xmlEsc(`STEP ${t.entity_id} (${t.type})`)}</Description></CharacteristicItem>`);
+ }
+ for(const dm of audit.dimensional_sizes){
+  const did=alloc(),iid=alloc(),nm=dm.label||`dim_${b}`;
+  cDefs.push(`      <LinearCharacteristicDefinition id="${did}"><Name>${xmlEsc(nm)}</Name></LinearCharacteristicDefinition>`);
+  cItems.push(`      <CharacteristicItem id="${iid}"><Name>${xmlEsc(nm)}</Name><QPId>${pseudoUuid(`${partName}:${revision}:${dm.entity_id}`)}</QPId><CharacteristicDefinitionId>${did}</CharacteristicDefinitionId><CharacteristicDesignator><Designator>${b++}</Designator></CharacteristicDesignator><Description>${xmlEsc(`STEP ${dm.entity_id} (${dm.type})`)}</Description></CharacteristicItem>`);
+ }
+ lines.push(`<QIFDocument xmlns="http://qifstandards.org/xsd/qif3" versionQIF="3.0.0" idMax="${Math.max(1,id-1)}">`);
+ lines.push(`  <QPId>${pseudoUuid(`${partName}:${revision}:${audit.schema}`)}</QPId>`);
+ lines.push(`  <Header><Application><Name>VERICAD</Name><Version>1.0</Version></Application><Description>STEP AP242 PMI export for ${xmlEsc(partName)} Rev ${xmlEsc(revision)} (recommendation_only=true)</Description></Header>`);
+ lines.push(`  <FileUnits><PrimaryUnits><LinearUnit><SIUnitName>millimeter</SIUnitName><UnitName>mm</UnitName></LinearUnit></PrimaryUnits></FileUnits>`);
+ if(dDefs.length){lines.push("  <DatumDefinitions>",...dDefs,"  </DatumDefinitions>");}
+ lines.push("  <Characteristics>","    <CharacteristicDefinitions>",...cDefs,"    </CharacteristicDefinitions>","    <CharacteristicItems>",...cItems,"    </CharacteristicItems>","  </Characteristics>");
+ lines.push("</QIFDocument>");
+ return lines.join("\n")+"\n";
+}
+$("exportPmiQif").addEventListener("click",()=>{
+ if(!lastPmiAudit)runPmiInspector();
+ const qif=buildQif3Xml(lastPmiAudit,"PART","A");
+ downloadBlob(qif,"vericad_ap242_qif3.qif","application/xml");
+ const nChars=lastPmiAudit.geometric_tolerances.length+lastPmiAudit.dimensional_sizes.length;
+ $("pmiDecision").textContent=`Exported vericad_ap242_qif3.qif (ISO 23952 QIF 3.0 XML · ${lastPmiAudit.datums.length} datum(s), ${nChars} characteristic(s)).`;
 });
 
 reset();

@@ -328,7 +328,7 @@
     <h2>How the checks work</h2>
     <p>I built a local workbench for engineers who check drawings before release. It combines PDF geometry, object detection and optical character recognition. Engineers can compare the parts list with CATIA V5 and SmarTeam exports, inspect uncertain readings and record corrections.</p>
     <p>The <a href="https://github.com/lyftium/VERICAD#open-source-compiler">public Python compiler</a> turns those corrections into training examples. It keeps pages from the same document together during dataset splitting and records rejected regions as hard negatives. The full workbench and connectors remain private.</p>
-    <p><a href="demos/vericad/index.html">Launch the 3-workflow browser CAD studio</a> to audit 2D↔3D parts and GD&amp;T frames, convert synthetic aircraft <code>WL / LBL</code> interface bubbles into a CATIA V5 skeleton, and export AS9102 Rev A→B partial Form 3 CSV packages — all locally in your browser.</p>
+    <p><a href="demos/vericad/index.html">Launch the 4-workflow browser CAD studio</a> to audit 2D↔3D parts and GD&amp;T frames, convert synthetic aircraft <code>WL / LBL</code> interface bubbles into a CATIA V5 skeleton, export AS9102 Rev A→B partial Form 3 CSV packages, and inspect raw ISO 10303-242 STEP AP242 semantic PMI with QIF 3.0 XML export — all locally in your browser.</p>
     <h2 id="checks-explorer">Built-in engineering layers</h2>
     <p>Deterministic geometry and drafting-standard engines run locally ahead of any vision-language model — giving engineers fast, reproducible findings with clear next actions before release sign-off.</p>
     <div id="check-explorer">
@@ -420,7 +420,7 @@
           <tr>
             <td><strong>2. GD&amp;T &amp; 2D↔3D STEP</strong></td>
             <td>ASME Y14.5-2018 FCF syntax/datum validation plus unit-aware 2D-to-STEP tolerance matching.</td>
-            <td><a href="https://github.com/lyftium/VERICAD/tree/main/src/vericad_checks">Public <code>vericad_checks</code></a> (<a href="https://github.com/lyftium/VERICAD/blob/main/src/vericad_checks/gdt_fcf.py">GD&amp;T</a>, <a href="https://github.com/lyftium/VERICAD/blob/main/src/vericad_checks/ap242_pmi.py">STEP AP242 PMI</a>, <a href="https://github.com/lyftium/VERICAD/blob/main/src/vericad_checks/delta_fai.py">Delta-FAI</a>) &amp; <a href="demos/vericad/index.html">3-workflow browser CAD studio</a>; full STEP/CATIA connectors private.</td>
+            <td><a href="https://github.com/lyftium/VERICAD/tree/main/src/vericad_checks">Public <code>vericad_checks</code></a> (<a href="https://github.com/lyftium/VERICAD/blob/main/src/vericad_checks/gdt_fcf.py">GD&amp;T</a>, <a href="https://github.com/lyftium/VERICAD/blob/main/src/vericad_checks/ap242_pmi.py">STEP AP242 PMI</a>, <a href="https://github.com/lyftium/VERICAD/blob/main/src/vericad_checks/qif_export.py">QIF 3.0 XML</a>, <a href="https://github.com/lyftium/VERICAD/blob/main/src/vericad_checks/delta_fai.py">Delta-FAI</a>) &amp; <a href="demos/vericad/index.html">4-workflow browser CAD studio</a>; full STEP/CATIA connectors private.</td>
           </tr>
           <tr>
             <td><strong>3. AS9102 Delta-FAI &amp; CMM</strong></td>
