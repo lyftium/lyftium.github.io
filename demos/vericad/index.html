@@ -966,6 +966,7 @@ $("qifResultsFile").addEventListener("change",e=>{
  reader.onload=()=>{curQifXml=String(reader.result||"");renderQifResults(curQifXml);$("qifResultsDecision").textContent=`Loaded local QIF results: ${file.name} (${file.size} bytes).`;};
  reader.readAsText(file);
 });
+const csvEsc=v=>{const s=String(v??"");return /[",\n]/.test(s)?`"${s.replace(/"/g,'""')}"`:s;};
 $("exportQifForm3Csv").addEventListener("click",()=>{
  if(!lastQifResults)renderQifResults(curQifXml);
  const header="characteristic_item_id,name,measured_value,actual_type,status,human_verified";
