@@ -26,6 +26,8 @@
 - https://lyftium.github.io/vericad.html#checks-explorer — interactive explorer for the 4 deterministic verification layers (human_verified = false)
 - https://github.com/lyftium/VERICAD
 - https://github.com/lyftium/VERICAD/blob/main/docs/CAD_AI_ARCHITECTURE.md
+- https://github.com/lyftium/VERICAD/blob/main/results/yolo11_obb_synthetic_t4.json
+- https://github.com/lyftium/VERICAD/blob/main/results/stage2_hard_ocr_t4.json
 
 ## Selected work
 
@@ -33,6 +35,9 @@
 - https://github.com/lyftium/off-policy-bandit-evaluation/blob/main/sql/RESULTS.md
 - https://github.com/lyftium/agent-gateway-stack
 - https://github.com/lyftium/agent-gateway-stack#readme
+- https://github.com/lyftium/agent-gateway-stack/tree/main/ts-client
+- https://github.com/lyftium/agent-gateway-stack/tree/main/deploy/charts/agent-gateway-stack
+- https://github.com/lyftium/agent-gateway-stack/blob/main/deploy/gitops/argocd-application.yaml
 - https://github.com/lyftium/agent-gateway-stack/blob/main/results/rag-eval.json
 - https://github.com/lyftium/agent-gateway-stack/blob/main/results/citation-grounding-eval.json
 - https://github.com/lyftium/agent-gateway-stack/blob/main/results/governance_drift_receipt.json
@@ -45,6 +50,8 @@
 - https://github.com/lyftium/yolo-onnx-edge-benchmark/blob/main/docs/paired-coco.md
 - https://github.com/lyftium/yolo-onnx-edge-benchmark/blob/main/results/mlflow_runs_export.json
 - https://github.com/lyftium/yolo-onnx-edge-benchmark/blob/main/results/distillation_benchmark.json
+- https://github.com/lyftium/yolo-onnx-edge-benchmark/blob/main/results/tiling_benchmark.json
+- https://github.com/lyftium/yolo-onnx-edge-benchmark/blob/main/results/yolo11_vs_rtdetr_t4.json
 - https://github.com/lyftium/drawing-review-service
 - https://github.com/lyftium/drawing-review-service/blob/main/docs/evidence/README.md
 - https://github.com/lyftium/drawing-review-service/blob/main/results/heldout-agent-eval-qwen25-1.5b-q4.json
@@ -55,6 +62,7 @@
 ## Recent synthetic benchmarks
 
 - https://github.com/lyftium/edge-uav-tracker-rt
+- https://github.com/lyftium/edge-uav-tracker-rt/blob/main/results/paired_tracking.json
 - https://github.com/lyftium/edge-uav-tracker-rt/blob/main/results/vio_frontend_receipt.json
 - https://github.com/lyftium/edge-uav-tracker-rt/blob/main/results/rust_vio_receipt.json
 - https://github.com/lyftium/edge-uav-tracker-rt/blob/main/results/cpp_vio_ekf_receipt.json

@@ -634,7 +634,54 @@
   </div>
 </section>
 
-<section id="scores"><h2>Results and limitations</h2>
-<p><a href="https://github.com/lyftium/lyftium.github.io/blob/main/RESULTS.md">Read the full results table on GitHub ↗</a></p></section>
+<section id="scores" aria-labelledby="scores-heading">
+  <div class="eyebrow">Published receipts &nbsp; / &nbsp; Verifiable JSON &amp; honest failures</div>
+  <h2 id="scores-heading">Results and limitations</h2>
+  <p>Every experiment retains negative findings alongside passing gates (including an early raw VLM parser loop at <code>0/1</code>, four synthetic tracking sequences that regressed under appearance cues, a flat <code>+0.17 pp</code> distillation delta at <code>70.3×</code> compression, and an upstream <code>CTRL-005</code> clevis geometry bug). Latest verified receipts:</p>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Benchmark</th>
+          <th scope="col">Measured result</th>
+          <th scope="col">Scope &amp; receipt</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td data-label="Benchmark"><b><a href="vericad.html#evaluation">VERICAD OBB + hard TrOCR ↗</a></b></td>
+          <td data-label="Measured result">YOLO11n-OBB <code>0.9501</code> mAP@50-95 (<code>12.68 ms/sheet</code>); hard multi-font skewed TrOCR <code>4.17% → 95.83%</code> EM (<code>0.0059</code> CER, <code>100%</code> <code>±</code>/<code>.</code> recall).</td>
+          <td data-label="Scope &amp; receipt">Tesla T4, <code>zero_leakage: true</code> (<a href="https://github.com/lyftium/VERICAD/blob/main/results/stage2_hard_ocr_t4.json">JSON ↗</a>) · <a href="vericad.html#layout">286/286 parts-list layout recovery</a></td>
+        </tr>
+        <tr>
+          <td data-label="Benchmark"><b><a href="case-cad-repair.html#controls">CAD RLVR trajectories &amp; controls ↗</a></b></td>
+          <td data-label="Measured result"><code>144</code> multi-turn SFT/RLVR/GRPO trajectories (<code>36</code> tasks × <code>4</code> policies, <code>35/36</code> <code>sft_preferred</code>); geometry check <code>12/12</code> vs. shortcut <code>6/12</code>; offline oracle <code>35/36</code> (<code>CTRL-005</code> bug surfaced).</td>
+          <td data-label="Scope &amp; receipt">Synthetic STEP AP214, 5-tool MCP (<a href="https://github.com/lyftium/agentic-cad-verifier/blob/main/results/cad_rlvr_trajectories_receipt.json">trajectories ↗</a> · <a href="https://github.com/lyftium/agentic-cad-verifier/blob/main/results/llm_eval_harness_receipt.json">harness ↗</a>)</td>
+        </tr>
+        <tr>
+          <td data-label="Benchmark"><b><a href="https://github.com/lyftium/yolo-onnx-edge-benchmark#6-vhr-overlapping-tiled-inference--cross-tile-nms-yolo-edge-tile">VHR 1920² overlapping tiling ↗</a></b></td>
+          <td data-label="Measured result">Small-object recall <code>0.75</code> (<code>15/20</code>) full-frame → <code>1.00</code> (<code>20/20</code>, IoU <code>0.9312</code>) FP32 tiled and <code>0.90</code> (<code>18/20</code>) mixed INT8 tiled.</td>
+          <td data-label="Scope &amp; receipt">16 tiles, 20% overlap + cross-tile NMS (<a href="https://github.com/lyftium/yolo-onnx-edge-benchmark/blob/main/results/tiling_benchmark.json">JSON ↗</a>)</td>
+        </tr>
+        <tr>
+          <td data-label="Benchmark"><b><a href="https://github.com/lyftium/yolo-onnx-edge-benchmark#cnn--nms-yolo11n-vs-nms-free-transformer-rtdetr-l--tesla-t4-coco128-imgsz640">YOLO11n vs. RT-DETR-L &amp; KD ↗</a></b></td>
+          <td data-label="Measured result">T4: YOLO11n <code>9.37 ms</code> / <code>106.8 FPS</code> (<code>0.6737</code> mAP@50) vs. RT-DETR-L <code>47.64 ms</code> FP16 (<code>0.8491</code> mAP@50). KD: <code>70.3×</code> compression, <code>46.2×</code> ORT speedup, <code>+0.17 pp</code> capacity-gap delta.</td>
+          <td data-label="Scope &amp; receipt">T4 <code>coco128</code> smoke split (<a href="https://github.com/lyftium/yolo-onnx-edge-benchmark/blob/main/results/yolo11_vs_rtdetr_t4.json">T4 JSON ↗</a>) · EO/IR chips (<a href="https://github.com/lyftium/yolo-onnx-edge-benchmark/blob/main/results/distillation_benchmark.json">KD JSON ↗</a>)</td>
+        </tr>
+        <tr>
+          <td data-label="Benchmark"><b><a href="case-tracking.html#identity">TrackEval 40-sequence audit &amp; VIO ↗</a></b></td>
+          <td data-label="Measured result">Appearance cues cut ID switches <code>138 → 69</code> (IDF1 <code>0.8647 → 0.9096</code>; <code>30</code> improved, <code>4</code> regressed); C++17 spoof-gated VIO/EKF <code>0.417 µs</code> p50 (<code>200/200</code> spoofs rejected).</td>
+          <td data-label="Scope &amp; receipt">Synthetic aerial scenes (<a href="https://github.com/lyftium/edge-uav-tracker-rt/blob/main/results/paired_tracking.json">TrackEval ↗</a> · <a href="https://github.com/lyftium/edge-uav-tracker-rt/blob/main/results/cpp_vio_ekf_receipt.json">C++17 EKF ↗</a>)</td>
+        </tr>
+        <tr>
+          <td data-label="Benchmark"><b><a href="agent.html#governance">Agent gateway, governance &amp; GitOps ↗</a></b></td>
+          <td data-label="Measured result">SciFact <code>0.6561</code> nDCG@10 (<code>n=300</code>); citation grounding <code>24/24</code>; RBAC <code>10/10</code>; SHA-256 SQLite audit <code>496 µs</code> p50; PSI drift <code>0.049 → 6.479</code>; strict TS SDK + Helm v2 / Argo CD CI.</td>
+          <td data-label="Scope &amp; receipt">FastAPI + Node 22 + <code>kubeconform</code> (<a href="https://github.com/lyftium/agent-gateway-stack/blob/main/results/governance_drift_receipt.json">JSON ↗</a> · <a href="https://github.com/lyftium/agent-gateway-stack/tree/main/deploy/charts/agent-gateway-stack">Helm ↗</a>)</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p><a href="https://github.com/lyftium/lyftium.github.io/blob/main/RESULTS.md">Read the full 32-row results table on GitHub ↗</a></p>
+</section>
 <p id="credits">Photograph by Richard Bartz, Munich (Makro Freak). <a href="https://commons.wikimedia.org/wiki/File:Munich_Airport_plane_handling_at_sunset.jpg">Munich Airport plane handling at sunset</a>, via Wikimedia Commons. The photograph and its annotated view are available under <a href="https://creativecommons.org/licenses/by-sa/2.5/">CC BY-SA 2.5</a>. The homepage crops the frame and overlays the detector output.</p>
 <footer><a href="index.html">Back to home</a> · <a href="mailto:contact@lyftium.com">Contact</a></footer></main></body></html>
