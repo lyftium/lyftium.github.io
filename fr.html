@@ -239,14 +239,20 @@ addEventListener('hashchange',followStudyLink);
   <section class="bio" id="about">
     <div class="about-rail">
       <h2>Mon parcours</h2>
-      <p class="about-kicker">Structures aéronautiques · IA appliquée · Vérification CAO</p>
+      <span class="about-rule" aria-hidden="true"></span>
+      <ol class="about-principles">
+        <li><span class="num">01</span><strong>Regarder la coupe</strong><span>Vérifier la géométrie, pas la surface</span></li>
+        <li><span class="num">02</span><strong>Tester le cas négatif</strong><span>Contrôles appariés et régressions publiées</span></li>
+        <li><span class="num">03</span><strong>Rester strictement local</strong><span>Aucun envoi cloud sur les plans</span></li>
+      </ol>
     </div>
     <div class="about-dossier">
-      <p class="lead">Je conçois des structures aéronautiques sous CATIA V5. En conception, je regarde toujours la coupe avant de juger un perçage : de face, on ne voit pas la matière qui reste au fond.</p>
-      <p>Cette habitude guide mes tests d’IA et de perception. Mon vérificateur CAO a repéré six demandes contradictoires, puis j’ai constaté que seuls ces six cas portaient des contraintes explicites. Pouvait-il les distinguer en s’appuyant sur la géométrie ?</p>
-      <p>J’ai créé <a href="case-cad-repair.html?lang=fr#controls">six paires de pièces</a> pour le vérifier — en complément des contrôles de plans <a href="vericad.html">VERICAD</a> et du suivi temps réel en C++17 et Rust conçus pour tourner strictement en local.</p>
+      <p class="lead">Je conçois des structures d’avion sous CATIA V5. Sur un plan, un perçage peut sembler correct de face. Seule la vue en coupe montre l’épaisseur restante au fond.</p>
+      <p>Cette habitude guide mes tests d’IA et de perception. Quand mon vérificateur CAO a bloqué six demandes contradictoires, j’ai remarqué que seuls ces six cas portaient des contraintes explicites. J’ai construit <a href="case-cad-repair.html?lang=fr#controls">six paires de pièces de contrôle</a> pour tester la géométrie plutôt qu’un raccourci, et publié les quatre <a href="case-tracking.html?lang=fr#identity">séquences de suivi</a> où les indices visuels dégradent le résultat.</p>
+      <p>Tout ce que je développe tourne en local sur poste d’ingénierie : <a href="vericad.html">VERICAD</a> pour la revue GD&amp;T ASME Y14.5, PMI STEP AP242, DXF et empilements 1D ; des <a href="https://github.com/lyftium/agentic-cad-verifier">vérificateurs CAO déterministes</a> avec serveur MCP 5 outils et trajectoires SFT/RLVR/GRPO sans fuite ; des <a href="agent.html#governance">agents RAG sous RBAC</a> avec journal d’audit chaîné ; et du suivi temps réel en C++17 et Rust.</p>
       <dl class="about-specs">
-        <dt>Domaines</dt><dd>Évaluation d’agents, CV &amp; suivi temps réel, systèmes RAG / MCP locaux</dd>
+        <dt>Domaines</dt><dd>Évaluation d’agents CAO &amp; LLM, CV &amp; suivi temps réel, systèmes RAG / MCP locaux</dd>
+        <dt>CAO &amp; Normes</dt><dd>CATIA V5, Build123d, STEP AP214/AP242 PMI, QIF 3.0, DXF, GD&amp;T ASME Y14.5, AS9102</dd>
         <dt>Stack</dt><dd>Python, C++17, Rust, PyTorch, ONNX Runtime, TensorRT, vLLM, FastAPI, TypeScript</dd>
       </dl>
       <details>
@@ -254,13 +260,17 @@ addEventListener('hashchange',followStudyLink);
         <div class="about-groups">
           <div>
             <h3>CAO &amp; Inspection</h3>
+            <a href="vericad.html#layout">Récupération nomenclature</a>
+            <a href="case-cad-repair.html?lang=fr#controls">Contrôles CAO appariés</a>
             <a href="demos/cad-repair-3d/index.html?lang=fr">Correction CAO en 3D (EN)</a>
             <a href="demos/design-review/index.html?lang=fr">Valider une pièce (EN)</a>
             <a href="demos/inspection/index.html?lang=fr">Contrôle industriel</a>
+            <a href="https://github.com/lyftium/aero-ndt-anomaly-eval">Détection de défauts CND</a>
           </div>
           <div>
             <h3>Suivi &amp; Perception</h3>
             <a href="demos/perception/index.html">Suivi 3D &amp; navigation</a>
+            <a href="case-tracking.html?lang=fr#identity">Audit TrackEval (40 scènes)</a>
             <a href="case-tracking.html?lang=fr#vio-frontend">VIO &amp; EKF C++17/Rust</a>
             <a href="case-tracking.html?lang=fr">Suivi d’objets</a>
           </div>
@@ -268,6 +278,7 @@ addEventListener('hashchange',followStudyLink);
             <h3>Agents &amp; Benchmarks</h3>
             <a href="agent.html#retrievers">Évaluation recherche</a>
             <a href="agent.html#grounding">Vérification citations</a>
+            <a href="agent.html#governance">RBAC, audit &amp; dérive PSI</a>
             <a href="agent.html">Actions de l’agent</a>
             <a href="experiments.html">Expériences</a>
           </div>
