@@ -18,7 +18,7 @@
 
 ## CAD
 
-- https://lyftium.github.io/vericad.html — aerospace drawing review workbench combining PDF callout-to-BOM reconciliation, ASME Y14.5 GD&T validation, 2D-to-3D STEP comparison, AS9102 Delta-FAI scoping, and active-learning compiler
+- https://lyftium.github.io/vericad.html — aerospace drawing review workbench combining PDF callout-to-BOM reconciliation, ASME Y14.5 GD&T validation, ISO 10303-242 STEP AP242 semantic PMI, QIF 3.0 (ISO 23952) XML round-trip, ASCII DXF DimFake/TOLERANCE auditing, AS9102 Delta-FAI scoping, active-learning compiler, and synthetic Tesla T4 TrOCR benchmark (20.0% → 83.3% unseeded v2 / 100.0% seeded v4 after byte-BPE Ø mask fix)
 - https://lyftium.github.io/vericad.html#checks-explorer — interactive explorer for the 4 deterministic verification layers (human_verified = false)
 - https://github.com/lyftium/VERICAD
 - https://github.com/lyftium/VERICAD/blob/main/docs/CAD_AI_ARCHITECTURE.md
@@ -62,7 +62,7 @@
 
 ## Interactive demos
 
-- https://lyftium.github.io/demos/vericad/index.html — simplified synthetic drawing and CAD comparison
+- https://lyftium.github.io/demos/vericad/index.html — 5-workflow browser CAD studio (2D↔3D GD&T review, CATIA V5 WL/LBL skeleton macros, AS9102 Delta-FAI Form 3 CSV, STEP AP242 semantic PMI + closed-loop QIF 3.0 XML/CMM results, ASCII DXF DimFake & TOLERANCE FCF audit)
 
 - https://lyftium.github.io/demos/tracking/index.html — synthetic object tracking replay
 - https://lyftium.github.io/demos/cad-repair/index.html — scripted CAD correction with designer approval

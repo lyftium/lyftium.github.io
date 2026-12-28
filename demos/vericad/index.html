@@ -50,7 +50,7 @@ footer{color:var(--muted);font-size:.88rem;border-top:1px solid var(--line);padd
 @media(max-width:520px){.views{grid-template-columns:1fr}.panel{padding:14px}.controls label{flex:1 1 100%}select{width:100%}header{padding-top:16px}}
 </style>
 <link rel="canonical" href="https://lyftium.github.io/demos/vericad/index.html">
-<meta name="description" content="Interactive 2D-to-3D CAD studio: audit dimensions and GD&amp;T frames, parse synthetic aircraft WL/LBL interface bubbles into CATIA V5 skeletons, diff AS9102 Rev A→B Delta-FAI, and export .CATScript and CSV deliverables.">
+<meta name="description" content="Interactive 2D-to-3D CAD studio: audit dimensions and GD&amp;T frames, parse synthetic aircraft WL/LBL interface bubbles into CATIA V5 skeletons, diff AS9102 Rev A→B Delta-FAI, inspect STEP AP242 PMI with closed-loop QIF 3.0 CMM results, and audit ASCII DXF DimFake overrides and TOLERANCE FCFs.">
 <link rel="icon" type="image/svg+xml" href="../../assets/mark.svg">
 </head>
 <body>
@@ -58,14 +58,15 @@ footer{color:var(--muted);font-size:.88rem;border-top:1px solid var(--line);padd
 <nav aria-label="Main"><a href="../../index.html#vericad">← Back to lyftium</a><a href="https://github.com/lyftium/VERICAD">VERICAD on GitHub ↗</a></nav>
 <div class="eyebrow">Browser Studio · 2D ↔ 3D · CATIA V5 &amp; AS9102</div>
 <h1>VERICAD · Interactive Aerospace CAD Studio</h1>
-<p>Run four live aerospace workflows in your browser: audit 2D↔3D parts and ASME Y14.5 GD&amp;T frames, convert synthetic aircraft <code>WL / LBL</code> interface bubbles into a CATIA V5 skeleton, export AS9102 Rev A→B Delta-FAI packages, and inspect raw ISO 10303-242 STEP AP242 semantic PMI.</p>
+<p>Run five live aerospace workflows in your browser: audit 2D↔3D parts and ASME Y14.5 GD&amp;T frames, convert synthetic aircraft <code>WL / LBL</code> interface bubbles into a CATIA V5 skeleton, export AS9102 Rev A→B Delta-FAI packages, inspect STEP AP242 semantic PMI with closed-loop QIF 3.0 CMM results, and audit ASCII DXF <code>DimFake</code> overrides and <code>TOLERANCE</code> FCFs.</p>
 </header>
 <main>
 <div class="workflow-tabs" role="tablist" aria-label="VERICAD workflows">
 <button type="button" class="workflow-tab" role="tab" id="tab-audit" aria-selected="true" aria-controls="panel-audit">1 · 2D↔3D &amp; GD&amp;T Audit</button>
 <button type="button" class="workflow-tab" role="tab" id="tab-interface" aria-selected="false" aria-controls="panel-interface">2 · Aircraft Interface WL/LBL → CATIA</button>
 <button type="button" class="workflow-tab" role="tab" id="tab-delta" aria-selected="false" aria-controls="panel-delta">3 · AS9102 Rev A→B Delta-FAI</button>
-<button type="button" class="workflow-tab" role="tab" id="tab-pmi" aria-selected="false" aria-controls="panel-pmi">4 · STEP AP242 PMI Inspector</button>
+<button type="button" class="workflow-tab" role="tab" id="tab-pmi" aria-selected="false" aria-controls="panel-pmi">4 · STEP AP242 PMI &amp; QIF 3.0</button>
+<button type="button" class="workflow-tab" role="tab" id="tab-dxf" aria-selected="false" aria-controls="panel-dxf">5 · Vector DXF DimFake &amp; FCF</button>
 </div>
 
 <!-- TAB 1: 2D <-> 3D & GD&T Audit -->
@@ -174,9 +175,41 @@ footer{color:var(--muted);font-size:.88rem;border-top:1px solid var(--line);padd
 <div class="table"><table><thead><tr><th scope="col">Entity</th><th scope="col">Kind</th><th scope="col">Detail</th><th scope="col">Datums</th><th scope="col">Status</th></tr></thead><tbody id="pmiTable"></tbody></table></div>
 <p id="pmiDecision" class="decision-msg" role="status" aria-live="polite"></p>
 </section>
+<section class="panel" style="margin-top:16px">
+<h2>Closed-loop QIF 3.0 CMM results → AS9102 Form 3</h2>
+<p class="muted">Import QIF 3.0 <code>CharacteristicActual</code> XML locally in your browser to reconcile CMM actuals into a Form 3 CSV summary (<code>human_verified=false</code>).</p>
+<div class="controls" style="margin-bottom:14px">
+<button type="button" id="qifLoadSample">Load sample QIF 3.0 CMM results (PASS/FAIL)</button>
+<label class="accent" style="cursor:pointer"><span>Local .qif / .xml</span><input id="qifResultsFile" type="file" accept=".qif,.xml,.txt" style="padding:5px;min-height:42px"></label>
+<button type="button" id="qifParseBtn" class="primary">Parse QIF 3.0 Results</button>
+<button type="button" id="exportQifForm3Csv" class="accent">Export Form 3 Actuals CSV</button>
+</div>
+<div class="kpi-row" id="qifResultsKpis"></div>
+<div id="qifResultsStatus" class="status" role="status" aria-live="polite"></div>
+<div class="table"><table><thead><tr><th scope="col">Char Item ID</th><th scope="col">Characteristic</th><th scope="col">Measured</th><th scope="col">Type</th><th scope="col">Status</th></tr></thead><tbody id="qifResultsTable"></tbody></table></div>
+<p id="qifResultsDecision" class="decision-msg" role="status" aria-live="polite"></p>
+</section>
 </div>
 
-<footer>Interactive browser studio built on 100% synthetic aerospace geometry. Downloadable <code>.CATScript</code> macros, AS9102 Form 3 CSVs, and STEP AP242 PMI audits run entirely in your browser; the local VERICAD desktop workbench adds vector-PDF ingestion, SolidCraft B-Rep checks, and loopback-only VLM reads.</footer>
+<!-- TAB 5: Vector DXF DimFake & FCF -->
+<div id="panel-dxf" class="workflow-panel" role="tabpanel" aria-labelledby="tab-dxf" hidden>
+<section class="panel">
+<div class="kpi-row" id="dxfKpis"></div>
+<div class="controls" style="margin-bottom:14px">
+<button type="button" id="dxfLoadSample">Load sample DXF (DimFake + undeclared datum D)</button>
+<button type="button" id="dxfLoadClean">Load clean DXF (&lt;&gt; associative + valid FCF)</button>
+<label class="accent" style="cursor:pointer"><span>Local .dxf / .txt</span><input id="dxfFile" type="file" accept=".dxf,.txt" style="padding:5px;min-height:42px"></label>
+<button type="button" id="dxfRun" class="primary">Audit ASCII DXF</button>
+<button type="button" id="exportDxfJson" class="accent">Export DXF Audit JSON</button>
+</div>
+<label style="margin-bottom:12px">ASCII DXF content (parsed 100% locally in your browser — zero uploads)<textarea id="dxfInput" rows="10" style="font:13px/1.45 ui-monospace,SFMono-Regular,Menlo,monospace"></textarea></label>
+<div id="dxfStatus" class="status" role="status" aria-live="polite"></div>
+<div class="table"><table><thead><tr><th scope="col">Handle</th><th scope="col">Entity</th><th scope="col">Layer</th><th scope="col">Detail</th><th scope="col">Status</th></tr></thead><tbody id="dxfTable"></tbody></table></div>
+<p id="dxfDecision" class="decision-msg" role="status" aria-live="polite"></p>
+</section>
+</div>
+
+<footer>Interactive browser studio built on 100% synthetic aerospace geometry. Downloadable <code>.CATScript</code> macros, AS9102 Form 3 CSVs, STEP AP242 PMI / QIF 3.0 XML round-trips, and ASCII DXF audits run entirely in your browser; the local VERICAD desktop workbench adds vector-PDF ingestion, SolidCraft B-Rep checks, and loopback-only VLM reads.</footer>
 </main>
 <script>
 "use strict";
@@ -193,8 +226,8 @@ function el(tag,attrs={},text){
 }
 
 /* ---------- Workflow Tabs ---------- */
-const tabBtns=[$("tab-audit"),$("tab-interface"),$("tab-delta"),$("tab-pmi")];
-const tabPanels=[$("panel-audit"),$("panel-interface"),$("panel-delta"),$("panel-pmi")];
+const tabBtns=[$("tab-audit"),$("tab-interface"),$("tab-delta"),$("tab-pmi"),$("tab-dxf")];
+const tabPanels=[$("panel-audit"),$("panel-interface"),$("panel-delta"),$("panel-pmi"),$("panel-dxf")];
 function activateTab(idx){
  tabBtns.forEach((b,i)=>{
   const active=i===idx;
@@ -845,11 +878,207 @@ $("exportPmiQif").addEventListener("click",()=>{
  $("pmiDecision").textContent=`Exported vericad_ap242_qif3.qif (ISO 23952 QIF 3.0 XML · ${lastPmiAudit.datums.length} datum(s), ${nChars} characteristic(s)).`;
 });
 
+/* ---------- TAB 4b: Closed-loop QIF 3.0 CMM Results ---------- */
+const QIF_RESULTS_SAMPLE=`<?xml version="1.0" encoding="UTF-8"?>
+<QIFDocument xmlns="http://qifstandards.org/xsd/qif3" versionQIF="3.0.0">
+  <MeasurementResultsSet n="1">
+    <MeasurementResults id="10">
+      <MeasuredCharacteristics>
+        <PositionCharacteristicActual id="11">
+          <CharacteristicItemId>6</CharacteristicItemId>
+          <Name>Hole Pos</Name>
+          <Value>0.14</Value>
+          <Status><CharacteristicStatusEnum>PASS</CharacteristicStatusEnum></Status>
+        </PositionCharacteristicActual>
+        <FlatnessCharacteristicActual id="12">
+          <CharacteristicItemId>8</CharacteristicItemId>
+          <Name>Top Flat</Name>
+          <Value>0.03</Value>
+          <Status><CharacteristicStatusEnum>PASS</CharacteristicStatusEnum></Status>
+        </FlatnessCharacteristicActual>
+        <LinearCharacteristicActual id="13">
+          <CharacteristicItemId>10</CharacteristicItemId>
+          <Name>Dia 6.0</Name>
+          <Value>6.28</Value>
+          <Status><CharacteristicStatusEnum>FAIL</CharacteristicStatusEnum></Status>
+        </LinearCharacteristicActual>
+      </MeasuredCharacteristics>
+    </MeasurementResults>
+  </MeasurementResultsSet>
+</QIFDocument>`;
+let lastQifResults=null;
+function parseQif3ResultsJs(xmlText){
+ const doc=new DOMParser().parseFromString(xmlText,"application/xml");
+ if(doc.getElementsByTagName("parsererror").length)return {error:"Invalid XML",n_measured:0,n_pass:0,n_fail:0,pass_rate:0,rows:[]};
+ const rows=[];let nPass=0,nFail=0;
+ const all=doc.getElementsByTagName("*");
+ const childText=(el,name)=>{for(const c of el.children){if((c.localName||c.nodeName)===name)return (c.textContent||"").trim();}return "";};
+ for(const el of all){
+  const ln=el.localName||el.nodeName;
+  if(!ln.endsWith("CharacteristicActual"))continue;
+  let status="INDETERMINATE";
+  for(const c of el.children){
+   if((c.localName||c.nodeName)==="Status"){
+    const en=childText(c,"CharacteristicStatusEnum")||(c.textContent||"").trim();
+    const up=en.toUpperCase();
+    status=up.includes("PASS")?"PASS":up.includes("FAIL")?"FAIL":(up||"INDETERMINATE");
+   }
+  }
+  if(status==="PASS")nPass++;else if(status==="FAIL")nFail++;
+  rows.push({characteristic_item_id:childText(el,"CharacteristicItemId"),name:childText(el,"Name")||ln,value:childText(el,"Value"),actual_type:ln,status});
+ }
+ const n=rows.length;
+ return {schema:"vericad.qif3_results_summary.v1",n_measured:n,n_pass:nPass,n_fail:nFail,pass_rate:n?Math.round(nPass/n*1000)/10:0,rows,human_verified:false,recommendation_only:true};
+}
+function renderQifResults(xmlText){
+ const res=parseQif3ResultsJs(xmlText);lastQifResults=res;
+ const kpis=$("qifResultsKpis");kpis.replaceChildren();
+ for(const [lbl,val,cls] of [
+  ["Measured",String(res.n_measured),"accent"],
+  ["PASS",String(res.n_pass),"ok"],
+  ["FAIL",String(res.n_fail),res.n_fail?"bad":"ok"],
+  ["Pass Rate",`${res.pass_rate}%`,res.n_fail?"warn":"ok"]
+ ]){
+  const card=document.createElement("div");card.className="kpi-card";
+  const l=document.createElement("div");l.className="kpi-label";l.textContent=lbl;
+  const v=document.createElement("div");v.className=`kpi-val ${cls}`;v.textContent=val;
+  card.append(l,v);kpis.append(card);
+ }
+ const st=$("qifResultsStatus");
+ st.className="status"+((res.error||res.n_fail)?" problem":"");
+ st.textContent=res.error?`XML error: ${res.error}`:`Parsed ${res.n_measured} QIF 3.0 CMM actual(s): ${res.n_pass} PASS, ${res.n_fail} FAIL (${res.pass_rate}% pass rate · human_verified=false).`;
+ const tb=$("qifResultsTable");tb.replaceChildren();
+ for(const r of res.rows){
+  const tr=document.createElement("tr");
+  for(const [val,cls] of [[r.characteristic_item_id||"—",""],[r.name,""],[r.value||"—",""],[r.actual_type,""],[r.status,r.status==="PASS"?"pass":r.status==="FAIL"?"fail":""]]){
+   const td=document.createElement("td");td.textContent=val;td.className=cls;tr.append(td);
+  }
+  tb.append(tr);
+ }
+ $("qifResultsDecision").textContent="";
+}
+let curQifXml=QIF_RESULTS_SAMPLE;
+$("qifLoadSample").addEventListener("click",()=>{curQifXml=QIF_RESULTS_SAMPLE;renderQifResults(curQifXml);});
+$("qifParseBtn").addEventListener("click",()=>renderQifResults(curQifXml));
+$("qifResultsFile").addEventListener("change",e=>{
+ const file=e.target.files?.[0];if(!file)return;
+ const reader=new FileReader();
+ reader.onload=()=>{curQifXml=String(reader.result||"");renderQifResults(curQifXml);$("qifResultsDecision").textContent=`Loaded local QIF results: ${file.name} (${file.size} bytes).`;};
+ reader.readAsText(file);
+});
+$("exportQifForm3Csv").addEventListener("click",()=>{
+ if(!lastQifResults)renderQifResults(curQifXml);
+ const header="characteristic_item_id,name,measured_value,actual_type,status,human_verified";
+ const lines=lastQifResults.rows.map(r=>`${csvEsc(r.characteristic_item_id)},${csvEsc(r.name)},${csvEsc(r.value)},${csvEsc(r.actual_type)},${csvEsc(r.status)},false`);
+ downloadBlob([header,...lines].join("\n")+"\n","vericad_qif3_form3_actuals.csv","text/csv;charset=utf-8");
+ $("qifResultsDecision").textContent=`Exported vericad_qif3_form3_actuals.csv (${lastQifResults.n_measured} rows, ${lastQifResults.n_fail} FAIL).`;
+});
+
+/* ---------- TAB 5: Vector DXF DimFake & FCF ---------- */
+const DXF_GDT_MAP={j:"⌖",c:"⏥",b:"⊥",f:"∥",r:"◎",d:"⌒",e:"⌭",u:"⏢",h:"↗",t:"⌰",n:"Ø",m:"(M)",l:"(L)",p:"(P)"};
+const DXF_SAMPLE_ISSUES=["0","SECTION","2","ENTITIES","0","TEXT","5","T1","8","DATUMS","1","DATUM A","0","TEXT","5","T2","8","DATUMS","1","DATUM B","0","TEXT","5","T3","8","DATUMS","1","DATUM C","0","DIMENSION","5","D1","8","DIMS","42","10.00","1","<>","0","DIMENSION","5","D2","8","DIMS","42","25.00","1","24.50","0","TOLERANCE","5","F1","8","GDT","1","{\\Fgdt;j}%%v{\\Fgdt;n}0.2%%vA{\\Fgdt;m}%%vB%%vC","0","TOLERANCE","5","F2","8","GDT","1","{\\Fgdt;j}%%v{\\Fgdt;n}0.15%%vA%%vD","0","ENDSEC","0","EOF"].join("\n");
+const DXF_SAMPLE_CLEAN=["0","SECTION","2","ENTITIES","0","TEXT","5","T1","8","DATUMS","1","DATUM A","0","TEXT","5","T2","8","DATUMS","1","DATUM B","0","DIMENSION","5","D1","8","DIMS","42","10.00","1","<>","0","TOLERANCE","5","F1","8","GDT","1","{\\Fgdt;j}%%v{\\Fgdt;n}0.2%%vA{\\Fgdt;m}%%vB","0","ENDSEC","0","EOF"].join("\n");
+let lastDxfAudit=null;
+function decodeDxfGdt(raw){
+ let s=String(raw||"").replace(/\{\\F[^;]*;([A-Za-z])\}/gi,(_,ch)=>DXF_GDT_MAP[ch.toLowerCase()]||ch);
+ s=s.replace(/[{}]/g,"").replace(/\\[A-Za-z][^;]*;/g,"").replace(/%%v/gi," | ").replace(/%%c/gi,"Ø").replace(/%%p/gi,"±");
+ const parts=s.split("|").map(p=>p.trim()).filter(Boolean);
+ return parts.length?`| ${parts.join(" | ")} |`:"";
+}
+function auditDxfJs(dxfText){
+ const lines=String(dxfText||"").split(/\r?\n/);
+ const pairs=[];
+ for(let i=0;i+1<lines.length;i+=2){const code=parseInt(lines[i].trim(),10);if(!Number.isNaN(code))pairs.push([code,lines[i+1].trim()]);}
+ let inEnt=false,curType=null,cur={};const ents=[];
+ const flush=()=>{if(curType)ents.push([curType,cur]);curType=null;cur={};};
+ for(let i=0;i<pairs.length;i++){
+  const [c,v]=pairs[i];
+  if(c===0&&v.toUpperCase()==="SECTION"&&i+1<pairs.length&&pairs[i+1][0]===2){inEnt=pairs[i+1][1].toUpperCase()==="ENTITIES";i++;continue;}
+  if(inEnt&&c===0){flush();if(v.toUpperCase()==="ENDSEC")inEnt=false;else{curType=v.toUpperCase();cur={};}}
+  else if(inEnt&&curType){(cur[c]=cur[c]||[]).push(v);}
+ }
+ flush();
+ const datums=[];
+ for(const [t,f] of ents){
+  if(t!=="TEXT"&&t!=="MTEXT")continue;
+  const txt=(f[1]||[]).join(" ");
+  for(const m of txt.matchAll(/\bDATUM\s+([A-Z])\b/gi)){const l=m[1].toUpperCase();if(!datums.includes(l))datums.push(l);}
+ }
+ const datumSet=new Set(datums),rows=[],findings=[];let nFake=0,nGdtErr=0,nDims=0,nTols=0;
+ for(let idx=0;idx<ents.length;idx++){
+  const [t,f]=ents[idx],h=(f[5]||[`E${idx}`])[0],layer=(f[8]||["0"])[0];
+  if(t==="DIMENSION"){
+   nDims++;const ov=(f[1]||[""])[0].trim(),act=f[42]?parseFloat(f[42][0]):NaN;let status="OK",detail=`actual ${Number.isNaN(act)?"?":act} · text '${ov||"<>"}'`;
+   if(ov&&!ov.includes("<>")){
+    const nm=ov.replace(",",".").match(/[-+]?(?:\d+(?:\.\d*)?|\.\d+)/);
+    if(nm&&!Number.isNaN(act)&&Math.abs(parseFloat(nm[0])-act)>1e-3){
+     status="DXF_FAKE_DIM";nFake++;const msg=`Overrides ${act} with '${ov}' (delta ${(parseFloat(nm[0])-act).toFixed(3)})`;detail=msg;findings.push({code:"DXF_FAKE_DIM",entity:h,layer,message:msg});
+    }else{status="DXF_TEXT_OVERRIDE";detail=`Replaces '<>' with '${ov}'`;findings.push({code:"DXF_TEXT_OVERRIDE",entity:h,layer,message:detail});}
+   }
+   rows.push({handle:h,entity:t,layer,detail,status});
+  }else if(t==="TOLERANCE"){
+   nTols++;const dec=decodeDxfGdt((f[1]||[]).join(" ")),parts=dec.split("|").map(p=>p.trim()).filter(Boolean),issues=[];
+   const refs=parts.slice(2);
+   for(const r of refs){const m=r.match(/^([A-Z])(?:\(([MLP])\))?$/i);if(m&&datumSet.size&&!datumSet.has(m[1].toUpperCase()))issues.push(`Undeclared datum '${m[1].toUpperCase()}'`);}
+   const status=issues.length?"DXF_GDT_ISSUE":"OK";
+   if(issues.length){nGdtErr++;findings.push({code:"DXF_GDT_ISSUE",entity:h,layer,message:`${dec}: ${issues.join("; ")}`});}
+   rows.push({handle:h,entity:t,layer,detail:issues.length?`${dec} — ${issues.join("; ")}`:dec,status});
+  }
+ }
+ return {schema:"vericad.dxf_audit.v1",declared_datums:datums,rows,findings,summary:{n_dimensions:nDims,n_tolerances:nTols,n_fake_dims:nFake,n_gdt_issues:nGdtErr,n_findings:findings.length},human_verified:false,recommendation_only:true};
+}
+function runDxfAudit(){
+ const res=auditDxfJs($("dxfInput").value);lastDxfAudit=res;
+ const kpis=$("dxfKpis");kpis.replaceChildren();
+ for(const [lbl,val,cls] of [
+  ["Declared Datums",res.declared_datums.join(", ")||"none","accent"],
+  ["Dimensions",String(res.summary.n_dimensions),"accent"],
+  ["DimFake Flags",String(res.summary.n_fake_dims),res.summary.n_fake_dims?"bad":"ok"],
+  ["GD&T Issues",String(res.summary.n_gdt_issues),res.summary.n_gdt_issues?"bad":"ok"]
+ ]){
+  const card=document.createElement("div");card.className="kpi-card";
+  const l=document.createElement("div");l.className="kpi-label";l.textContent=lbl;
+  const v=document.createElement("div");v.className=`kpi-val ${cls}`;v.textContent=val;
+  card.append(l,v);kpis.append(card);
+ }
+ const st=$("dxfStatus");
+ st.className="status"+(res.summary.n_findings?" problem":"");
+ st.textContent=res.summary.n_findings
+  ?`${res.summary.n_findings} DXF finding(s): ${res.findings.map(f=>`${f.code} (${f.entity}: ${f.message})`).join("; ")}`
+  :`Clean ASCII DXF audit: ${res.summary.n_dimensions} dimension(s), ${res.summary.n_tolerances} tolerance frame(s), 0 findings.`;
+ const tb=$("dxfTable");tb.replaceChildren();
+ for(const r of res.rows){
+  const tr=document.createElement("tr");
+  for(const [val,cls] of [[r.handle,""],[r.entity,""],[r.layer,""],[r.detail,""],[r.status,r.status==="OK"?"pass":"fail"]]){
+   const td=document.createElement("td");td.textContent=val;td.className=cls;tr.append(td);
+  }
+  tb.append(tr);
+ }
+ $("dxfDecision").textContent="";
+}
+$("dxfLoadSample").addEventListener("click",()=>{$("dxfInput").value=DXF_SAMPLE_ISSUES;runDxfAudit();});
+$("dxfLoadClean").addEventListener("click",()=>{$("dxfInput").value=DXF_SAMPLE_CLEAN;runDxfAudit();});
+$("dxfRun").addEventListener("click",runDxfAudit);
+$("dxfFile").addEventListener("change",e=>{
+ const file=e.target.files?.[0];if(!file)return;
+ const reader=new FileReader();
+ reader.onload=()=>{$("dxfInput").value=String(reader.result||"");runDxfAudit();$("dxfDecision").textContent=`Loaded local DXF: ${file.name} (${file.size} bytes).`;};
+ reader.readAsText(file);
+});
+$("exportDxfJson").addEventListener("click",()=>{
+ if(!lastDxfAudit)runDxfAudit();
+ downloadBlob(JSON.stringify(lastDxfAudit,null,2),"vericad_dxf_audit.json","application/json");
+ $("dxfDecision").textContent=`Exported vericad_dxf_audit.json (${lastDxfAudit.summary.n_fake_dims} DimFake, ${lastDxfAudit.summary.n_gdt_issues} GD&T issue(s)).`;
+});
+
 reset();
 renderInterfaceView();
 renderDelta();
 $("pmiStepInput").value=PMI_SAMPLE_BAD;
 runPmiInspector();
+renderQifResults(QIF_RESULTS_SAMPLE);
+$("dxfInput").value=DXF_SAMPLE_ISSUES;
+runDxfAudit();
 </script>
 </body>
 </html>
