@@ -236,42 +236,43 @@ addEventListener('hashchange',followStudyLink);
     </div>
   </section>
   <section class="bio" id="about">
-    <div class="about-figure">
-      <h2>Mon parcours</h2>
-      <svg class="part-views" viewBox="0 0 276 278" role="img" aria-label="Perçage borgne vu de face et en coupe. La flèche indique l’épaisseur restante sous le trou." xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <pattern id="section-lines" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-            <path d="M0 0V7" stroke="#698ea1" stroke-width="1.7"/>
-          </pattern>
-        </defs>
-        <g fill="none" stroke="#b6c9d6" stroke-width="1.4">
-          <path d="M30 29h174v95H30Z"/>
-          <circle cx="117" cy="76.5" r="29"/>
-          <path d="M30 163h58v35l29 17 29-17v-35h58v68H30Z" fill="url(#section-lines)"/>
-          <path d="M117 19v221M21 76.5h192" stroke="#84a2b8" stroke-dasharray="13 4 2 4" stroke-width="1"/>
-          <path d="M88 118v39m58-39v39" stroke="#55738a" stroke-dasharray="2 4" stroke-width="1"/>
-          <g stroke="#62f5ff">
-            <path d="M88 164v34l29 17 29-17v-34M117 215v16" stroke-width="2"/>
-            <path d="M123 215h111m-24 16h24m-7-36v20m0 16v17H154" stroke-width="1"/>
-            <path d="M224 207h6l-3 8Zm0 32h6l-3-8Z" fill="#62f5ff"/>
-          </g>
-        </g>
-        <g fill="#acbdcb" font-size="12" font-family="ui-monospace,monospace" letter-spacing="1">
-          <text x="30" y="15">FACE</text>
-          <text x="22" y="151">COUPE</text>
-          <text x="154" y="267" text-anchor="middle" fill="#62f5ff">ÉPAISSEUR RESTANTE</text>
-        </g>
-      </svg>
+    <div class="about-hud" data-lang="fr" data-alert="nominal">
+      <div class="hud-bar">
+        <span class="hud-status"><i aria-hidden="true"></i><span data-hud-status>SUIVI · 4 CIBLES</span></span>
+        <span class="hud-metric" data-hud-metric>KALMAN 0,875 µs · EKF 0,417 µs</span>
+      </div>
+      <div class="hud-stage">
+        <canvas class="hud-canvas" width="600" height="440" role="img" aria-label="Simulation radar interactive de suivi multi-objets illustrant le rejet de spoof GNSS par EKF et la prédiction Kalman en occultation."></canvas>
+      </div>
+      <div class="hud-telemetry">
+        <span data-hud-lock>TRK-01 · 38 m/s · Δ 0.42 px · VERROU</span>
+      </div>
+      <div class="hud-controls">
+        <div class="hud-btns" role="group" aria-label="Pannes simulées">
+          <button type="button" class="hud-btn" data-hud-mode="spoof" aria-pressed="false">Simuler spoof GNSS</button>
+          <button type="button" class="hud-btn" data-hud-mode="occlude" aria-pressed="false">Occultation</button>
+        </div>
+        <a class="hud-link" href="demos/perception/fusion/index.html">Fusion 3D ↗</a>
+      </div>
     </div>
-    <div class="about-text">
-      <p class="lead">Je suis ingénieur aéronautique et data scientist. Quand je relis un plan, je commence par chercher ce que la première vue ne montre pas.</p>
-      <p>Sous CATIA V5, la vue de face me donne la position du perçage. Une coupe me montre l’épaisseur de matière qui reste sous la pointe du foret. Je garde ce réflexe quand je développe et teste des outils d’IA.</p>
-      <p>Pour <a href="case-cad-repair.html?lang=fr#evaluation">évaluer un agent de CAO</a>, j’ai ajouté six cas où il faut s’arrêter. Dans l’un d’eux, la plaque doit faire au moins 2 mm d’épaisseur, mais la cote est bloquée à 1,2 mm. Ces six cas départagent deux méthodes à égalité sur les 24 tâches réalisables.</p>
-      <p>Je cherche un CDI en IA appliquée ou en vision par ordinateur avec un intérêt particulier pour l’évaluation des agents et le suivi vidéo.</p>
-      <dl>
-        <dt>Formation</dt><dd>Data science · Liora / Mines Paris – PSL</dd>
-        <dt>Langues</dt><dd>Français et anglais · Mobilité géographique</dd>
-        <dt>Outils</dt><dd>Python, C++17, Rust, PyTorch, FastAPI, TypeScript</dd>
+    <div class="about-dossier">
+      <div class="about-head">
+        <h2>Mon parcours</h2>
+        <span class="about-badge"><i aria-hidden="true"></i>Disponible CDI · Paris / Europe</span>
+      </div>
+      <p class="lead">Je conçois des structures aéronautiques sous CATIA V5 et je développe des systèmes d’IA, de perception et de vérification déterministes pour des environnements exigeants.</p>
+      <p>Des contrôles de plans <a href="vericad.html">VERICAD</a> au suivi temps réel en C++17 et Rust, je construis des logiciels capables de signaler leurs incertitudes, de rejeter les entrées contradictoires et de rester strictement locaux.</p>
+      <p>Pour mon <a href="case-cad-repair.html?lang=fr#evaluation">benchmark d’agents CAO</a>, six tâches impossibles ont départagé deux stratégies à égalité sur les 24 tâches réalisables. J’applique cette rigueur à l’évaluation d’agents, à la vision par ordinateur et au ML en production.</p>
+      <div class="about-metrics" aria-label="Indicateurs vérifiés">
+        <div class="about-metric"><strong>0,875 µs</strong><span>Mise à jour Kalman C++17</span></div>
+        <div class="about-metric"><strong>20 % → 83,3 %</strong><span>TrOCR exact match (T4)</span></div>
+        <div class="about-metric"><strong>24/24 + 6/6</strong><span>Réparation &amp; arrêt CAO</span></div>
+      </div>
+      <dl class="about-specs">
+        <dt>Domaines</dt><dd>Évaluation d’agents, CV &amp; suivi temps réel, systèmes RAG / MCP locaux</dd>
+        <dt>Stack</dt><dd>Python, C++17, Rust, PyTorch, ONNX Runtime, TensorRT, vLLM, FastAPI, TypeScript</dd>
+        <dt>Formation</dt><dd>Data Science · Liora / Mines Paris – PSL · Ingénieur mécanique (ECAM Lyon)</dd>
+        <dt>Langues</dt><dd>Français (Natif) · Anglais (Courant) · Mobilité géographique</dd>
       </dl>
       <details><summary>Autres projets et résultats</summary><div class="deep"><a href="demos/cad-repair-3d/index.html?lang=fr">Correction CAO en 3D (en anglais)</a><a href="demos/design-review/index.html?lang=fr">Corriger et valider une pièce (en anglais)</a><a href="demos/inspection/index.html?lang=fr">Contrôle industriel</a><a href="demos/perception/index.html">Démos de suivi 3D et de navigation</a><a href="agent.html#retrievers">Évaluation de la recherche</a><a href="agent.html#grounding">Vérification de citations</a><a href="case-tracking.html?lang=fr#vio-frontend">VIO &amp; EKF C++17/Rust</a><a href="case-tracking.html?lang=fr">Suivi d’objets</a><a href="agent.html">Actions de l’agent</a><a href="experiments.html">Expériences</a></div></details>
     </div>
@@ -285,5 +286,6 @@ addEventListener('hashchange',followStudyLink);
 </main>
 <footer class="wrap"><a href="fr.html">lyftium</a><a href="https://github.com/lyftium">GitHub ↗</a><a href="https://www.kaggle.com/lyftium">Kaggle ↗</a><a href="experiments.html#credits">Crédit photo</a></footer>
 <script defer src="assets/archive.js"></script>
+<script defer src="assets/about-hud.js"></script>
 </body>
 </html>

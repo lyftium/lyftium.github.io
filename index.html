@@ -236,42 +236,43 @@ addEventListener('hashchange',followStudyLink);
     </div>
   </section>
   <section class="bio" id="about">
-    <div class="about-figure">
-      <h2>About me</h2>
-      <svg class="part-views" viewBox="0 0 276 278" role="img" aria-label="Front and section views of a blind hole. The arrows mark the material remaining below the drill tip." xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <pattern id="section-lines" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-            <path d="M0 0V7" stroke="#698ea1" stroke-width="1.7"/>
-          </pattern>
-        </defs>
-        <g fill="none" stroke="#b6c9d6" stroke-width="1.4">
-          <path d="M30 29h174v95H30Z"/>
-          <circle cx="117" cy="76.5" r="29"/>
-          <path d="M30 163h58v35l29 17 29-17v-35h58v68H30Z" fill="url(#section-lines)"/>
-          <path d="M117 19v221M21 76.5h192" stroke="#84a2b8" stroke-dasharray="13 4 2 4" stroke-width="1"/>
-          <path d="M88 118v39m58-39v39" stroke="#55738a" stroke-dasharray="2 4" stroke-width="1"/>
-          <g stroke="#62f5ff">
-            <path d="M88 164v34l29 17 29-17v-34M117 215v16" stroke-width="2"/>
-            <path d="M123 215h111m-24 16h24m-7-36v20m0 16v17H154" stroke-width="1"/>
-            <path d="M224 207h6l-3 8Zm0 32h6l-3-8Z" fill="#62f5ff"/>
-          </g>
-        </g>
-        <g fill="#acbdcb" font-size="12" font-family="ui-monospace,monospace" letter-spacing="1">
-          <text x="30" y="15">FRONT</text>
-          <text x="22" y="151">SECTION</text>
-          <text x="154" y="267" text-anchor="middle" fill="#62f5ff">REMAINING THICKNESS</text>
-        </g>
-      </svg>
+    <div class="about-hud" data-lang="en" data-alert="nominal">
+      <div class="hud-bar">
+        <span class="hud-status"><i aria-hidden="true"></i><span data-hud-status>TRACKING · 4 LOCKS</span></span>
+        <span class="hud-metric" data-hud-metric>KALMAN 0.875 µs · EKF 0.417 µs</span>
+      </div>
+      <div class="hud-stage">
+        <canvas class="hud-canvas" width="600" height="440" role="img" aria-label="Interactive multi-object tracking radar simulation demonstrating spoof-gated EKF rejection and Kalman coasting across occlusion zones."></canvas>
+      </div>
+      <div class="hud-telemetry">
+        <span data-hud-lock>TRK-01 · 38 m/s · Δ 0.42 px · LOCK</span>
+      </div>
+      <div class="hud-controls">
+        <div class="hud-btns" role="group" aria-label="Simulation faults">
+          <button type="button" class="hud-btn" data-hud-mode="spoof" aria-pressed="false">Spoof GNSS</button>
+          <button type="button" class="hud-btn" data-hud-mode="occlude" aria-pressed="false">Occlusion</button>
+        </div>
+        <a class="hud-link" href="demos/perception/fusion/index.html">3D Fusion ↗</a>
+      </div>
     </div>
-    <div class="about-text">
-      <p class="lead">I’m an aerospace engineer and data scientist. When I review a drawing, I start by asking what I can’t see in the first view.</p>
-      <p>In CATIA V5, the front view shows where a hole sits. A section through the part tells me how much material remains below the drill tip. That second check shapes how I build and test AI tools.</p>
-      <p>For my <a href="case-cad-repair.html#evaluation">CAD benchmark</a>, I wrote six tasks where the right response is to stop. One asks for a plate at least 2 mm thick while fixing its thickness at 1.2 mm. Those six cases separated two methods that tied on all 24 solvable tasks.</p>
-      <p>I’m looking for a permanent role in applied AI or computer vision, especially in agent evaluation and video tracking.</p>
-      <dl>
-        <dt>Training</dt><dd>Data science · Liora / Mines Paris – PSL</dd>
-        <dt>Languages</dt><dd>French and English · Flexible on location</dd>
-        <dt>Tools</dt><dd>Python, C++17, Rust, PyTorch, FastAPI, TypeScript</dd>
+    <div class="about-dossier">
+      <div class="about-head">
+        <h2>About me</h2>
+        <span class="about-badge"><i aria-hidden="true"></i>Open to CDI · Paris / EU</span>
+      </div>
+      <p class="lead">I design aircraft structures in CATIA V5 and ship deterministic AI, perception, and verification systems that hold up under real engineering constraints.</p>
+      <p>From <a href="vericad.html">VERICAD</a> drawing checks to real-time C++17 and Rust tracking, I build software that states when a reading is uncertain, rejects contradictory inputs, and keeps proprietary data strictly local.</p>
+      <p>For my <a href="case-cad-repair.html#evaluation">CAD agent benchmark</a>, six impossible tasks separated two strategies that tied on all 24 solvable ones. I bring that same verification-first mindset to agent evaluation, computer vision, and production ML.</p>
+      <div class="about-metrics" aria-label="Selected verified metrics">
+        <div class="about-metric"><strong>0.875 µs</strong><span>C++17 Kalman update</span></div>
+        <div class="about-metric"><strong>20% → 83.3%</strong><span>TrOCR exact match (T4)</span></div>
+        <div class="about-metric"><strong>24/24 + 6/6</strong><span>CAD repair &amp; stop</span></div>
+      </div>
+      <dl class="about-specs">
+        <dt>Focus</dt><dd>Agentic evaluations, real-time CV &amp; tracking, local-first RAG / MCP systems</dd>
+        <dt>Stack</dt><dd>Python, C++17, Rust, PyTorch, ONNX Runtime, TensorRT, vLLM, FastAPI, TypeScript</dd>
+        <dt>Training</dt><dd>Data Science · Liora / Mines Paris – PSL · MEng (ECAM Lyon)</dd>
+        <dt>Languages</dt><dd>French (Native) · English (Fluent) · Flexible on location</dd>
       </dl>
       <details><summary>More projects and results</summary><div class="deep"><a href="https://github.com/lyftium/aero-ndt-anomaly-eval">Surface defect detection</a><a href="demos/cad-repair-3d/index.html">CAD repair in 3D</a><a href="demos/design-review/index.html">Correct and review a part</a><a href="demos/inspection/index.html">Industrial inspection</a><a href="demos/perception/index.html">3D tracking and navigation demos</a><a href="agent.html#retrievers">Retrieval evaluation</a><a href="agent.html#grounding">Citation grounding</a><a href="case-tracking.html#vio-frontend">C++17 / Rust VIO &amp; EKF</a><a href="case-tracking.html">Tracking study</a><a href="agent.html">Agent replay</a><a href="experiments.html">Experiments</a></div></details>
     </div>
@@ -285,5 +286,6 @@ addEventListener('hashchange',followStudyLink);
 </main>
 <footer class="wrap"><a href="./">lyftium</a><a href="https://github.com/lyftium">GitHub ↗</a><a href="https://www.kaggle.com/lyftium">Kaggle ↗</a><a href="experiments.html#credits">Image credit</a></footer>
 <script defer src="assets/archive.js"></script>
+<script defer src="assets/about-hud.js"></script>
 </body>
 </html>
