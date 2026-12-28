@@ -94,19 +94,19 @@ addEventListener('hashchange',followStudyLink);
   </div>
   <ul class="studies" aria-label="Case studies and source code">
     <li>
-      <strong><span aria-hidden="true">01</span>CAD evaluation</strong>
+      <strong><span aria-hidden="true">01</span>CAD evaluation<em class="study-stat">24/24 + 6/6</em></strong>
       <p>Two methods solved 24 feasible CAD tasks. Only one stopped on all six impossible requests in this synthetic test.</p>
       <div><a href="case-cad-repair.html#evaluation">Compare methods <span aria-hidden="true">→</span></a>
         <a href="https://github.com/lyftium/agentic-cad-verifier" aria-label="CAD evaluation · GitHub">GitHub <span aria-hidden="true">↗</span></a></div>
     </li>
     <li>
-      <strong><span aria-hidden="true">02</span>Computer vision</strong>
+      <strong><span aria-hidden="true">02</span>Computer vision<em class="study-stat">23 → 6 swaps</em></strong>
       <p>Adding appearance cues reduced identity swaps from 23 to 6 across four synthetic tracking scenes.</p>
       <div><a href="case-tracking.html#identity">Inspect the tracks <span aria-hidden="true">→</span></a>
         <a href="https://github.com/lyftium/edge-uav-tracker-rt" aria-label="Computer vision · GitHub">GitHub <span aria-hidden="true">↗</span></a></div>
     </li>
     <li>
-      <strong><span aria-hidden="true">03</span>AI agents</strong>
+      <strong><span aria-hidden="true">03</span>AI agents<em class="study-stat">0.6561 nDCG@10</em></strong>
       <p>Of six recorded requests, three ran, two failed input checks and one needed human approval.</p>
       <div><a href="agent.html">Replay requests <span aria-hidden="true">→</span></a>
         <a href="https://github.com/lyftium/agent-gateway-stack" aria-label="AI agents · GitHub">GitHub <span aria-hidden="true">↗</span></a></div>
@@ -119,7 +119,7 @@ addEventListener('hashchange',followStudyLink);
         <h3><a href="vericad.html"><img src="assets/vericad-logo.svg" width="216" height="46" alt="VERICAD"></a></h3>
         <p class="claim">A second look at an aircraft drawing</p>
         <p>Two labels on the drawing, four nuts in the parts list. Is anything missing? One label can cover several parts. I built VERICAD to show both sources together so the reviewer can decide.</p>
-        <p>The local workbench also checks tolerances against STEP AP242 semantic PMI, exports QIF 3.0 (ISO 23952) XML and AS9102 inspection packages, and generates CATIA V5 macros. On synthetic degraded crops (Tesla T4), fine-tuned TrOCR lifted exact match from 20.0% to 83.3% over Tesseract.</p>
+        <p>The local workbench also checks tolerances against STEP AP242 semantic PMI, exports QIF 3.0 (ISO 23952) XML and AS9102 inspection packages, and generates CATIA V5 macros. On synthetic degraded crops (Tesla T4), fine-tuned TrOCR beat Tesseract (20.0% → 83.3% unseeded v2; 100.0% seeded v4, fixing a byte-BPE <code>Ø</code> mask bug).</p>
         <div class="stack">Python · PyMuPDF · ASME Y14.5 · STEP AP242 · QIF 3.0 · AS9102 · CATIA V5</div>
         <div class="deep">
           <a href="vericad.html#assembly">Check item 13 →</a>
@@ -176,9 +176,9 @@ addEventListener('hashchange',followStudyLink);
           <svg viewBox="0 0 560 340" role="img" aria-label="AWQ throughput relative to FP16 measures 1.61 times at one sequence and 0.50 times at 128 sequences.">
             <defs><pattern id="lines" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(36)"><path d="M0 0V6" stroke="#ff7945" stroke-width="3"/></pattern></defs>
             <text x="35" y="41" font-size="19" font-weight="500">AWQ throughput relative to FP16</text>
-            <g stroke="#414448" stroke-dasharray="3 4"><path d="M90 82H525M90 135H525M90 241H525"/></g>
-            <path d="M90 188H525" stroke="#a4a6a7"/><path d="M90 294H525" stroke="#67696b"/>
-            <g fill="#c5c6c7" font-size="15" text-anchor="end"><text x="74" y="88">2.0×</text><text x="74" y="141">1.5×</text><text x="74" y="194">1.0×</text><text x="74" y="247">0.5×</text><text x="74" y="299">0</text></g>
+            <g stroke="#1e3a4e" stroke-dasharray="3 4"><path d="M90 82H525M90 135H525M90 241H525"/></g>
+            <path d="M90 188H525" stroke="#5d849e"/><path d="M90 294H525" stroke="#3a5a70"/>
+            <g fill="#9db9cc" font-size="15" text-anchor="end"><text x="74" y="88">2.0×</text><text x="74" y="141">1.5×</text><text x="74" y="194">1.0×</text><text x="74" y="247">0.5×</text><text x="74" y="299">0</text></g>
             <path fill="#ff6934" d="M155 123.34H266V294H155Z"/>
             <path fill="url(#lines)" d="M352 241H463V294H352Z"/>
             <g font-size="20" text-anchor="middle" font-weight="550"><text x="210" y="111">1.61×</text><text x="408" y="230">0.50×</text></g>
@@ -194,21 +194,21 @@ addEventListener('hashchange',followStudyLink);
           <svg viewBox="0 0 560 340" role="img" aria-label="Six recorded Qwen2.5 requests: three tool calls succeeded, two failed argument validation and one paused for human approval.">
             <text x="35" y="41" font-size="19" font-weight="500">Tool-calling agent · 6 Qwen2.5 runs</text>
             <g font-size="15" text-anchor="middle">
-              <rect x="44" y="88" width="136" height="84" rx="8" fill="#2a2e33" stroke="#67696b"/>
+              <rect x="44" y="88" width="136" height="84" rx="8" fill="#0c1e2d" stroke="#294a60"/>
               <text x="112" y="124" font-weight="550">3 succeeded</text>
-              <text x="112" y="148" fill="#c5c6c7" font-size="13">typed tool call</text>
-              <rect x="212" y="88" width="136" height="84" rx="8" fill="#2a2e33" stroke="#ff7945"/>
+              <text x="112" y="148" fill="#9db9cc" font-size="13">typed tool call</text>
+              <rect x="212" y="88" width="136" height="84" rx="8" fill="#0c1e2d" stroke="#ff7945"/>
               <text x="280" y="124" font-weight="550" fill="#ff9265">2 rejected</text>
-              <text x="280" y="148" fill="#c5c6c7" font-size="13">arg check failed</text>
+              <text x="280" y="148" fill="#9db9cc" font-size="13">arg check failed</text>
               <rect x="380" y="88" width="136" height="84" rx="8" fill="#ff6934"/>
-              <text x="448" y="124" font-weight="600" fill="#171817">1 paused</text>
-              <text x="448" y="148" fill="#171817" font-size="13">human approval</text>
+              <text x="448" y="124" font-weight="600" fill="#06111c">1 paused</text>
+              <text x="448" y="148" fill="#06111c" font-size="13">human approval</text>
             </g>
-            <path d="M44 218H516" stroke="#414448" stroke-dasharray="3 4"/>
-            <text x="44" y="254" font-size="15" fill="#c5c6c7">Hybrid retrieval on 300 SciFact queries</text>
-            <rect x="44" y="270" width="320" height="16" rx="4" fill="#2a2e33"/>
-            <rect x="44" y="270" width="210" height="16" rx="4" fill="#ff6934"/>
-            <text x="380" y="283" font-size="16" font-weight="550">0.6561 nDCG@10</text>
+            <path d="M44 218H516" stroke="#1e3a4e" stroke-dasharray="3 4"/>
+            <text x="44" y="254" font-size="15" fill="#9db9cc">Hybrid retrieval on 300 SciFact queries</text>
+            <rect x="44" y="270" width="320" height="16" rx="4" fill="#0c1e2d"/>
+            <rect x="44" y="270" width="210" height="16" rx="4" fill="#60f5ff"/>
+            <text x="380" y="283" font-size="16" font-weight="550" fill="#60f5ff">0.6561 nDCG@10</text>
           </svg>
         </a>
         <h3><a href="agent.html">Agent gateway &amp; RAG <span aria-hidden="true">↗</span></a></h3>
@@ -219,12 +219,12 @@ addEventListener('hashchange',followStudyLink);
         <a class="preview chart" href="demos/lora-explorer/index.html">
           <svg viewBox="0 0 560 340" role="img" aria-label="Exact matches out of 100 synthetic cases. With the schema alone, base 3, LoRA 4. With three examples, base 80, LoRA 96.">
             <text x="30" y="40" font-size="21" font-weight="550">Exact matches out of 100</text>
-            <g font-size="17"><circle cx="37" cy="71" r="6" fill="#aec5d9"/><text x="51" y="77">Base model</text><circle cx="237" cy="71" r="6" fill="#ff6934"/><text x="251" y="77">LoRA</text></g>
-            <path d="M74 112H514M74 197H514M74 282H514" stroke="#606973" stroke-dasharray="3 5"/>
-            <g font-size="16" text-anchor="end"><text x="58" y="118">100</text><text x="58" y="203">50</text><text x="58" y="288">0</text></g>
-            <rect x="115" y="276.9" width="64" height="5.1" fill="#aec5d9"/><text x="147" y="266.9" font-size="19" font-weight="600" text-anchor="middle">3</text>
+            <g font-size="17"><circle cx="37" cy="71" r="6" fill="#60f5ff"/><text x="51" y="77">Base model</text><circle cx="237" cy="71" r="6" fill="#ff6934"/><text x="251" y="77">LoRA</text></g>
+            <path d="M74 112H514M74 197H514M74 282H514" stroke="#1e3a4e" stroke-dasharray="3 5"/>
+            <g font-size="16" text-anchor="end" fill="#9db9cc"><text x="58" y="118">100</text><text x="58" y="203">50</text><text x="58" y="288">0</text></g>
+            <rect x="115" y="276.9" width="64" height="5.1" fill="#60f5ff"/><text x="147" y="266.9" font-size="19" font-weight="600" text-anchor="middle">3</text>
             <rect x="193" y="275.2" width="64" height="6.8" fill="#ff6934"/><text x="225" y="265.2" font-size="19" font-weight="600" text-anchor="middle">4</text>
-            <rect x="333" y="146" width="64" height="136" fill="#aec5d9"/><text x="365" y="136" font-size="19" font-weight="600" text-anchor="middle">80</text>
+            <rect x="333" y="146" width="64" height="136" fill="#60f5ff"/><text x="365" y="136" font-size="19" font-weight="600" text-anchor="middle">80</text>
             <rect x="411" y="118.8" width="64" height="163.2" fill="#ff6934"/><text x="443" y="108.8" font-size="19" font-weight="600" text-anchor="middle">96</text>
             <g font-size="18" text-anchor="middle"><text x="186" y="314">Schema only</text><text x="404" y="314">Three examples</text></g>
           </svg>
@@ -256,31 +256,65 @@ addEventListener('hashchange',followStudyLink);
       </div>
     </div>
     <div class="about-dossier">
-      <div class="about-head">
-        <h2>About me</h2>
-        <span class="about-badge"><i aria-hidden="true"></i>Open to CDI · Paris / EU</span>
-      </div>
+      <h2>About me</h2>
       <p class="lead">I design aircraft structures in CATIA V5 and ship deterministic AI, perception, and verification systems that hold up under real engineering constraints.</p>
-      <p>From <a href="vericad.html">VERICAD</a> drawing checks to real-time C++17 and Rust tracking, I build software that states when a reading is uncertain, rejects contradictory inputs, and keeps proprietary data strictly local.</p>
+      <p>From <a href="vericad.html">VERICAD</a> drawing checks to real-time C++17 and Rust tracking, I build software that flags uncertain readings, rejects contradictory inputs, and keeps proprietary data strictly local.</p>
       <p>For my <a href="case-cad-repair.html#evaluation">CAD agent benchmark</a>, six impossible tasks separated two strategies that tied on all 24 solvable ones. I bring that same verification-first mindset to agent evaluation, computer vision, and production ML.</p>
-      <div class="about-metrics" aria-label="Selected verified metrics">
-        <div class="about-metric"><strong>0.875 µs</strong><span>C++17 Kalman update</span></div>
-        <div class="about-metric"><strong>20% → 83.3%</strong><span>TrOCR exact match (T4)</span></div>
-        <div class="about-metric"><strong>24/24 + 6/6</strong><span>CAD repair &amp; stop</span></div>
-      </div>
       <dl class="about-specs">
         <dt>Focus</dt><dd>Agentic evaluations, real-time CV &amp; tracking, local-first RAG / MCP systems</dd>
         <dt>Stack</dt><dd>Python, C++17, Rust, PyTorch, ONNX Runtime, TensorRT, vLLM, FastAPI, TypeScript</dd>
         <dt>Training</dt><dd>Data Science · Liora / Mines Paris – PSL · MEng (ECAM Lyon)</dd>
         <dt>Languages</dt><dd>French (Native) · English (Fluent) · Flexible on location</dd>
       </dl>
-      <details><summary>More projects and results</summary><div class="deep"><a href="https://github.com/lyftium/aero-ndt-anomaly-eval">Surface defect detection</a><a href="demos/cad-repair-3d/index.html">CAD repair in 3D</a><a href="demos/design-review/index.html">Correct and review a part</a><a href="demos/inspection/index.html">Industrial inspection</a><a href="demos/perception/index.html">3D tracking and navigation demos</a><a href="agent.html#retrievers">Retrieval evaluation</a><a href="agent.html#grounding">Citation grounding</a><a href="case-tracking.html#vio-frontend">C++17 / Rust VIO &amp; EKF</a><a href="case-tracking.html">Tracking study</a><a href="agent.html">Agent replay</a><a href="experiments.html">Experiments</a></div></details>
+      <details>
+        <summary>More projects and results</summary>
+        <div class="about-groups">
+          <div>
+            <h3>CAD &amp; Inspection</h3>
+            <a href="https://github.com/lyftium/aero-ndt-anomaly-eval">Surface defect detection</a>
+            <a href="demos/cad-repair-3d/index.html">CAD repair in 3D</a>
+            <a href="demos/design-review/index.html">Correct and review a part</a>
+            <a href="demos/inspection/index.html">Industrial inspection</a>
+          </div>
+          <div>
+            <h3>Tracking &amp; Perception</h3>
+            <a href="demos/perception/index.html">3D tracking &amp; navigation</a>
+            <a href="case-tracking.html#vio-frontend">C++17 / Rust VIO &amp; EKF</a>
+            <a href="case-tracking.html">Tracking study</a>
+          </div>
+          <div>
+            <h3>Agents &amp; Benchmarks</h3>
+            <a href="agent.html#retrievers">Retrieval evaluation</a>
+            <a href="agent.html#grounding">Citation grounding</a>
+            <a href="agent.html">Agent replay</a>
+            <a href="experiments.html">Experiments</a>
+          </div>
+        </div>
+      </details>
     </div>
   </section>
-  <section id="contact" class="bio">
-    <h2>Contact</h2>
-    <div><p>Hiring for applied AI or computer vision? Tell me about a problem your team is trying to solve.</p>
-      <a class="email" href="mailto:contact@lyftium.com">contact@lyftium.com <span aria-hidden="true">↗</span></a>
+  <section id="contact" aria-label="Contact">
+    <div class="contact-deck">
+      <div class="deck-bar">
+        <span class="deck-live"><i aria-hidden="true"></i>Direct channel · Fast reply</span>
+        <span class="deck-meta">FR / EN · Paris / EU · Open to CDI</span>
+      </div>
+      <div class="deck-body">
+        <div class="deck-copy">
+          <h2>Contact</h2>
+          <p>Hiring for applied AI, agent evaluations, or computer vision? Tell me about a problem your team is trying to solve.</p>
+        </div>
+        <div class="deck-cta">
+          <a class="email" href="mailto:contact@lyftium.com">contact@lyftium.com <span aria-hidden="true">↗</span></a>
+          <button type="button" class="copy-btn" data-copy-email="contact@lyftium.com" data-label-copy="Copy email" data-label-copied="Copied ✓" data-copied="false">Copy email</button>
+        </div>
+      </div>
+      <nav class="deck-tracks" aria-label="Quick inspect tracks">
+        <a href="case-cad-repair.html#evaluation">CAD Evals &amp; RLVR <span aria-hidden="true">↗</span></a>
+        <a href="demos/perception/fusion/index.html">3D Tracking &amp; Fusion <span aria-hidden="true">↗</span></a>
+        <a href="demos/vericad/index.html">4-Workflow CAD Studio <span aria-hidden="true">↗</span></a>
+        <a href="lyftium.pdf">Summary PDF <span aria-hidden="true">↓</span></a>
+      </nav>
     </div>
   </section>
 </main>

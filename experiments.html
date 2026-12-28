@@ -573,7 +573,7 @@
     <section id="handoff"><a id="vericad" href="vericad.html">Open VERICAD</a>
       <div class="eyebrow">VERICAD</div>
       <h2>A rejected highlight becomes a training example</h2>
-      <p>In VERICAD, the reviewer can reject a highlight while keeping the original drawing. My Python compiler turns the rejected region into a negative example and keeps pages from the same document in one split to avoid leakage. On synthetic degraded crops (Tesla T4), fine-tuned TrOCR lifted exact match from 20.0% to 83.3% over Tesseract (with <code>±</code> and leading-decimal recall at 100%, while whole-crop GD&amp;T frames remained at 56.7%), alongside pure-Python STEP AP242 semantic PMI parsing and QIF 3.0 (ISO 23952) XML export.</p>
+      <p>In VERICAD, the reviewer can reject a highlight while keeping the original drawing. My Python compiler turns the rejected region into a negative example and keeps pages from the same document in one split to avoid leakage. On synthetic degraded crops (Tesla T4), fine-tuned TrOCR beat Tesseract (<code>20.0%</code> → <code>83.3%</code> unseeded v2, <code>100.0%</code> seeded v4 after fixing a byte-level BPE <code>Ø</code> logit-mask bug that held cell-split GD&amp;T frames at <code>36.7%</code> in v3; benchmark saturated on 5 synthetic templates), alongside pure-Python STEP AP242 semantic PMI parsing and QIF 3.0 (ISO 23952) XML export.</p>
       <a href="vericad.html#evaluation">Inspect T4 evaluation →</a>
       <a href="demos/vericad/index.html">Launch 4-workflow studio →</a>
       <a href="https://github.com/lyftium/VERICAD#open-source-compiler">Run the compiler →</a>
