@@ -47,7 +47,7 @@ addEventListener('hashchange',followStudyLink);
     <div>
       <div class="where"><i></i> IA Aéronautique <span>/</span> FR · EN</div>
       <h1>Vision &amp; IA<br><em>en aéronautique</em><span>.</span></h1>
-      <p>Je conçois des structures d’avion sous CATIA V5. J’ai créé VERICAD pour aider les ingénieurs à relire leurs plans. Je teste aussi des agents de CAO et des algorithmes de suivi vidéo.</p>
+      <p>Je conçois des structures d’avion sous CATIA V5. J’ai créé VERICAD pour relire les plans et je développe des tests pour repérer les erreurs des assistants de CAO et du suivi vidéo.</p>
       <div class="actions">
         <a class="primary" href="#vericad">Voir VERICAD <span aria-hidden="true">↓</span></a>
         <a class="paper" href="lyftium.pdf">Résumé PDF <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 2v11m-4-4 4 4 4-4M3 13v4h14v-4"/></svg></a>
@@ -55,7 +55,7 @@ addEventListener('hashchange',followStudyLink);
       <div class="study-links">
         <a href="vericad.html#assembly">Voir le repère 13</a>
         <a href="experiments.html#frame-budget">Tester la latence</a>
-        <a href="case-tracking.html?lang=fr#fusion">Fusion 3D</a>
+        <a href="case-tracking.html?lang=fr#identity">Résultats du suivi</a>
       </div>
     </div>
     <div id="flight" class="flight">
@@ -95,13 +95,13 @@ addEventListener('hashchange',followStudyLink);
   <ul class="studies" aria-label="Études de cas et code source">
     <li>
       <strong><span aria-hidden="true">01</span>Évaluation CAO<em class="study-stat">24/24 + 6/6</em></strong>
-      <p>Sur 30 cas synthétiques, deux méthodes résolvent les 24 cas réalisables. Une seule s’arrête sur les six autres.</p>
+      <p>Deux méthodes corrigent les 24 pièces. Une seule signale les six conflits de conception.</p>
       <div><a href="case-cad-repair.html?lang=fr#evaluation">Comparer <span aria-hidden="true">→</span></a>
         <a href="https://github.com/lyftium/agentic-cad-verifier" aria-label="Évaluation CAO · GitHub">GitHub <span aria-hidden="true">↗</span></a></div>
     </li>
     <li>
-      <strong><span aria-hidden="true">02</span>Vision par ordinateur<em class="study-stat">23 → 6 confusions</em></strong>
-      <p>En tenant compte de l’apparence des objets, le suivi passe de 23 à 6 confusions sur quatre scènes simulées.</p>
+      <strong><span aria-hidden="true">02</span>Vision par ordinateur<em class="study-stat">138 → 69 confusions</em></strong>
+      <p>Sur 40 séquences synthétiques, les indices visuels réduisent les confusions dans 30 cas. Quatre cas se dégradent.</p>
       <div><a href="case-tracking.html?lang=fr#identity">Voir le suivi <span aria-hidden="true">→</span></a>
         <a href="https://github.com/lyftium/edge-uav-tracker-rt" aria-label="Vision par ordinateur · GitHub">GitHub <span aria-hidden="true">↗</span></a></div>
     </li>
@@ -120,6 +120,7 @@ addEventListener('hashchange',followStudyLink);
         <p class="claim">Un second regard sur les plans aéronautiques</p>
         <p>Deux repères sur le plan, quatre écrous dans la nomenclature. Manque-t-il des pièces ? Un repère peut en désigner plusieurs. J’ai créé VERICAD pour que le vérificateur puisse comparer les deux sources.</p>
         <p>L’outil local contrôle aussi les tolérances sur le PMI sémantique STEP AP242, audite les surcharges DXF <code>DimFake</code> et empilements 1D, exporte en XML QIF 3.0 (ISO 23952) et AS9102, et génère des macros CATIA V5. Sur des découpes synthétiques (Tesla T4), TrOCR dépasse Tesseract (20,0 % → 83,3 % v2 ; 100,0 % v4 ; 4,2 % → 95,8 % EM sur plans multi-polices inclinés).</p>
+        <p>Mon premier lecteur perdait toute la nomenclature quand les colonnes changeaient de place. <a href="vericad.html#layout">Voir comment j’ai récupéré 286 lignes</a> sur deux formats synthétiques.</p>
         <div class="stack">Python · PyMuPDF · ASME Y14.5 · STEP AP242 · QIF 3.0 · AS9102 · CATIA V5</div>
         <div class="deep">
           <a href="vericad.html#assembly">Vérifier le repère 13 →</a>
@@ -241,9 +242,9 @@ addEventListener('hashchange',followStudyLink);
       <p class="about-kicker">Structures aéronautiques · IA appliquée · Vérification CAO</p>
     </div>
     <div class="about-dossier">
-      <p class="lead">Je conçois des structures aéronautiques sous CATIA V5 et je développe des systèmes d’IA, de perception et de vérification déterministes pour des environnements exigeants.</p>
-      <p>Des contrôles de plans <a href="vericad.html">VERICAD</a> au suivi temps réel en C++17 et Rust, je construis des logiciels capables de signaler leurs incertitudes, de rejeter les entrées contradictoires et de rester strictement locaux.</p>
-      <p>Pour mon <a href="case-cad-repair.html?lang=fr#evaluation">benchmark d’agents CAO</a>, six tâches impossibles ont départagé deux stratégies à égalité sur les 24 tâches réalisables. J’applique cette rigueur à l’évaluation d’agents, à la vision par ordinateur et au ML en production.</p>
+      <p class="lead">Je conçois des structures aéronautiques sous CATIA V5. En conception, je regarde toujours la coupe avant de juger un perçage : de face, on ne voit pas la matière qui reste au fond.</p>
+      <p>Cette habitude guide mes tests d’IA et de perception. Mon vérificateur CAO a repéré six demandes contradictoires, puis j’ai constaté que seuls ces six cas portaient des contraintes explicites. Pouvait-il les distinguer en s’appuyant sur la géométrie ?</p>
+      <p>J’ai créé <a href="case-cad-repair.html?lang=fr#controls">six paires de pièces</a> pour le vérifier — en complément des contrôles de plans <a href="vericad.html">VERICAD</a> et du suivi temps réel en C++17 et Rust conçus pour tourner strictement en local.</p>
       <dl class="about-specs">
         <dt>Domaines</dt><dd>Évaluation d’agents, CV &amp; suivi temps réel, systèmes RAG / MCP locaux</dd>
         <dt>Stack</dt><dd>Python, C++17, Rust, PyTorch, ONNX Runtime, TensorRT, vLLM, FastAPI, TypeScript</dd>

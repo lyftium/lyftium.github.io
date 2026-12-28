@@ -47,15 +47,15 @@ addEventListener('hashchange',followStudyLink);
     <div>
       <div class="where"><i></i> Aerospace AI <span>/</span> FR · EN</div>
       <h1>Aerospace AI &amp;<br><em>computer vision</em><span>.</span></h1>
-      <p>I design aircraft structures in CATIA V5. I built VERICAD to help engineers check drawings. I also test CAD agents and track aircraft in video.</p>
+      <p>I design aircraft structures in CATIA V5. I built VERICAD to review drawings, and I write tests that catch mistakes in CAD assistants and video trackers.</p>
       <div class="actions">
         <a class="primary" href="#vericad">Explore VERICAD <span aria-hidden="true">↓</span></a>
         <a class="paper" href="lyftium.pdf">Summary PDF <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 2v11m-4-4 4 4 4-4M3 13v4h14v-4"/></svg></a>
       </div>
       <div class="study-links">
         <a href="vericad.html#assembly">Inspect item 13</a>
-        <a href="experiments.html#frame-budget">Test CPU latency</a>
-        <a href="case-tracking.html#fusion">3D fusion</a>
+        <a href="experiments.html#frame-budget">CPU latency</a>
+        <a href="case-tracking.html#identity">Tracking results</a>
       </div>
     </div>
     <div id="flight" class="flight">
@@ -95,13 +95,13 @@ addEventListener('hashchange',followStudyLink);
   <ul class="studies" aria-label="Case studies and source code">
     <li>
       <strong><span aria-hidden="true">01</span>CAD evaluation<em class="study-stat">24/24 + 6/6</em></strong>
-      <p>Two methods solved 24 feasible CAD tasks. Only one stopped on all six impossible requests in this synthetic test.</p>
+      <p>Two methods solved all 24 synthetic parts. Only one flagged all six conflicting requests.</p>
       <div><a href="case-cad-repair.html#evaluation">Compare methods <span aria-hidden="true">→</span></a>
         <a href="https://github.com/lyftium/agentic-cad-verifier" aria-label="CAD evaluation · GitHub">GitHub <span aria-hidden="true">↗</span></a></div>
     </li>
     <li>
-      <strong><span aria-hidden="true">02</span>Computer vision<em class="study-stat">23 → 6 swaps</em></strong>
-      <p>Adding appearance cues reduced identity swaps from 23 to 6 across four synthetic tracking scenes.</p>
+      <strong><span aria-hidden="true">02</span>Computer vision<em class="study-stat">138 → 69</em></strong>
+      <p>Across 40 synthetic sequences, appearance cues reduced identity switches in 30. Four sequences got worse.</p>
       <div><a href="case-tracking.html#identity">Inspect the tracks <span aria-hidden="true">→</span></a>
         <a href="https://github.com/lyftium/edge-uav-tracker-rt" aria-label="Computer vision · GitHub">GitHub <span aria-hidden="true">↗</span></a></div>
     </li>
@@ -120,6 +120,7 @@ addEventListener('hashchange',followStudyLink);
         <p class="claim">A second look at an aircraft drawing</p>
         <p>Two labels on the drawing, four nuts in the parts list. Is anything missing? One label can cover several parts. I built VERICAD to show both sources together so the reviewer can decide.</p>
         <p>The local workbench also checks tolerances against STEP AP242 semantic PMI, audits ASCII DXF <code>DimFake</code> overrides and 1D stack-ups, exports QIF 3.0 (ISO 23952) XML and AS9102 packages, and generates CATIA V5 macros. On synthetic degraded crops (Tesla T4), fine-tuned TrOCR beat Tesseract (20.0% → 83.3% v2; 100.0% seeded v4; 4.2% → 95.8% EM on hard multi-font skewed crops).</p>
+        <p>My first parser lost every parts list when the columns moved. <a href="vericad.html#layout">See how I recovered 286 rows</a> on two synthetic layouts.</p>
         <div class="stack">Python · PyMuPDF · ASME Y14.5 · STEP AP242 · QIF 3.0 · AS9102 · CATIA V5</div>
         <div class="deep">
           <a href="vericad.html#assembly">Check item 13 →</a>
@@ -241,9 +242,9 @@ addEventListener('hashchange',followStudyLink);
       <p class="about-kicker">Aerospace structures · Applied AI · CAD verification</p>
     </div>
     <div class="about-dossier">
-      <p class="lead">I design aircraft structures in CATIA V5 and ship deterministic AI, perception, and verification systems that hold up under real engineering constraints.</p>
-      <p>From <a href="vericad.html">VERICAD</a> drawing checks to real-time C++17 and Rust tracking, I build software that flags uncertain readings, rejects contradictory inputs, and keeps proprietary data strictly local.</p>
-      <p>For my <a href="case-cad-repair.html#evaluation">CAD agent benchmark</a>, six impossible tasks separated two strategies that tied on all 24 solvable ones. I bring that same verification-first mindset to agent evaluation, computer vision, and production ML.</p>
+      <p class="lead">I design aircraft structures in CATIA V5. A hole can look fine from the front. A section view shows how little material is left underneath.</p>
+      <p>I bring that verification habit to AI and perception software. My CAD checker caught six conflicting requests, then I noticed only those six carried a populated constraints field. Could the checker still separate them using geometry alone?</p>
+      <p>I built <a href="case-cad-repair.html#controls">six paired control parts</a> to find out — alongside <a href="vericad.html">VERICAD</a> drawing checks and real-time C++17 and Rust tracking built to run strictly locally.</p>
       <dl class="about-specs">
         <dt>Focus</dt><dd>Agentic evaluations, real-time CV &amp; tracking, local-first RAG / MCP systems</dd>
         <dt>Stack</dt><dd>Python, C++17, Rust, PyTorch, ONNX Runtime, TensorRT, vLLM, FastAPI, TypeScript</dd>
