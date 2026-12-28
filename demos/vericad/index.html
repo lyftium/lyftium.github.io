@@ -58,13 +58,14 @@ footer{color:var(--muted);font-size:.88rem;border-top:1px solid var(--line);padd
 <nav aria-label="Main"><a href="../../index.html#vericad">← Back to lyftium</a><a href="https://github.com/lyftium/VERICAD">VERICAD on GitHub ↗</a></nav>
 <div class="eyebrow">Browser Studio · 2D ↔ 3D · CATIA V5 &amp; AS9102</div>
 <h1>VERICAD · Interactive Aerospace CAD Studio</h1>
-<p>Run three live aerospace workflows in your browser: audit 2D↔3D parts and ASME Y14.5 GD&amp;T frames, convert synthetic aircraft <code>WL / LBL</code> interface bubbles into a CATIA V5 skeleton, and export AS9102 Rev C partial Delta-FAI packages.</p>
+<p>Run four live aerospace workflows in your browser: audit 2D↔3D parts and ASME Y14.5 GD&amp;T frames, convert synthetic aircraft <code>WL / LBL</code> interface bubbles into a CATIA V5 skeleton, export AS9102 Rev A→B Delta-FAI packages, and inspect raw ISO 10303-242 STEP AP242 semantic PMI.</p>
 </header>
 <main>
 <div class="workflow-tabs" role="tablist" aria-label="VERICAD workflows">
 <button type="button" class="workflow-tab" role="tab" id="tab-audit" aria-selected="true" aria-controls="panel-audit">1 · 2D↔3D &amp; GD&amp;T Audit</button>
 <button type="button" class="workflow-tab" role="tab" id="tab-interface" aria-selected="false" aria-controls="panel-interface">2 · Aircraft Interface WL/LBL → CATIA</button>
 <button type="button" class="workflow-tab" role="tab" id="tab-delta" aria-selected="false" aria-controls="panel-delta">3 · AS9102 Rev A→B Delta-FAI</button>
+<button type="button" class="workflow-tab" role="tab" id="tab-pmi" aria-selected="false" aria-controls="panel-pmi">4 · STEP AP242 PMI Inspector</button>
 </div>
 
 <!-- TAB 1: 2D <-> 3D & GD&T Audit -->
@@ -156,7 +157,25 @@ footer{color:var(--muted);font-size:.88rem;border-top:1px solid var(--line);padd
 </section>
 </div>
 
-<footer>Interactive browser studio built on 100% synthetic aerospace geometry. Downloadable <code>.CATScript</code> macros and AS9102 Form 3 CSVs reflect the live parameters above; the local VERICAD desktop workbench adds vector-PDF ingestion, STEP AP242 SolidCraft B-Rep checks, and loopback-only VLM reads.</footer>
+<!-- TAB 4: STEP AP242 PMI Inspector -->
+<div id="panel-pmi" class="workflow-panel" role="tabpanel" aria-labelledby="tab-pmi" hidden>
+<section class="panel">
+<div class="kpi-row" id="pmiKpis"></div>
+<div class="controls" style="margin-bottom:14px">
+<button type="button" id="pmiLoadValid">Load valid AP242 (A, B, C)</button>
+<button type="button" id="pmiLoadBadDatum">Load undeclared datum D</button>
+<label class="accent" style="cursor:pointer"><span>Local .stp / .step</span><input id="pmiFile" type="file" accept=".stp,.step,.txt" style="padding:5px;min-height:42px"></label>
+<button type="button" id="pmiRun" class="primary">Parse STEP AP242 PMI</button>
+<button type="button" id="exportPmiJson" class="accent">Export PMI Audit JSON</button>
+</div>
+<label style="margin-bottom:12px">ISO 10303-21 STEP AP242 content (parsed 100% locally in your browser — zero uploads)<textarea id="pmiStepInput" rows="10" style="font:13px/1.45 ui-monospace,SFMono-Regular,Menlo,monospace"></textarea></label>
+<div id="pmiStatus" class="status" role="status" aria-live="polite"></div>
+<div class="table"><table><thead><tr><th scope="col">Entity</th><th scope="col">Kind</th><th scope="col">Detail</th><th scope="col">Datums</th><th scope="col">Status</th></tr></thead><tbody id="pmiTable"></tbody></table></div>
+<p id="pmiDecision" class="decision-msg" role="status" aria-live="polite"></p>
+</section>
+</div>
+
+<footer>Interactive browser studio built on 100% synthetic aerospace geometry. Downloadable <code>.CATScript</code> macros, AS9102 Form 3 CSVs, and STEP AP242 PMI audits run entirely in your browser; the local VERICAD desktop workbench adds vector-PDF ingestion, SolidCraft B-Rep checks, and loopback-only VLM reads.</footer>
 </main>
 <script>
 "use strict";
@@ -173,8 +192,8 @@ function el(tag,attrs={},text){
 }
 
 /* ---------- Workflow Tabs ---------- */
-const tabBtns=[$("tab-audit"),$("tab-interface"),$("tab-delta")];
-const tabPanels=[$("panel-audit"),$("panel-interface"),$("panel-delta")];
+const tabBtns=[$("tab-audit"),$("tab-interface"),$("tab-delta"),$("tab-pmi")];
+const tabPanels=[$("panel-audit"),$("panel-interface"),$("panel-delta"),$("panel-pmi")];
 function activateTab(idx){
  tabBtns.forEach((b,i)=>{
   const active=i===idx;
@@ -603,9 +622,186 @@ $("exportDeltaFaiCsv").addEventListener("click",()=>{
  $("deltaDecision").textContent=`Exported vericad_revA_to_revB_as9102_partial_form3.csv (${deltaOnly.length} delta rows).`;
 });
 
+/* ---------- TAB 4: STEP AP242 PMI Inspector ---------- */
+const PMI_SAMPLE_VALID=`ISO-10303-21;
+HEADER;
+FILE_SCHEMA(('AP242_MANAGED_MODEL_BASED_3D_ENGINEERING_MIM_LF { 1 0 10303 442 1 1 4 }'));
+ENDSEC;
+DATA;
+#10 = (LENGTH_UNIT()NAMED_UNIT(*)SI_UNIT(.MILLI.,.METRE.));
+#11 = LENGTH_MEASURE_WITH_UNIT(LENGTH_MEASURE(0.20),#10);
+#20 = DATUM_FEATURE('A',$,#100,.T.);
+#21 = DATUM_FEATURE('B',$,#101,.T.);
+#22 = DATUM_FEATURE('C',$,#102,.T.);
+#30 = DATUM_SYSTEM('ABC',$,$,(#20,#21,#22));
+#40 = POSITION_TOLERANCE('Hole Pattern Pos',$,#11,#103,#30);
+#41 = FLATNESS_TOLERANCE('Top Surface Flat',$,#11,#104);
+#50 = DIMENSIONAL_SIZE(#105,'Dia 6.00');
+ENDSEC;
+END-ISO-10303-21;`;
+const PMI_SAMPLE_BAD=PMI_SAMPLE_VALID.replace(
+ "#40 = POSITION_TOLERANCE('Hole Pattern Pos',$,#11,#103,#30);",
+ "#31 = DATUM_REFERENCE('D',1,$);\n#40 = POSITION_TOLERANCE('Hole Pattern Pos',$,#11,#103,#31);"
+);
+const PMI_TOL_TYPES=new Set([
+ "POSITION_TOLERANCE","FLATNESS_TOLERANCE","PERPENDICULARITY_TOLERANCE",
+ "PARALLELISM_TOLERANCE","CONCENTRICITY_TOLERANCE","SURFACE_PROFILE_TOLERANCE",
+ "LINE_PROFILE_TOLERANCE","RUNOUT_TOLERANCE","ROUNDNESS_TOLERANCE",
+ "CYLINDRICITY_TOLERANCE","STRAIGHTNESS_TOLERANCE","GEOMETRIC_TOLERANCE"
+]);
+let lastPmiAudit=null;
+function parseAp242Pmi(text){
+ const src=String(text||"");
+ const upper=src.toUpperCase();
+ let schema="UNKNOWN";
+ const sm=src.match(/FILE_SCHEMA\s*\(\s*\(\s*'([^']+)'/i);
+ const rawSchema=sm?sm[1].toUpperCase():upper;
+ if(rawSchema.includes("AP242")||rawSchema.includes("MANAGED_MODEL_BASED_3D_ENGINEERING"))schema="AP242";
+ else if(rawSchema.includes("AP214")||rawSchema.includes("AUTOMOTIVE_DESIGN"))schema="AP214";
+ else if(rawSchema.includes("AP203")||rawSchema.includes("CONFIG_CONTROL_DESIGN"))schema="AP203";
+ const dataIdx=upper.indexOf("DATA;");
+ let body=dataIdx!==-1?src.slice(dataIdx+5):src;
+ const endIdx=body.toUpperCase().indexOf("ENDSEC;");
+ if(endIdx!==-1)body=body.slice(0,endIdx);
+ const entities=new Map();
+ for(const stmt of body.split(";")){
+  const clean=stmt.trim();
+  if(!clean.startsWith("#"))continue;
+  const m=clean.match(/^#(\d+)\s*=\s*(?:([A-Z0-9_]+)\s*\(([\s\S]*)\)|\(([\s\S]*)\))$/i);
+  if(!m)continue;
+  const id=Number(m[1]);
+  if(m[2])entities.set(id,{type:m[2].toUpperCase(),args:m[3]||""});
+  else{
+   const inner=m[4]||"";
+   const tm=inner.match(/\b([A-Z_]*TOLERANCE)\s*\(/i);
+   entities.set(id,{type:tm?tm[1].toUpperCase():"COMPLEX_ENTITY",args:inner});
+  }
+ }
+ const getLabel=args=>{const m=args.match(/'([^']*)'/);return m?m[1].trim():"";};
+ const getRefs=args=>Array.from(args.matchAll(/#(\d+)/g)).map(m=>Number(m[1]));
+ const inferDatum=lbl=>{const m=lbl.trim().toUpperCase().match(/^(?:DATUM(?:_FEATURE)?[_\s-]*)?([A-Z])$/);return m?m[1]:null;};
+ const datums=[];const datumById=new Map();const declared=new Set();
+ for(const [id,ent] of Array.from(entities.entries()).sort((a,b)=>a[0]-b[0])){
+  if(ent.type==="DATUM"||ent.type==="DATUM_FEATURE"){
+   const label=getLabel(ent.args),letter=inferDatum(label);
+   datums.push({entity_id:`#${id}`,type:ent.type,label,letter});
+   if(letter){datumById.set(id,letter);declared.add(letter);}
+  }
+ }
+ const getMag=refs=>{
+  for(const rid of refs){
+   const e=entities.get(rid);if(!e)continue;
+   if(e.type==="LENGTH_MEASURE_WITH_UNIT"||e.type==="MEASURE_WITH_UNIT"){
+    const nm=e.args.match(/[-+]?(?:\d+(?:\.\d*)?|\.\d+)/);
+    const val=nm?Number(nm[0]):null;
+    let unit=e.args.toUpperCase().includes("MILLI")?"mm":null;
+    if(!unit){
+     for(const urid of getRefs(e.args)){
+      const ue=entities.get(urid);
+      if(ue&&ue.args.toUpperCase().includes("MILLI")){unit="mm";break;}
+      if(ue&&ue.args.toUpperCase().includes("METRE")){unit="m";break;}
+     }
+    }
+    return {val,unit};
+   }
+  }
+  return {val:null,unit:null};
+ };
+ const collectDatums=refs=>{
+  const seen=new Set(),stack=[...refs],letters=[];
+  while(stack.length){
+   const rid=stack.shift();if(seen.has(rid))continue;seen.add(rid);
+   if(datumById.has(rid)){const l=datumById.get(rid);if(!letters.includes(l))letters.push(l);continue;}
+   const e=entities.get(rid);if(!e)continue;
+   if(e.type==="DATUM_SYSTEM"||e.type==="DATUM_REFERENCE"||e.type==="DATUM_REFERENCE_ELEMENT"){
+    const nested=getRefs(e.args);
+    if(nested.length)stack.push(...nested);
+    else{const l=inferDatum(getLabel(e.args));if(l&&!letters.includes(l))letters.push(l);}
+   }
+  }
+  return letters;
+ };
+ const tolerances=[],dimensions=[],findings=[];
+ for(const [id,ent] of Array.from(entities.entries()).sort((a,b)=>a[0]-b[0])){
+  if(PMI_TOL_TYPES.has(ent.type)){
+   const refs=getRefs(ent.args);
+   const {val,unit}=getMag(refs);
+   const dLetters=collectDatums(refs);
+   const bad=dLetters.filter(l=>!declared.has(l));
+   bad.forEach(l=>findings.push({code:"UNDECLARED_DATUM_REF",entity_id:`#${id}`,message:`References undeclared datum '${l}'`}));
+   tolerances.push({entity_id:`#${id}`,type:ent.type.replace("_TOLERANCE","").toLowerCase(),label:getLabel(ent.args),magnitude:val,unit,datum_refs:dLetters,bad_datums:bad});
+  }else if(ent.type==="DIMENSIONAL_SIZE"||ent.type==="DIMENSIONAL_LOCATION"){
+   dimensions.push({entity_id:`#${id}`,type:ent.type,label:getLabel(ent.args)});
+  }
+ }
+ return {schema,is_ap242:schema==="AP242",datums,geometric_tolerances:tolerances,dimensional_sizes:dimensions,findings};
+}
+function runPmiInspector(){
+ const res=parseAp242Pmi($("pmiStepInput").value);
+ lastPmiAudit=res;
+ const kpis=$("pmiKpis");kpis.replaceChildren();
+ for(const [lbl,val,cls] of [
+  ["Schema",res.schema,res.is_ap242?"accent":"warn"],
+  ["Declared Datums",String(res.datums.length),"ok"],
+  ["Geometric Tolerances",String(res.geometric_tolerances.length),"accent"],
+  ["Findings",String(res.findings.length),res.findings.length?"bad":"ok"]
+ ]){
+  const card=document.createElement("div");card.className="kpi-card";
+  const l=document.createElement("div");l.className="kpi-label";l.textContent=lbl;
+  const v=document.createElement("div");v.className=`kpi-val ${cls}`;v.textContent=val;
+  card.append(l,v);kpis.append(card);
+ }
+ const st=$("pmiStatus");
+ st.className="status"+(res.findings.length?" problem":"");
+ st.textContent=res.findings.length
+  ?`${res.findings.length} PMI finding(s): ${res.findings.map(f=>`${f.code} (${f.entity_id}: ${f.message})`).join("; ")}`
+  :`Clean ${res.schema} PMI parse: ${res.datums.length} declared datum(s), ${res.geometric_tolerances.length} geometric tolerance(s), ${res.dimensional_sizes.length} dimension(s), 0 findings.`;
+ const tbody=$("pmiTable");tbody.replaceChildren();
+ for(const d of res.datums){
+  const tr=document.createElement("tr");
+  for(const [val,cls] of [[d.entity_id,""],[d.type,""],[d.label||"—",""],[d.letter||"—","accent"],["Declared","pass"]]){
+   const td=document.createElement("td");td.textContent=val;td.className=cls;tr.append(td);
+  }
+  tbody.append(tr);
+ }
+ for(const t of res.geometric_tolerances){
+  const det=`${t.label||t.type}${t.magnitude!==null?` · ${t.magnitude}${t.unit?" "+t.unit:""}`:""}`;
+  const isBad=t.bad_datums.length>0;
+  const tr=document.createElement("tr");
+  for(const [val,cls] of [[t.entity_id,""],[t.type,""],[det,""],[t.datum_refs.join(", ")||"none",""],[isBad?`UNDECLARED_DATUM_REF (${t.bad_datums.join(",")})`:"OK",isBad?"fail":"pass"]]){
+   const td=document.createElement("td");td.textContent=val;td.className=cls;tr.append(td);
+  }
+  tbody.append(tr);
+ }
+ for(const dm of res.dimensional_sizes){
+  const tr=document.createElement("tr");
+  for(const [val,cls] of [[dm.entity_id,""],[dm.type,""],[dm.label||"—",""],["—",""],["Parsed","pass"]]){
+   const td=document.createElement("td");td.textContent=val;td.className=cls;tr.append(td);
+  }
+  tbody.append(tr);
+ }
+ $("pmiDecision").textContent="";
+}
+$("pmiLoadValid").addEventListener("click",()=>{$("pmiStepInput").value=PMI_SAMPLE_VALID;runPmiInspector();});
+$("pmiLoadBadDatum").addEventListener("click",()=>{$("pmiStepInput").value=PMI_SAMPLE_BAD;runPmiInspector();});
+$("pmiRun").addEventListener("click",runPmiInspector);
+$("pmiFile").addEventListener("change",e=>{
+ const file=e.target.files?.[0];if(!file)return;
+ const reader=new FileReader();
+ reader.onload=()=>{$("pmiStepInput").value=String(reader.result||"");runPmiInspector();$("pmiDecision").textContent=`Loaded local file: ${file.name} (${file.size} bytes).`;};
+ reader.readAsText(file);
+});
+$("exportPmiJson").addEventListener("click",()=>{
+ if(!lastPmiAudit)runPmiInspector();
+ downloadBlob(JSON.stringify(lastPmiAudit,null,2),"vericad_ap242_pmi_audit.json","application/json");
+ $("pmiDecision").textContent=`Exported vericad_ap242_pmi_audit.json (${lastPmiAudit.geometric_tolerances.length} tolerances, ${lastPmiAudit.findings.length} finding(s)).`;
+});
+
 reset();
 renderInterfaceView();
 renderDelta();
+$("pmiStepInput").value=PMI_SAMPLE_BAD;
+runPmiInspector();
 </script>
 </body>
 </html>
