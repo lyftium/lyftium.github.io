@@ -259,6 +259,15 @@
       #interpretation{margin-top:1rem}
     }
     @media print{.gallery figure[hidden]{display:block}.gallery figure{break-inside:avoid}.shots:not([hidden]){display:none}}
+      .layout-proof{display:grid;grid-template-columns:1.2fr 1fr;gap:20px 40px;border-block:1px solid var(--line);margin:24px 0;padding:20px 0}
+    .layout-proof>div{min-width:0}.layout-proof h3{margin:0 0 .8rem}
+    .layout-proof caption{text-align:left;font:13px/1.5 ui-monospace,monospace;color:var(--muted);padding-bottom:9px}
+    .layout-proof table{border-collapse:collapse;width:100%;font-size:14px;min-width:0}
+    .layout-proof td,.layout-proof th{text-align:left;padding:8px 4px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+    .layout-proof td:nth-child(2),.layout-proof th:nth-child(2){background:var(--fg);color:var(--bg);text-align:center}
+    .rowcounts{display:flex;align-items:baseline;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+    .rowcounts strong{font-size:clamp(18px,2.1vw,26px)}
+    @media(max-width:800px){.layout-proof{grid-template-columns:1fr}}
   </style>
 <link rel="icon" href="assets/mark.svg">
 <link rel="stylesheet" href="case.css">
@@ -325,6 +334,30 @@
           (n === 1 ? " callout" : " callouts") + " in this view · " + row.quantity + " required");
       }));
     </script>
+    <h2 id="layout">What if the columns move?</h2>
+    <p>On page 92 I knew where to find the part numbers. I wanted to know what would break when the parts list changed. My original code returned no rows on 80 synthetic PDFs with two different layouts.</p>
+    <div class="layout-proof">
+      <div>
+        <h3>Which number identifies the part?</h3>
+        <p>The first cell says 3. The header above it says quantity. The second cell identifies item 2.</p>
+        <div class="table-wrap">
+          <table>
+            <caption>Sample from synthetic sheet SYN-2026-0161</caption>
+            <thead><tr><th scope="col">Qty</th><th scope="col">Item</th><th scope="col">Material</th><th scope="col">Description</th></tr></thead>
+            <tbody><tr><td>3</td><td><strong>2</strong></td><td>Al 6061-T6</td><td>Bracket</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+      <div>
+        <h3>Rows read correctly</h3>
+        <div class="rowcounts"><span>Fixed order</span><strong>0 / 286</strong></div>
+        <div class="rowcounts"><span>By header</span><strong>286 / 286</strong></div>
+        <p>Each row must match the item, description, quantity and material. The new reader uses the header positions and leaves ambiguous cells unresolved.</p>
+      </div>
+    </div>
+    <p>I used both layouts to design the correction. This is a regression test on known synthetic PDFs. The reader sees anonymous files. A separate check now penalizes missing and duplicated callout IDs.</p>
+    <p><strong>On images, the problem is harder.</strong> When Tesseract misses the headers, I retry the table after removing horizontal rules. On these same 80 sheets, the average row F1 rose from 0% to 83.5%. The reader still missed the callout IDs, so the assembly needs a human check.</p>
+    <p><a href="https://github.com/lyftium/VERICAD/blob/main/results/layout_comparison.json">Inspect the extraction scores</a> · <a href="https://github.com/lyftium/VERICAD/blob/main/tests/test_layout_pdf.py">All 24 column orders and failure tests</a></p>
     <h2>How the checks work</h2>
     <p>I built a local workbench for engineers who check drawings before release. It combines PDF geometry, object detection and optical character recognition. Engineers can compare the parts list with CATIA V5 and SmarTeam exports, inspect uncertain readings and record corrections.</p>
     <p>The <a href="https://github.com/lyftium/VERICAD#open-source-compiler">public Python compiler</a> turns those corrections into training examples. It keeps pages from the same document together during dataset splitting and records rejected regions as hard negatives. The full workbench and connectors remain private.</p>
@@ -512,7 +545,7 @@
     <p>On the parts list example from page 92, I tested whether Qwen2-VL-2B could first locate the table and then read part numbers. In the <a href="https://github.com/lyftium/VERICAD/tree/main/results">first trial</a>, pixel coordinates failed the normalized coordinate check. In the <a href="https://github.com/lyftium/VERICAD/tree/main/results">rerun</a>, the model returned item numbers 1 to 14 instead of the part numbers. Each trial scored 0/1 on its own rule.</p>
     <p>A separate Python extractor matched all 14 part numbers on this sheet using known column positions. The reference and the extractor share the same PDF text layer. To measure performance on new layouts or scans, I would need independently labelled sheets.</p>
     <h3>Two-stage extraction benchmark (Tesla T4, synthetic only)</h3>
-    <p>To measure why generic OCR fails on rotated drawings and tolerances, I ran a controlled zero-leakage Tesla T4 benchmark on synthetic sheets and degraded low-DPI crops (<a href="https://github.com/lyftium/VERICAD/blob/main/docs/BENCHMARK_OBB_AND_CROP_VLM.md">full report</a> · <a href="https://github.com/lyftium/VERICAD/blob/main/results/yolo11_obb_synthetic_t4.json">Stage-1 JSON</a> · <a href="https://github.com/lyftium/VERICAD/blob/main/results/stage2_crop_vlm_vs_tesseract_t4.json">Stage-2 JSON</a>).</p>
+    <p>I compared detection and text recognition on a Tesla T4 on synthetic sheets and degraded low-DPI crops (<a href="https://github.com/lyftium/VERICAD/blob/main/docs/BENCHMARK_OBB_AND_CROP_VLM.md">full report</a> · <a href="https://github.com/lyftium/VERICAD/blob/main/results/yolo11_obb_synthetic_t4.json">Stage-1 JSON</a> · <a href="https://github.com/lyftium/VERICAD/blob/main/results/stage2_crop_vlm_vs_tesseract_t4.json">Stage-2 JSON</a>).</p>
     <div class="table-wrap arch-table">
       <table>
         <thead>

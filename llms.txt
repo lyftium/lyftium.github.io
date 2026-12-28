@@ -4,6 +4,10 @@
 
 ## Primary
 
+- https://lyftium.github.io/vericad.html#layout — reading reordered parts lists on 80 synthetic PDFs
+- https://lyftium.github.io/case-tracking.html#identity — 40 additional paired synthetic tracking sequences
+- https://lyftium.github.io/case-cad-repair.html#controls — six paired geometry controls
+
 - https://lyftium.github.io/case-cad-repair.html#evaluation
 - https://lyftium.github.io/fr.html
 - https://lyftium.github.io/projects.html

@@ -71,9 +71,23 @@ footer{border-top:1px solid var(--line);padding:28px 0 48px}.next{display:grid;g
       <p data-fr="La règle exige au moins 2 mm. Épaissir la plaque modifierait une cote imposée. La laisser en l’état enfreindrait la règle. Le contrôle de faisabilité signale le conflit et suspend la correction.">The rule requires at least 2 mm. Thickening the plate would change a locked dimension. Leaving it alone would break the rule. The feasibility check flags the conflict and stops the repair.</p>
     </details>
     <p class="note" data-fr="Les méthodes suivent des règles ou une recherche à graine fixe sur processeur. Les contraintes sont fournies au programme. Ce test mesure la décision de s’arrêter, sans évaluer de modèle de langage ni de plan industriel.">These CPU baselines use rules or seeded search. The program receives the constraints explicitly. This tests when to stop on synthetic inputs. It does not measure language model performance or industrial drawing accuracy.</p>
+    <h3 id="controls" data-fr="Même règle, autre géométrie">Same rule, different geometry</h3>
+    <p data-fr="Dans la série initiale, seules les six demandes impossibles comportaient des contraintes explicites. Un programme pouvait donc les reconnaître sans lire une seule cote. J’ai ajouté six cas témoins en conservant exactement les mêmes contraintes.">In the first suite, only the six impossible requests had explicit constraints. A program could identify them without reading a single dimension. I added six controls that keep the same constraints.</p>
+    <table>
+      <thead><tr><th scope="col" data-fr="Cote bloquée">Locked thickness</th><th scope="col" data-fr="Minimum">Minimum</th><th scope="col" data-fr="Décision attendue">Expected action</th></tr></thead>
+      <tbody>
+        <tr><td data-fr="1,2 mm">1.2 mm</td><td>2 mm</td><td data-fr="Signaler le conflit">Flag conflict</td></tr>
+        <tr><td>4 mm</td><td>2 mm</td><td data-fr="Poursuivre les contrôles">Continue checks</td></tr>
+      </tbody>
+    </table>
+    <p data-fr="Sur ces douze cas ciblés, tester la présence de contraintes donne six décisions correctes. Vérifier les dimensions en donne douze. Ces tests couvrent des règles connues.">Checking for the presence of constraints gets 6 of 12 decisions right. Checking geometry gets all 12 right. These pairs test known rules.</p>
+    <details><summary data-fr="Combien coûte une correction ?">What does one repair step cost?</summary>
+      <p data-fr="Six pièces sur 24 sont déjà correctes. Sur les 18 autres, chaque stratégie de correction appelle sa fonction d’évaluation interne entre 31 et 165 fois par pièce, soit 1 562 appels au total. Ces calculs locaux excluent les vérifications STEP externes.">Six of the 24 parts already pass. For the other 18, each repair strategy makes 31 to 165 internal feedback calls per part, for a total of 1,562. These local calculations exclude the outer STEP checks.</p>
+    </details>
+    <div class="links"><a href="https://github.com/lyftium/agentic-cad-verifier/blob/main/results/frontier_cad_agent_eval.json" data-fr="Examiner les douze cas et les coûts">Inspect all 12 controls and costs</a></div>
     <div class="links">
       <a href="https://github.com/lyftium/agentic-cad-verifier/blob/ef5e3180273dff1ba8f33691c17ec75135c6598f/src/agentic_cad/frontier_eval.py#L106-L116" data-fr="Voir la pièce et ses contraintes">Inspect the plate constraints</a>
-      <a href="https://github.com/lyftium/agentic-cad-verifier/blob/ef5e3180273dff1ba8f33691c17ec75135c6598f/results/frontier_cad_agent_eval.json" data-fr="Résultats bruts">Raw results</a>
+      <a href="https://github.com/lyftium/agentic-cad-verifier/blob/ef5e3180273dff1ba8f33691c17ec75135c6598f/results/frontier_cad_agent_eval.json" data-fr="Résultats initiaux">Original results</a>
       <a href="https://github.com/lyftium/agentic-cad-verifier" data-fr="Reproduire le test">Reproduce the benchmark</a>
     </div>
   </div>
