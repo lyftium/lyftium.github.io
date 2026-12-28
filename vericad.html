@@ -420,7 +420,7 @@
           <tr>
             <td><strong>2. GD&amp;T &amp; 2D↔3D STEP</strong></td>
             <td>ASME Y14.5-2018 FCF syntax/datum validation plus unit-aware 2D-to-STEP tolerance matching.</td>
-            <td><a href="https://github.com/lyftium/VERICAD/tree/main/src/vericad_checks">Public <code>vericad_checks</code> (GD&amp;T, <a href="https://github.com/lyftium/VERICAD/blob/main/src/vericad_checks/ap242_pmi.py">STEP AP242 PMI</a>, Delta-FAI)</a> &amp; <a href="demos/vericad/index.html">3-workflow browser CAD studio</a>; full STEP/CATIA connectors private.</td>
+            <td><a href="https://github.com/lyftium/VERICAD/tree/main/src/vericad_checks">Public <code>vericad_checks</code></a> (<a href="https://github.com/lyftium/VERICAD/blob/main/src/vericad_checks/gdt_fcf.py">GD&amp;T</a>, <a href="https://github.com/lyftium/VERICAD/blob/main/src/vericad_checks/ap242_pmi.py">STEP AP242 PMI</a>, <a href="https://github.com/lyftium/VERICAD/blob/main/src/vericad_checks/delta_fai.py">Delta-FAI</a>) &amp; <a href="demos/vericad/index.html">3-workflow browser CAD studio</a>; full STEP/CATIA connectors private.</td>
           </tr>
           <tr>
             <td><strong>3. AS9102 Delta-FAI &amp; CMM</strong></td>
@@ -511,6 +511,28 @@
     <h2 id="evaluation">What the model misread</h2>
     <p>On the parts list example from page 92, I tested whether Qwen2-VL-2B could first locate the table and then read part numbers. In the <a href="https://github.com/lyftium/VERICAD/tree/main/results">first trial</a>, pixel coordinates failed the normalized coordinate check. In the <a href="https://github.com/lyftium/VERICAD/tree/main/results">rerun</a>, the model returned item numbers 1 to 14 instead of the part numbers. Each trial scored 0/1 on its own rule.</p>
     <p>A separate Python extractor matched all 14 part numbers on this sheet using known column positions. The reference and the extractor share the same PDF text layer. To measure performance on new layouts or scans, I would need independently labelled sheets.</p>
+    <h3>Two-stage extraction benchmark (Tesla T4, synthetic only)</h3>
+    <p>To measure why generic OCR fails on rotated drawings and tolerances, I ran a controlled zero-leakage Tesla T4 benchmark on synthetic sheets and degraded low-DPI crops (<a href="https://github.com/lyftium/VERICAD/blob/main/docs/BENCHMARK_OBB_AND_CROP_VLM.md">full report</a> · <a href="https://github.com/lyftium/VERICAD/blob/main/results/yolo11_obb_synthetic_t4.json">Stage-1 JSON</a> · <a href="https://github.com/lyftium/VERICAD/blob/main/results/stage2_crop_vlm_vs_tesseract_t4.json">Stage-2 JSON</a>).</p>
+    <div class="table-wrap arch-table">
+      <table>
+        <thead>
+          <tr><th>Stage</th><th>Baseline vs. Model</th><th>Held-out Synthetic Result</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1 · Rotated OBB</strong></td>
+            <td><code>yolo11n-obb.pt</code> (20 epochs, 640 px, <code>252/54/54</code>)</td>
+            <td><code>mAP@50 = 1.0</code> · <code>mAP@50-95 = 0.9501</code> · <code>12.68 ms/sheet</code></td>
+          </tr>
+          <tr>
+            <td><strong>2 · Degraded Crops</strong></td>
+            <td><code>tesseract-ocr</code> vs. fine-tuned <code>microsoft/trocr-base-printed</code> (<code>360/60/90</code>)</td>
+            <td>EM <code>20.0% → 83.3%</code> · CER <code>0.2676 → 0.0823</code> · <code>±</code> recall <code>0% → 100%</code> · leading <code>.</code> <code>15.4% → 100%</code> · GD&amp;T frames <code>56.7%</code> EM</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="hint">Synthetic only (<code>synthetic_only: true</code>): real scanned A0 drawings with overlapping leaders require real annotated hard negatives.</p>
     <footer><a href="mailto:contact@lyftium.com">contact@lyftium.com</a> ·
       Data scientist &amp; AI engineer · Flexible on location · FR/EN · open to CDI · <a href="index.html">Back to home</a>
     </footer>
