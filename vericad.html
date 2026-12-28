@@ -529,10 +529,15 @@
             <td><code>tesseract-ocr</code> vs. fine-tuned <code>microsoft/trocr-base-printed</code> (<code>360/60/90</code>, v2→v4 T4)</td>
             <td>EM <code>20.0% → 83.3%</code> (v2) / <code>100.0%</code> (v4, seeded; cell-split CFG after byte-BPE <code>Ø</code> fix: <code>36.7% → 100.0%</code> on <code>gdt_fcf</code>)</td>
           </tr>
+          <tr>
+            <td><strong>2.6 · Hard Multi-Font Skewed</strong></td>
+            <td><code>tesseract-ocr</code> vs. <code>trocr-base-printed</code> (<code>480/80/120</code>, ±4.5° skew, crossing lines, 10 FCF templates)</td>
+            <td>EM <code>4.2% → 95.8%</code> unconstrained (<code>0.0059</code> CER) / <code>94.2%</code> byte-BPE CFG (<code>0.0057</code> CER) · <code>±</code> &amp; leading <code>.</code> <code>0% → 100%</code> (<a href="https://github.com/lyftium/VERICAD/blob/main/results/stage2_hard_ocr_t4.json">JSON</a>)</td>
+          </tr>
         </tbody>
       </table>
     </div>
-    <p class="hint">Synthetic only (<code>synthetic_only: true</code>): this 5-template crop benchmark is saturated at 100% EM once seeded and caught a real byte-level BPE <code>Ø</code> mask bug in v3. Real scanned A0 drawings with overlapping leaders still require real annotated hard negatives.</p>
+    <p class="hint">Synthetic only (<code>synthetic_only: true</code>): even at <code>95.8%</code> EM on hard multi-font skewed crops, remaining errors are single-digit visual confusions (e.g. <code>176.72 → 178.72</code>) and dropped datum letters — real scanned A0 drawings still require real annotated hard negatives and human review.</p>
     <footer><a href="mailto:contact@lyftium.com">contact@lyftium.com</a> ·
       Data scientist &amp; AI engineer · Flexible on location · FR/EN · open to CDI · <a href="index.html">Back to home</a>
     </footer>
