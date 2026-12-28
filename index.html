@@ -45,7 +45,7 @@ addEventListener('hashchange',followStudyLink);
 <main id="content" class="wrap">
   <div class="intro">
     <div>
-      <div class="where"><i></i> Flexible on location <span>/</span> Open to CDI</div>
+      <div class="where"><i></i> Aerospace AI <span>/</span> FR · EN</div>
       <h1>Aerospace AI &amp;<br><em>computer vision</em><span>.</span></h1>
       <p>I design aircraft structures in CATIA V5. I built VERICAD to help engineers check drawings. I also test CAD agents and track aircraft in video.</p>
       <div class="actions">
@@ -119,7 +119,7 @@ addEventListener('hashchange',followStudyLink);
         <h3><a href="vericad.html"><img src="assets/vericad-logo.svg" width="216" height="46" alt="VERICAD"></a></h3>
         <p class="claim">A second look at an aircraft drawing</p>
         <p>Two labels on the drawing, four nuts in the parts list. Is anything missing? One label can cover several parts. I built VERICAD to show both sources together so the reviewer can decide.</p>
-        <p>The local workbench also checks tolerances against STEP AP242 semantic PMI, exports QIF 3.0 (ISO 23952) XML and AS9102 inspection packages, and generates CATIA V5 macros. On synthetic degraded crops (Tesla T4), fine-tuned TrOCR beat Tesseract (20.0% → 83.3% unseeded v2; 100.0% seeded v4, fixing a byte-BPE <code>Ø</code> mask bug).</p>
+        <p>The local workbench also checks tolerances against STEP AP242 semantic PMI, audits ASCII DXF <code>DimFake</code> overrides and 1D stack-ups, exports QIF 3.0 (ISO 23952) XML and AS9102 packages, and generates CATIA V5 macros. On synthetic degraded crops (Tesla T4), fine-tuned TrOCR beat Tesseract (20.0% → 83.3% v2; 100.0% seeded v4; 4.2% → 95.8% EM on hard multi-font skewed crops).</p>
         <div class="stack">Python · PyMuPDF · ASME Y14.5 · STEP AP242 · QIF 3.0 · AS9102 · CATIA V5</div>
         <div class="deep">
           <a href="vericad.html#assembly">Check item 13 →</a>
@@ -236,35 +236,17 @@ addEventListener('hashchange',followStudyLink);
     </div>
   </section>
   <section class="bio" id="about">
-    <div class="about-hud" data-lang="en" data-alert="nominal">
-      <div class="hud-bar">
-        <span class="hud-status"><i aria-hidden="true"></i><span data-hud-status>TRACKING · 4 LOCKS</span></span>
-        <span class="hud-metric" data-hud-metric>KALMAN 0.875 µs · EKF 0.417 µs</span>
-      </div>
-      <div class="hud-stage">
-        <canvas class="hud-canvas" width="600" height="440" role="img" aria-label="Interactive multi-object tracking radar simulation demonstrating spoof-gated EKF rejection and Kalman coasting across occlusion zones."></canvas>
-      </div>
-      <div class="hud-telemetry">
-        <span data-hud-lock>TRK-01 · 38 m/s · Δ 0.42 px · LOCK</span>
-      </div>
-      <div class="hud-controls">
-        <div class="hud-btns" role="group" aria-label="Simulation faults">
-          <button type="button" class="hud-btn" data-hud-mode="spoof" aria-pressed="false">Spoof GNSS</button>
-          <button type="button" class="hud-btn" data-hud-mode="occlude" aria-pressed="false">Occlusion</button>
-        </div>
-        <a class="hud-link" href="demos/perception/fusion/index.html">3D Fusion ↗</a>
-      </div>
+    <div class="about-rail">
+      <h2>About me</h2>
+      <p class="about-kicker">Aerospace structures · Applied AI · CAD verification</p>
     </div>
     <div class="about-dossier">
-      <h2>About me</h2>
       <p class="lead">I design aircraft structures in CATIA V5 and ship deterministic AI, perception, and verification systems that hold up under real engineering constraints.</p>
       <p>From <a href="vericad.html">VERICAD</a> drawing checks to real-time C++17 and Rust tracking, I build software that flags uncertain readings, rejects contradictory inputs, and keeps proprietary data strictly local.</p>
       <p>For my <a href="case-cad-repair.html#evaluation">CAD agent benchmark</a>, six impossible tasks separated two strategies that tied on all 24 solvable ones. I bring that same verification-first mindset to agent evaluation, computer vision, and production ML.</p>
       <dl class="about-specs">
         <dt>Focus</dt><dd>Agentic evaluations, real-time CV &amp; tracking, local-first RAG / MCP systems</dd>
         <dt>Stack</dt><dd>Python, C++17, Rust, PyTorch, ONNX Runtime, TensorRT, vLLM, FastAPI, TypeScript</dd>
-        <dt>Training</dt><dd>Data Science · Liora / Mines Paris – PSL · MEng (ECAM Lyon)</dd>
-        <dt>Languages</dt><dd>French (Native) · English (Fluent) · Flexible on location</dd>
       </dl>
       <details>
         <summary>More projects and results</summary>
@@ -297,7 +279,6 @@ addEventListener('hashchange',followStudyLink);
     <div class="contact-deck">
       <div class="deck-bar">
         <span class="deck-live"><i aria-hidden="true"></i>Direct channel · Fast reply</span>
-        <span class="deck-meta">FR / EN · Paris / EU · Open to CDI</span>
       </div>
       <div class="deck-body">
         <div class="deck-copy">
@@ -312,7 +293,7 @@ addEventListener('hashchange',followStudyLink);
       <nav class="deck-tracks" aria-label="Quick inspect tracks">
         <a href="case-cad-repair.html#evaluation">CAD Evals &amp; RLVR <span aria-hidden="true">↗</span></a>
         <a href="demos/perception/fusion/index.html">3D Tracking &amp; Fusion <span aria-hidden="true">↗</span></a>
-        <a href="demos/vericad/index.html">4-Workflow CAD Studio <span aria-hidden="true">↗</span></a>
+        <a href="demos/vericad/index.html">5-Workflow CAD Studio <span aria-hidden="true">↗</span></a>
         <a href="lyftium.pdf">Summary PDF <span aria-hidden="true">↓</span></a>
       </nav>
     </div>
@@ -320,6 +301,6 @@ addEventListener('hashchange',followStudyLink);
 </main>
 <footer class="wrap"><a href="./">lyftium</a><a href="https://github.com/lyftium">GitHub ↗</a><a href="https://www.kaggle.com/lyftium">Kaggle ↗</a><a href="experiments.html#credits">Image credit</a></footer>
 <script defer src="assets/archive.js"></script>
-<script defer src="assets/about-hud.js"></script>
+<script defer src="assets/copy-email.js"></script>
 </body>
 </html>

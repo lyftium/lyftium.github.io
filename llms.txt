@@ -1,6 +1,6 @@
 # lyftium.github.io
 
-> lyftium is an aerospace engineer and data scientist designing aircraft structures in CATIA V5. Projects include VERICAD drawing review, CAD agent evaluation, video tracking in C++17 and Rust, and tool use with human approval. Open to permanent applied AI and computer vision roles. French and English. Contact contact@lyftium.com.
+> lyftium is an aerospace engineer and data scientist designing aircraft structures in CATIA V5. Projects include VERICAD drawing review, CAD agent evaluation and RLVR/GRPO trajectories, video tracking in C++17 and Rust, and tool use with human approval. Applied AI, CAD verification, and computer vision engineer. French and English. Contact contact@lyftium.com.
 
 ## Primary
 
@@ -18,7 +18,7 @@
 
 ## CAD
 
-- https://lyftium.github.io/vericad.html — aerospace drawing review workbench combining PDF callout-to-BOM reconciliation, ASME Y14.5 GD&T validation, ISO 10303-242 STEP AP242 semantic PMI, QIF 3.0 (ISO 23952) XML round-trip, ASCII DXF DimFake/TOLERANCE auditing, 1D WC/RSS/Cp/Cpk tolerance stack-ups, AS9102 Delta-FAI scoping, active-learning compiler, and synthetic Tesla T4 TrOCR benchmark (20.0% → 83.3% unseeded v2 / 100.0% seeded v4 after byte-BPE Ø mask fix)
+- https://lyftium.github.io/vericad.html — aerospace drawing review workbench combining PDF callout-to-BOM reconciliation, ASME Y14.5 GD&T validation, ISO 10303-242 STEP AP242 semantic PMI, QIF 3.0 (ISO 23952) XML round-trip, ASCII DXF DimFake/TOLERANCE auditing, 1D WC/RSS/Cp/Cpk tolerance stack-ups, AS9102 Delta-FAI scoping, active-learning compiler, and synthetic Tesla T4 TrOCR benchmarks (v2: 20.0% → 83.3% EM; seeded v4: 100.0%; hard multi-font skewed Stage-2.6: 4.2% → 95.8% EM, 0.0059 CER)
 - https://lyftium.github.io/vericad.html#checks-explorer — interactive explorer for the 4 deterministic verification layers (human_verified = false)
 - https://github.com/lyftium/VERICAD
 - https://github.com/lyftium/VERICAD/blob/main/docs/CAD_AI_ARCHITECTURE.md
@@ -58,6 +58,8 @@
 - https://github.com/lyftium/aero-ndt-anomaly-eval
 - https://github.com/lyftium/agentic-cad-verifier
 - https://github.com/lyftium/agentic-cad-verifier/blob/main/results/frontier_cad_agent_eval.json
+- https://github.com/lyftium/agentic-cad-verifier/blob/main/results/cad_rlvr_trajectories_receipt.json
+- https://github.com/lyftium/agentic-cad-verifier/blob/main/results/llm_eval_harness_receipt.json
 - https://github.com/lyftium/cad-verifier-mcp
 
 ## Interactive demos

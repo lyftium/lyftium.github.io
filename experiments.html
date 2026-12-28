@@ -582,9 +582,9 @@
     <section id="handoff"><a id="vericad" href="vericad.html">Open VERICAD</a>
       <div class="eyebrow">VERICAD</div>
       <h2>A rejected highlight becomes a training example</h2>
-      <p>In VERICAD, the reviewer can reject a highlight while keeping the original drawing. My Python compiler turns the rejected region into a negative example and keeps pages from the same document in one split to avoid leakage. On synthetic degraded crops (Tesla T4), fine-tuned TrOCR beat Tesseract (<code>20.0%</code> → <code>83.3%</code> unseeded v2, <code>100.0%</code> seeded v4 after fixing a byte-level BPE <code>Ø</code> logit-mask bug that held cell-split GD&amp;T frames at <code>36.7%</code> in v3; benchmark saturated on 5 synthetic templates), alongside pure-Python STEP AP242 semantic PMI parsing and QIF 3.0 (ISO 23952) XML export.</p>
+      <p>In VERICAD, the reviewer can reject a highlight while keeping the original drawing. My Python compiler turns the rejected region into a negative example and keeps pages from the same document in one split to avoid leakage. On synthetic degraded crops (Tesla T4), fine-tuned TrOCR beat Tesseract on both the 5-template baseline (<code>20.0%</code> → <code>83.3%</code> unseeded v2, <code>100.0%</code> seeded v4 after fixing a byte-level BPE <code>Ø</code> mask bug that held cell-split GD&amp;T frames at <code>36.7%</code> in v3) and a de-saturated hard multi-font skewed/crossing-line benchmark (<code>4.2%</code> → <code>95.8%</code> EM unconstrained, <code>94.2%</code> with byte-BPE CFG, 10 FCF templates; remaining errors are single-digit confusions and dropped datum letters), alongside pure-Python STEP AP242 semantic PMI parsing, QIF 3.0 (ISO 23952) round-trip XML export, DXF <code>DimFake</code> audit, and 1D stack-up analysis.</p>
       <a href="vericad.html#evaluation">Inspect T4 evaluation →</a>
-      <a href="demos/vericad/index.html">Launch 4-workflow studio →</a>
+      <a href="demos/vericad/index.html">Launch 5-workflow studio →</a>
       <a href="https://github.com/lyftium/VERICAD#open-source-compiler">Run the compiler →</a>
       <a href="https://github.com/lyftium/VERICAD/tree/main/tests">Read the tests →</a>
     </section>
@@ -611,7 +611,7 @@
       <tbody>
         <tr id="new-tracking">
           <td data-label="Project"><b><a href="https://github.com/lyftium/edge-uav-tracker-rt">Edge object tracking ↗</a></b></td>
-          <td data-label="What it does">A Kalman filter and Hungarian assignment follow multiple objects through noise, false detections and occlusions in simulated aerial scenes.</td>
+          <td data-label="What it does">A Kalman filter and Hungarian assignment follow multiple objects through noise, false detections and occlusions in simulated aerial scenes, with rigid roll and pan/tilt camera motion compensation (cutting ID switches from 113 to 10, MOTA 0.535 → 0.916 under ±38 px slew / ±3° roll).</td>
           <td data-label="Code and results"><a href="https://github.com/lyftium/edge-uav-tracker-rt/blob/main/src/edge_uav_tracker/tracker.py">Tracker ↗</a> · <a href="https://github.com/lyftium/edge-uav-tracker-rt/blob/main/src/edge_uav_tracker/metrics.py">MOTA, IDF1 and ID switches ↗</a></td>
         </tr>
         <tr id="new-inspection">

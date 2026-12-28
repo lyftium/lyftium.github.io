@@ -26,7 +26,7 @@ footer{padding-top:7px;margin-top:4px;border-top:2px solid #1c1e1d;font-size:8.6
 .chart b{display:block;font-size:11.2pt;letter-spacing:-.3px;color:#1c1e1d;margin-bottom:1.5px}
 .limit{color:#4b514f;font-size:8pt;margin:2.5px 0 0}
 </style>
-<header><b><img src="../assets/mark.svg" alt="" style="width:24px;border:none;vertical-align:middle;margin-right:7px">lyftium</b><small>French / English · Open to permanent roles</small></header>
+<header><b><img src="../assets/mark.svg" alt="" style="width:24px;border:none;vertical-align:middle;margin-right:7px">lyftium</b><small>French / English · Aerospace AI &amp; CAD Verification</small></header>
 <h1>Aerospace AI &amp; computer vision</h1>
 <p class="intro">I’m an aerospace engineer and data scientist. I design aircraft structures in CATIA V5. I built VERICAD to help engineers check assembly drawings, and I test how AI tools handle ambiguous or impossible requests.</p>
 <div class="stackbar">Python · C++17 · Rust · PyTorch · ONNX Runtime · vLLM · FastAPI · TypeScript</div>
@@ -38,10 +38,10 @@ footer{padding-top:7px;margin-top:4px;border-top:2px solid #1c1e1d;font-size:8.6
     <img class="shot" src="../assets/vericad-checklist.png" alt="Item 13 with quantity four and two visible labels.">
     <div>
       <p>One label can point to several parts. My local workbench shows a drawing detail beside its parts list entry so the engineer can check the match and correct the proposed location.</p>
-      <p>The Python extractor matched <b>14 part numbers on one public sheet</b> using fixed regions. In a synthetic Tesla T4 crop test, fine-tuned TrOCR lifted exact match from <b>20.0% to 83.3%</b> over default Tesseract while restoring 100% ± and leading-decimal recall.</p>
+      <p>The Python extractor matched <b>14 part numbers on one public sheet</b> using fixed regions. On synthetic Tesla T4 crop benchmarks, fine-tuned TrOCR lifted exact match from <b>20.0% to 83.3%</b> (v2; 100% seeded v4) and from <b>4.2% to 95.8%</b> on hard multi-font skewed crops with crossing leader lines (0.0059 CER, 100% ± and leading-decimal recall).</p>
     </div>
   </div>
-  <p class="links"><a href="https://lyftium.github.io/vericad.html">Inspect item 13</a> · <a href="https://lyftium.github.io/demos/vericad/index.html">4-workflow CAD studio</a> · <a href="https://github.com/lyftium/VERICAD">GD&amp;T, STEP AP242 PMI &amp; Delta-FAI code</a></p>
+  <p class="links"><a href="https://lyftium.github.io/vericad.html">Inspect item 13</a> · <a href="https://lyftium.github.io/demos/vericad/index.html">5-workflow CAD studio</a> · <a href="https://github.com/lyftium/VERICAD">GD&amp;T, STEP AP242 PMI, QIF 3.0, DXF &amp; 1D stack-up code</a></p>
 </section>
 
 <section>
@@ -55,14 +55,14 @@ footer{padding-top:7px;margin-top:4px;border-top:2px solid #1c1e1d;font-size:8.6
     <span><b>24 / 24 solved</b>Check before repair<br>6 / 6 correct stops</span>
   </div>
 
-  <p class="links"><a href="https://lyftium.github.io/case-cad-repair.html#evaluation">Compare all four strategies</a> · <a href="https://github.com/lyftium/agentic-cad-verifier">Reproduce the test</a></p>
+  <p class="links"><a href="https://lyftium.github.io/case-cad-repair.html#evaluation">Compare all four strategies</a> · <a href="https://github.com/lyftium/agentic-cad-verifier">5-tool MCP, 144 zero-leakage SFT/GRPO trajectories (35/36) &amp; LLM eval harness</a></p>
 </section>
 
 <section>
   <div class="label">03 / Applied AI · FastAPI, TypeScript and retrieval</div>
   <h2>Which actions should a model be allowed to take?</h2>
   <p>I built a gateway that checks tool inputs and permissions. Of six recorded Qwen2.5 requests, <b>three ran, two failed validation and one needed approval</b>. The approval endpoint records a decision without launching a job.</p>
-  <p>On 300 SciFact queries, hybrid retrieval led on ranking quality (nDCG@10 of 0.6561). TF-IDF retrieved the largest share of relevant passages (recall@10 of 0.8067).</p>
+  <p>On 300 SciFact queries, hybrid retrieval led on ranking quality (nDCG@10 of 0.6561; TF-IDF recall@10 0.8067). Zero-dependency governance added RBAC (<b>10/10</b>), SHA-256 SQLite audit logs (<b>496 µs p50</b>, tamper detected at seq 100), FinOps caps, and PSI drift alerts (<b>0.049 → 6.479</b>).</p>
   <p class="links"><a href="https://lyftium.github.io/agent.html">Replay the requests</a> · <a href="https://lyftium.github.io/agent.html#retrievers">Compare retrievers</a> · <a href="https://github.com/lyftium/agent-gateway-stack">Gateway code</a></p>
 </section>
 
