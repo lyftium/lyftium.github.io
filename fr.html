@@ -238,28 +238,29 @@ addEventListener('hashchange',followStudyLink);
   </section>
   <section class="bio" id="about">
     <div class="about-rail">
-      <h2>Mon parcours</h2>
+      <h2>À propos</h2>
       <span class="about-rule" aria-hidden="true"></span>
+      <p class="about-role">Ingénieur conception aéronautique (CATIA V5) · IA appliquée &amp; vision par ordinateur</p>
       <ol class="about-principles">
-        <li><span class="num">01</span><strong>Regarder la coupe</strong><span>Vérifier la géométrie, pas la surface</span></li>
-        <li><span class="num">02</span><strong>Tester le cas négatif</strong><span>Contrôles appariés et régressions publiées</span></li>
-        <li><span class="num">03</span><strong>Rester strictement local</strong><span>Aucun envoi cloud sur les plans</span></li>
+        <li><span class="num">01</span><strong>IA industrielle &amp; évaluations LLM</strong><span>Revue de plans, contrôles STEP/PMI, RLVR et benchmarks multi-modèles</span></li>
+        <li><span class="num">02</span><strong>Vision par ordinateur &amp; embarqué</strong><span>Tuilage aérien, quantification INT8, suivi C++17/Rust et VIO</span></li>
+        <li><span class="num">03</span><strong>Agents en production &amp; MLOps</strong><span>Passerelles FastAPI/React/TS, RAG, RBAC, Helm et Argo CD</span></li>
       </ol>
     </div>
     <div class="about-dossier">
-      <p class="lead">Je conçois des structures d’avion sous CATIA V5. Sur un plan, un perçage peut sembler correct de face. Seule la vue en coupe montre l’épaisseur restante au fond.</p>
-      <p>Cette habitude guide mes tests d’IA et de perception. Quand mon vérificateur CAO a bloqué six demandes contradictoires, j’ai remarqué que seuls ces six cas portaient des contraintes explicites. J’ai construit <a href="case-cad-repair.html?lang=fr#controls">six paires de pièces de contrôle</a> pour tester la géométrie plutôt qu’un raccourci, et publié les quatre <a href="case-tracking.html?lang=fr#identity">séquences de suivi</a> où les indices visuels dégradent le résultat.</p>
-      <p>Tout ce que je développe tourne en local sur poste d’ingénierie : <a href="vericad.html">VERICAD</a> pour la revue GD&amp;T ASME Y14.5, PMI STEP AP242, DXF et empilements 1D ; des <a href="https://github.com/lyftium/agentic-cad-verifier">vérificateurs CAO déterministes</a> avec serveur MCP 5 outils et trajectoires SFT/RLVR/GRPO sans fuite ; des <a href="agent.html#governance">agents RAG sous RBAC</a> avec journal d’audit chaîné ; et du suivi temps réel en C++17 et Rust.</p>
+      <p class="lead">J’associe la conception aéronautique sous CATIA V5 au machine learning appliqué pour développer des systèmes d’IA vérifiés : revue de plans, perception temps réel et agents à outils.</p>
+      <p>Je transforme des problèmes industriels complexes — plans CAO, géométrie 3D STEP et imagerie aérienne — en vérificateurs déterministes, benchmarks GPU reproductibles et applications 100 % locales sans envoi de données sensibles vers le cloud. Chaque dépôt inclut tests CI automatisés, intervalles de confiance et limites mesurées.</p>
       <dl class="about-specs">
-        <dt>Domaines</dt><dd>Évaluation d’agents CAO &amp; LLM, CV &amp; suivi temps réel, systèmes RAG / MCP locaux</dd>
+        <dt>Domaines</dt><dd>Évaluations d’agents LLM &amp; RLVR, vision par ordinateur &amp; suivi temps réel, plateformes RAG / MCP locales</dd>
         <dt>CAO &amp; Normes</dt><dd>CATIA V5, Build123d, STEP AP214/AP242 PMI, QIF 3.0, DXF, GD&amp;T ASME Y14.5, AS9102</dd>
-        <dt>Stack</dt><dd>Python, C++17, Rust, PyTorch, ONNX Runtime, TensorRT, vLLM, FastAPI, TypeScript</dd>
+        <dt>Stack</dt><dd>Python, C++17, Rust, TypeScript, React, SQL, PyTorch, ONNX Runtime, TensorRT, vLLM, FastAPI, Docker, Kubernetes (Helm, Argo CD)</dd>
       </dl>
       <details>
-        <summary>Autres projets et résultats</summary>
+        <summary>Toutes les études et benchmarks</summary>
         <div class="about-groups">
           <div>
             <h3>CAO &amp; Inspection</h3>
+            <a href="https://github.com/lyftium/agentic-cad-verifier/blob/main/results/llm_multi_model_t4_receipt.json">Éval LLM CAO 4 modèles (T4) ↗</a>
             <a href="vericad.html#layout">Récupération nomenclature</a>
             <a href="case-cad-repair.html?lang=fr#controls">Contrôles CAO appariés</a>
             <a href="demos/cad-repair-3d/index.html?lang=fr">Correction CAO en 3D (EN)</a>
@@ -269,6 +270,7 @@ addEventListener('hashchange',followStudyLink);
           </div>
           <div>
             <h3>Suivi &amp; Perception</h3>
+            <a href="https://github.com/lyftium/yolo-onnx-edge-benchmark/blob/main/results/visdrone_distill_tiling_t4.json">Tuilage aérien &amp; KD VisDrone ↗</a>
             <a href="demos/perception/index.html">Suivi 3D &amp; navigation</a>
             <a href="case-tracking.html?lang=fr#identity">Audit TrackEval (40 scènes)</a>
             <a href="case-tracking.html?lang=fr#vio-frontend">VIO &amp; EKF C++17/Rust</a>
@@ -276,6 +278,7 @@ addEventListener('hashchange',followStudyLink);
           </div>
           <div>
             <h3>Agents &amp; Benchmarks</h3>
+            <a href="https://github.com/lyftium/agent-gateway-stack/tree/main/web">Studio d’approbation React/TS ↗</a>
             <a href="agent.html#retrievers">Évaluation recherche</a>
             <a href="agent.html#grounding">Vérification citations</a>
             <a href="agent.html#governance">RBAC, audit &amp; dérive PSI</a>

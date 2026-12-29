@@ -78,7 +78,7 @@
   <p>For a separate search experiment, I compared four retrievers on 300 SciFact queries against 5,183 passages. A reader who needs a single answer has different priorities from someone gathering a set of sources.</p>
   <div id="retrieval"><p>Hybrid fusion led on ranking quality (nDCG@10 of 0.6561). TF-IDF retrieved the largest share of relevant evidence within ten results (recall of 0.8067).</p></div>
   <p class="note">These are observed differences on one test split. They measure retrieval only. The experiment did not evaluate generated answers.</p>
-  <p><a href="https://github.com/lyftium/agent-gateway-stack/blob/main/results/scifact-rag-eval.json">SciFact measurements</a> · <a href="https://github.com/lyftium/lyftium.github.io/blob/main/ui/retrieval.jsx">React source</a> · <a href="https://github.com/lyftium/agent-gateway-stack/tree/main/ts-client">TypeScript client</a></p>
+  <p><a href="https://github.com/lyftium/agent-gateway-stack/blob/main/results/scifact-rag-eval.json">SciFact measurements</a> · <a href="https://github.com/lyftium/agent-gateway-stack/tree/main/web">React/TS Studio</a> · <a href="https://github.com/lyftium/lyftium.github.io/blob/main/ui/retrieval.jsx">React source</a> · <a href="https://github.com/lyftium/agent-gateway-stack/tree/main/ts-client">TypeScript client</a></p>
 </section>
 <script src="assets/retrieval.js" defer></script>
 <section id="grounding">
@@ -110,10 +110,10 @@
   <h2>RBAC, tamper-evident audit &amp; drift monitoring</h2>
   <p>A zero-dependency governance module (<code>governance.py</code>) sits in front of tool execution and telemetry streams: least-privilege role ACLs (<code>viewer</code>, <code>engineer</code>, <code>approver</code>, <code>admin</code>), an append-only SQLite SHA-256 hash-chained audit ledger, per-tenant FinOps budget cutoffs, and a Population Stability Index (PSI) + p95 latency drift gate.</p>
   <p class="note">Measured on CPU (local SQLite fsync, seed 42): <strong>10/10</strong> RBAC allow/deny cases · <strong>496.0 µs</strong> p50 audit write (1,097.3 µs p95, row-100 tamper detected via <code>entry_hash_mismatch</code>) · FinOps cap <code>$0.01</code> rejected request #4 · drift monitor separated normal (<code>PSI 0.049</code>, <code>ok</code>) from shifted load (<code>PSI 6.479</code>, <code>p95_ratio 1.676</code>, <code>alert</code>). Single-node SQLite and synthetic Gaussian latencies only.</p>
-  <p><a href="https://github.com/lyftium/agent-gateway-stack/blob/main/results/governance_drift_receipt.json">Governance receipt</a> · <a href="https://github.com/lyftium/agent-gateway-stack/blob/main/src/agent_stack/gateway/governance.py">Python module</a> · <a href="https://github.com/lyftium/agent-gateway-stack/blob/main/tests/test_governance.py">Tests</a></p>
+  <p><a href="https://github.com/lyftium/agent-gateway-stack/blob/main/results/governance_drift_receipt.json">Governance receipt</a> · <a href="https://github.com/lyftium/agent-gateway-stack/tree/main/web">React/TS Studio</a> · <a href="https://github.com/lyftium/agent-gateway-stack/blob/main/src/agent_stack/gateway/governance.py">Python module</a> · <a href="https://github.com/lyftium/agent-gateway-stack/blob/main/tests/test_governance.py">Tests</a></p>
 </section>
 </main>
-<footer><span>Aerospace AI &amp; CAD verification · FR / EN</span><a href="mailto:contact@lyftium.com">contact@lyftium.com</a></footer>
+<footer><span>Aerospace AI &amp; CAD verification</span><a href="mailto:contact@lyftium.com">contact@lyftium.com</a></footer>
 <script id="records" type="application/json">[
   {
     "id": "isa-11000",

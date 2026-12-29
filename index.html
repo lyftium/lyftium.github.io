@@ -240,26 +240,27 @@ addEventListener('hashchange',followStudyLink);
     <div class="about-rail">
       <h2>About me</h2>
       <span class="about-rule" aria-hidden="true"></span>
+      <p class="about-role">Aerospace Design Engineer (CATIA V5) &amp; Applied AI / Computer Vision Engineer</p>
       <ol class="about-principles">
-        <li><span class="num">01</span><strong>Check the section view</strong><span>Verify underlying geometry, not surface text</span></li>
-        <li><span class="num">02</span><strong>Test the negative case</strong><span>Matched controls and published regressions</span></li>
-        <li><span class="num">03</span><strong>Keep data strictly local</strong><span>Zero cloud uploads on proprietary CAD</span></li>
+        <li><span class="num">01</span><strong>Engineering AI &amp; LLM Evals</strong><span>Drawing review, STEP/PMI checks, RLVR &amp; multi-model benchmarks</span></li>
+        <li><span class="num">02</span><strong>Computer Vision &amp; Edge AI</strong><span>Aerial tiling, INT8 quantization, C++17/Rust tracking &amp; VIO</span></li>
+        <li><span class="num">03</span><strong>Production Agents &amp; MLOps</strong><span>FastAPI/React/TS gateways, RAG, RBAC, Helm &amp; Argo CD</span></li>
       </ol>
     </div>
     <div class="about-dossier">
-      <p class="lead">I design aircraft structures in CATIA V5. On a drawing, a hole can look fine from the front. A section view shows how little material is left underneath.</p>
-      <p>That habit shapes how I evaluate AI and perception software. When my CAD checker flagged six conflicting requests, I noticed only those six carried a populated constraints field. I built <a href="case-cad-repair.html#controls">six paired control parts</a> to test geometry instead of shortcuts, and published the four <a href="case-tracking.html#identity">tracking sequences</a> where appearance cues made results worse.</p>
-      <p>Everything I build runs locally on engineering workstations: <a href="vericad.html">VERICAD</a> for ASME Y14.5 GD&amp;T, STEP AP242 PMI, DXF, and 1D stack-up review; <a href="https://github.com/lyftium/agentic-cad-verifier">deterministic CAD verifiers</a> with a 5-tool MCP server and zero-leakage SFT/RLVR/GRPO trajectories; <a href="agent.html#governance">RBAC-gated RAG agents</a> with tamper-evident audit logs; and C++17 and Rust tracking.</p>
+      <p class="lead">I combine aerospace structural design in CATIA V5 with applied machine learning to build verified AI systems for engineering teams, real-time perception, and tool-using agents.</p>
+      <p>My work turns complex physical domains, including engineering drawings, 3D STEP geometry, and aerial imagery, into deterministic verifiers, reproducible GPU benchmarks, and local-first applications that run without uploading sensitive data to external clouds. Every repository ships with automated CI checks, statistical confidence intervals, and documented failure modes alongside passing results.</p>
       <dl class="about-specs">
-        <dt>Focus</dt><dd>Agentic CAD &amp; LLM evaluations, real-time CV &amp; tracking, local-first RAG / MCP</dd>
-        <dt>CAD &amp; Specs</dt><dd>CATIA V5, Build123d, STEP AP214/AP242 PMI, QIF 3.0, DXF, ASME Y14.5 GD&amp;T, AS9102</dd>
-        <dt>Stack</dt><dd>Python, C++17, Rust, PyTorch, ONNX Runtime, TensorRT, vLLM, FastAPI, TypeScript</dd>
+        <dt>Focus</dt><dd>Agentic LLM evaluations &amp; RLVR, real-time computer vision &amp; tracking, local-first RAG / MCP platforms</dd>
+        <dt>CAD &amp; Standards</dt><dd>CATIA V5, Build123d, STEP AP214/AP242 PMI, QIF 3.0, DXF, ASME Y14.5 GD&amp;T, AS9102</dd>
+        <dt>Stack</dt><dd>Python, C++17, Rust, TypeScript, React, SQL, PyTorch, ONNX Runtime, TensorRT, vLLM, FastAPI, Docker, Kubernetes (Helm, Argo CD)</dd>
       </dl>
       <details>
-        <summary>More projects and results</summary>
+        <summary>All case studies &amp; benchmarks</summary>
         <div class="about-groups">
           <div>
             <h3>CAD &amp; Inspection</h3>
+            <a href="https://github.com/lyftium/agentic-cad-verifier/blob/main/results/llm_multi_model_t4_receipt.json">4-model T4 LLM CAD eval ↗</a>
             <a href="vericad.html#layout">Parts-list parser recovery</a>
             <a href="case-cad-repair.html#controls">Matched CAD controls</a>
             <a href="demos/cad-repair-3d/index.html">CAD repair in 3D</a>
@@ -269,6 +270,7 @@ addEventListener('hashchange',followStudyLink);
           </div>
           <div>
             <h3>Tracking &amp; Perception</h3>
+            <a href="https://github.com/lyftium/yolo-onnx-edge-benchmark/blob/main/results/visdrone_distill_tiling_t4.json">VisDrone aerial tiling &amp; KD ↗</a>
             <a href="demos/perception/index.html">3D tracking &amp; navigation</a>
             <a href="case-tracking.html#identity">TrackEval 40-sequence audit</a>
             <a href="case-tracking.html#vio-frontend">C++17 / Rust VIO &amp; EKF</a>
@@ -276,6 +278,7 @@ addEventListener('hashchange',followStudyLink);
           </div>
           <div>
             <h3>Agents &amp; Benchmarks</h3>
+            <a href="https://github.com/lyftium/agent-gateway-stack/tree/main/web">React/TS approval studio ↗</a>
             <a href="agent.html#retrievers">Retrieval evaluation</a>
             <a href="agent.html#grounding">Citation grounding</a>
             <a href="agent.html#governance">RBAC, audit &amp; PSI drift</a>

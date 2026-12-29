@@ -147,9 +147,10 @@ nav .contact{border-color:#4d6376}
 #about::before{content:"";position:absolute;left:0;top:-1px;width:min(42%,400px);height:1px;background:linear-gradient(90deg,#3b82f6,#38bdf8,rgba(96,245,255,.15),transparent);pointer-events:none}
 .about-rail{position:sticky;top:36px}
 .about-rail h2{margin:0;color:var(--text)}
-.about-rule{display:block;width:44px;height:2px;margin:14px 0 22px;border-radius:2px;background:linear-gradient(90deg,#3b82f6,#38bdf8,#60f5ff)}
+.about-rule{display:block;width:44px;height:2px;margin:14px 0 16px;border-radius:2px;background:linear-gradient(90deg,#3b82f6,#38bdf8,#60f5ff)}
+.about-role{margin:0 0 18px;font-size:14.5px;line-height:1.45;color:#9db9cc;font-weight:450;max-width:30ch}
 .about-principles{list-style:none;margin:0;padding:0;border-top:1px solid #162b3a}
-.about-principles li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:2px 10px;padding:12px 0;border-bottom:1px solid #132533}
+.about-principles li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:3px 10px;padding:13px 0;border-bottom:1px solid #132533}
 .about-principles .num{font:600 11px/1.6 var(--mono);color:#38bdf8;letter-spacing:.05em}
 .about-principles strong{font-size:14px;font-weight:580;color:#eaf4fc;line-height:1.35;letter-spacing:-.015em}
 .about-principles span:last-child{grid-column:2;font-size:13px;line-height:1.45;color:#8faac0}
