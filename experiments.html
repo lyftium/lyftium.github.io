@@ -748,9 +748,9 @@
           <td data-label="Scope &amp; receipt">T4 <code>coco128</code> smoke split (<a href="https://github.com/lyftium/yolo-onnx-edge-benchmark/blob/main/results/yolo11_vs_rtdetr_t4.json">T4 JSON ↗</a>) · EO/IR chips (<a href="https://github.com/lyftium/yolo-onnx-edge-benchmark/blob/main/results/distillation_benchmark.json">KD JSON ↗</a>)</td>
         </tr>
         <tr>
-          <td data-label="Benchmark"><b><a href="case-tracking.html#identity">TrackEval 40-sequence audit &amp; VIO ↗</a></b></td>
-          <td data-label="Measured result">Appearance cues cut ID switches <code>138 → 69</code> (IDF1 <code>0.8647 → 0.9096</code>; <code>30</code> improved, <code>4</code> regressed); C++17 spoof-gated VIO/EKF <code>0.417 µs</code> p50 (<code>200/200</code> spoofs rejected).</td>
-          <td data-label="Scope &amp; receipt">Synthetic aerial scenes (<a href="https://github.com/lyftium/edge-uav-tracker-rt/blob/main/results/paired_tracking.json">TrackEval ↗</a> · <a href="https://github.com/lyftium/edge-uav-tracker-rt/blob/main/results/cpp_vio_ekf_receipt.json">C++17 EKF ↗</a>)</td>
+          <td data-label="Benchmark"><b><a href="case-tracking.html#euroc-mav">EuRoC MAV real VIO, TrackEval &amp; EKF ↗</a></b></td>
+          <td data-label="Measured result"><strong>6 real EuRoC MAV flights</strong> (<code>2,400</code> frames): VO Sim(3) ATE <code>0.443–1.106 m</code> (<code>97.8–99.8%</code> RANSAC inliers, <code>2.95–3.78 ms</code>); <code>χ²</code> gate rejected <strong>100%</strong> of spoof bursts (<code>0.16–0.34 m</code> on 4/6 flights, <code>19–21%</code> clean FP on aggressive flights). Synthetic: TrackEval IDSW <code>138 → 69</code>; C++17 EKF <code>0.417 µs</code> p50.</td>
+          <td data-label="Scope &amp; receipt">Real MAV + synthetic (<a href="https://github.com/lyftium/edge-uav-tracker-rt/blob/main/results/euroc_mav_real_vio_receipt.json">EuRoC JSON ↗</a> · <a href="https://github.com/lyftium/edge-uav-tracker-rt/blob/main/results/paired_tracking.json">TrackEval ↗</a> · <a href="https://github.com/lyftium/edge-uav-tracker-rt/blob/main/results/cpp_vio_ekf_receipt.json">C++17 EKF ↗</a>)</td>
         </tr>
         <tr>
           <td data-label="Benchmark"><b><a href="agent.html#governance">Agent gateway, React/TS UI &amp; HA GitOps ↗</a></b></td>
@@ -760,7 +760,7 @@
       </tbody>
     </table>
   </div>
-  <p><a href="https://github.com/lyftium/lyftium.github.io/blob/main/RESULTS.md">Read the full 36-row results table on GitHub ↗</a></p>
+  <p><a href="https://github.com/lyftium/lyftium.github.io/blob/main/RESULTS.md">Read the full 37-row results table on GitHub ↗</a></p>
 </section>
 <p id="credits">Photograph by Richard Bartz, Munich (Makro Freak). <a href="https://commons.wikimedia.org/wiki/File:Munich_Airport_plane_handling_at_sunset.jpg">Munich Airport plane handling at sunset</a>, via Wikimedia Commons. The photograph and its annotated view are available under <a href="https://creativecommons.org/licenses/by-sa/2.5/">CC BY-SA 2.5</a>. The homepage crops the frame and overlays the detector output.</p>
 <footer><a href="index.html">Back to home</a> · <a href="mailto:contact@lyftium.com">Contact</a></footer></main></body></html>

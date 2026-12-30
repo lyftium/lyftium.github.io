@@ -72,6 +72,7 @@
 - https://github.com/lyftium/edge-uav-tracker-rt/blob/main/results/vio_frontend_receipt.json
 - https://github.com/lyftium/edge-uav-tracker-rt/blob/main/results/rust_vio_receipt.json
 - https://github.com/lyftium/edge-uav-tracker-rt/blob/main/results/cpp_vio_ekf_receipt.json
+- https://github.com/lyftium/edge-uav-tracker-rt/blob/main/results/euroc_mav_real_vio_receipt.json
 - https://github.com/lyftium/edge-uav-tracker-rt/blob/main/cpp/vio_ekf_core.hpp
 - https://github.com/lyftium/aero-ndt-anomaly-eval
 - https://github.com/lyftium/agentic-cad-verifier
