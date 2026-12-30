@@ -45,7 +45,7 @@ addEventListener('hashchange',followStudyLink);
 <main id="content" class="wrap">
   <div class="intro">
     <div>
-      <div class="where"><i></i> Aerospace AI <span>/</span> FR · EN</div>
+      <div class="where"><i></i> Aerospace AI <span>/</span> CATIA V5 · Applied AI</div>
       <h1>Aerospace AI &amp;<br><em>computer vision</em><span>.</span></h1>
       <p>I design aircraft structures in CATIA V5. I built VERICAD to review drawings, and I write tests that catch mistakes in CAD assistants and video trackers.</p>
       <div class="actions">
@@ -94,22 +94,22 @@ addEventListener('hashchange',followStudyLink);
   </div>
   <ul class="studies" aria-label="Case studies and source code">
     <li>
-      <strong><span aria-hidden="true">01</span>CAD evaluation<em class="study-stat">24/24 + 6/6</em></strong>
-      <p>Two methods solved all 24 synthetic parts. Only one flagged all six conflicting requests.</p>
-      <div><a href="case-cad-repair.html#evaluation">Compare methods <span aria-hidden="true">→</span></a>
-        <a href="https://github.com/lyftium/agentic-cad-verifier" aria-label="CAD evaluation · GitHub">GitHub <span aria-hidden="true">↗</span></a></div>
+      <strong><span aria-hidden="true">01</span>CAD LLM eval &amp; QLoRA<em class="study-stat">8.3% → 97.2%</em></strong>
+      <p>4-model T4 eval (Qwen2.5-7B: 8.3% → 80.6%, 6/6 conflict stops) plus 7B QLoRA reaching 35/36 unseen turn-1 (p &lt; 1e-9).</p>
+      <div><a href="case-cad-repair.html#llm-frontier">Explore LLM eval <span aria-hidden="true">→</span></a>
+        <a href="https://github.com/lyftium/agentic-cad-verifier" aria-label="CAD LLM evaluation · GitHub">GitHub <span aria-hidden="true">↗</span></a></div>
     </li>
     <li>
-      <strong><span aria-hidden="true">02</span>Computer vision<em class="study-stat">138 → 69</em></strong>
-      <p>Across 40 synthetic sequences, appearance cues reduced identity switches in 30. Four sequences got worse.</p>
-      <div><a href="case-tracking.html#identity">Inspect the tracks <span aria-hidden="true">→</span></a>
-        <a href="https://github.com/lyftium/edge-uav-tracker-rt" aria-label="Computer vision · GitHub">GitHub <span aria-hidden="true">↗</span></a></div>
+      <strong><span aria-hidden="true">02</span>Aerial &amp; satellite IMINT<em class="study-stat">0.965 mAP@50</em></strong>
+      <p>Real NWPU VHR-10 satellite (91% → 100% tiled &lt;32² px recall), VisDrone2019-DET (+13.3 pp), and 0.417 µs C++17 EKF.</p>
+      <div><a href="experiments.html#aerial-imint">Compare IMINT <span aria-hidden="true">→</span></a>
+        <a href="https://github.com/lyftium/yolo-onnx-edge-benchmark" aria-label="Aerial and satellite IMINT · GitHub">GitHub <span aria-hidden="true">↗</span></a></div>
     </li>
     <li>
-      <strong><span aria-hidden="true">03</span>AI agents<em class="study-stat">0.6561 nDCG@10</em></strong>
-      <p>Of six recorded requests, three ran, two failed input checks and one needed human approval.</p>
-      <div><a href="agent.html">Replay requests <span aria-hidden="true">→</span></a>
-        <a href="https://github.com/lyftium/agent-gateway-stack" aria-label="AI agents · GitHub">GitHub <span aria-hidden="true">↗</span></a></div>
+      <strong><span aria-hidden="true">03</span>Agent gateway &amp; UI<em class="study-stat">React 19 + FastAPI</em></strong>
+      <p>Typed tool gateway, hybrid RAG (0.6561 nDCG@10), 24/24 grounding, RBAC, SHA-256 audit, Postgres HA &amp; Helm/Argo CD.</p>
+      <div><a href="demos/agent-studio/index.html">Launch React Studio <span aria-hidden="true">→</span></a>
+        <a href="agent.html" aria-label="Agent replay">Replay <span aria-hidden="true">↗</span></a></div>
     </li>
   </ul>
   <section id="work">
@@ -163,13 +163,13 @@ addEventListener('hashchange',followStudyLink);
     </script>
     <div class="work-grid">
       <article id="vision">
-        <a class="preview airport" href="experiments.html#airport">
+        <a class="preview airport" href="experiments.html#aerial-imint">
           <img alt="Airport apron at sunset with a car in front of a passenger jet" width="2000" height="1333" src="assets/munich.jpg">
           <span class="box"><span>car 0.31</span></span>
-          <span class="film">YOLO11n &nbsp;/&nbsp; FP32</span>
+          <span class="film">NWPU 0.965 · VisDrone +13.3 pp</span>
         </a>
-        <h3><a href="experiments.html#vision">On-device object detection <span aria-hidden="true">↗</span></a></h3>
-        <p>On 512 images, mixed INT8 cut median CPU inference time by 36% and missed 175 more objects than FP32.</p>
+        <h3><a href="experiments.html#aerial-imint">Satellite IMINT &amp; edge detection <span aria-hidden="true">↗</span></a></h3>
+        <p>NWPU VHR-10 satellite hit 0.965 mAP@50 (91% → 100% tiled &lt;32² px recall); VisDrone2019-DET gained +13.3 pp. On 512 COCO images, mixed INT8 cut CPU latency 36% (175 fewer matches).</p>
         <div class="stack">C++17 · ONNX Runtime · TensorRT · VisDrone · NWPU VHR-10</div>
       </article>
       <article id="ml-platform">
@@ -191,9 +191,9 @@ addEventListener('hashchange',followStudyLink);
         <div class="stack">vLLM · AWQ · NVIDIA Tesla T4</div>
       </article>
       <article id="agents">
-        <a class="preview chart" href="agent.html">
+        <a class="preview chart" href="demos/agent-studio/index.html">
           <svg viewBox="0 0 560 340" role="img" aria-label="Six recorded Qwen2.5 requests: three tool calls succeeded, two failed argument validation and one paused for human approval.">
-            <text x="35" y="41" font-size="19" font-weight="500">Tool-calling agent · 6 Qwen2.5 runs</text>
+            <text x="35" y="41" font-size="19" font-weight="500">React 19 Studio · 6 Qwen2.5 runs</text>
             <g font-size="15" text-anchor="middle">
               <rect x="44" y="88" width="136" height="84" rx="8" fill="#0c1e2d" stroke="#294a60"/>
               <text x="112" y="124" font-weight="550">3 succeeded</text>
@@ -212,26 +212,26 @@ addEventListener('hashchange',followStudyLink);
             <text x="380" y="283" font-size="16" font-weight="550" fill="#60f5ff">0.6561 nDCG@10</text>
           </svg>
         </a>
-        <h3><a href="agent.html">Agent gateway &amp; RAG <span aria-hidden="true">↗</span></a></h3>
-        <p>Separated model access from tool execution with argument checks, hybrid retrieval, citation grounding and a human approval stop. In 6 recorded runs, 3 succeeded, 2 failed checks and 1 paused.</p>
+        <h3><a href="demos/agent-studio/index.html">Agent gateway &amp; React/TS Studio <span aria-hidden="true">↗</span></a></h3>
+        <p>Live React 19 + strict TypeScript studio over a FastAPI gateway with hybrid RAG, RBAC, SHA-256 hash-chained audit, Postgres 16 HA, Prometheus/Grafana, and human approval stops. <a class="textlink" href="agent.html">Replay 6 runs →</a></p>
         <div class="stack">Python · FastAPI · React · TypeScript · Postgres · Prometheus · Helm · RAG</div>
       </article>
       <article id="adaptation">
-        <a class="preview chart" href="demos/lora-explorer/index.html">
-          <svg viewBox="0 0 560 340" role="img" aria-label="Exact matches out of 100 synthetic cases. With the schema alone, base 3, LoRA 4. With three examples, base 80, LoRA 96.">
-            <text x="30" y="40" font-size="21" font-weight="550">Exact matches out of 100</text>
-            <g font-size="17"><circle cx="37" cy="71" r="6" fill="#60f5ff"/><text x="51" y="77">Base model</text><circle cx="237" cy="71" r="6" fill="#ff6934"/><text x="251" y="77">LoRA</text></g>
-            <path d="M74 112H514M74 197H514M74 282H514" stroke="#1e3a4e" stroke-dasharray="3 5"/>
-            <g font-size="16" text-anchor="end" fill="#9db9cc"><text x="58" y="118">100</text><text x="58" y="203">50</text><text x="58" y="288">0</text></g>
-            <rect x="115" y="276.9" width="64" height="5.1" fill="#60f5ff"/><text x="147" y="266.9" font-size="19" font-weight="600" text-anchor="middle">3</text>
-            <rect x="193" y="275.2" width="64" height="6.8" fill="#ff6934"/><text x="225" y="265.2" font-size="19" font-weight="600" text-anchor="middle">4</text>
-            <rect x="333" y="146" width="64" height="136" fill="#60f5ff"/><text x="365" y="136" font-size="19" font-weight="600" text-anchor="middle">80</text>
-            <rect x="411" y="118.8" width="64" height="163.2" fill="#ff6934"/><text x="443" y="108.8" font-size="19" font-weight="600" text-anchor="middle">96</text>
-            <g font-size="18" text-anchor="middle"><text x="186" y="314">Schema only</text><text x="404" y="314">Three examples</text></g>
+        <a class="preview chart" href="case-cad-repair.html#llm-frontier">
+          <svg viewBox="0 0 560 340" role="img" aria-label="Two separate tasks: 0.5B 3-shot LoRA rose from 80 to 96 out of 100 JSON cases. 7B NF4 QLoRA rose from 8.3 to 97.2 percent turn-1 pass@1 on 36 unseen STEP AP214 CAD tasks.">
+            <text x="30" y="38" font-size="18" font-weight="500">Two separate tasks (not pooled)</text>
+            <g font-size="15"><circle cx="37" cy="68" r="5" fill="#60f5ff"/><text x="49" y="73">Base model</text><circle cx="195" cy="68" r="5" fill="#ff6934"/><text x="207" y="73">LoRA / QLoRA</text></g>
+            <path d="M74 106H514M74 193H514M74 280H514" stroke="#1e3a4e" stroke-dasharray="3 5"/>
+            <g font-size="15" text-anchor="end" fill="#9db9cc"><text x="58" y="112">100%</text><text x="58" y="199">50%</text><text x="58" y="286">0%</text></g>
+            <rect x="112" y="140.8" width="64" height="139.2" fill="#60f5ff"/><text x="144" y="130" font-size="17" font-weight="600" text-anchor="middle">80.0%</text>
+            <rect x="190" y="113.0" width="64" height="167.0" fill="#ff6934"/><text x="222" y="102" font-size="17" font-weight="600" text-anchor="middle">96.0%</text>
+            <rect x="330" y="265.5" width="64" height="14.5" fill="#60f5ff"/><text x="362" y="255" font-size="17" font-weight="600" text-anchor="middle">8.3%</text>
+            <rect x="408" y="110.9" width="64" height="169.1" fill="#ff6934"/><text x="440" y="100" font-size="17" font-weight="600" text-anchor="middle">97.2%</text>
+            <g font-size="15" text-anchor="middle"><text x="183" y="308">0.5B 3-shot JSON</text><text x="183" y="328" fill="#9db9cc" font-size="13">n=100 · LoRA</text><text x="401" y="308">7B CAD turn-1</text><text x="401" y="328" fill="#9db9cc" font-size="13">n=36 · NF4 QLoRA</text></g>
           </svg>
         </a>
-        <h3><a href="demos/lora-explorer/index.html">What did LoRA add?&nbsp;<span aria-hidden="true">↗</span></a></h3>
-        <p>On 100 synthetic cases, fine-tuning added one exact match with the schema alone. With the same three examples in both prompts, it added 16.</p>
+        <h3><a href="case-cad-repair.html#llm-frontier">LoRA &amp; 7B QLoRA post-training <span aria-hidden="true">↗</span></a></h3>
+        <p>0.5B 3-shot JSON rose 80% → 96% (n=100). Separate 4-bit NF4 7B QLoRA lifted unseen STEP AP214 CAD turn-1 pass@1 from 8.3% → 97.2% (35/36, McNemar p &lt; 1e-9). <a class="textlink" href="demos/lora-explorer/index.html">0.5B explorer →</a></p>
         <div class="stack">PyTorch · LoRA · QLoRA 7B · <a class="textlink" href="https://github.com/lyftium/lora-finetune-recipe/blob/main/BENCHMARK.md">Test protocol ↗</a></div>
       </article>
     </div>
@@ -308,8 +308,9 @@ addEventListener('hashchange',followStudyLink);
         </div>
       </div>
       <nav class="deck-tracks" aria-label="Quick inspect tracks">
-        <a href="case-cad-repair.html#evaluation">CAD Evals &amp; RLVR <span aria-hidden="true">↗</span></a>
-        <a href="demos/perception/fusion/index.html">3D Tracking &amp; Fusion <span aria-hidden="true">↗</span></a>
+        <a href="case-cad-repair.html#llm-frontier">CAD LLM &amp; QLoRA <span aria-hidden="true">↗</span></a>
+        <a href="demos/agent-studio/index.html">React/TS Agent Studio <span aria-hidden="true">↗</span></a>
+        <a href="experiments.html#aerial-imint">Aerial &amp; Satellite IMINT <span aria-hidden="true">↗</span></a>
         <a href="demos/vericad/index.html">5-Workflow CAD Studio <span aria-hidden="true">↗</span></a>
         <a href="lyftium.pdf">Summary PDF <span aria-hidden="true">↓</span></a>
       </nav>

@@ -84,6 +84,7 @@
 ## Interactive demos
 
 - https://lyftium.github.io/demos/vericad/index.html — 5-workflow browser CAD studio (2D↔3D GD&T review, CATIA V5 WL/LBL skeleton macros, AS9102 Delta-FAI Form 3 CSV, STEP AP242 semantic PMI + closed-loop QIF 3.0 XML/CMM results, ASCII DXF DimFake & TOLERANCE FCF audit)
+- https://lyftium.github.io/demos/agent-studio/index.html — live hosted React 19 + strict TypeScript agent trace, RBAC, SHA-256 tamper-evident audit, and human approval studio (offline replay + live FastAPI proxy)
 
 - https://lyftium.github.io/demos/tracking/index.html — synthetic object tracking replay
 - https://lyftium.github.io/demos/cad-repair/index.html — scripted CAD correction with designer approval

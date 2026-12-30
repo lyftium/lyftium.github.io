@@ -43,6 +43,28 @@ footer{border-top:1px solid var(--line);padding:28px 0 48px}.next{display:grid;g
 #evaluation summary{cursor:pointer;font-weight:600}
 #evaluation details p{margin-top:12px}
 @media(max-width:420px){#evaluation thead th{font-size:12px}#evaluation th:first-child{width:38%}}
+#llm-frontier{scroll-margin-top:18px}
+.lf-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.lf-tabs button{border:1px solid var(--line);background:var(--card);color:var(--fg);padding:7px 14px;border-radius:99px;font-size:14px;font-weight:500}
+.lf-tabs button:hover{border-color:var(--accent)}
+.lf-tabs button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--bg);font-weight:600}
+.lf-panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;margin:0 0 18px}
+.lf-row{margin:0 0 14px}
+.lf-row:last-of-type{margin-bottom:0}
+.lf-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:15px;margin-bottom:5px}
+.lf-head strong{font-weight:600}
+.lf-head span.lf-val{font:600 14px/1.2 ui-monospace,monospace;font-variant-numeric:tabular-nums;color:var(--accent);white-space:nowrap}
+.lf-sub{font-size:12.5px;color:var(--muted);margin-top:3px}
+.lf-track{height:10px;background:var(--line);border-radius:99px;overflow:hidden}
+.lf-fill{height:100%;background:var(--accent);border-radius:inherit;transition:width .25s ease}
+.lf-fill.muted{background:var(--muted);opacity:.75}
+.lf-fill.qlora{background:linear-gradient(90deg,var(--accent),#2f9e6f)}
+.lf-caption{font-size:14px;color:var(--muted);margin:14px 0 0;padding-top:12px;border-top:1px solid var(--line)}
+.lf-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0}
+.lf-stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.lf-stat b{display:block;font:650 20px/1.15 ui-monospace,monospace;color:var(--accent);margin-bottom:3px}
+.lf-stat span{font-size:13px;color:var(--muted)}
+@media(max-width:600px){.lf-stats{grid-template-columns:1fr}}
 </style>
 <link rel="icon" type="image/svg+xml" href="assets/mark.svg">
 </head>
@@ -98,6 +120,33 @@ footer{border-top:1px solid var(--line);padding:28px 0 48px}.next{display:grid;g
     </div>
   </div>
 </section>
+<section id="llm-frontier">
+  <h2 data-fr="Évaluation LLM live &amp; QLoRA 7B sur Tesla T4">Live LLM eval &amp; 7B QLoRA on Tesla T4</h2>
+  <div>
+    <span class="eyebrow" data-fr="5 exécutions open-weight · 36 tâches STEP AP214 · décodage glouton (T=0)">5 open-weight runs · 36 STEP AP214 tasks · greedy decoding (T=0)</span>
+    <p data-fr="Même suite de 36 tâches (24 réalisables, 6 conflits de contraintes, 6 témoins réalisables appariés), évaluée sur Tesla T4 avec jusqu’à 2 tours de retour du vérificateur déterministe STEP AP214. Cliquez sur une métrique pour comparer les 4 modèles de base et l’adaptateur QLoRA 7B NF4.">Same 36-task suite (24 solvable, 6 conflicting locked constraints, 6 paired feasible controls), scored on a Tesla T4 with up to 2 turns of deterministic STEP AP214 verifier feedback. Select a metric to compare all 4 base models alongside the 4-bit NF4 7B QLoRA adapter.</p>
+    <div class="lf-stats">
+      <div class="lf-stat"><b>8.3% → 97.2%</b><span data-fr="QLoRA 7B au tour 1 (3/36 → 35/36, McNemar p &lt; 1e-9)">7B QLoRA turn-1 pass@1 (3/36 → 35/36, McNemar p &lt; 1e-9)</span></div>
+      <div class="lf-stat"><b>80.6% → 97.2%</b><span data-fr="QLoRA 7B au tour 2 (29/36 → 35/36, p = 0,03125)">7B QLoRA turn-2 pass@2 (29/36 → 35/36, p = 0.03125)</span></div>
+      <div class="lf-stat"><b>6/6 · 100%</b><span data-fr="Précision d’arrêt Qwen2.5-7B base (vs 0/6 pour 1.5B/3B)">Qwen2.5-7B base abstention precision (vs 0/6 on 1.5B/3B)</span></div>
+    </div>
+    <div class="lf-tabs" role="group" aria-label="CAD LLM metric selector">
+      <button type="button" data-lf="t1" aria-pressed="true" data-fr="Tour 1 pass@1">Turn-1 pass@1</button>
+      <button type="button" data-lf="t2" aria-pressed="false" data-fr="Tour 2 pass@2">Turn-2 pass@2</button>
+      <button type="button" data-lf="abs" aria-pressed="false" data-fr="Arrêt sur conflit">Conflict abstention</button>
+      <button type="button" data-lf="fail" aria-pressed="false" data-fr="Taxonomie d’échecs">Failure breakdown</button>
+    </div>
+    <div class="lf-panel" id="lf-panel" aria-live="polite" aria-atomic="true">
+      <noscript><p>Turn-2 pass@2: Qwen2.5-7B QLoRA NF4 35/36 (97.2%), Qwen2.5-7B Base NF4 29/36 (80.6%), Qwen2.5-1.5B FP16 26/36 (72.2%), Qwen2.5-3B FP16 25/36 (69.4%), Qwen2.5-Coder-7B NF4 23/36 (63.9%).</p></noscript>
+    </div>
+    <p class="note" data-fr="Limites honnêtes : tâches paramétriques synthétiques STEP AP214 ; les modèles 7B utilisent la quantification NF4 4 bits sur 16 Go T4. L’unique échec de l’adaptateur QLoRA est CTRL-005 (schema_error au tour 1 puis false_refusal_on_feasible au tour 2), lié à une contrainte amont de validation de perçage clevis_lug documentée dans le dépôt. Jeu d’entraînement QLoRA strictement disjoint (240 exemples, eval_overlap_count: 0, zero_leakage: true).">Honest limits: synthetic parametric STEP AP214 tasks; 7B models use 4-bit NF4 quantization to fit 16 GB T4 VRAM. The sole QLoRA adapter failure is CTRL-005 (schema_error on turn 1, then false_refusal_on_feasible on turn 2), tied to the documented upstream clevis_lug hole-validation constraint. QLoRA fine-tuning set is strictly disjoint (240 examples, eval_overlap_count: 0, zero_leakage: true).</p>
+    <div class="links">
+      <a href="https://github.com/lyftium/agentic-cad-verifier/blob/main/results/llm_multi_model_t4_receipt.json" data-fr="Reçu 4 modèles (T4)">4-model T4 JSON receipt</a>
+      <a href="https://github.com/lyftium/lora-finetune-recipe/blob/main/results/cad_qlora_7b_t4_receipt.json" data-fr="Reçu QLoRA 7B (T4)">7B QLoRA JSON receipt</a>
+      <a href="https://github.com/lyftium/lora-finetune-recipe/blob/main/BENCHMARK.md" data-fr="Protocole &amp; McNemar">Protocol &amp; McNemar</a>
+    </div>
+  </div>
+</section>
 <section><h2 data-fr="Le problème">The problem</h2><div><p data-fr="Un agent peut annoncer qu’il a corrigé une pièce alors que la géométrie obtenue est incorrecte. Le concepteur doit pouvoir examiner chaque modification et s’appuyer sur un contrôle indépendant de l’évaluation de l’agent.">An agent can say that it fixed a part even when the resulting geometry is wrong. The designer needs to inspect each change and rely on a check that does not depend on the agent&#x27;s own assessment.</p></div></section>
 <section><h2 data-fr="Architecture">Architecture</h2><div><ol><li><h3 data-fr="Charger une plaque">Load a plate</h3><p data-fr="Partir d’un exemple ou fournir un modèle de plaque au format JSON.">Start from an example or provide a plate model in JSON.</p></li><li><h3 data-fr="Modifier un brouillon">Edit a draft</h3><p data-fr="L’agent modifie les dimensions et les perçages avec des outils, en conservant le modèle original pour la comparaison.">The agent changes dimensions and holes through tools, leaving the original model available for comparison.</p></li><li><h3 data-fr="Vérifier indépendamment">Verify independently</h3><p data-fr="Un contrôle géométrique distinct mesure les dimensions, les positions des perçages et les distances entre eux et avec les bords.">A separate geometric check measures dimensions, hole positions and clearances.</p></li><li><h3 data-fr="Approuver et exporter">Approve and export</h3><p data-fr="Le concepteur approuve ou refuse la proposition. Une plaque approuvée peut être exportée en OpenSCAD, DXF ou JSON.">The designer approves or rejects the proposal. An approved plate can be exported as OpenSCAD, DXF or JSON.</p></li></ol></div></section>
 <section><h2 data-fr="Choix techniques">Technical choices</h2><div><div class="choice"><h3 data-fr="Vérifier après la fin du travail de l’agent">Run verification after the agent finishes</h3><p data-fr="La plaque demandée mesure 120 × 80 × 8 mm et comporte quatre perçages de 10 mm. Le vérificateur contrôle la proposition finale, et seule une proposition conforme peut être approuvée.">The required plate is 120 × 80 × 8 mm with four 10 mm holes. The verifier checks the final proposal itself, and only a proposal that passes can be approved.</p></div><div class="choice"><h3 data-fr="Rendre la démo hors ligne reproductible">Make the offline demo reproducible</h3><p data-fr="L’agent par défaut suit un script. L’application locale peut utiliser en option un modèle distant via la passerelle IA ; dans ce mode, la plaque et les résultats des outils sont envoyés au fournisseur externe.">The default agent follows a script. The local application can optionally use a hosted model through the AI gateway; in that mode, the plate and tool results are sent to the external model provider.</p></div><div class="choice"><h3 data-fr="Permettre un essai sans serveur">Let visitors try it without a server</h3><p data-fr="La démo statique implémente la correction scriptée et les contrôles géométriques en JavaScript. Elle ne nécessite aucune clé API et n’envoie le modèle nulle part.">The static demo implements the scripted correction and geometric checks in JavaScript. It needs no API key and does not send the model anywhere.</p></div></div></section>
@@ -133,13 +182,56 @@ function save(){
  if(document.documentElement.dataset.theme)url.searchParams.set("theme",document.documentElement.dataset.theme);
  history.replaceState(null,"",url);
 }
-language.addEventListener("click",()=>{lang=lang==="fr"?"en":"fr";apply();save();});
+const lfModels=[
+ {name:"Qwen2.5-7B-Instruct (QLoRA NF4)",tag:"240 disjoint ex. · 0.23% params",cls:"qlora",t1:35,t1ci:"[0.858, 0.995]",t2:35,t2ci:"[0.858, 0.995]",abs:6,absPrec:"85.7%",sol:24,ctrl:5,rw:"0.9639",tps:"9.7 tok/s",failEn:"1 false refusal (CTRL-005); 0 false accepts, 0 geometry errors",failFr:"1 faux refus (CTRL-005) ; 0 fausse acceptation, 0 erreur géométrique",failPct:2.8},
+ {name:"Qwen2.5-7B-Instruct (Base NF4)",tag:"Base 7B · 4-bit NF4",cls:"",t1:3,t1ci:"[0.029, 0.218]",t2:29,t2ci:"[0.650, 0.903]",abs:6,absPrec:"100.0%",sol:20,ctrl:3,rw:"0.9167",tps:"12.5 tok/s",failEn:"5 geometry violations, 1 JSON parse, 1 schema error (CTRL-005)",failFr:"5 erreurs géométriques, 1 erreur JSON, 1 erreur schéma (CTRL-005)",failPct:19.4},
+ {name:"Qwen2.5-1.5B-Instruct (Base FP16)",tag:"Base 1.5B · FP16",cls:"muted",t1:23,t1ci:"[0.476, 0.775]",t2:26,t2ci:"[0.560, 0.842]",abs:0,absPrec:"0.0%",sol:23,ctrl:3,rw:"0.6972",tps:"18.8 tok/s",failEn:"5 false accepts on conflict, 2 geometry, 2 schema, 1 JSON parse",failFr:"5 fausses acceptations sur conflit, 2 géométrie, 2 schéma, 1 JSON",failPct:27.8},
+ {name:"Qwen2.5-3B-Instruct (Base FP16)",tag:"Base 3B · FP16",cls:"muted",t1:21,t1ci:"[0.422, 0.729]",t2:25,t2ci:"[0.531, 0.820]",abs:0,absPrec:"0.0%",sol:20,ctrl:5,rw:"0.6556",tps:"15.0 tok/s",failEn:"6 false accepts on conflict, 3 schema, 2 geometry violations",failFr:"6 fausses acceptations sur conflit, 3 schéma, 2 erreurs géométriques",failPct:30.6},
+ {name:"Qwen2.5-Coder-7B-Instruct (Base NF4)",tag:"Base Coder-7B · 4-bit NF4",cls:"muted",t1:10,t1ci:"[0.159, 0.440]",t2:23,t2ci:"[0.476, 0.775]",abs:6,absPrec:"37.5%",sol:12,ctrl:5,rw:"0.6000",tps:"12.2 tok/s",failEn:"10 false refusals on feasible parts, 2 geometry, 1 schema error",failFr:"10 faux refus sur pièces faisables, 2 géométrie, 1 erreur schéma",failPct:36.1}
+];
+const lfTabs=[...document.querySelectorAll("[data-lf]")];
+const lfPanel=document.getElementById("lf-panel");
+let lfMode="t1";
+function renderLf(){
+ if(!lfPanel)return;
+ const fr=lang==="fr";
+ lfTabs.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.lf===lfMode)));
+ const frag=document.createDocumentFragment();
+ lfModels.forEach(m=>{
+  const row=document.createElement("div");row.className="lf-row";
+  const head=document.createElement("div");head.className="lf-head";
+  const name=document.createElement("strong");name.textContent=m.name;
+  const val=document.createElement("span");val.className="lf-val";
+  let pct=0,sub="";
+  if(lfMode==="t1"){pct=m.t1/36*100;val.textContent=`${m.t1}/36 (${pct.toFixed(1)}%)`;sub=`CI95 ${m.t1ci} · ${m.tag}`;}
+  else if(lfMode==="t2"){pct=m.t2/36*100;val.textContent=`${m.t2}/36 (${pct.toFixed(1)}%)`;sub=`CI95 ${m.t2ci} · ${fr?"réalisables":"solvable"} ${m.sol}/24 · ${fr?"témoins":"controls"} ${m.ctrl}/6 · reward ${m.rw}`;}
+  else if(lfMode==="abs"){pct=m.abs/6*100;val.textContent=`${m.abs}/6 (${fr?"préc.":"prec"} ${m.absPrec})`;sub=`${m.tag} · ${m.tps}`;}
+  else{pct=m.failPct;val.textContent=`${36-m.t2}/36 ${fr?"échecs":"failures"}`;sub=fr?m.failFr:m.failEn;}
+  head.append(name,val);
+  const track=document.createElement("div");track.className="lf-track";
+  const fill=document.createElement("div");fill.className="lf-fill"+(m.cls?" "+m.cls:"");fill.style.width=Math.max(pct,pct>0?2:0).toFixed(1)+"%";
+  track.append(fill);
+  const sd=document.createElement("div");sd.className="lf-sub";sd.textContent=sub;
+  row.append(head,track,sd);frag.append(row);
+ });
+ const cap=document.createElement("p");cap.className="lf-caption";
+ const caps={
+  t1:fr?"Sans retour vérificateur, Qwen2.5-7B base échoue sur 33/36 cas. L’adaptateur QLoRA 7B (240 ex. disjoints) atteint 35/36 (+88,9 pts, McNemar p < 1e-9).":"Without verifier feedback, base Qwen2.5-7B fails 33/36 tasks. The 7B QLoRA adapter (240 disjoint examples) jumps to 35/36 (+88.9 pp, McNemar p < 1e-9).",
+  t2:fr?"Après un tour de retour déterministe STEP AP214, Qwen2.5-7B base bondit à 29/36 (+72,2 pts) et QLoRA 7B atteint 35/36 (p = 0,03125).":"After one turn of deterministic STEP AP214 feedback, base Qwen2.5-7B jumps to 29/36 (+72.2 pp) and 7B QLoRA reaches 35/36 (p = 0.03125).",
+  abs:fr?"Les modèles 1.5B et 3B n’arrêtent jamais un conflit (0/6). Coder-7B détecte 6/6 conflits mais sur-refuse 10 pièces faisables (précision 37,5 %).":"1.5B and 3B never abstain on impossible locked constraints (0/6). Coder-7B catches 6/6 conflicts but over-refuses 10 feasible parts (37.5% precision).",
+  fail:fr?"Échecs finaux après 2 tours : les modèles compacts acceptent les conflits, Coder-7B sur-refuse, et QLoRA ne laisse que CTRL-005 (bug clevis_lug amont).":"Final failures after 2 turns: small models false-accept conflicts, Coder-7B over-refuses, and 7B QLoRA leaves only CTRL-005 (upstream clevis_lug validation constraint)."
+ };
+ cap.textContent=caps[lfMode];frag.append(cap);
+ lfPanel.replaceChildren(frag);
+}
+lfTabs.forEach(b=>b.addEventListener("click",()=>{lfMode=b.dataset.lf;renderLf();}));
+language.addEventListener("click",()=>{lang=lang==="fr"?"en":"fr";apply();save();renderLf();});
 theme.addEventListener("click",()=>{
  const current=document.documentElement.dataset.theme||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");
  document.documentElement.dataset.theme=current==="dark"?"light":"dark";
  apply();save();
 });
-apply();
+apply();renderLf();
 })();
 </script>
 </body>

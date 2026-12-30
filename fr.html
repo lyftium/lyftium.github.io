@@ -45,7 +45,7 @@ addEventListener('hashchange',followStudyLink);
 <main id="content" class="wrap">
   <div class="intro">
     <div>
-      <div class="where"><i></i> IA Aéronautique <span>/</span> FR · EN</div>
+      <div class="where"><i></i> IA Aéronautique <span>/</span> CATIA V5 · IA appliquée</div>
       <h1>Vision &amp; IA<br><em>en aéronautique</em><span>.</span></h1>
       <p>Je conçois des structures d’avion sous CATIA V5. J’ai créé VERICAD pour relire les plans et je développe des tests pour repérer les erreurs des assistants de CAO et du suivi vidéo.</p>
       <div class="actions">
@@ -94,22 +94,22 @@ addEventListener('hashchange',followStudyLink);
   </div>
   <ul class="studies" aria-label="Études de cas et code source">
     <li>
-      <strong><span aria-hidden="true">01</span>Évaluation CAO<em class="study-stat">24/24 + 6/6</em></strong>
-      <p>Deux méthodes corrigent les 24 pièces. Une seule signale les six conflits de conception.</p>
-      <div><a href="case-cad-repair.html?lang=fr#evaluation">Comparer <span aria-hidden="true">→</span></a>
-        <a href="https://github.com/lyftium/agentic-cad-verifier" aria-label="Évaluation CAO · GitHub">GitHub <span aria-hidden="true">↗</span></a></div>
+      <strong><span aria-hidden="true">01</span>Éval LLM CAO &amp; QLoRA<em class="study-stat">8,3 % → 97,2 %</em></strong>
+      <p>Éval 4 modèles T4 (Qwen2.5-7B : 8,3 % → 80,6 %, 6/6 arrêts) et QLoRA 7B à 35/36 au tour 1 (p &lt; 1e-9).</p>
+      <div><a href="case-cad-repair.html?lang=fr#llm-frontier">Explorer l’éval <span aria-hidden="true">→</span></a>
+        <a href="https://github.com/lyftium/agentic-cad-verifier" aria-label="Évaluation LLM CAO · GitHub">GitHub <span aria-hidden="true">↗</span></a></div>
     </li>
     <li>
-      <strong><span aria-hidden="true">02</span>Vision par ordinateur<em class="study-stat">138 → 69 confusions</em></strong>
-      <p>Sur 40 séquences synthétiques, les indices visuels réduisent les confusions dans 30 cas. Quatre cas se dégradent.</p>
-      <div><a href="case-tracking.html?lang=fr#identity">Voir le suivi <span aria-hidden="true">→</span></a>
-        <a href="https://github.com/lyftium/edge-uav-tracker-rt" aria-label="Vision par ordinateur · GitHub">GitHub <span aria-hidden="true">↗</span></a></div>
+      <strong><span aria-hidden="true">02</span>IMINT aérien &amp; satellite<em class="study-stat">0,965 mAP@50</em></strong>
+      <p>NWPU VHR-10 satellite (91 % → 100 % tuilage &lt;32² px), VisDrone2019-DET (+13,3 pts) et EKF C++17 (0,417 µs).</p>
+      <div><a href="experiments.html#aerial-imint">Comparer IMINT <span aria-hidden="true">→</span></a>
+        <a href="https://github.com/lyftium/yolo-onnx-edge-benchmark" aria-label="IMINT aérien et satellite · GitHub">GitHub <span aria-hidden="true">↗</span></a></div>
     </li>
     <li>
-      <strong><span aria-hidden="true">03</span>Agents IA<em class="study-stat">0,6561 nDCG@10</em></strong>
-      <p>Sur six requêtes enregistrées, trois ont abouti, deux ont été bloquées et une a nécessité un accord humain.</p>
-      <div><a href="agent.html">Revoir les tests <span aria-hidden="true">→</span></a>
-        <a href="https://github.com/lyftium/agent-gateway-stack" aria-label="Agents IA · GitHub">GitHub <span aria-hidden="true">↗</span></a></div>
+      <strong><span aria-hidden="true">03</span>Passerelle agent &amp; UI<em class="study-stat">React 19 + FastAPI</em></strong>
+      <p>Outils typés, RAG hybride (0,6561 nDCG@10), citations 24/24, RBAC, audit SHA-256, Postgres HA &amp; Helm/Argo CD.</p>
+      <div><a href="demos/agent-studio/index.html">Studio React/TS <span aria-hidden="true">→</span></a>
+        <a href="agent.html" aria-label="Rejouer les requêtes">Rejeu <span aria-hidden="true">↗</span></a></div>
     </li>
   </ul>
   <section id="work">
@@ -163,13 +163,13 @@ addEventListener('hashchange',followStudyLink);
     </script>
     <div class="work-grid">
       <article id="vision">
-        <a class="preview airport" href="experiments.html#airport">
+        <a class="preview airport" href="experiments.html#aerial-imint">
           <img alt="Voiture devant un avion au coucher du soleil" width="2000" height="1333" src="assets/munich.jpg">
           <span class="box"><span>auto 0,31</span></span>
-          <span class="film">YOLO11n &nbsp;/&nbsp; FP32</span>
+          <span class="film">NWPU 0,965 · VisDrone +13,3 pts</span>
         </a>
-        <h3><a href="experiments.html#vision">Détection sur processeur <span aria-hidden="true">↗</span></a></h3>
-        <p>Sur 512 images, le modèle INT8 mixte réduit le temps médian de calcul de 36 % et manque 175 objets de plus que le modèle FP32.</p>
+        <h3><a href="experiments.html#aerial-imint">IMINT satellite &amp; détection embarquée <span aria-hidden="true">↗</span></a></h3>
+        <p>NWPU VHR-10 atteint 0,965 mAP@50 (91 % → 100 % en tuilage &lt;32² px) ; VisDrone2019-DET gagne +13,3 pts. Sur 512 images COCO, INT8 mixte réduit la latence CPU de 36 % (175 objets manqués).</p>
         <div class="stack">C++17 · ONNX Runtime · TensorRT · VisDrone · NWPU VHR-10</div>
       </article>
       <article id="ml-platform">
@@ -191,9 +191,9 @@ addEventListener('hashchange',followStudyLink);
         <div class="stack">vLLM · AWQ · NVIDIA Tesla T4</div>
       </article>
       <article id="agents">
-        <a class="preview chart" href="agent.html">
+        <a class="preview chart" href="demos/agent-studio/index.html">
           <svg viewBox="0 0 560 340" role="img" aria-label="Six requêtes Qwen2.5 enregistrées : trois appels réussis, deux refusés à la validation et un mis en pause pour approbation humaine.">
-            <text x="35" y="41" font-size="19" font-weight="500">Agent à outils · 6 exécutions Qwen2.5</text>
+            <text x="35" y="41" font-size="19" font-weight="500">Studio React 19 · 6 exécutions Qwen2.5</text>
             <g font-size="15" text-anchor="middle">
               <rect x="44" y="88" width="136" height="84" rx="8" fill="#0c1e2d" stroke="#294a60"/>
               <text x="112" y="124" font-weight="550">3 réussis</text>
@@ -212,26 +212,26 @@ addEventListener('hashchange',followStudyLink);
             <text x="380" y="283" font-size="16" font-weight="550" fill="#60f5ff">0,6561 nDCG@10</text>
           </svg>
         </a>
-        <h3><a href="agent.html">Passerelle agent &amp; RAG <span aria-hidden="true">↗</span></a></h3>
-        <p>Séparation entre accès modèle et exécution des outils avec contrôle d’arguments, recherche hybride, vérification de citations et arrêt pour approbation humaine.</p>
+        <h3><a href="demos/agent-studio/index.html">Passerelle agent &amp; Studio React/TS <span aria-hidden="true">↗</span></a></h3>
+        <p>Studio interactif React 19 + TypeScript strict sur passerelle FastAPI : RAG hybride, RBAC, audit SHA-256, Postgres 16 HA, Prometheus/Grafana et validation humaine. <a class="textlink" href="agent.html">Rejeu 6 appels →</a></p>
         <div class="stack">Python · FastAPI · React · TypeScript · Postgres · Prometheus · Helm · RAG</div>
       </article>
       <article id="adaptation">
-        <a class="preview chart" href="demos/lora-explorer/index.html">
-          <svg viewBox="0 0 560 340" role="img" aria-label="Réponses exactes sur 100 cas synthétiques. Avec le schéma seul, 3 pour le modèle de base et 4 après adaptation. Avec trois exemples, 80 et 96.">
-            <text x="30" y="40" font-size="21" font-weight="550">Réponses exactes sur 100</text>
-            <g font-size="17"><circle cx="37" cy="71" r="6" fill="#60f5ff"/><text x="51" y="77">Modèle de base</text><circle cx="237" cy="71" r="6" fill="#ff6934"/><text x="251" y="77">LoRA</text></g>
-            <path d="M74 112H514M74 197H514M74 282H514" stroke="#1e3a4e" stroke-dasharray="3 5"/>
-            <g font-size="16" text-anchor="end" fill="#9db9cc"><text x="58" y="118">100</text><text x="58" y="203">50</text><text x="58" y="288">0</text></g>
-            <rect x="115" y="276.9" width="64" height="5.1" fill="#60f5ff"/><text x="147" y="266.9" font-size="19" font-weight="600" text-anchor="middle">3</text>
-            <rect x="193" y="275.2" width="64" height="6.8" fill="#ff6934"/><text x="225" y="265.2" font-size="19" font-weight="600" text-anchor="middle">4</text>
-            <rect x="333" y="146" width="64" height="136" fill="#60f5ff"/><text x="365" y="136" font-size="19" font-weight="600" text-anchor="middle">80</text>
-            <rect x="411" y="118.8" width="64" height="163.2" fill="#ff6934"/><text x="443" y="108.8" font-size="19" font-weight="600" text-anchor="middle">96</text>
-            <g font-size="18" text-anchor="middle"><text x="186" y="314">Schéma seul</text><text x="404" y="314">Trois exemples</text></g>
+        <a class="preview chart" href="case-cad-repair.html?lang=fr#llm-frontier">
+          <svg viewBox="0 0 560 340" role="img" aria-label="Deux tâches distinctes : LoRA 0,5B passe de 80 à 96 sur 100 cas JSON. QLoRA 7B NF4 passe de 8,3 à 97,2 % au tour 1 sur 36 tâches CAO STEP AP214.">
+            <text x="30" y="38" font-size="18" font-weight="500">Deux tâches distinctes (non cumulées)</text>
+            <g font-size="15"><circle cx="37" cy="68" r="5" fill="#60f5ff"/><text x="49" y="73">Modèle de base</text><circle cx="215" cy="68" r="5" fill="#ff6934"/><text x="227" y="73">LoRA / QLoRA</text></g>
+            <path d="M74 106H514M74 193H514M74 280H514" stroke="#1e3a4e" stroke-dasharray="3 5"/>
+            <g font-size="15" text-anchor="end" fill="#9db9cc"><text x="58" y="112">100%</text><text x="58" y="199">50%</text><text x="58" y="286">0%</text></g>
+            <rect x="112" y="140.8" width="64" height="139.2" fill="#60f5ff"/><text x="144" y="130" font-size="17" font-weight="600" text-anchor="middle">80,0%</text>
+            <rect x="190" y="113.0" width="64" height="167.0" fill="#ff6934"/><text x="222" y="102" font-size="17" font-weight="600" text-anchor="middle">96,0%</text>
+            <rect x="330" y="265.5" width="64" height="14.5" fill="#60f5ff"/><text x="362" y="255" font-size="17" font-weight="600" text-anchor="middle">8,3%</text>
+            <rect x="408" y="110.9" width="64" height="169.1" fill="#ff6934"/><text x="440" y="100" font-size="17" font-weight="600" text-anchor="middle">97,2%</text>
+            <g font-size="15" text-anchor="middle"><text x="183" y="308">0,5B JSON (3 ex.)</text><text x="183" y="328" fill="#9db9cc" font-size="13">n=100 · LoRA</text><text x="401" y="308">7B CAO tour 1</text><text x="401" y="328" fill="#9db9cc" font-size="13">n=36 · QLoRA NF4</text></g>
           </svg>
         </a>
-        <h3><a href="demos/lora-explorer/index.html">L’effet de LoRA&nbsp;<span aria-hidden="true">↗</span></a></h3>
-        <p>Sur 100 cas synthétiques, l’adaptation du modèle apporte une réponse exacte de plus avec le schéma seul. Avec les mêmes trois exemples dans les deux consignes, elle en apporte 16.</p>
+        <h3><a href="case-cad-repair.html?lang=fr#llm-frontier">Post-entraînement LoRA &amp; QLoRA 7B <span aria-hidden="true">↗</span></a></h3>
+        <p>0,5B JSON (3 ex.) passe de 80 % → 96 % (n=100). QLoRA 7B NF4 porte les tâches CAO STEP AP214 inédites au tour 1 de 8,3 % → 97,2 % (35/36, p &lt; 1e-9). <a class="textlink" href="demos/lora-explorer/index.html">Explorateur 0,5B →</a></p>
         <div class="stack">PyTorch · LoRA · QLoRA 7B · <a class="textlink" href="https://github.com/lyftium/lora-finetune-recipe/blob/main/BENCHMARK.md">Protocole ↗</a></div>
       </article>
     </div>
@@ -308,8 +308,9 @@ addEventListener('hashchange',followStudyLink);
         </div>
       </div>
       <nav class="deck-tracks" aria-label="Accès rapides">
-        <a href="case-cad-repair.html?lang=fr#evaluation">Évals CAO &amp; RLVR <span aria-hidden="true">↗</span></a>
-        <a href="demos/perception/fusion/index.html">Suivi 3D &amp; Fusion <span aria-hidden="true">↗</span></a>
+        <a href="case-cad-repair.html?lang=fr#llm-frontier">Évals LLM CAO &amp; QLoRA <span aria-hidden="true">↗</span></a>
+        <a href="demos/agent-studio/index.html">Studio React/TS Agent <span aria-hidden="true">↗</span></a>
+        <a href="experiments.html#aerial-imint">IMINT aérien &amp; satellite <span aria-hidden="true">↗</span></a>
         <a href="demos/vericad/index.html">Atelier CAO (5 flux) <span aria-hidden="true">↗</span></a>
         <a href="lyftium.pdf">Résumé PDF <span aria-hidden="true">↓</span></a>
       </nav>

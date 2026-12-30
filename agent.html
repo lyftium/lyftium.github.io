@@ -48,6 +48,7 @@
   <div class="kicker">Applied AI / Recorded evaluation</div>
   <h1>Six tool calls through an approval gateway</h1>
   <p>I built a FastAPI agent that checks a model’s proposed action before running a tool. Choose a request to see how the system handled it. This replay uses saved results and never submits a job.</p>
+  <p><a href="demos/agent-studio/index.html" style="display:inline-block;background:#006356;color:white;padding:.65rem 1rem;border-radius:.45rem;font-weight:600;text-decoration:none">Launch live React 19 + TypeScript Studio →</a></p>
   <noscript><style>.deck{display:none}</style><p>The simulation request paused for approval. The tool rejected a conversion from mass to length and an altitude outside its range. The remaining three calculations succeeded.</p></noscript>
   <div class="deck">
     <div class="options" role="group" aria-label="Recorded requests">
@@ -110,7 +111,7 @@
   <h2>RBAC, tamper-evident audit &amp; drift monitoring</h2>
   <p>A zero-dependency governance module (<code>governance.py</code>) sits in front of tool execution and telemetry streams: least-privilege role ACLs (<code>viewer</code>, <code>engineer</code>, <code>approver</code>, <code>admin</code>), an append-only SQLite SHA-256 hash-chained audit ledger, per-tenant FinOps budget cutoffs, and a Population Stability Index (PSI) + p95 latency drift gate.</p>
   <p class="note">Measured on CPU (local SQLite fsync, seed 42): <strong>10/10</strong> RBAC allow/deny cases · <strong>496.0 µs</strong> p50 audit write (1,097.3 µs p95, row-100 tamper detected via <code>entry_hash_mismatch</code>) · FinOps cap <code>$0.01</code> rejected request #4 · drift monitor separated normal (<code>PSI 0.049</code>, <code>ok</code>) from shifted load (<code>PSI 6.479</code>, <code>p95_ratio 1.676</code>, <code>alert</code>). Single-node SQLite and synthetic Gaussian latencies only.</p>
-  <p><a href="https://github.com/lyftium/agent-gateway-stack/blob/main/results/governance_drift_receipt.json">Governance receipt</a> · <a href="https://github.com/lyftium/agent-gateway-stack/tree/main/web">React/TS Studio</a> · <a href="https://github.com/lyftium/agent-gateway-stack/blob/main/src/agent_stack/gateway/governance.py">Python module</a> · <a href="https://github.com/lyftium/agent-gateway-stack/blob/main/tests/test_governance.py">Tests</a></p>
+  <p><a href="demos/agent-studio/index.html">Launch live React 19 + TypeScript Studio →</a> · <a href="https://github.com/lyftium/agent-gateway-stack/blob/main/results/governance_drift_receipt.json">Governance receipt</a> · <a href="https://github.com/lyftium/agent-gateway-stack/blob/main/src/agent_stack/gateway/postgres_schema.sql">Postgres 16 HA DDL</a> · <a href="https://github.com/lyftium/agent-gateway-stack/blob/main/docker-compose.prod.yaml">docker-compose.prod.yaml</a> · <a href="https://github.com/lyftium/agent-gateway-stack/tree/main/deploy/monitoring">Prometheus/Grafana</a> · <a href="https://github.com/lyftium/agent-gateway-stack/blob/main/tests/test_governance.py">Tests</a></p>
 </section>
 </main>
 <footer><span>Aerospace AI &amp; CAD verification</span><a href="mailto:contact@lyftium.com">contact@lyftium.com</a></footer>

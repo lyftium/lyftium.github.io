@@ -366,7 +366,7 @@
 <main id="content">
 <h1>Engineering experiments</h1>
 <nav class="study-links" aria-label="Experiments">
-<a href="projects.html#projects">Interactive demos</a><a href="#vision">Object detection</a><a href="#frame-budget">C++ latency</a><a href="#gpu-replay">TensorRT</a><a href="#ml-platform">vLLM</a><a href="#inspection">Solar inspection</a><a href="agent.html">Agent replay</a><a href="#scores">Results</a>
+<a href="projects.html#projects">Interactive demos</a><a href="#vision">Object detection</a><a href="#aerial-imint">Aerial &amp; satellite IMINT</a><a href="#frame-budget">C++ latency</a><a href="#gpu-replay">TensorRT</a><a href="#ml-platform">vLLM</a><a href="#inspection">Solar inspection</a><a href="agent.html">Agent replay</a><a href="#scores">Results</a>
 </nav>
 <noscript><style>.metrics,.rate,.gpu-controls,.experiment{display:none!important}</style><p>Recorded results are shown below. Interactive comparisons require JavaScript.</p></noscript>
     <h2 id="work">Vision benchmarks</h2>
@@ -519,6 +519,80 @@
         <a href="https://github.com/lyftium/yolo-onnx-edge-benchmark/blob/main/results/yolo11_vs_rtdetr_t4.json">Inspect raw T4 Pareto receipt ↗</a>
       </div>
     </section>
+    <section class="track" id="aerial-imint" aria-labelledby="imint-title">
+      <div>
+        <div class="eyebrow">Real aerial &amp; satellite IMINT · Tesla T4 · zero leakage</div>
+        <h3 id="imint-title">NWPU VHR-10 satellite &amp; VisDrone2019-DET tiling</h3>
+        <p>On SHA-256-disjoint <strong>NWPU VHR-10</strong> satellite imagery (<code>520/130</code>, 10 geospatial classes, 25 epochs), <strong>RT-DETR-L</strong> hit <strong>0.9646 mAP@50</strong> (<code>47.02 ms</code> FP16), <strong>YOLO11m</strong> hit <strong>0.6528 mAP@50-95</strong> at <strong>2.77× faster</strong> latency (<code>16.95 ms</code>), and <code>2×2</code> overlapping tiling lifted <code>YOLO11n</code> <code>&lt;32² px</code> recall from <strong>91.11% → 100.0%</strong> (precision <code>0.9153 → 0.7302</code>).</p>
+        <p class="hint">On sequence-grouped <strong>VisDrone2019-DET</strong> (<code>800/200</code>, <code>67%</code> <code>&lt;32² px</code> targets), <code>2×2</code> tiling lifted small-object recall <strong>+12.51 pp</strong> baseline (<code>20.0% → 32.5%</code>) and <strong>+13.28 pp</strong> distilled (<code>20.8% → 34.1%</code>).</p>
+        <p><a class="action" href="https://github.com/lyftium/yolo-onnx-edge-benchmark/blob/main/results/nwpu_vhr10_imint_t4.json">NWPU VHR-10 JSON</a> <a href="https://github.com/lyftium/yolo-onnx-edge-benchmark/blob/main/results/visdrone_distill_tiling_t4.json">VisDrone T4 JSON ↗</a></p>
+      </div>
+      <div class="chart">
+        <div class="eyebrow">Interactive T4 IMINT &amp; tiling explorer</div>
+        <div class="metrics" role="group" aria-label="Compare IMINT benchmarks">
+          <button type="button" data-imint="nwpu" aria-pressed="true">NWPU models</button>
+          <button type="button" data-imint="classes" aria-pressed="false">Per-class AP@50</button>
+          <button type="button" data-imint="tiling" aria-pressed="false">2×2 tiling</button>
+        </div>
+        <div id="imint-chart" aria-live="polite" aria-atomic="true"></div>
+        <noscript>NWPU VHR-10: RT-DETR-L 0.9646 mAP@50 (47.0 ms), YOLO11m 0.9562 (17.0 ms), YOLO11n 0.9346 (13.0 ms). 2×2 tiling lifted NWPU &lt;32² px recall 91.1% → 100.0% and VisDrone +12.51 pp / +13.28 pp.</noscript>
+      </div>
+    </section>
+    <script>
+      const imintViews = {
+        nwpu: {
+          rows: [
+            ["RT-DETR-L (FP16 · 47.0 ms)", 96.46, "0.9646 mAP@50 · 0.6513 mAP@50-95"],
+            ["YOLO11m (FP16 · 16.95 ms)", 95.62, "0.9562 mAP@50 · 0.6528 mAP@50-95"],
+            ["YOLO11n (FP16 · 13.01 ms)", 93.46, "0.9346 mAP@50 · 76.9 FPS"]
+          ],
+          note: "NWPU VHR-10 (520 train / 130 val, SHA-256 disjoint, 25 epochs on Tesla T4). Horizontal boxes, not oriented OBB."
+        },
+        classes: {
+          rows: [
+            ["airplane (RT-DETR-L)", 99.99, "0.9999"],
+            ["storage_tank (RT-DETR-L)", 99.99, "0.9999"],
+            ["baseball_diamond (RT-DETR-L)", 99.73, "0.9973"],
+            ["tennis_court (RT-DETR-L)", 99.68, "0.9968"],
+            ["vehicle (RT-DETR-L)", 95.90, "0.9590"],
+            ["harbor (RT-DETR-L)", 92.06, "0.9206"],
+            ["ship (RT-DETR-L)", 90.05, "0.9005"],
+            ["bridge (RT-DETR-L)", 89.89, "0.8989"]
+          ],
+          note: "RT-DETR-L per-class AP@50 on the 130-image SHA-256-disjoint NWPU VHR-10 validation split (ground_track_field 0.9962, basketball_court 0.9767)."
+        },
+        tiling: {
+          rows: [
+            ["NWPU YOLO11n · full 640", 91.11, "91.11% (<32² recall · P 0.915)"],
+            ["NWPU YOLO11n · 2×2 tiled", 100.0, "100.0% (+8.89 pp · P 0.730)"],
+            ["VisDrone base · full 640", 20.03, "20.03% (<32² recall · 16.9 ms)"],
+            ["VisDrone base · 2×2 tiled", 32.54, "32.54% (+12.51 pp · 21.6 ms)"],
+            ["VisDrone KD · full 640", 20.80, "20.80% (<32² recall · 18.8 ms)"],
+            ["VisDrone KD · 2×2 tiled", 34.08, "34.08% (+13.28 pp · 23.6 ms)"]
+          ],
+          note: "2×2 overlapping tiles (20% overlap) recover tiny overhead targets at the cost of extra false positives and tile latency."
+        }
+      };
+      const imintBtns = document.querySelectorAll('[data-imint]');
+      function renderImint(key) {
+        imintBtns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.imint === key)));
+        const v = imintViews[key];
+        const nodes = [];
+        for (const [label, pct, txt] of v.rows) {
+          const row = document.createElement('div'); row.className = 'measure';
+          const b = document.createElement('b'); b.textContent = txt;
+          row.append(label, b);
+          const bar = document.createElement('span'); bar.className = 'bar';
+          const fill = document.createElement('span'); fill.style.setProperty('--value', pct + '%');
+          bar.append(fill);
+          nodes.push(row, bar);
+        }
+        const note = document.createElement('p'); note.className = 'hint'; note.textContent = v.note;
+        document.getElementById('imint-chart').replaceChildren(...nodes, note);
+      }
+      imintBtns.forEach(b => b.addEventListener('click', () => renderImint(b.dataset.imint)));
+      renderImint('nwpu');
+    </script>
     <h2>Model serving</h2>
     <section class="track" id="ml-platform">
       <div>
