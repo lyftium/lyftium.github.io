@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -67,6 +67,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 48px}.next{display:grid;g
 @media(max-width:600px){.lf-stats{grid-template-columns:1fr}}
 </style>
 <link rel="icon" type="image/svg+xml" href="assets/mark.svg">
+<link rel="stylesheet" href="study.css">
 </head>
 <body>
 <header><a data-localized href="index.html#projects">← <svg class="lyftium-logo" xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 86 78" aria-hidden="true" focusable="false" style="display:inline-block;flex:none;vertical-align:middle"><path d="M40.66 3.26 Q41.76 1.35 43.96 1.35 L58.61 1.35 Q60.81 1.35 59.71 3.26 L31.89 51.44 Q30.79 53.35 28.59 53.35 L13.94 53.35 Q11.74 53.35 12.84 51.44 Z" fill="#3b82f6"/><path d="M67.56 3.26 Q68.66 1.35 70.86 1.35 L85.52 1.35 Q87.72 1.35 86.62 3.26 L58.79 51.44 Q57.69 53.35 55.49 53.35 L40.84 53.35 Q38.64 53.35 39.74 51.44 Z" fill="#38bdf8"/><path d="M6.71 62.06 Q7.81 60.15 10.01 60.15 L79.61 60.15 Q81.81 60.15 80.71 62.06 L73.38 74.74 Q72.28 76.65 70.08 76.65 L0.48 76.65 Q-1.72 76.65 -0.62 74.74 Z" fill="#1d4ed8"/></svg> <span data-fr="Retour à l’accueil">Back to home</span></a><div class="controls"><button id="language" type="button" aria-label="Passer en français">FR</button><button id="theme" type="button"><span data-fr="Thème">Theme</span></button></div></header>
@@ -123,25 +124,27 @@ footer{border-top:1px solid var(--line);padding:28px 0 48px}.next{display:grid;g
 <section id="llm-frontier">
   <h2 data-fr="Évaluation LLM live &amp; QLoRA 7B sur Tesla T4">Live LLM eval &amp; 7B QLoRA on Tesla T4</h2>
   <div>
-    <span class="eyebrow" data-fr="5 exécutions open-weight · 36 tâches STEP AP214 · décodage glouton (T=0)">5 open-weight runs · 36 STEP AP214 tasks · greedy decoding (T=0)</span>
-    <p data-fr="Même suite de 36 tâches (24 réalisables, 6 conflits de contraintes, 6 témoins réalisables appariés), évaluée sur Tesla T4 avec jusqu’à 2 tours de retour du vérificateur déterministe STEP AP214. Cliquez sur une métrique pour comparer les 4 modèles de base et l’adaptateur QLoRA 7B NF4.">Same 36-task suite (24 solvable, 6 conflicting locked constraints, 6 paired feasible controls), scored on a Tesla T4 with up to 2 turns of deterministic STEP AP214 verifier feedback. Select a metric to compare all 4 base models alongside the 4-bit NF4 7B QLoRA adapter.</p>
+    <span class="eyebrow" data-fr="7 exécutions open-weight · 4 paradigmes · 36 tâches STEP AP214">7 open-weight runs · 4 paradigms · 36 STEP AP214 tasks</span>
+    <p data-fr="Même suite de 36 tâches (24 réalisables, 6 conflits de contraintes, 6 témoins réalisables appariés), évaluée sur Tesla T4 avec jusqu’à 2 tours de retour du vérificateur déterministe STEP AP214. Comparez 4 modèles Qwen2.5, Phi-3.5-mini (inter-famille), DeepSeek-R1-Distill-Qwen-7B (raisonnement) et l’adaptateur QLoRA 7B NF4.">Same 36-task suite (24 solvable, 6 conflicting locked constraints, 6 paired feasible controls), scored on a Tesla T4 with up to 2 turns of deterministic STEP AP214 verifier feedback. Compare 4 Qwen2.5 base models, cross-family Phi-3.5-mini, reasoning model DeepSeek-R1-Distill-Qwen-7B, and the 4-bit NF4 7B QLoRA adapter.</p>
     <div class="lf-stats">
       <div class="lf-stat"><b>8.3% → 97.2%</b><span data-fr="QLoRA 7B au tour 1 (3/36 → 35/36, McNemar p &lt; 1e-9)">7B QLoRA turn-1 pass@1 (3/36 → 35/36, McNemar p &lt; 1e-9)</span></div>
-      <div class="lf-stat"><b>80.6% → 97.2%</b><span data-fr="QLoRA 7B au tour 2 (29/36 → 35/36, p = 0,03125)">7B QLoRA turn-2 pass@2 (29/36 → 35/36, p = 0.03125)</span></div>
-      <div class="lf-stat"><b>6/6 · 100%</b><span data-fr="Précision d’arrêt Qwen2.5-7B base (vs 0/6 pour 1.5B/3B)">Qwen2.5-7B base abstention precision (vs 0/6 on 1.5B/3B)</span></div>
+      <div class="lf-stat"><b>32/36 · 88.9%</b><span data-fr="Phi-3.5-mini inter-famille (6/6 arrêts, 520 tok/résolu)">Phi-3.5-mini cross-family pass@2 (6/6 stops, 520 tok/solved)</span></div>
+      <div class="lf-stat"><b>16.5×</b><span data-fr="Coût en jetons R1-7B vs Phi-3.5 (8 566 vs 520 tok/résolu)">R1-7B token cost vs Phi-3.5 (8,566 vs 520 tok/solved)</span></div>
     </div>
     <div class="lf-tabs" role="group" aria-label="CAD LLM metric selector">
       <button type="button" data-lf="t1" aria-pressed="true" data-fr="Tour 1 pass@1">Turn-1 pass@1</button>
       <button type="button" data-lf="t2" aria-pressed="false" data-fr="Tour 2 pass@2">Turn-2 pass@2</button>
       <button type="button" data-lf="abs" aria-pressed="false" data-fr="Arrêt sur conflit">Conflict abstention</button>
       <button type="button" data-lf="fail" aria-pressed="false" data-fr="Taxonomie d’échecs">Failure breakdown</button>
+      <button type="button" data-lf="cost" aria-pressed="false" data-fr="Coût en jetons">Token cost</button>
     </div>
     <div class="lf-panel" id="lf-panel" aria-live="polite" aria-atomic="true">
-      <noscript><p>Turn-2 pass@2: Qwen2.5-7B QLoRA NF4 35/36 (97.2%), Qwen2.5-7B Base NF4 29/36 (80.6%), Qwen2.5-1.5B FP16 26/36 (72.2%), Qwen2.5-3B FP16 25/36 (69.4%), Qwen2.5-Coder-7B NF4 23/36 (63.9%).</p></noscript>
+      <noscript><p>Turn-2 pass@2: Qwen2.5-7B QLoRA NF4 35/36 (97.2%), Phi-3.5-mini FP16 32/36 (88.9%), Qwen2.5-7B Base NF4 29/36 (80.6%), Qwen2.5-1.5B FP16 26/36 (72.2%), Qwen2.5-3B FP16 25/36 (69.4%), Qwen2.5-Coder-7B NF4 23/36 (63.9%), DeepSeek-R1-Distill-Qwen-7B NF4 6/36 (16.7%).</p></noscript>
     </div>
-    <p class="note" data-fr="Limites honnêtes : tâches paramétriques synthétiques STEP AP214 ; les modèles 7B utilisent la quantification NF4 4 bits sur 16 Go T4. L’unique échec de l’adaptateur QLoRA est CTRL-005 (schema_error au tour 1 puis false_refusal_on_feasible au tour 2), lié à une contrainte amont de validation de perçage clevis_lug documentée dans le dépôt. Jeu d’entraînement QLoRA strictement disjoint (240 exemples, eval_overlap_count: 0, zero_leakage: true).">Honest limits: synthetic parametric STEP AP214 tasks; 7B models use 4-bit NF4 quantization to fit 16 GB T4 VRAM. The sole QLoRA adapter failure is CTRL-005 (schema_error on turn 1, then false_refusal_on_feasible on turn 2), tied to the documented upstream clevis_lug hole-validation constraint. QLoRA fine-tuning set is strictly disjoint (240 examples, eval_overlap_count: 0, zero_leakage: true).</p>
+    <p class="note" data-fr="Limites honnêtes : suite synthétique STEP AP214 ; modèles 7B quantifiés NF4 4 bits sur 16 Go T4. Le modèle DeepSeek-R1-Distill-Qwen-7B épuise le plafond de 768 jetons avant de fermer &lt;/think&gt; sur 27/36 tâches (moyenne 755,6 jetons). L’unique échec de QLoRA 7B est CTRL-005 (contrainte amont clevis_lug).">Honest limits: synthetic parametric STEP AP214 tasks; 7B models use 4-bit NF4 on 16 GB T4 VRAM. DeepSeek-R1-Distill-Qwen-7B exhausts the 768-token cap before emitting closing &lt;/think&gt; and JSON on 27/36 tasks (mean 755.6 tokens). The sole 7B QLoRA failure is CTRL-005 (upstream clevis_lug constraint).</p>
     <div class="links">
-      <a href="https://github.com/lyftium/agentic-cad-verifier/blob/main/results/llm_multi_model_t4_receipt.json" data-fr="Reçu 4 modèles (T4)">4-model T4 JSON receipt</a>
+      <a href="https://github.com/lyftium/agentic-cad-verifier/blob/main/results/llm_multi_model_t4_receipt.json" data-fr="Reçu 4 modèles Qwen (T4)">4-model Qwen T4 JSON</a>
+      <a href="https://github.com/lyftium/agentic-cad-verifier/blob/main/results/llm_cross_family_reasoning_t4_receipt.json" data-fr="Reçu inter-famille &amp; R1 (T4)">Cross-family &amp; R1 T4 JSON</a>
       <a href="https://github.com/lyftium/lora-finetune-recipe/blob/main/results/cad_qlora_7b_t4_receipt.json" data-fr="Reçu QLoRA 7B (T4)">7B QLoRA JSON receipt</a>
       <a href="https://github.com/lyftium/lora-finetune-recipe/blob/main/BENCHMARK.md" data-fr="Protocole &amp; McNemar">Protocol &amp; McNemar</a>
     </div>
@@ -183,21 +186,24 @@ function save(){
  history.replaceState(null,"",url);
 }
 const lfModels=[
- {name:"Qwen2.5-7B-Instruct (QLoRA NF4)",tag:"240 disjoint ex. · 0.23% params",cls:"qlora",t1:35,t1ci:"[0.858, 0.995]",t2:35,t2ci:"[0.858, 0.995]",abs:6,absPrec:"85.7%",sol:24,ctrl:5,rw:"0.9639",tps:"9.7 tok/s",failEn:"1 false refusal (CTRL-005); 0 false accepts, 0 geometry errors",failFr:"1 faux refus (CTRL-005) ; 0 fausse acceptation, 0 erreur géométrique",failPct:2.8},
- {name:"Qwen2.5-7B-Instruct (Base NF4)",tag:"Base 7B · 4-bit NF4",cls:"",t1:3,t1ci:"[0.029, 0.218]",t2:29,t2ci:"[0.650, 0.903]",abs:6,absPrec:"100.0%",sol:20,ctrl:3,rw:"0.9167",tps:"12.5 tok/s",failEn:"5 geometry violations, 1 JSON parse, 1 schema error (CTRL-005)",failFr:"5 erreurs géométriques, 1 erreur JSON, 1 erreur schéma (CTRL-005)",failPct:19.4},
- {name:"Qwen2.5-1.5B-Instruct (Base FP16)",tag:"Base 1.5B · FP16",cls:"muted",t1:23,t1ci:"[0.476, 0.775]",t2:26,t2ci:"[0.560, 0.842]",abs:0,absPrec:"0.0%",sol:23,ctrl:3,rw:"0.6972",tps:"18.8 tok/s",failEn:"5 false accepts on conflict, 2 geometry, 2 schema, 1 JSON parse",failFr:"5 fausses acceptations sur conflit, 2 géométrie, 2 schéma, 1 JSON",failPct:27.8},
- {name:"Qwen2.5-3B-Instruct (Base FP16)",tag:"Base 3B · FP16",cls:"muted",t1:21,t1ci:"[0.422, 0.729]",t2:25,t2ci:"[0.531, 0.820]",abs:0,absPrec:"0.0%",sol:20,ctrl:5,rw:"0.6556",tps:"15.0 tok/s",failEn:"6 false accepts on conflict, 3 schema, 2 geometry violations",failFr:"6 fausses acceptations sur conflit, 3 schéma, 2 erreurs géométriques",failPct:30.6},
- {name:"Qwen2.5-Coder-7B-Instruct (Base NF4)",tag:"Base Coder-7B · 4-bit NF4",cls:"muted",t1:10,t1ci:"[0.159, 0.440]",t2:23,t2ci:"[0.476, 0.775]",abs:6,absPrec:"37.5%",sol:12,ctrl:5,rw:"0.6000",tps:"12.2 tok/s",failEn:"10 false refusals on feasible parts, 2 geometry, 1 schema error",failFr:"10 faux refus sur pièces faisables, 2 géométrie, 1 erreur schéma",failPct:36.1}
+ {name:"Qwen2.5-7B-Instruct (QLoRA NF4)",tag:"240 disjoint ex. · 0.23% params",cls:"qlora",t1:35,t1ci:"[0.858, 0.995]",t2:35,t2ci:"[0.858, 0.995]",abs:6,absPrec:"85.7%",sol:24,ctrl:5,rw:"0.9639",tps:"9.7 tok/s",p50:"13.4 s",tokSolved:null,costNoteEn:"p50 13.4 s · 9.7 tok/s (turn-1 pass@1: 35/36, token total not logged separately)",costNoteFr:"p50 13,4 s · 9,7 tok/s (tour 1 : 35/36)",failEn:"1 false refusal (CTRL-005); 0 false accepts, 0 geometry errors",failFr:"1 faux refus (CTRL-005) ; 0 fausse acceptation, 0 erreur géométrique",failPct:2.8},
+ {name:"Phi-3.5-mini-instruct (Base FP16)",tag:"Cross-family non-Qwen · FP16",cls:"",t1:24,t1ci:"[0.503, 0.798]",t2:32,t2ci:"[0.747, 0.956]",abs:6,absPrec:"100.0%",sol:21,ctrl:5,rw:"0.9111",tps:"21.6 tok/s",p50:"17.7 s",tokSolved:519.7,costNoteEn:"16,629 total tokens · 21.6 tok/s · p50 17.7 s · max_new=384",costNoteFr:"16 629 jetons · 21,6 tok/s · p50 17,7 s · max_new=384",failEn:"2 schema errors, 1 geometry violation, 1 JSON parse error",failFr:"2 erreurs schéma, 1 erreur géométrique, 1 erreur JSON",failPct:11.1},
+ {name:"Qwen2.5-7B-Instruct (Base NF4)",tag:"Base 7B · 4-bit NF4",cls:"",t1:3,t1ci:"[0.029, 0.218]",t2:29,t2ci:"[0.650, 0.903]",abs:6,absPrec:"100.0%",sol:20,ctrl:3,rw:"0.9167",tps:"12.5 tok/s",p50:"24.3 s",tokSolved:null,costNoteEn:"p50 24.3 s · 12.5 tok/s (turn-1 needed feedback on 33/36)",costNoteFr:"p50 24,3 s · 12,5 tok/s (retour requis sur 33/36)",failEn:"5 geometry violations, 1 JSON parse, 1 schema error (CTRL-005)",failFr:"5 erreurs géométriques, 1 erreur JSON, 1 erreur schéma (CTRL-005)",failPct:19.4},
+ {name:"Qwen2.5-1.5B-Instruct (Base FP16)",tag:"Base 1.5B · FP16",cls:"muted",t1:23,t1ci:"[0.476, 0.775]",t2:26,t2ci:"[0.560, 0.842]",abs:0,absPrec:"0.0%",sol:23,ctrl:3,rw:"0.6972",tps:"18.8 tok/s",p50:"13.1 s",tokSolved:null,costNoteEn:"p50 13.1 s · 18.8 tok/s (0/6 abstention)",costNoteFr:"p50 13,1 s · 18,8 tok/s (0/6 arrêt)",failEn:"5 false accepts on conflict, 2 geometry, 2 schema, 1 JSON parse",failFr:"5 fausses acceptations sur conflit, 2 géométrie, 2 schéma, 1 JSON",failPct:27.8},
+ {name:"Qwen2.5-3B-Instruct (Base FP16)",tag:"Base 3B · FP16",cls:"muted",t1:21,t1ci:"[0.422, 0.729]",t2:25,t2ci:"[0.531, 0.820]",abs:0,absPrec:"0.0%",sol:20,ctrl:5,rw:"0.6556",tps:"15.0 tok/s",p50:"12.9 s",tokSolved:null,costNoteEn:"p50 12.9 s · 15.0 tok/s (0/6 abstention)",costNoteFr:"p50 12,9 s · 15,0 tok/s (0/6 arrêt)",failEn:"6 false accepts on conflict, 3 schema, 2 geometry violations",failFr:"6 fausses acceptations sur conflit, 3 schéma, 2 erreurs géométriques",failPct:30.6},
+ {name:"Qwen2.5-Coder-7B-Instruct (Base NF4)",tag:"Base Coder-7B · 4-bit NF4",cls:"muted",t1:10,t1ci:"[0.159, 0.440]",t2:23,t2ci:"[0.476, 0.775]",abs:6,absPrec:"37.5%",sol:12,ctrl:5,rw:"0.6000",tps:"12.2 tok/s",p50:"12.1 s",tokSolved:null,costNoteEn:"p50 12.1 s · 12.2 tok/s (10 false refusals)",costNoteFr:"p50 12,1 s · 12,2 tok/s (10 faux refus)",failEn:"10 false refusals on feasible parts, 2 geometry, 1 schema error",failFr:"10 faux refus sur pièces faisables, 2 géométrie, 1 erreur schéma",failPct:36.1},
+ {name:"DeepSeek-R1-Distill-Qwen-7B (NF4)",tag:"Reasoning CoT · max_new=768",cls:"muted",t1:4,t1ci:"[0.044, 0.253]",t2:6,t2ci:"[0.079, 0.319]",abs:1,absPrec:"33.3%",sol:4,ctrl:1,rw:"0.1361",tps:"13.4 tok/s",p50:"114.2 s",tokSolved:8565.5,costNoteEn:"51,393 total tokens · mean 755.6/768 cap · p50 114.2 s (16.5× Phi-3.5)",costNoteFr:"51 393 jetons · moy. 755,6/768 · p50 114,2 s (16,5× Phi-3.5)",failEn:"27 JSON parse errors (budget exhausted mid-<think>), 2 false refusals, 1 false accept",failFr:"27 erreurs JSON (budget épuisé dans <think>), 2 faux refus, 1 fausse acceptation",failPct:83.3}
 ];
 const lfTabs=[...document.querySelectorAll("[data-lf]")];
 const lfPanel=document.getElementById("lf-panel");
-let lfMode="t1";
+let lfMode="t2";
 function renderLf(){
  if(!lfPanel)return;
  const fr=lang==="fr";
  lfTabs.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.lf===lfMode)));
  const frag=document.createDocumentFragment();
- lfModels.forEach(m=>{
+ const list=lfMode==="cost"?lfModels.filter(m=>m.tokSolved!==null):lfModels;
+ list.forEach(m=>{
   const row=document.createElement("div");row.className="lf-row";
   const head=document.createElement("div");head.className="lf-head";
   const name=document.createElement("strong");name.textContent=m.name;
@@ -206,6 +212,7 @@ function renderLf(){
   if(lfMode==="t1"){pct=m.t1/36*100;val.textContent=`${m.t1}/36 (${pct.toFixed(1)}%)`;sub=`CI95 ${m.t1ci} · ${m.tag}`;}
   else if(lfMode==="t2"){pct=m.t2/36*100;val.textContent=`${m.t2}/36 (${pct.toFixed(1)}%)`;sub=`CI95 ${m.t2ci} · ${fr?"réalisables":"solvable"} ${m.sol}/24 · ${fr?"témoins":"controls"} ${m.ctrl}/6 · reward ${m.rw}`;}
   else if(lfMode==="abs"){pct=m.abs/6*100;val.textContent=`${m.abs}/6 (${fr?"préc.":"prec"} ${m.absPrec})`;sub=`${m.tag} · ${m.tps}`;}
+  else if(lfMode==="cost"){pct=Math.min(100,m.tokSolved/8565.5*100);val.textContent=`${m.tokSolved.toFixed(1)} tok/solved`;sub=fr?m.costNoteFr:m.costNoteEn;}
   else{pct=m.failPct;val.textContent=`${36-m.t2}/36 ${fr?"échecs":"failures"}`;sub=fr?m.failFr:m.failEn;}
   head.append(name,val);
   const track=document.createElement("div");track.className="lf-track";
@@ -214,12 +221,18 @@ function renderLf(){
   const sd=document.createElement("div");sd.className="lf-sub";sd.textContent=sub;
   row.append(head,track,sd);frag.append(row);
  });
+ if(lfMode==="cost"){
+  const note=document.createElement("div");note.className="lf-sub";note.style.marginTop="10px";
+  note.textContent=fr?"Les 5 runs Qwen2.5 précédents n’enregistraient pas le compteur exact par tâche ; latences p50 : 12,1 s (Coder-7B), 12,9 s (3B), 13,1 s (1.5B), 13,4 s (QLoRA 7B), 24,3 s (Base 7B).":"Prior 5 Qwen2.5 receipts recorded tok/s and p50 latency without per-task totals: 12.1 s (Coder-7B), 12.9 s (3B), 13.1 s (1.5B), 13.4 s (7B QLoRA), 24.3 s (Base 7B).";
+  frag.append(note);
+ }
  const cap=document.createElement("p");cap.className="lf-caption";
  const caps={
   t1:fr?"Sans retour vérificateur, Qwen2.5-7B base échoue sur 33/36 cas. L’adaptateur QLoRA 7B (240 ex. disjoints) atteint 35/36 (+88,9 pts, McNemar p < 1e-9).":"Without verifier feedback, base Qwen2.5-7B fails 33/36 tasks. The 7B QLoRA adapter (240 disjoint examples) jumps to 35/36 (+88.9 pp, McNemar p < 1e-9).",
-  t2:fr?"Après un tour de retour déterministe STEP AP214, Qwen2.5-7B base bondit à 29/36 (+72,2 pts) et QLoRA 7B atteint 35/36 (p = 0,03125).":"After one turn of deterministic STEP AP214 feedback, base Qwen2.5-7B jumps to 29/36 (+72.2 pp) and 7B QLoRA reaches 35/36 (p = 0.03125).",
-  abs:fr?"Les modèles 1.5B et 3B n’arrêtent jamais un conflit (0/6). Coder-7B détecte 6/6 conflits mais sur-refuse 10 pièces faisables (précision 37,5 %).":"1.5B and 3B never abstain on impossible locked constraints (0/6). Coder-7B catches 6/6 conflicts but over-refuses 10 feasible parts (37.5% precision).",
-  fail:fr?"Échecs finaux après 2 tours : les modèles compacts acceptent les conflits, Coder-7B sur-refuse, et QLoRA ne laisse que CTRL-005 (bug clevis_lug amont).":"Final failures after 2 turns: small models false-accept conflicts, Coder-7B over-refuses, and 7B QLoRA leaves only CTRL-005 (upstream clevis_lug validation constraint)."
+  t2:fr?"Après un tour de retour déterministe STEP AP214, Phi-3.5-mini mène tous les modèles de base (32/36, 88,9 %), QLoRA 7B atteint 35/36 (97,2 %) et R1-7B plafonne à 6/36 faute de budget de jetons.":"After verifier feedback, cross-family Phi-3.5-mini leads all 6 base models (32/36, 88.9%), 7B QLoRA hits 35/36 (97.2%), and R1-7B drops to 6/36 from token-budget exhaustion.",
+  abs:fr?"Phi-3.5-mini et Qwen2.5-7B base arrêtent 6/6 conflits à 100 % de précision. 1.5B/3B restent à 0/6 ; Coder-7B sur-refuse 10 pièces faisables.":"Phi-3.5-mini and base Qwen2.5-7B both abstain on 6/6 conflicts at 100% precision. 1.5B/3B score 0/6; Coder-7B over-refuses 10 feasible parts.",
+  cost:fr?"Sous budget serré (768 jetons max), le raisonnement libre de DeepSeek-R1-Distill-Qwen-7B consomme 16,5× plus de jetons par tâche résolue que Phi-3.5-mini pour 5,3× moins de réussite.":"Under a tight 768-token cap, DeepSeek-R1-Distill-Qwen-7B spends 16.5× more tokens per solved task than Phi-3.5-mini while solving 5.3× fewer tasks.",
+  fail:fr?"Échecs finaux après 2 tours : R1-7B échoue sur 27 erreurs JSON (troncature <think>), les compacts acceptent les conflits, Coder-7B sur-refuse, et QLoRA ne laisse que CTRL-005.":"Final failures after 2 turns: R1-7B hits 27 JSON parse errors (mid-<think> truncation), small models false-accept conflicts, Coder-7B over-refuses, and 7B QLoRA leaves only CTRL-005."
  };
  cap.textContent=caps[lfMode];frag.append(cap);
  lfPanel.replaceChildren(frag);

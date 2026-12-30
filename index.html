@@ -95,8 +95,8 @@ addEventListener('hashchange',followStudyLink);
   <ul class="studies" aria-label="Case studies and source code">
     <li>
       <strong><span aria-hidden="true">01</span>CAD LLM eval &amp; QLoRA<em class="study-stat">8.3% → 97.2%</em></strong>
-      <p>4-model T4 eval (Qwen2.5-7B: 8.3% → 80.6%, 6/6 conflict stops) plus 7B QLoRA reaching 35/36 unseen turn-1 (p &lt; 1e-9).</p>
-      <div><a href="case-cad-repair.html#llm-frontier">Explore LLM eval <span aria-hidden="true">→</span></a>
+      <p>6-model T4 eval (Phi-3.5 88.9%, Qwen2.5-7B 80.6%, R1-7B 16.7% budget cap) plus 7B QLoRA at 35/36 turn-1 (p &lt; 1e-9).</p>
+      <div><a href="case-cad-repair.html#llm-frontier">Explore 7 runs <span aria-hidden="true">→</span></a>
         <a href="https://github.com/lyftium/agentic-cad-verifier" aria-label="CAD LLM evaluation · GitHub">GitHub <span aria-hidden="true">↗</span></a></div>
     </li>
     <li>
@@ -276,7 +276,8 @@ addEventListener('hashchange',followStudyLink);
           <div class="about-groups">
             <div>
               <h3>CAD &amp; Inspection</h3>
-              <a href="https://github.com/lyftium/agentic-cad-verifier/blob/main/results/llm_multi_model_t4_receipt.json">4-model T4 LLM CAD eval ↗</a>
+              <a href="https://github.com/lyftium/agentic-cad-verifier/blob/main/results/llm_multi_model_t4_receipt.json">4-model Qwen T4 CAD eval ↗</a>
+              <a href="https://github.com/lyftium/agentic-cad-verifier/blob/main/results/llm_cross_family_reasoning_t4_receipt.json">Phi-3.5 &amp; DeepSeek-R1-7B T4 eval ↗</a>
               <a href="https://github.com/lyftium/lora-finetune-recipe/blob/main/results/cad_qlora_7b_t4_receipt.json">7B QLoRA CAD fine-tuning (T4) ↗</a>
               <a href="vericad.html#layout">Parts-list parser recovery</a>
               <a href="case-cad-repair.html#controls">Matched CAD controls</a>

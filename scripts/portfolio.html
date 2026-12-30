@@ -47,14 +47,14 @@ footer{padding-top:6px;margin-top:3px;border-top:2px solid #1c1e1d;font-size:8.3
 <section>
   <div class="label">02 / CAD agent evaluation · STEP AP214</div>
   <h2>Six impossible requests broke a tie</h2>
-  <p>I compared four deterministic strategies on synthetic parts. Two solved all 24 feasible tasks; only one stopped on all six contradictory requests (e.g., plate locked at 1.2 mm with 2 mm minimum). In a live 4-model Tesla T4 LLM eval (36 tasks), <b>Qwen2.5-7B-Instruct</b> rose from <b>8.3% to 80.6%</b> pass@2 (<b>6/6</b> abstention at <b>100%</b> precision vs. 0/6 on 1.5B/3B and 10 over-refusals on Coder-7B). A separate 4-bit NF4 <b>7B QLoRA</b> adapter lifted unseen turn-1 pass@1 from <b>3/36 (8.3%) to 35/36 (97.2%)</b> (McNemar <i>p</i> &lt; 1e-9; sole failure <code>CTRL-005</code>).</p>
+  <p>I compared four deterministic strategies on synthetic parts. Two solved all 24 feasible tasks; only one stopped on all six contradictory requests (e.g., plate locked at 1.2 mm with 2 mm minimum). Across <b>6 base open-weight models</b> on Tesla T4 (36 tasks), <b>Phi-3.5-mini hit 88.9%</b> (6/6 stops, 520 tok/solved), <b>Qwen2.5-7B hit 80.6%</b> (6/6 stops), and <b>DeepSeek-R1-Distill-7B hit 16.7%</b> (27 budget-cap JSON failures, 8,566 tok/solved). A 4-bit NF4 <b>7B QLoRA</b> adapter lifted unseen turn-1 pass@1 from <b>3/36 (8.3%) to 35/36 (97.2%)</b> (McNemar <i>p</i> &lt; 1e-9; sole failure <code>CTRL-005</code>).</p>
   <div class="chart">
     <span><b>6 / 24 solved</b>Initial design<br>0 / 6 correct stops</span>
     <span><b>6 / 24 solved</b>Random search<br>0 / 6 correct stops</span>
     <span><b>24 / 24 solved</b>One repair step<br>0 / 6 correct stops</span>
     <span><b>24 / 24 solved</b>Check before repair<br>6 / 6 correct stops</span>
   </div>
-  <p class="links"><a href="https://lyftium.github.io/case-cad-repair.html#evaluation">Compare all four strategies</a> · <a href="https://github.com/lyftium/agentic-cad-verifier">5-tool MCP, 144 SFT/GRPO trajectories &amp; 4-model T4 eval</a> · <a href="https://github.com/lyftium/lora-finetune-recipe/blob/main/results/cad_qlora_7b_t4_receipt.json">7B QLoRA CAD receipt</a></p>
+  <p class="links"><a href="https://lyftium.github.io/case-cad-repair.html#llm-frontier">Explore all 7 T4 LLM runs</a> · <a href="https://github.com/lyftium/agentic-cad-verifier">5-tool MCP &amp; 6-model T4 eval</a> · <a href="https://github.com/lyftium/lora-finetune-recipe/blob/main/results/cad_qlora_7b_t4_receipt.json">7B QLoRA CAD receipt</a></p>
 </section>
 
 <section>

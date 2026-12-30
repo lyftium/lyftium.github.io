@@ -1,5 +1,12 @@
-:root[data-theme=dark]{color-scheme:dark;--bg:#060b12;--fg:#eff6ff;--muted:#b5c5d5;--line:#2a4152;--card:#0c1825;--accent:#66eaff;--accent-text:#74eaff;--dark:#0b1c2b;--lime:#66eaff;--soft:#152b40}
+@font-face{font-family:Geist;src:url(assets/geist.woff2) format('woff2');font-weight:100 900;font-display:swap}
+:root[data-theme=dark]{color-scheme:dark;--bg:#060b12;--fg:#eff6ff;--muted:#a9bfd2;--line:#1d3648;--card:#0b1724;--accent:#60f5ff;--accent-text:#60f5ff;--dark:#091a29;--lime:#60f5ff;--soft:#12283c}
 :root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark] body{font-family:Geist,ui-sans-serif,system-ui,-apple-system,sans-serif;background:radial-gradient(ellipse 55% 420px at 80% 0,#10304770,transparent),var(--bg)}
+:root[data-theme=dark] header a,:root[data-theme=dark] .eyebrow{color:var(--muted)}
+:root[data-theme=dark] header a:hover{color:var(--accent)}
+:root[data-theme=dark] .btn{background:var(--accent);color:#021420}
+:root[data-theme=dark] .btn:hover{background:#d8feff}
+:root[data-theme=dark] .next a:hover{border-color:var(--accent)}
 #compare span{display:block;margin-bottom:6px;color:var(--muted)}
 #scenario{padding:.7em;max-width:100%;border:1px solid var(--accent);background:var(--card);color:var(--fg);border-radius:5px;font:inherit;font-size:15px}
 #bench{border-collapse:collapse;width:100%;margin:1rem 0;font-size:clamp(13px,2.4vw,16px);font-variant-numeric:tabular-nums}
