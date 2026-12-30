@@ -6,30 +6,30 @@
 @font-face{font-family:Geist;src:url(../assets/geist.woff2);font-weight:100 900}
 @page {size:A4;margin:0}
 *{box-sizing:border-box}
-body{margin:0;padding:8.5mm 12mm;font:9.6pt/1.36 Geist,Arial,sans-serif;background:#faf9f5;color:#1c1e1d;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+body{margin:0;padding:7.5mm 11mm;font:9.1pt/1.31 Geist,Arial,sans-serif;background:#faf9f5;color:#1c1e1d;print-color-adjust:exact;-webkit-print-color-adjust:exact}
 a{color:#a83407;text-underline-offset:2.5px;font-weight:600;text-decoration:none}
 header,footer,.pair{display:flex;justify-content:space-between;align-items:baseline;gap:14px}
-header{border-bottom:2px solid #1c1e1d;padding-bottom:6px}
-header b{font-size:15pt;letter-spacing:-0.8px}
-small,.label{font:700 7.4pt/1.2 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.065em;color:#a83407;text-transform:uppercase}
-h1{font-size:24pt;line-height:1.05;letter-spacing:-1.2px;margin:10px 0 4px}
-p{margin:3px 0 5px}
-.intro{font-size:10.1pt;line-height:1.32;margin-bottom:6px;max-width:98%}
-.stackbar{font:600 7.1pt/1.35 ui-monospace,SFMono-Regular,Consolas,monospace;color:#39403e;background:#eeede8;border-left:3px solid #a83407;padding:4px 8px;margin:0 0 8px;white-space:nowrap}
-section{border-top:1px solid #a3b8b6;padding:8px 0}
-h2{font-size:12.4pt;margin:2px 0 4px;letter-spacing:-.45px}
-img.shot{width:34%;border:1px solid #b4c2cc;border-radius:4px;flex:none}
+header{border-bottom:2px solid #1c1e1d;padding-bottom:5px}
+header b{font-size:14.5pt;letter-spacing:-0.8px}
+small,.label{font:700 7.1pt/1.2 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.065em;color:#a83407;text-transform:uppercase}
+h1{font-size:22.5pt;line-height:1.05;letter-spacing:-1.1px;margin:8px 0 4px}
+p{margin:2.5px 0 4px}
+.intro{font-size:9.6pt;line-height:1.3;margin-bottom:5px;max-width:99%}
+.stackbar{font:600 6.7pt/1.3 ui-monospace,SFMono-Regular,Consolas,monospace;color:#39403e;background:#eeede8;border-left:3px solid #a83407;padding:3.5px 7px;margin:0 0 6px}
+section{border-top:1px solid #a3b8b6;padding:6.5px 0}
+h2{font-size:11.8pt;margin:1.5px 0 3.5px;letter-spacing:-.45px}
+img.shot{width:33%;border:1px solid #b4c2cc;border-radius:4px;flex:none}
 .pair{align-items:center}
-p.links{font-size:8.1pt;margin:4px 0 0;color:#4a504e}
-footer{padding-top:7px;margin-top:4px;border-top:2px solid #1c1e1d;font-size:8.6pt;align-items:center}
-.chart{background:#eeede8;padding:6px 9px;margin:5px 0;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;font-size:7.8pt;line-height:1.22}
-.chart b{display:block;font-size:11.2pt;letter-spacing:-.3px;color:#1c1e1d;margin-bottom:1.5px}
-.limit{color:#4b514f;font-size:8pt;margin:2.5px 0 0}
+p.links{font-size:7.7pt;margin:3px 0 0;color:#4a504e}
+footer{padding-top:6px;margin-top:3px;border-top:2px solid #1c1e1d;font-size:8.3pt;align-items:center}
+.chart{background:#eeede8;padding:5px 8px;margin:4px 0;display:grid;grid-template-columns:repeat(4,1fr);gap:7px;font-size:7.5pt;line-height:1.2}
+.chart b{display:block;font-size:10.6pt;letter-spacing:-.3px;color:#1c1e1d;margin-bottom:1px}
+.limit{color:#4b514f;font-size:7.8pt;margin:2px 0 0}
 </style>
-<header><b><img src="../assets/mark.svg" alt="" style="width:24px;border:none;vertical-align:middle;margin-right:7px">lyftium</b><small>French / English · Aerospace AI &amp; CAD Verification</small></header>
+<header><b><img src="../assets/mark.svg" alt="" style="width:22px;border:none;vertical-align:middle;margin-right:7px">lyftium</b><small>Aerospace AI &amp; CAD Verification</small></header>
 <h1>Aerospace AI &amp; computer vision</h1>
 <p class="intro">I’m an aerospace engineer and data scientist. I design aircraft structures in CATIA V5. I built VERICAD to help engineers check assembly drawings, and I test how AI tools handle ambiguous or impossible requests.</p>
-<div class="stackbar">Python · C++17 · Rust · PyTorch · ONNX Runtime · vLLM · FastAPI · TypeScript</div>
+<div class="stackbar">Python · C++17 · Rust · PyTorch · ONNX Runtime · vLLM · FastAPI · React · TypeScript · SQL · Docker · Kubernetes</div>
 
 <section>
   <div class="label">01 / VERICAD · Drawing review</div>
@@ -47,44 +47,43 @@ footer{padding-top:7px;margin-top:4px;border-top:2px solid #1c1e1d;font-size:8.6
 <section>
   <div class="label">02 / CAD agent evaluation · STEP AP214</div>
   <h2>Six impossible requests broke a tie</h2>
-  <p>I compared four deterministic strategies on synthetic parts. Two solved all 24 feasible tasks. Only one stopped on all six contradictory requests. One example fixes a plate at 1.2 mm while requiring a minimum thickness of 2 mm.</p>
+  <p>I compared four deterministic strategies on synthetic parts. Two solved all 24 feasible tasks; only one stopped on all six contradictory requests (e.g., plate locked at 1.2 mm with 2 mm minimum). In a live 4-model Tesla T4 LLM eval (36 tasks), <b>Qwen2.5-7B-Instruct</b> rose from <b>8.3% to 80.6%</b> pass@2 (<b>6/6</b> abstention at <b>100%</b> precision vs. 0/6 on 1.5B/3B and 10 over-refusals on Coder-7B). A separate 4-bit NF4 <b>7B QLoRA</b> adapter lifted unseen turn-1 pass@1 from <b>3/36 (8.3%) to 35/36 (97.2%)</b> (McNemar <i>p</i> &lt; 1e-9; sole failure <code>CTRL-005</code>).</p>
   <div class="chart">
     <span><b>6 / 24 solved</b>Initial design<br>0 / 6 correct stops</span>
     <span><b>6 / 24 solved</b>Random search<br>0 / 6 correct stops</span>
     <span><b>24 / 24 solved</b>One repair step<br>0 / 6 correct stops</span>
     <span><b>24 / 24 solved</b>Check before repair<br>6 / 6 correct stops</span>
   </div>
-
-  <p class="links"><a href="https://lyftium.github.io/case-cad-repair.html#evaluation">Compare all four strategies</a> · <a href="https://github.com/lyftium/agentic-cad-verifier">5-tool MCP, 144 zero-leakage SFT/GRPO trajectories (35/36) &amp; LLM eval harness</a></p>
+  <p class="links"><a href="https://lyftium.github.io/case-cad-repair.html#evaluation">Compare all four strategies</a> · <a href="https://github.com/lyftium/agentic-cad-verifier">5-tool MCP, 144 SFT/GRPO trajectories &amp; 4-model T4 eval</a> · <a href="https://github.com/lyftium/lora-finetune-recipe/blob/main/results/cad_qlora_7b_t4_receipt.json">7B QLoRA CAD receipt</a></p>
 </section>
 
 <section>
-  <div class="label">03 / Applied AI · FastAPI, TypeScript and retrieval</div>
+  <div class="label">03 / Applied AI · FastAPI, React/TypeScript, SQL and GitOps</div>
   <h2>Which actions should a model be allowed to take?</h2>
-  <p>I built a gateway that checks tool inputs and permissions. Of six recorded Qwen2.5 requests, <b>three ran, two failed validation and one needed approval</b>. The approval endpoint records a decision without launching a job.</p>
-  <p>On 300 SciFact queries, hybrid retrieval led on ranking quality (nDCG@10 of 0.6561; TF-IDF recall@10 0.8067). Zero-dependency governance added RBAC (<b>10/10</b>), SHA-256 SQLite audit logs (<b>496 µs p50</b>, tamper detected at seq 100), FinOps caps, and PSI drift alerts (<b>0.049 → 6.479</b>).</p>
-  <p class="links"><a href="https://lyftium.github.io/agent.html">Replay the requests</a> · <a href="https://lyftium.github.io/agent.html#retrievers">Compare retrievers</a> · <a href="https://github.com/lyftium/agent-gateway-stack">Gateway code</a></p>
+  <p>I built a gateway that separates model proposals from tool execution. Of six recorded Qwen2.5 requests, <b>three ran, two failed validation and one paused for approval</b>. On 300 SciFact queries, hybrid retrieval hit <b>0.6561 nDCG@10</b> (24/24 citation grounding).</p>
+  <p>Ships with a <b>React 19 + strict TypeScript</b> approval studio (<code>web/</code>), RBAC (<b>10/10</b>), SHA-256 hash-chained audit logs (<b>496 µs p50</b>), FinOps caps, PSI drift alerts (<b>0.049 → 6.479</b>), <b>PostgreSQL 16 HA</b> schema, <b>Prometheus/Grafana</b> monitoring, and Helm v2 / Argo CD GitOps.</p>
+  <p class="links"><a href="https://lyftium.github.io/agent.html">Replay the requests</a> · <a href="https://github.com/lyftium/agent-gateway-stack/tree/main/web">React/TS studio</a> · <a href="https://github.com/lyftium/agent-gateway-stack/blob/main/docker-compose.prod.yaml">Postgres/Grafana HA</a> · <a href="https://github.com/lyftium/agent-gateway-stack">Gateway code</a></p>
 </section>
 
 <section>
-  <div class="label">04 / Computer vision · Tracking and inference</div>
-  <h2>The tracker kept four IDs. The classifier still made mistakes.</h2>
-  <p>On ten seconds of air show video, the tracker maintained four aircraft IDs across 1,200 detections. On <b>10 of 80 crops</b>, the classifier ranked a propeller plane above a fighter jet. </p>
-  <p>In a separate test on 512 COCO images, mixed INT8 cut median CPU inference time from <b>23.03 to 14.76 ms</b> but matched 175 fewer objects at the same threshold.</p>
-  <p class="links"><a href="https://lyftium.github.io/#flight">Inspect the video</a> · <a href="https://github.com/lyftium/edge-uav-tracker-rt">C++17 and Rust tracking</a> · <a href="https://lyftium.github.io/experiments.html#frame-budget">Compare CPU timings</a></p>
+  <div class="label">04 / Computer vision · Aerial, satellite IMINT and edge tracking</div>
+  <h2>Small targets, real benchmarks and measured trade-offs</h2>
+  <p>On real <b>VisDrone2019-DET</b> aerial imagery (zero-leakage split, 67% &lt;32² px targets), 2×2 overlapping tiling lifted YOLO11n small-object recall <b>+12.51 pp</b> baseline (<b>20.0% → 32.5%</b>) and <b>+13.28 pp</b> distilled (<b>20.8% → 34.1%</b>). On <b>NWPU VHR-10</b> satellite IMINT (SHA-disjoint 520/130, 10 classes), <b>RT-DETR-L hit 0.9646 mAP@50</b> (47.0 ms), <b>YOLO11m hit 0.6528 mAP@50-95</b> (17.0 ms), and 2×2 tiling lifted &lt;32² px recall <b>91.1% → 100.0%</b> (precision 0.915 → 0.730).</p>
+  <p>Also: 512-COCO mixed INT8 cut CPU latency <b>23.03 → 14.76 ms</b> (175 fewer matches); air-show replay kept 4 IDs (10/80 crop confusions); C++17 spoof-gated VIO/EKF ran at <b>0.417 µs p50</b> (200/200 spoofs rejected).</p>
+  <p class="links"><a href="https://github.com/lyftium/yolo-onnx-edge-benchmark/blob/main/results/visdrone_distill_tiling_t4.json">VisDrone T4 receipt</a> · <a href="https://github.com/lyftium/yolo-onnx-edge-benchmark/blob/main/results/nwpu_vhr10_imint_t4.json">NWPU VHR-10 receipt</a> · <a href="https://github.com/lyftium/edge-uav-tracker-rt">C++17/Rust tracking &amp; EKF</a> · <a href="https://lyftium.github.io/experiments.html#frame-budget">CPU timings</a></p>
 </section>
 
 <section>
-  <div class="label">05 / Language models · Inference and fine-tuning</div>
+  <div class="label">05 / Language models · Serving and fine-tuning</div>
   <h2>Load and prompting changed the result</h2>
-  <p>On Tesla T4 GPUs, AWQ delivered <b>1.61×</b> FP16 throughput for a single sequence and <b>0.50×</b> for 128. In a separate LoRA test on 100 synthetic cases, exact match rose from 80% to 96% with three examples, and from 3% to 4% with the schema alone.</p>
-  <p class="links"><a href="https://github.com/lyftium/vllm-serving-benchmark-t4">Repeated vLLM runs</a> · <a href="https://github.com/lyftium/lora-finetune-recipe">LoRA prompt comparison</a></p>
+  <p>On Tesla T4 GPUs, AWQ delivered <b>1.61×</b> FP16 throughput at 1 sequence and <b>0.50×</b> at 128. On 100 synthetic annotation-to-JSON cases (0.5B), three-shot exact match rose <b>80% → 96%</b> (schema-only: 3% → 4%). Separate 4-bit NF4 <b>7B QLoRA CAD</b> fine-tuning lifted unseen STEP AP214 turn-1 pass@1 <b>8.3% → 97.2%</b> (turn-2: 80.6% → 97.2%).</p>
+  <p class="links"><a href="https://github.com/lyftium/vllm-serving-benchmark-t4">Repeated vLLM runs</a> · <a href="https://github.com/lyftium/lora-finetune-recipe">LoRA &amp; 7B QLoRA recipes</a></p>
 </section>
 
 <footer>
   <a href="mailto:contact@lyftium.com">contact@lyftium.com</a>
   <a href="https://lyftium.github.io/">lyftium.github.io</a>
   <a href="https://github.com/lyftium">github.com/lyftium</a>
-  <span style="color:#4b514f;font-size:8.2pt">Liora / Mines Paris – PSL</span>
+  <span style="color:#4b514f;font-size:8pt">Verified receipts · CI &amp; JSON</span>
 </footer>
 </html>

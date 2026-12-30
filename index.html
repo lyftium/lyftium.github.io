@@ -170,7 +170,7 @@ addEventListener('hashchange',followStudyLink);
         </a>
         <h3><a href="experiments.html#vision">On-device object detection <span aria-hidden="true">↗</span></a></h3>
         <p>On 512 images, mixed INT8 cut median CPU inference time by 36% and missed 175 more objects than FP32.</p>
-        <div class="stack">C++17 · ONNX Runtime · TensorRT</div>
+        <div class="stack">C++17 · ONNX Runtime · TensorRT · VisDrone · NWPU VHR-10</div>
       </article>
       <article id="ml-platform">
         <a class="preview chart" href="experiments.html#ml-platform">
@@ -214,7 +214,7 @@ addEventListener('hashchange',followStudyLink);
         </a>
         <h3><a href="agent.html">Agent gateway &amp; RAG <span aria-hidden="true">↗</span></a></h3>
         <p>Separated model access from tool execution with argument checks, hybrid retrieval, citation grounding and a human approval stop. In 6 recorded runs, 3 succeeded, 2 failed checks and 1 paused.</p>
-        <div class="stack">Python · FastAPI · TypeScript · Helm · RAG</div>
+        <div class="stack">Python · FastAPI · React · TypeScript · Postgres · Prometheus · Helm · RAG</div>
       </article>
       <article id="adaptation">
         <a class="preview chart" href="demos/lora-explorer/index.html">
@@ -232,7 +232,7 @@ addEventListener('hashchange',followStudyLink);
         </a>
         <h3><a href="demos/lora-explorer/index.html">What did LoRA add?&nbsp;<span aria-hidden="true">↗</span></a></h3>
         <p>On 100 synthetic cases, fine-tuning added one exact match with the schema alone. With the same three examples in both prompts, it added 16.</p>
-        <div class="stack">PyTorch · LoRA · <a class="textlink" href="https://github.com/lyftium/lora-finetune-recipe/blob/main/BENCHMARK.md">Test protocol ↗</a></div>
+        <div class="stack">PyTorch · LoRA · QLoRA 7B · <a class="textlink" href="https://github.com/lyftium/lora-finetune-recipe/blob/main/BENCHMARK.md">Test protocol ↗</a></div>
       </article>
     </div>
   </section>
@@ -261,6 +261,7 @@ addEventListener('hashchange',followStudyLink);
           <div>
             <h3>CAD &amp; Inspection</h3>
             <a href="https://github.com/lyftium/agentic-cad-verifier/blob/main/results/llm_multi_model_t4_receipt.json">4-model T4 LLM CAD eval ↗</a>
+            <a href="https://github.com/lyftium/lora-finetune-recipe/blob/main/results/cad_qlora_7b_t4_receipt.json">7B QLoRA CAD fine-tuning (T4) ↗</a>
             <a href="vericad.html#layout">Parts-list parser recovery</a>
             <a href="case-cad-repair.html#controls">Matched CAD controls</a>
             <a href="demos/cad-repair-3d/index.html">CAD repair in 3D</a>
@@ -271,6 +272,7 @@ addEventListener('hashchange',followStudyLink);
           <div>
             <h3>Tracking &amp; Perception</h3>
             <a href="https://github.com/lyftium/yolo-onnx-edge-benchmark/blob/main/results/visdrone_distill_tiling_t4.json">VisDrone aerial tiling &amp; KD ↗</a>
+            <a href="https://github.com/lyftium/yolo-onnx-edge-benchmark/blob/main/results/nwpu_vhr10_imint_t4.json">NWPU VHR-10 satellite IMINT ↗</a>
             <a href="demos/perception/index.html">3D tracking &amp; navigation</a>
             <a href="case-tracking.html#identity">TrackEval 40-sequence audit</a>
             <a href="case-tracking.html#vio-frontend">C++17 / Rust VIO &amp; EKF</a>
@@ -279,6 +281,7 @@ addEventListener('hashchange',followStudyLink);
           <div>
             <h3>Agents &amp; Benchmarks</h3>
             <a href="https://github.com/lyftium/agent-gateway-stack/tree/main/web">React/TS approval studio ↗</a>
+            <a href="https://github.com/lyftium/agent-gateway-stack/blob/main/docker-compose.prod.yaml">Postgres HA &amp; Prometheus/Grafana ↗</a>
             <a href="agent.html#retrievers">Retrieval evaluation</a>
             <a href="agent.html#grounding">Citation grounding</a>
             <a href="agent.html#governance">RBAC, audit &amp; PSI drift</a>

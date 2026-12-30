@@ -1,6 +1,6 @@
 # lyftium.github.io
 
-> lyftium is an aerospace engineer and data scientist designing aircraft structures in CATIA V5. Projects include VERICAD drawing review, CAD agent evaluation and RLVR/GRPO trajectories, video tracking in C++17 and Rust, and tool use with human approval. Applied AI, CAD verification, and computer vision engineer. French and English. Contact contact@lyftium.com.
+> lyftium is an aerospace engineer and data scientist designing aircraft structures in CATIA V5. Projects include VERICAD drawing review, CAD agent evaluation and RLVR/GRPO trajectories, video tracking in C++17 and Rust, and tool use with human approval. Applied AI, CAD verification, and computer vision engineer. Contact contact@lyftium.com.
 
 ## Primary
 
@@ -37,6 +37,8 @@
 - https://github.com/lyftium/agent-gateway-stack#readme
 - https://github.com/lyftium/agent-gateway-stack/tree/main/web
 - https://github.com/lyftium/agent-gateway-stack/tree/main/ts-client
+- https://github.com/lyftium/agent-gateway-stack/blob/main/docker-compose.prod.yaml
+- https://github.com/lyftium/agent-gateway-stack/tree/main/deploy/monitoring
 - https://github.com/lyftium/agent-gateway-stack/tree/main/deploy/charts/agent-gateway-stack
 - https://github.com/lyftium/agent-gateway-stack/blob/main/deploy/gitops/argocd-application.yaml
 - https://github.com/lyftium/agent-gateway-stack/blob/main/results/rag-eval.json
@@ -45,6 +47,7 @@
 - https://github.com/lyftium/agent-gateway-stack/blob/main/results/scifact-rag-eval.json
 - https://github.com/lyftium/agent-gateway-stack/blob/main/results/tool-eval-qwen25-1.5b-q4.json
 - https://github.com/lyftium/lora-finetune-recipe
+- https://github.com/lyftium/lora-finetune-recipe/blob/main/results/cad_qlora_7b_t4_receipt.json
 - https://github.com/lyftium/vllm-serving-benchmark-t4
 - https://github.com/lyftium/vllm-serving-benchmark-t4/blob/main/repeats/kaggle-gpu-awq-headline/awq_headline_repeats.json
 - https://github.com/lyftium/yolo-onnx-edge-benchmark
@@ -54,6 +57,7 @@
 - https://github.com/lyftium/yolo-onnx-edge-benchmark/blob/main/results/tiling_benchmark.json
 - https://github.com/lyftium/yolo-onnx-edge-benchmark/blob/main/results/yolo11_vs_rtdetr_t4.json
 - https://github.com/lyftium/yolo-onnx-edge-benchmark/blob/main/results/visdrone_distill_tiling_t4.json
+- https://github.com/lyftium/yolo-onnx-edge-benchmark/blob/main/results/nwpu_vhr10_imint_t4.json
 - https://github.com/lyftium/drawing-review-service
 - https://github.com/lyftium/drawing-review-service/blob/main/docs/evidence/README.md
 - https://github.com/lyftium/drawing-review-service/blob/main/results/heldout-agent-eval-qwen25-1.5b-q4.json
