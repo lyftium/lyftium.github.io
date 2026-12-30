@@ -238,58 +238,76 @@ addEventListener('hashchange',followStudyLink);
   </section>
   <section class="bio" id="about">
     <div class="about-rail">
+      <span class="about-eyebrow">Profil</span>
       <h2>À propos</h2>
       <span class="about-rule" aria-hidden="true"></span>
-      <p class="about-role">Ingénieur conception aéronautique (CATIA V5) · IA appliquée &amp; vision par ordinateur</p>
+      <p class="about-role">Ingénieur conception avion (CATIA V5) développant des systèmes d’IA appliquée, de vision et de vérification.</p>
       <ol class="about-principles">
-        <li><span class="num">01</span><strong>IA industrielle &amp; évaluations LLM</strong><span>Revue de plans, contrôles STEP/PMI, RLVR et benchmarks multi-modèles</span></li>
-        <li><span class="num">02</span><strong>Vision par ordinateur &amp; embarqué</strong><span>Tuilage aérien, quantification INT8, suivi C++17/Rust et VIO</span></li>
-        <li><span class="num">03</span><strong>Agents en production &amp; MLOps</strong><span>Passerelles FastAPI/React/TS, RAG, RBAC, Helm et Argo CD</span></li>
+        <li><span class="num">01</span><strong>Vérifier avant de faire confiance</strong><span>Des contrôles déterministes de géométrie, GD&amp;T et schémas filtrent chaque sortie ; un conflit arrête l’exécution.</span></li>
+        <li><span class="num">02</span><strong>Mesurer honnêtement</strong><span>Découpages groupés sans fuite, intervalles de confiance exacts et résultats négatifs publiés aux côtés des gains.</span></li>
+        <li><span class="num">03</span><strong>Local &amp; déployable</strong><span>Fonctionne sur site sans envoi vers le cloud externe, livré avec CI, conteneurs et reçus JSON reproductibles.</span></li>
       </ol>
     </div>
     <div class="about-dossier">
-      <p class="lead">J’associe la conception aéronautique sous CATIA V5 au machine learning appliqué pour développer des systèmes d’IA vérifiés : revue de plans, perception temps réel et agents à outils.</p>
-      <p>Je transforme des problèmes industriels complexes — plans CAO, géométrie 3D STEP et imagerie aérienne — en vérificateurs déterministes, benchmarks GPU reproductibles et applications 100 % locales sans envoi de données sensibles vers le cloud. Chaque dépôt inclut tests CI automatisés, intervalles de confiance et limites mesurées.</p>
-      <dl class="about-specs">
-        <dt>Domaines</dt><dd>Évaluations d’agents LLM &amp; RLVR, vision par ordinateur &amp; suivi temps réel, plateformes RAG / MCP locales</dd>
-        <dt>CAO &amp; Normes</dt><dd>CATIA V5, Build123d, STEP AP214/AP242 PMI, QIF 3.0, DXF, GD&amp;T ASME Y14.5, AS9102</dd>
-        <dt>Stack</dt><dd>Python, C++17, Rust, TypeScript, React, SQL, PyTorch, ONNX Runtime, TensorRT, vLLM, FastAPI, Docker, Kubernetes (Helm, Argo CD)</dd>
-      </dl>
-      <details>
-        <summary>Toutes les études et benchmarks</summary>
-        <div class="about-groups">
-          <div>
-            <h3>CAO &amp; Inspection</h3>
-            <a href="https://github.com/lyftium/agentic-cad-verifier/blob/main/results/llm_multi_model_t4_receipt.json">Éval LLM CAO 4 modèles (T4) ↗</a>
-            <a href="https://github.com/lyftium/lora-finetune-recipe/blob/main/results/cad_qlora_7b_t4_receipt.json">QLoRA 7B CAO (T4) ↗</a>
-            <a href="vericad.html#layout">Récupération nomenclature</a>
-            <a href="case-cad-repair.html?lang=fr#controls">Contrôles CAO appariés</a>
-            <a href="demos/cad-repair-3d/index.html?lang=fr">Correction CAO en 3D (EN)</a>
-            <a href="demos/design-review/index.html?lang=fr">Valider une pièce (EN)</a>
-            <a href="demos/inspection/index.html?lang=fr">Contrôle industriel</a>
-            <a href="https://github.com/lyftium/aero-ndt-anomaly-eval">Détection de défauts CND</a>
-          </div>
-          <div>
-            <h3>Suivi &amp; Perception</h3>
-            <a href="https://github.com/lyftium/yolo-onnx-edge-benchmark/blob/main/results/visdrone_distill_tiling_t4.json">Tuilage aérien &amp; KD VisDrone ↗</a>
-            <a href="https://github.com/lyftium/yolo-onnx-edge-benchmark/blob/main/results/nwpu_vhr10_imint_t4.json">Imagerie satellite NWPU VHR-10 ↗</a>
-            <a href="demos/perception/index.html">Suivi 3D &amp; navigation</a>
-            <a href="case-tracking.html?lang=fr#identity">Audit TrackEval (40 scènes)</a>
-            <a href="case-tracking.html?lang=fr#vio-frontend">VIO &amp; EKF C++17/Rust</a>
-            <a href="case-tracking.html?lang=fr">Suivi d’objets</a>
-          </div>
-          <div>
-            <h3>Agents &amp; Benchmarks</h3>
-            <a href="https://github.com/lyftium/agent-gateway-stack/tree/main/web">Studio d’approbation React/TS ↗</a>
-            <a href="https://github.com/lyftium/agent-gateway-stack/blob/main/docker-compose.prod.yaml">Postgres HA &amp; Prometheus/Grafana ↗</a>
-            <a href="agent.html#retrievers">Évaluation recherche</a>
-            <a href="agent.html#grounding">Vérification citations</a>
-            <a href="agent.html#governance">RBAC, audit &amp; dérive PSI</a>
-            <a href="agent.html">Actions de l’agent</a>
-            <a href="experiments.html">Expériences</a>
-          </div>
+      <p class="lead">Je conçois des ensembles avion sous CATIA V5 et je développe les logiciels d’IA, de vision et de vérification que les équipes peuvent utiliser en production.</p>
+      <p>Peu d’ingénieurs ML ont suivi une chaîne de datums ASME Y14.5 avant une revue critique de conception, et peu d’équipes CAO savent transformer plans, modèles STEP 3D ou flux aériens en benchmarks ML reproductibles. J’opère directement à cette jonction : revue locale de plans (VERICAD), évaluations d’agents CAO multi-tours et adaptateurs QLoRA 7B, détecteurs aériens et satellites, et passerelles d’outils FastAPI + React/TypeScript.</p>
+      <p>Chaque dépôt public tourne en local avec CI automatisée, reçus JSON bruts et limites explicites — des compromis de quantification 4 bits aux bugs géométriques amont — pour permettre un audit direct dans le code.</p>
+      <div class="about-matrix" aria-label="Compétences techniques et stack">
+        <div class="about-cell">
+          <h3>CAO &amp; Géométrie</h3>
+          <ul class="about-chips"><li>CATIA V5</li><li>Build123d</li><li>STEP AP214/AP242</li><li>QIF 3.0</li><li>DXF</li><li>ASME Y14.5</li><li>AS9102</li></ul>
         </div>
-      </details>
+        <div class="about-cell">
+          <h3>LLM &amp; Évals</h3>
+          <ul class="about-chips"><li>PyTorch</li><li>LoRA / QLoRA</li><li>vLLM</li><li>MCP</li><li>RLVR / GRPO</li><li>RAG hybride</li></ul>
+        </div>
+        <div class="about-cell">
+          <h3>Vision &amp; Embarqué</h3>
+          <ul class="about-chips"><li>C++17</li><li>Rust</li><li>ONNX Runtime</li><li>TensorRT</li><li>YOLO / RT-DETR</li><li>VIO / EKF</li></ul>
+        </div>
+        <div class="about-cell">
+          <h3>Systèmes &amp; Infra</h3>
+          <ul class="about-chips"><li>Python</li><li>FastAPI</li><li>TypeScript</li><li>React 19</li><li>PostgreSQL</li><li>Docker</li><li>Helm / Argo CD</li><li>Prometheus</li></ul>
+        </div>
+      </div>
+      <div class="about-actions">
+        <details>
+          <summary>Toutes les études et benchmarks</summary>
+          <div class="about-groups">
+            <div>
+              <h3>CAO &amp; Inspection</h3>
+              <a href="https://github.com/lyftium/agentic-cad-verifier/blob/main/results/llm_multi_model_t4_receipt.json">Éval LLM CAO 4 modèles (T4) ↗</a>
+              <a href="https://github.com/lyftium/lora-finetune-recipe/blob/main/results/cad_qlora_7b_t4_receipt.json">QLoRA 7B CAO (T4) ↗</a>
+              <a href="vericad.html#layout">Récupération nomenclature</a>
+              <a href="case-cad-repair.html?lang=fr#controls">Contrôles CAO appariés</a>
+              <a href="demos/cad-repair-3d/index.html?lang=fr">Correction CAO en 3D (EN)</a>
+              <a href="demos/design-review/index.html?lang=fr">Valider une pièce (EN)</a>
+              <a href="demos/inspection/index.html?lang=fr">Contrôle industriel</a>
+              <a href="https://github.com/lyftium/aero-ndt-anomaly-eval">Détection de défauts CND</a>
+            </div>
+            <div>
+              <h3>Suivi &amp; Perception</h3>
+              <a href="https://github.com/lyftium/yolo-onnx-edge-benchmark/blob/main/results/visdrone_distill_tiling_t4.json">Tuilage aérien &amp; KD VisDrone ↗</a>
+              <a href="https://github.com/lyftium/yolo-onnx-edge-benchmark/blob/main/results/nwpu_vhr10_imint_t4.json">Imagerie satellite NWPU VHR-10 ↗</a>
+              <a href="demos/perception/index.html">Suivi 3D &amp; navigation</a>
+              <a href="case-tracking.html?lang=fr#identity">Audit TrackEval (40 scènes)</a>
+              <a href="case-tracking.html?lang=fr#vio-frontend">VIO &amp; EKF C++17/Rust</a>
+              <a href="case-tracking.html?lang=fr">Suivi d’objets</a>
+            </div>
+            <div>
+              <h3>Agents &amp; Benchmarks</h3>
+              <a href="https://github.com/lyftium/agent-gateway-stack/tree/main/web">Studio d’approbation React/TS ↗</a>
+              <a href="https://github.com/lyftium/agent-gateway-stack/blob/main/docker-compose.prod.yaml">Postgres HA &amp; Prometheus/Grafana ↗</a>
+              <a href="agent.html#retrievers">Évaluation recherche</a>
+              <a href="agent.html#grounding">Vérification citations</a>
+              <a href="agent.html#governance">RBAC, audit &amp; dérive PSI</a>
+              <a href="agent.html">Actions de l’agent</a>
+              <a href="experiments.html">Expériences</a>
+            </div>
+          </div>
+        </details>
+        <a class="about-pdf" href="lyftium.pdf">Résumé PDF (1 page) <span aria-hidden="true">↓</span></a>
+      </div>
     </div>
   </section>
   <section id="contact" aria-label="Contact">

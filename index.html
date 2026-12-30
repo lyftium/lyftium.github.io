@@ -238,58 +238,76 @@ addEventListener('hashchange',followStudyLink);
   </section>
   <section class="bio" id="about">
     <div class="about-rail">
+      <span class="about-eyebrow">Profile</span>
       <h2>About me</h2>
       <span class="about-rule" aria-hidden="true"></span>
-      <p class="about-role">Aerospace Design Engineer (CATIA V5) &amp; Applied AI / Computer Vision Engineer</p>
+      <p class="about-role">Aircraft design engineer (CATIA V5) building applied AI, computer vision &amp; verification systems.</p>
       <ol class="about-principles">
-        <li><span class="num">01</span><strong>Engineering AI &amp; LLM Evals</strong><span>Drawing review, STEP/PMI checks, RLVR &amp; multi-model benchmarks</span></li>
-        <li><span class="num">02</span><strong>Computer Vision &amp; Edge AI</strong><span>Aerial tiling, INT8 quantization, C++17/Rust tracking &amp; VIO</span></li>
-        <li><span class="num">03</span><strong>Production Agents &amp; MLOps</strong><span>FastAPI/React/TS gateways, RAG, RBAC, Helm &amp; Argo CD</span></li>
+        <li><span class="num">01</span><strong>Verify before trusting</strong><span>Deterministic geometry, GD&amp;T, and schema checks gate every model output; conflicting constraints stop execution.</span></li>
+        <li><span class="num">02</span><strong>Measure honestly</strong><span>Zero-leakage grouped splits, exact confidence intervals, and negative findings kept beside every win.</span></li>
+        <li><span class="num">03</span><strong>Local-first &amp; deployable</strong><span>Runs on-prem without external cloud uploads, shipped with CI, containers, and reproducible JSON receipts.</span></li>
       </ol>
     </div>
     <div class="about-dossier">
-      <p class="lead">I combine aerospace structural design in CATIA V5 with applied machine learning to build verified AI systems for engineering teams, real-time perception, and tool-using agents.</p>
-      <p>My work turns complex physical domains, including engineering drawings, 3D STEP geometry, and aerial imagery, into deterministic verifiers, reproducible GPU benchmarks, and local-first applications that run without uploading sensitive data to external clouds. Every repository ships with automated CI checks, statistical confidence intervals, and documented failure modes alongside passing results.</p>
-      <dl class="about-specs">
-        <dt>Focus</dt><dd>Agentic LLM evaluations &amp; RLVR, real-time computer vision &amp; tracking, local-first RAG / MCP platforms</dd>
-        <dt>CAD &amp; Standards</dt><dd>CATIA V5, Build123d, STEP AP214/AP242 PMI, QIF 3.0, DXF, ASME Y14.5 GD&amp;T, AS9102</dd>
-        <dt>Stack</dt><dd>Python, C++17, Rust, TypeScript, React, SQL, PyTorch, ONNX Runtime, TensorRT, vLLM, FastAPI, Docker, Kubernetes (Helm, Argo CD)</dd>
-      </dl>
-      <details>
-        <summary>All case studies &amp; benchmarks</summary>
-        <div class="about-groups">
-          <div>
-            <h3>CAD &amp; Inspection</h3>
-            <a href="https://github.com/lyftium/agentic-cad-verifier/blob/main/results/llm_multi_model_t4_receipt.json">4-model T4 LLM CAD eval ↗</a>
-            <a href="https://github.com/lyftium/lora-finetune-recipe/blob/main/results/cad_qlora_7b_t4_receipt.json">7B QLoRA CAD fine-tuning (T4) ↗</a>
-            <a href="vericad.html#layout">Parts-list parser recovery</a>
-            <a href="case-cad-repair.html#controls">Matched CAD controls</a>
-            <a href="demos/cad-repair-3d/index.html">CAD repair in 3D</a>
-            <a href="demos/design-review/index.html">Correct and review a part</a>
-            <a href="demos/inspection/index.html">Industrial inspection</a>
-            <a href="https://github.com/lyftium/aero-ndt-anomaly-eval">Surface defect detection</a>
-          </div>
-          <div>
-            <h3>Tracking &amp; Perception</h3>
-            <a href="https://github.com/lyftium/yolo-onnx-edge-benchmark/blob/main/results/visdrone_distill_tiling_t4.json">VisDrone aerial tiling &amp; KD ↗</a>
-            <a href="https://github.com/lyftium/yolo-onnx-edge-benchmark/blob/main/results/nwpu_vhr10_imint_t4.json">NWPU VHR-10 satellite IMINT ↗</a>
-            <a href="demos/perception/index.html">3D tracking &amp; navigation</a>
-            <a href="case-tracking.html#identity">TrackEval 40-sequence audit</a>
-            <a href="case-tracking.html#vio-frontend">C++17 / Rust VIO &amp; EKF</a>
-            <a href="case-tracking.html">Tracking study</a>
-          </div>
-          <div>
-            <h3>Agents &amp; Benchmarks</h3>
-            <a href="https://github.com/lyftium/agent-gateway-stack/tree/main/web">React/TS approval studio ↗</a>
-            <a href="https://github.com/lyftium/agent-gateway-stack/blob/main/docker-compose.prod.yaml">Postgres HA &amp; Prometheus/Grafana ↗</a>
-            <a href="agent.html#retrievers">Retrieval evaluation</a>
-            <a href="agent.html#grounding">Citation grounding</a>
-            <a href="agent.html#governance">RBAC, audit &amp; PSI drift</a>
-            <a href="agent.html">Agent replay</a>
-            <a href="experiments.html">Experiments</a>
-          </div>
+      <p class="lead">I design aircraft assemblies in CATIA V5 and build the AI, vision, and verification software engineers actually trust in production.</p>
+      <p>Most ML engineers have never chased an ASME Y14.5 datum chain before Critical Design Review, and most CAD teams cannot turn drawings, 3D STEP models, or aerial feeds into reproducible ML benchmarks. I work directly across that gap — building local-first drawing review (VERICAD), multi-turn CAD agent evaluations and 7B QLoRA adapters, overhead/aerial object detectors, and governed FastAPI + React/TypeScript tool gateways.</p>
+      <p>Every public repository runs locally with automated CI, raw JSON receipts, and explicit limits — from 4-bit quantization trade-offs to upstream geometry bugs — so reviewers can audit every claim directly in code.</p>
+      <div class="about-matrix" aria-label="Technical capabilities and stack">
+        <div class="about-cell">
+          <h3>CAD &amp; Geometry</h3>
+          <ul class="about-chips"><li>CATIA V5</li><li>Build123d</li><li>STEP AP214/AP242</li><li>QIF 3.0</li><li>DXF</li><li>ASME Y14.5</li><li>AS9102</li></ul>
         </div>
-      </details>
+        <div class="about-cell">
+          <h3>LLMs &amp; Evals</h3>
+          <ul class="about-chips"><li>PyTorch</li><li>LoRA / QLoRA</li><li>vLLM</li><li>MCP</li><li>RLVR / GRPO</li><li>Hybrid RAG</li></ul>
+        </div>
+        <div class="about-cell">
+          <h3>Vision &amp; Edge</h3>
+          <ul class="about-chips"><li>C++17</li><li>Rust</li><li>ONNX Runtime</li><li>TensorRT</li><li>YOLO / RT-DETR</li><li>VIO / EKF</li></ul>
+        </div>
+        <div class="about-cell">
+          <h3>Systems &amp; Infra</h3>
+          <ul class="about-chips"><li>Python</li><li>FastAPI</li><li>TypeScript</li><li>React 19</li><li>PostgreSQL</li><li>Docker</li><li>Helm / Argo CD</li><li>Prometheus</li></ul>
+        </div>
+      </div>
+      <div class="about-actions">
+        <details>
+          <summary>All case studies &amp; benchmarks</summary>
+          <div class="about-groups">
+            <div>
+              <h3>CAD &amp; Inspection</h3>
+              <a href="https://github.com/lyftium/agentic-cad-verifier/blob/main/results/llm_multi_model_t4_receipt.json">4-model T4 LLM CAD eval ↗</a>
+              <a href="https://github.com/lyftium/lora-finetune-recipe/blob/main/results/cad_qlora_7b_t4_receipt.json">7B QLoRA CAD fine-tuning (T4) ↗</a>
+              <a href="vericad.html#layout">Parts-list parser recovery</a>
+              <a href="case-cad-repair.html#controls">Matched CAD controls</a>
+              <a href="demos/cad-repair-3d/index.html">CAD repair in 3D</a>
+              <a href="demos/design-review/index.html">Correct and review a part</a>
+              <a href="demos/inspection/index.html">Industrial inspection</a>
+              <a href="https://github.com/lyftium/aero-ndt-anomaly-eval">Surface defect detection</a>
+            </div>
+            <div>
+              <h3>Tracking &amp; Perception</h3>
+              <a href="https://github.com/lyftium/yolo-onnx-edge-benchmark/blob/main/results/visdrone_distill_tiling_t4.json">VisDrone aerial tiling &amp; KD ↗</a>
+              <a href="https://github.com/lyftium/yolo-onnx-edge-benchmark/blob/main/results/nwpu_vhr10_imint_t4.json">NWPU VHR-10 satellite IMINT ↗</a>
+              <a href="demos/perception/index.html">3D tracking &amp; navigation</a>
+              <a href="case-tracking.html#identity">TrackEval 40-sequence audit</a>
+              <a href="case-tracking.html#vio-frontend">C++17 / Rust VIO &amp; EKF</a>
+              <a href="case-tracking.html">Tracking study</a>
+            </div>
+            <div>
+              <h3>Agents &amp; Benchmarks</h3>
+              <a href="https://github.com/lyftium/agent-gateway-stack/tree/main/web">React/TS approval studio ↗</a>
+              <a href="https://github.com/lyftium/agent-gateway-stack/blob/main/docker-compose.prod.yaml">Postgres HA &amp; Prometheus/Grafana ↗</a>
+              <a href="agent.html#retrievers">Retrieval evaluation</a>
+              <a href="agent.html#grounding">Citation grounding</a>
+              <a href="agent.html#governance">RBAC, audit &amp; PSI drift</a>
+              <a href="agent.html">Agent replay</a>
+              <a href="experiments.html">Experiments</a>
+            </div>
+          </div>
+        </details>
+        <a class="about-pdf" href="lyftium.pdf">One-page summary PDF <span aria-hidden="true">↓</span></a>
+      </div>
     </div>
   </section>
   <section id="contact" aria-label="Contact">
