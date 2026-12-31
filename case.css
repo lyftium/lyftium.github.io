@@ -2,6 +2,9 @@
 :root{--ink:#a83407;--accent:#a83407;--bg:#faf9f5;--fg:#1c1e1d;--night:#202322;--mint:#ffae8a}
 body{font-family:Geist,Arial,sans-serif;font-weight:400}
 html{scroll-padding-top:28px}
+html,body{overflow-x:clip}
+main,main>*{min-width:0;max-width:100%}
+.arch-table{display:block;overflow-x:auto;max-width:100%}
 header.mast{width:min(88%,1240px);margin:0 auto;padding:0;min-height:84px;display:flex;align-items:center;justify-content:space-between;gap:1rem;border-bottom:1px solid var(--line);position:static}
 .mast .wordmark{display:flex;align-items:center;gap:.6rem;font-size:27px;letter-spacing:-.06em;font-weight:670}
 .mast a,.mast nav a{color:var(--fg);text-decoration:none}

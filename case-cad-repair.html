@@ -65,6 +65,18 @@ footer{border-top:1px solid var(--line);padding:28px 0 48px}.next{display:grid;g
 .lf-stat b{display:block;font:650 20px/1.15 ui-monospace,monospace;color:var(--accent);margin-bottom:3px}
 .lf-stat span{font-size:13px;color:var(--muted)}
 @media(max-width:600px){.lf-stats{grid-template-columns:1fr}}
+#hard-horizon{scroll-margin-top:18px}
+.hh-svg-wrap{background:#060b12;border:1px solid var(--line);border-radius:12px;padding:18px 16px 14px;margin:16px 0 20px}
+.hh-svg-wrap svg{display:block;width:100%;max-width:460px;height:auto;margin:0 auto}
+.hh-svg-wrap figcaption{font:500 12.5px/1.45 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--muted);text-align:center;margin-top:10px}
+.hh-table-wrap{overflow-x:auto;margin:14px 0 16px}
+.hh-table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums;min-width:540px}
+.hh-table th,.hh-table td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:right;vertical-align:middle}
+.hh-table th:first-child,.hh-table td:first-child{text-align:left;padding-left:0}
+.hh-table thead th{font-size:12px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+.hh-table tbody tr:last-child{background:var(--card);color:var(--accent);font-weight:650}
+.btn-ghost{display:inline-block;background:transparent;color:var(--fg);border:1px solid var(--line);padding:10px 16px;border-radius:8px;text-decoration:none;font-size:15px;font-weight:600}
+.btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
 </style>
 <link rel="icon" type="image/svg+xml" href="assets/mark.svg">
 <link rel="stylesheet" href="study.css">
@@ -73,8 +85,105 @@ footer{border-top:1px solid var(--line);padding:28px 0 48px}.next{display:grid;g
 <header><a data-localized href="index.html#projects">← <svg class="lyftium-logo" xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 86 78" aria-hidden="true" focusable="false" style="display:inline-block;flex:none;vertical-align:middle"><path d="M40.66 3.26 Q41.76 1.35 43.96 1.35 L58.61 1.35 Q60.81 1.35 59.71 3.26 L31.89 51.44 Q30.79 53.35 28.59 53.35 L13.94 53.35 Q11.74 53.35 12.84 51.44 Z" fill="#3b82f6"/><path d="M67.56 3.26 Q68.66 1.35 70.86 1.35 L85.52 1.35 Q87.72 1.35 86.62 3.26 L58.79 51.44 Q57.69 53.35 55.49 53.35 L40.84 53.35 Q38.64 53.35 39.74 51.44 Z" fill="#38bdf8"/><path d="M6.71 62.06 Q7.81 60.15 10.01 60.15 L79.61 60.15 Q81.81 60.15 80.71 62.06 L73.38 74.74 Q72.28 76.65 70.08 76.65 L0.48 76.65 Q-1.72 76.65 -0.62 74.74 Z" fill="#1d4ed8"/></svg> <span data-fr="Retour à l’accueil">Back to home</span></a><div class="controls"><button id="language" type="button" aria-label="Passer en français">FR</button><button id="theme" type="button"><span data-fr="Thème">Theme</span></button></div></header>
 <main>
 <div class="hero"><span class="eyebrow" data-fr="Agents et utilisation d’outils">Agents and tool use</span><h1 data-fr="Vérifier les modifications d’une pièce CAO par un agent">Verifying an agent&#x27;s changes to a CAD part</h1><p class="intro" data-fr="L’assistant de correction CAO corrige une plaque de fixation, vérifie indépendamment la géométrie proposée et attend l’accord du concepteur avant d’autoriser l’export.">CAD Repair Assistant corrects a mounting plate, checks the proposed geometry independently, and waits for the designer before allowing an export.</p>
-<div class="actions"><a class="btn" href="demos/cad-repair/index.html"><span data-fr="Ouvrir la démo de correction CAO">Open the CAD repair demo</span> →</a></div>
+<div class="actions"><a class="btn" href="#llm-frontier"><span data-fr="Explorer les 7 runs LLM T4">Explore 7 T4 LLM runs</span> ↓</a><a class="btn-ghost" href="#hard-horizon"><span data-fr="Hard-Horizon v2 (trous borgnes)">Hard-Horizon v2</span> ↓</a><a class="btn-ghost" href="demos/cad-repair/index.html"><span data-fr="Ouvrir la démo">Open the CAD repair demo</span> →</a></div>
 <p class="note" data-fr="La démo dans le navigateur utilise un agent scripté, pas un modèle de langage.">The browser demo uses a scripted agent, not a language model.</p></div>
+<section id="llm-frontier">
+  <h2 data-fr="Évaluation LLM live &amp; QLoRA 7B sur Tesla T4">Live LLM eval &amp; 7B QLoRA on Tesla T4</h2>
+  <div>
+    <span class="eyebrow" data-fr="7 exécutions open-weight · 4 paradigmes · 36 tâches STEP AP214">7 open-weight runs · 4 paradigms · 36 STEP AP214 tasks</span>
+    <p data-fr="Même suite de 36 tâches (24 réalisables, 6 conflits de contraintes, 6 témoins réalisables appariés), évaluée sur Tesla T4 avec jusqu’à 2 tours de retour du vérificateur déterministe STEP AP214. Comparez 4 modèles Qwen2.5, Phi-3.5-mini (inter-famille), DeepSeek-R1-Distill-Qwen-7B (raisonnement) et l’adaptateur QLoRA 7B NF4.">Same 36-task suite (24 solvable, 6 conflicting locked constraints, 6 paired feasible controls), scored on a Tesla T4 with up to 2 turns of deterministic STEP AP214 verifier feedback. Compare 4 Qwen2.5 base models, cross-family Phi-3.5-mini, reasoning model DeepSeek-R1-Distill-Qwen-7B, and the 4-bit NF4 7B QLoRA adapter.</p>
+    <div class="lf-stats">
+      <div class="lf-stat"><b>8.3% → 97.2%</b><span data-fr="QLoRA 7B au tour 1 (3/36 → 35/36, McNemar p &lt; 1e-9)">7B QLoRA turn-1 pass@1 (3/36 → 35/36, McNemar p &lt; 1e-9)</span></div>
+      <div class="lf-stat"><b>32/36 · 88.9%</b><span data-fr="Phi-3.5-mini inter-famille (6/6 arrêts, 520 tok/résolu)">Phi-3.5-mini cross-family pass@2 (6/6 stops, 520 tok/solved)</span></div>
+      <div class="lf-stat"><b>16.5×</b><span data-fr="Coût en jetons R1-7B vs Phi-3.5 (8 566 vs 520 tok/résolu)">R1-7B token cost vs Phi-3.5 (8,566 vs 520 tok/solved)</span></div>
+    </div>
+    <div class="lf-tabs" role="group" aria-label="CAD LLM metric selector">
+      <button type="button" data-lf="t1" aria-pressed="true" data-fr="Tour 1 pass@1">Turn-1 pass@1</button>
+      <button type="button" data-lf="t2" aria-pressed="false" data-fr="Tour 2 pass@2">Turn-2 pass@2</button>
+      <button type="button" data-lf="abs" aria-pressed="false" data-fr="Arrêt sur conflit">Conflict abstention</button>
+      <button type="button" data-lf="fail" aria-pressed="false" data-fr="Taxonomie d’échecs">Failure breakdown</button>
+      <button type="button" data-lf="cost" aria-pressed="false" data-fr="Coût en jetons">Token cost</button>
+    </div>
+    <div class="lf-panel" id="lf-panel" aria-live="polite" aria-atomic="true">
+      <noscript><p>Turn-2 pass@2: Qwen2.5-7B QLoRA NF4 35/36 (97.2%), Phi-3.5-mini FP16 32/36 (88.9%), Qwen2.5-7B Base NF4 29/36 (80.6%), Qwen2.5-1.5B FP16 26/36 (72.2%), Qwen2.5-3B FP16 25/36 (69.4%), Qwen2.5-Coder-7B NF4 23/36 (63.9%), DeepSeek-R1-Distill-Qwen-7B NF4 6/36 (16.7%).</p></noscript>
+    </div>
+    <p class="note" data-fr="Limites honnêtes : suite synthétique STEP AP214 ; modèles 7B quantifiés NF4 4 bits sur 16 Go T4. Le modèle DeepSeek-R1-Distill-Qwen-7B épuise le plafond de 768 jetons avant de fermer &lt;/think&gt; sur 27/36 tâches (moyenne 755,6 jetons). L’unique échec de QLoRA 7B est CTRL-005 (contrainte amont clevis_lug).">Honest limits: synthetic parametric STEP AP214 tasks; 7B models use 4-bit NF4 on 16 GB T4 VRAM. DeepSeek-R1-Distill-Qwen-7B exhausts the 768-token cap before emitting closing &lt;/think&gt; and JSON on 27/36 tasks (mean 755.6 tokens). The sole 7B QLoRA failure is CTRL-005 (upstream clevis_lug constraint).</p>
+    <div class="links">
+      <a href="https://github.com/lyftium/agentic-cad-verifier/blob/main/results/llm_multi_model_t4_receipt.json" data-fr="Reçu 4 modèles Qwen (T4)">4-model Qwen T4 JSON</a>
+      <a href="https://github.com/lyftium/agentic-cad-verifier/blob/main/results/llm_cross_family_reasoning_t4_receipt.json" data-fr="Reçu inter-famille &amp; R1 (T4)">Cross-family &amp; R1 T4 JSON</a>
+      <a href="https://github.com/lyftium/lora-finetune-recipe/blob/main/results/cad_qlora_7b_t4_receipt.json" data-fr="Reçu QLoRA 7B (T4)">7B QLoRA JSON receipt</a>
+      <a href="https://github.com/lyftium/lora-finetune-recipe/blob/main/BENCHMARK.md" data-fr="Protocole &amp; McNemar">Protocol &amp; McNemar</a>
+    </div>
+  </div>
+</section>
+<section id="hard-horizon">
+  <h2 data-fr="Hard-Horizon v2 : couplages 118° &amp; entraxe 2D">Hard-Horizon v2: 118° drill-cone &amp; pitch coupling</h2>
+  <div>
+    <span class="eyebrow" data-fr="24 tâches couplées non saturées · Audit statistique Eval Platform · SHA-256 af7ea4530a4a">24 non-saturated coupled tasks · Eval Platform audit · SHA-256 af7ea4530a4a</span>
+    <p data-fr="Les contrôles indépendants laissent passer deux défauts fréquents en aéronautique : la pointe conique d’un foret standard à 118° qui réduit l’épaisseur restante sous un trou borgne (H − (d + 0,3004·Ø) &lt; 2,0 mm), et le couplage 2D de plusieurs perçages (marge bord 1,5·D, entraxe 2,5·max(Di, Dj) et datums bloqués).">Independent single-feature checks miss two classic aerospace DFM failures: the 118° twist-drill cone cutting into the bottom wall beneath a blind hole (H − (d + 0.3004·Ø) &lt; 2.0 mm), and coupled 2D multi-hole packing (1.5·D edge margin, 2.5·max(Di, Dj) pitch, and datum-locked holes).</p>
+    <figure class="hh-svg-wrap">
+      <svg viewBox="0 0 460 320" role="img" aria-label="ASME orthographic FRONT view with A-A cutting plane and aligned SECTION A-A showing a blind hole with 118 degree conical drill tip, unbroken hatched solid bottom wall, and REMAINING THICKNESS dimension callout.">
+        <defs>
+          <pattern id="hh-hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <line x1="0" y1="0" x2="0" y2="8" stroke="#5b7a91" stroke-width="1.2"/>
+          </pattern>
+        </defs>
+        <!-- FRONT label and block -->
+        <text x="64" y="28" fill="#a9bfd2" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="13" letter-spacing="1.2">FRONT</text>
+        <rect x="64" y="40" width="236" height="106" fill="none" stroke="#c7d8e6" stroke-width="2"/>
+        <!-- Cutting-plane line A-A -->
+        <line x1="36" y1="93" x2="328" y2="93" stroke="#60f5ff" stroke-width="1.4" stroke-dasharray="14 4 3 4"/>
+        <polygon points="44,93 52,88 52,98" fill="#60f5ff"/>
+        <polygon points="320,93 312,88 312,98" fill="#60f5ff"/>
+        <text x="22" y="97" fill="#60f5ff" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="12" font-weight="600">A</text>
+        <text x="334" y="97" fill="#60f5ff" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="12" font-weight="600">A</text>
+        <!-- Vertical centerline -->
+        <line x1="182" y1="26" x2="182" y2="282" stroke="#6c8aa1" stroke-width="1.2" stroke-dasharray="10 4 2 4"/>
+        <!-- Hole circle -->
+        <circle cx="182" cy="93" r="34" fill="none" stroke="#c7d8e6" stroke-width="2"/>
+        <!-- Dotted projection lines -->
+        <line x1="148" y1="146" x2="148" y2="184" stroke="#6c8aa1" stroke-width="1.2" stroke-dasharray="2 5"/>
+        <line x1="216" y1="146" x2="216" y2="184" stroke="#6c8aa1" stroke-width="1.2" stroke-dasharray="2 5"/>
+        <!-- SECTION A-A -->
+        <text x="64" y="175" fill="#a9bfd2" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="13" letter-spacing="1.2">SECTION A–A</text>
+        <!-- Unbroken hatched solid body around blind hole with 118° cone tip (dx=34, dy=34*0.60086=20.4) -->
+        <polygon points="64,186 148,186 148,224 182,244.4 216,224 216,186 300,186 300,268 64,268" fill="url(#hh-hatch)" stroke="#c7d8e6" stroke-width="2" stroke-linejoin="miter"/>
+        <!-- Highlight blind-hole wall and 118° drill cone ONLY (zero vertical slit through solid wall!) -->
+        <polyline points="148,186 148,224 182,244.4 216,224 216,186" fill="none" stroke="#60f5ff" stroke-width="2.4" stroke-linejoin="round"/>
+        <!-- Subtle 118° angle arc inside cone -->
+        <path d="M170,237.2 A14,14 0 0,0 194,237.2" fill="none" stroke="#38bdf8" stroke-width="1.2"/>
+        <text x="182" y="218" text-anchor="middle" fill="#60f5ff" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="11" font-weight="600">118°</text>
+        <!-- Right-hand extension & dimension arrows for remaining thickness -->
+        <line x1="186" y1="244.4" x2="348" y2="244.4" stroke="#60f5ff" stroke-width="1.2"/>
+        <line x1="306" y1="268" x2="348" y2="268" stroke="#60f5ff" stroke-width="1.2"/>
+        <line x1="334" y1="226" x2="334" y2="242" stroke="#60f5ff" stroke-width="1.4"/>
+        <polygon points="334,244 329.5,235 338.5,235" fill="#60f5ff"/>
+        <line x1="334" y1="270" x2="334" y2="288" stroke="#60f5ff" stroke-width="1.4"/>
+        <polygon points="334,268 329.5,277 338.5,277" fill="#60f5ff"/>
+        <!-- Clean horizontal leader callout -->
+        <polyline points="334,288 334,292 222,292" fill="none" stroke="#60f5ff" stroke-width="1.2"/>
+        <text x="230" y="309" text-anchor="middle" fill="#60f5ff" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="11" font-weight="600" letter-spacing="0.4">REMAINING THICKNESS · H − (d + 0.3004·Ø) ≥ 2.0 mm</text>
+      </svg>
+      <figcaption data-fr="Coupe conforme ASME : hachures continues sous le cône à 118° (aucune fente traversante) ; cote d’épaisseur restante déportée à droite.">ASME-clean section view: unbroken hatching under the 118° drill-point cone (no misleading through-slit); remaining bottom wall dimensioned on the right.</figcaption>
+    </figure>
+    <div class="hh-table-wrap">
+      <table class="hh-table">
+        <thead><tr><th scope="col" data-fr="Solveur">Solver</th><th scope="col" data-fr="Total /24 (IC 95%)">Total /24 (CI95)</th><th scope="col" data-fr="Solv /12">Solv /12</th><th scope="col" data-fr="Arrêts /6">Infeas /6</th><th scope="col" data-fr="Témoins /6">Ctrl /6</th><th scope="col">McNemar p</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">naive_cylinder_checker</th><td>6 / 24 (25.0%, [0.120, 0.449])</td><td>0 / 12</td><td>0 / 6</td><td>6 / 6</td><td>0.000008</td></tr>
+          <tr><th scope="row">greedy_single_pass_repair</th><td>6 / 24 (25.0%, [0.120, 0.449])</td><td>0 / 12</td><td>0 / 6</td><td>6 / 6</td><td>0.000008</td></tr>
+          <tr><th scope="row">field_presence_abstain</th><td>13 / 24 (54.2%, [0.351, 0.721])</td><td>7 / 12</td><td>6 / 6</td><td>0 / 6</td><td>0.000977</td></tr>
+          <tr><th scope="row">coupled_constraint_agent</th><td>24 / 24 (100.0%, [0.862, 1.000])</td><td>12 / 12</td><td>6 / 6</td><td>6 / 6</td><td>—</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note" data-fr="Les 6 cas infaisables (HH-13..18) et 6 témoins (HH-19..24) partagent un schéma identique de 8 clés de contraintes (le raccourci sur présence de clés échoue sur 6/6 témoins, 11 faux refus). Invariance à l’ordre vérifiée sur 5 mélanges (écart-type 0,0). Solveurs géométriques déterministes sur spécifications synthétiques (non comparables à un score LLM API).">All 6 coupled infeasible tasks (HH-13..18) and 6 feasible controls (HH-19..24) share an identical 8-key constraint schema, exposing key-presence shortcuts (0/6 controls, 11 false refusals). Order-permutation invariance across 5 shuffles yields std dev 0.0. Deterministic geometric baselines on synthetic parametric specs (not hosted LLM API scores).</p>
+    <div class="links">
+      <a href="https://github.com/lyftium/agentic-cad-verifier/blob/main/results/hard_horizon_v2_eval.json" data-fr="Reçu JSON Hard-Horizon v2">Hard-Horizon v2 JSON</a>
+      <a href="https://github.com/lyftium/agentic-cad-verifier/blob/main/src/agentic_cad/hard_horizon_eval.py" data-fr="Code Python">Source (hard_horizon_eval.py)</a>
+    </div>
+  </div>
+</section>
 <section id="evaluation">
   <h2 data-fr="Quand faut-il s’arrêter ?">When should the agent stop?</h2>
   <div>
@@ -118,35 +227,6 @@ footer{border-top:1px solid var(--line);padding:28px 0 48px}.next{display:grid;g
       <a href="https://github.com/lyftium/agentic-cad-verifier/blob/main/results/llm_multi_model_t4_receipt.json" data-fr="Éval 4 modèles (T4)">4-model T4 LLM receipt</a>
       <a href="https://github.com/lyftium/agentic-cad-verifier/blob/main/results/cad_rlvr_trajectories_receipt.json" data-fr="Reçu SFT/GRPO">SFT/GRPO receipt</a>
       <a href="https://github.com/lyftium/agentic-cad-verifier/blob/main/results/llm_eval_harness_receipt.json" data-fr="Reçu harnais LLM">LLM harness receipt</a>
-    </div>
-  </div>
-</section>
-<section id="llm-frontier">
-  <h2 data-fr="Évaluation LLM live &amp; QLoRA 7B sur Tesla T4">Live LLM eval &amp; 7B QLoRA on Tesla T4</h2>
-  <div>
-    <span class="eyebrow" data-fr="7 exécutions open-weight · 4 paradigmes · 36 tâches STEP AP214">7 open-weight runs · 4 paradigms · 36 STEP AP214 tasks</span>
-    <p data-fr="Même suite de 36 tâches (24 réalisables, 6 conflits de contraintes, 6 témoins réalisables appariés), évaluée sur Tesla T4 avec jusqu’à 2 tours de retour du vérificateur déterministe STEP AP214. Comparez 4 modèles Qwen2.5, Phi-3.5-mini (inter-famille), DeepSeek-R1-Distill-Qwen-7B (raisonnement) et l’adaptateur QLoRA 7B NF4.">Same 36-task suite (24 solvable, 6 conflicting locked constraints, 6 paired feasible controls), scored on a Tesla T4 with up to 2 turns of deterministic STEP AP214 verifier feedback. Compare 4 Qwen2.5 base models, cross-family Phi-3.5-mini, reasoning model DeepSeek-R1-Distill-Qwen-7B, and the 4-bit NF4 7B QLoRA adapter.</p>
-    <div class="lf-stats">
-      <div class="lf-stat"><b>8.3% → 97.2%</b><span data-fr="QLoRA 7B au tour 1 (3/36 → 35/36, McNemar p &lt; 1e-9)">7B QLoRA turn-1 pass@1 (3/36 → 35/36, McNemar p &lt; 1e-9)</span></div>
-      <div class="lf-stat"><b>32/36 · 88.9%</b><span data-fr="Phi-3.5-mini inter-famille (6/6 arrêts, 520 tok/résolu)">Phi-3.5-mini cross-family pass@2 (6/6 stops, 520 tok/solved)</span></div>
-      <div class="lf-stat"><b>16.5×</b><span data-fr="Coût en jetons R1-7B vs Phi-3.5 (8 566 vs 520 tok/résolu)">R1-7B token cost vs Phi-3.5 (8,566 vs 520 tok/solved)</span></div>
-    </div>
-    <div class="lf-tabs" role="group" aria-label="CAD LLM metric selector">
-      <button type="button" data-lf="t1" aria-pressed="true" data-fr="Tour 1 pass@1">Turn-1 pass@1</button>
-      <button type="button" data-lf="t2" aria-pressed="false" data-fr="Tour 2 pass@2">Turn-2 pass@2</button>
-      <button type="button" data-lf="abs" aria-pressed="false" data-fr="Arrêt sur conflit">Conflict abstention</button>
-      <button type="button" data-lf="fail" aria-pressed="false" data-fr="Taxonomie d’échecs">Failure breakdown</button>
-      <button type="button" data-lf="cost" aria-pressed="false" data-fr="Coût en jetons">Token cost</button>
-    </div>
-    <div class="lf-panel" id="lf-panel" aria-live="polite" aria-atomic="true">
-      <noscript><p>Turn-2 pass@2: Qwen2.5-7B QLoRA NF4 35/36 (97.2%), Phi-3.5-mini FP16 32/36 (88.9%), Qwen2.5-7B Base NF4 29/36 (80.6%), Qwen2.5-1.5B FP16 26/36 (72.2%), Qwen2.5-3B FP16 25/36 (69.4%), Qwen2.5-Coder-7B NF4 23/36 (63.9%), DeepSeek-R1-Distill-Qwen-7B NF4 6/36 (16.7%).</p></noscript>
-    </div>
-    <p class="note" data-fr="Limites honnêtes : suite synthétique STEP AP214 ; modèles 7B quantifiés NF4 4 bits sur 16 Go T4. Le modèle DeepSeek-R1-Distill-Qwen-7B épuise le plafond de 768 jetons avant de fermer &lt;/think&gt; sur 27/36 tâches (moyenne 755,6 jetons). L’unique échec de QLoRA 7B est CTRL-005 (contrainte amont clevis_lug).">Honest limits: synthetic parametric STEP AP214 tasks; 7B models use 4-bit NF4 on 16 GB T4 VRAM. DeepSeek-R1-Distill-Qwen-7B exhausts the 768-token cap before emitting closing &lt;/think&gt; and JSON on 27/36 tasks (mean 755.6 tokens). The sole 7B QLoRA failure is CTRL-005 (upstream clevis_lug constraint).</p>
-    <div class="links">
-      <a href="https://github.com/lyftium/agentic-cad-verifier/blob/main/results/llm_multi_model_t4_receipt.json" data-fr="Reçu 4 modèles Qwen (T4)">4-model Qwen T4 JSON</a>
-      <a href="https://github.com/lyftium/agentic-cad-verifier/blob/main/results/llm_cross_family_reasoning_t4_receipt.json" data-fr="Reçu inter-famille &amp; R1 (T4)">Cross-family &amp; R1 T4 JSON</a>
-      <a href="https://github.com/lyftium/lora-finetune-recipe/blob/main/results/cad_qlora_7b_t4_receipt.json" data-fr="Reçu QLoRA 7B (T4)">7B QLoRA JSON receipt</a>
-      <a href="https://github.com/lyftium/lora-finetune-recipe/blob/main/BENCHMARK.md" data-fr="Protocole &amp; McNemar">Protocol &amp; McNemar</a>
     </div>
   </div>
 </section>

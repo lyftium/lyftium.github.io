@@ -1,4 +1,6 @@
 @font-face{font-family:Geist;src:url(assets/geist.woff2) format('woff2');font-weight:100 900;font-display:swap}
+html,body{overflow-x:clip}
+main,section,section>*{min-width:0;max-width:100%}
 :root[data-theme=dark]{color-scheme:dark;--bg:#060b12;--fg:#eff6ff;--muted:#a9bfd2;--line:#1d3648;--card:#0b1724;--accent:#60f5ff;--accent-text:#60f5ff;--dark:#091a29;--lime:#60f5ff;--soft:#12283c}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark] body{font-family:Geist,ui-sans-serif,system-ui,-apple-system,sans-serif;background:radial-gradient(ellipse 55% 420px at 80% 0,#10304770,transparent),var(--bg)}

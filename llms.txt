@@ -81,6 +81,7 @@
 - https://github.com/lyftium/agentic-cad-verifier/blob/main/results/llm_eval_harness_receipt.json
 - https://github.com/lyftium/agentic-cad-verifier/blob/main/results/llm_multi_model_t4_receipt.json
 - https://github.com/lyftium/agentic-cad-verifier/blob/main/results/llm_cross_family_reasoning_t4_receipt.json
+- https://github.com/lyftium/agentic-cad-verifier/blob/main/results/hard_horizon_v2_eval.json
 - https://github.com/lyftium/cad-verifier-mcp
 
 ## Interactive demos
@@ -101,6 +102,7 @@
 - https://lyftium.github.io/agent.html#grounding — Deterministic citation-grounding and numeric verifier replay
 - https://lyftium.github.io/case-design-review.html — Checking parts before approving a design
 - https://lyftium.github.io/case-cad-repair.html — Verifying an agent's changes to a CAD part
+- https://lyftium.github.io/case-cad-repair.html#hard-horizon — Hard-Horizon v2 coupled CAD benchmark (118-degree blind-hole cone & 2D pitch packing)
 - https://lyftium.github.io/demos/lora-explorer/index.html — recorded LoRA fine-tuning run on synthetic data, with an interactive answer scorer
 - https://lyftium.github.io/demos/cad-repair-3d/index.html — Explore five synthetic CAD parts in 3D before and after repair, and download the corresponding STEP files.
 - https://lyftium.github.io/demos/design-review/index.html — Interactive VERICAD demo comparing a synthetic drawing with a CAD model and reviewing a proposed correction.
