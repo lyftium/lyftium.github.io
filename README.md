@@ -1,6 +1,6 @@
 # lyftium.github.io
 
-I design aircraft structures in CATIA V5 and build tools for engineers to review drawings, test CAD agents and track objects in video.
+I’m an aerospace engineer with CATIA V5 design experience. I build tools for engineers to review drawings, test CAD agents and track objects in video.
 
 [Website](https://lyftium.github.io/) · [En français](https://lyftium.github.io/fr.html) · [One-page PDF](lyftium.pdf) · [GitHub profile](https://github.com/lyftium) · [contact@lyftium.com](mailto:contact@lyftium.com)
 
