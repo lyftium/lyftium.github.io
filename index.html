@@ -29,6 +29,9 @@ followStudyLink();
 addEventListener('hashchange',followStudyLink);
 </script>
 <link rel="stylesheet" href="flight.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"lyftium","url":"https://lyftium.github.io/","inLanguage":["en","fr"]},{"@type":"Person","name":"lyftium","url":"https://lyftium.github.io/","jobTitle":"Aircraft Design Engineer (CATIA V5) & Applied AI Engineer","sameAs":["https://github.com/lyftium","https://www.kaggle.com/lyftium"]}]}
+</script>
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
@@ -65,7 +68,7 @@ addEventListener('hashchange',followStudyLink);
     <span class="flight-status" id="flight-status">TORONTO / 2023</span>
   </div>
   <div class="flight-feed">
-    <video id="formation" width="1152" height="648" muted playsinline preload="auto" loop controls aria-label="Four aircraft flying in close formation at the Toronto air show">
+    <video id="formation" width="1152" height="648" muted playsinline preload="metadata" loop controls aria-label="Four aircraft flying in close formation at the Toronto air show">
       <source src="assets/formation.mp4" type="video/mp4">
       <source src="assets/formation.webm" type="video/webm">
       <a href="assets/formation.mp4">Open the recording</a>
@@ -133,19 +136,19 @@ addEventListener('hashchange',followStudyLink);
         <div class="view-switch" role="group" aria-label="Workbench screenshots" hidden><button type="button" aria-controls="shot-0" aria-pressed="true">GD&amp;T &amp; CATIA</button><button type="button" aria-controls="shot-1" aria-pressed="false">3D B-Rep</button><button type="button" aria-controls="shot-2" aria-pressed="false">Drawing</button><button type="button" aria-controls="shot-3" aria-pressed="false">Parts list</button></div>
         <div aria-live="polite">
           <figure id="shot-0">
-            <a href="vericad.html#aero-ml"><img src="assets/vericad-aero-ml.png" alt="Unified Aero ML GD&amp;T review and CATIA V5 Drafter Assistant side by side in VERICAD Dark Precision Mode"></a>
+            <a href="vericad.html#aero-ml"><picture><source srcset="assets/vericad-aero-ml.webp" type="image/webp"><img src="assets/vericad-aero-ml.png" width="1440" height="900" decoding="async" alt="Unified Aero ML GD&amp;T review and CATIA V5 Drafter Assistant side by side in VERICAD Dark Precision Mode"></picture></a>
             <figcaption>Live ASME Y14.5 GD&amp;T + 2D↔3D STEP matching beside CATIA V5 <code>.CATScript</code> macro generation.</figcaption>
           </figure>
           <figure id="shot-1" hidden>
-            <a href="vericad.html#model"><img loading="lazy" src="assets/vericad-3d.png" alt="A separate STEP housing in the integrated SolidCraft B-Rep Studio dark view"></a>
+            <a href="vericad.html#model"><picture><source srcset="assets/vericad-3d.webp" type="image/webp"><img loading="lazy" decoding="async" width="1440" height="900" src="assets/vericad-3d.png" alt="A separate STEP housing in the integrated SolidCraft B-Rep Studio dark view"></picture></a>
             <figcaption>Inspect a separate STEP housing in SolidCraft B-Rep Studio with mass estimates across six alloys.</figcaption>
           </figure>
           <figure id="shot-2" hidden>
-            <a href="vericad.html#evidence"><img loading="lazy" src="assets/vericad-evidence.png" alt="Exploded assembly and a magnified detail in the VERICAD interface"></a>
+            <a href="vericad.html#evidence"><picture><source srcset="assets/vericad-evidence.webp" type="image/webp"><img loading="lazy" decoding="async" width="1440" height="800" src="assets/vericad-evidence.png" alt="Exploded assembly and a magnified detail in the VERICAD interface"></picture></a>
             <figcaption>Check a suggested location against the original drawing.</figcaption>
           </figure>
           <figure id="shot-3" hidden>
-            <a href="vericad.html#checklist"><img loading="lazy" src="assets/vericad-checklist.png" alt="Item 13 with two labels and four nuts required"></a>
+            <a href="vericad.html#checklist"><picture><source srcset="assets/vericad-checklist.webp" type="image/webp"><img loading="lazy" decoding="async" width="1200" height="754" src="assets/vericad-checklist.png" alt="Item 13 with two labels and four nuts required"></picture></a>
             <figcaption>Item 13 appears twice. The assembly needs four nuts.</figcaption>
           </figure>
         </div>
@@ -166,7 +169,7 @@ addEventListener('hashchange',followStudyLink);
     <div class="work-grid">
       <article id="vision">
         <a class="preview airport" href="experiments.html#aerial-imint">
-          <img alt="Airport apron at sunset with a car in front of a passenger jet" width="2000" height="1333" src="assets/munich.jpg">
+          <picture><source srcset="assets/munich.webp" type="image/webp"><img loading="lazy" decoding="async" alt="Airport apron at sunset with a car in front of a passenger jet" width="1200" height="800" src="assets/munich.jpg"></picture>
           <span class="box"><span>car 0.31</span></span>
           <span class="film">NWPU 0.965 · VisDrone +13.3 pp</span>
         </a>
@@ -235,6 +238,68 @@ addEventListener('hashchange',followStudyLink);
         <h3><a href="case-cad-repair.html#llm-frontier">LoRA &amp; 7B QLoRA post-training <span aria-hidden="true">↗</span></a></h3>
         <p>0.5B 3-shot JSON rose 80% → 96% (n=100). Separate 4-bit NF4 7B QLoRA lifted unseen STEP AP214 CAD turn-1 pass@1 from 8.3% → 97.2% (35/36, McNemar p &lt; 1e-9). <a class="textlink" href="demos/lora-explorer/index.html">0.5B explorer →</a></p>
         <div class="stack">PyTorch · LoRA · QLoRA 7B · <a class="textlink" href="https://github.com/lyftium/lora-finetune-recipe/blob/main/BENCHMARK.md">Test protocol ↗</a></div>
+      </article>
+      <article id="cad-evals">
+        <a class="preview chart" href="case-cad-repair.html#hard-horizon">
+          <svg viewBox="0 0 560 340" role="img" aria-label="Hard-Horizon v2 coupled CAD benchmark: 118-degree blind-hole cone schematic beside accuracy bars showing coupled solver 24 of 24 versus shortcut 13 of 24 and naive 6 of 24.">
+            <defs><pattern id="hh-card-h" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#36576d" stroke-width="1"/></pattern></defs>
+            <text x="32" y="40" font-size="18" font-weight="500">Hard-Horizon v2 · 118° blind-hole &amp; pitch</text>
+            <polygon points="34,110 88,110 88,166 116,184 144,166 144,110 198,110 198,224 34,224" fill="url(#hh-card-h)" stroke="#a9bfd2" stroke-width="1.6"/>
+            <polyline points="88,110 88,166 116,184 144,166 144,110" fill="none" stroke="#60f5ff" stroke-width="2.2"/>
+            <text x="116" y="158" fill="#60f5ff" font-size="12" font-weight="600" text-anchor="middle">118°</text>
+            <line x1="120" y1="184" x2="216" y2="184" stroke="#60f5ff" stroke-width="1"/>
+            <line x1="202" y1="224" x2="216" y2="224" stroke="#60f5ff" stroke-width="1"/>
+            <line x1="210" y1="184" x2="210" y2="224" stroke="#60f5ff" stroke-width="1.5"/>
+            <text x="116" y="252" fill="#9db9cc" font-size="12" text-anchor="middle">H − (d + 0.3004·Ø) ≥ 2 mm</text>
+            <text x="256" y="114" fill="#9db9cc" font-size="13">Coupled constraint agent</text>
+            <rect x="256" y="124" width="268" height="16" rx="3" fill="#0d2233"/>
+            <rect x="256" y="124" width="268" height="16" rx="3" fill="#60f5ff"/>
+            <text x="524" y="114" fill="#60f5ff" font-size="14" font-weight="600" text-anchor="end">24 / 24</text>
+            <text x="256" y="170" fill="#9db9cc" font-size="13">Key-presence shortcut</text>
+            <rect x="256" y="180" width="268" height="16" rx="3" fill="#0d2233"/>
+            <rect x="256" y="180" width="145" height="16" rx="3" fill="#ff7038"/>
+            <text x="524" y="170" fill="#ff9265" font-size="14" font-weight="600" text-anchor="end">13 / 24</text>
+            <text x="256" y="226" fill="#9db9cc" font-size="13">Naive cylinder / greedy</text>
+            <rect x="256" y="236" width="268" height="16" rx="3" fill="#0d2233"/>
+            <rect x="256" y="236" width="67" height="16" rx="3" fill="#5e7f96"/>
+            <text x="524" y="226" fill="#b5c5d5" font-size="14" font-weight="600" text-anchor="end">6 / 24</text>
+            <text x="524" y="294" fill="#9db9cc" font-size="11.5" text-anchor="end">8-key controls · McNemar p = 0.000977</text>
+          </svg>
+        </a>
+        <h3><a href="case-cad-repair.html#hard-horizon">Hard-Horizon CAD evals &amp; 118° DFM <span aria-hidden="true">↗</span></a></h3>
+        <p>24 coupled tasks combining blind-hole 118° drill-cone ligament and 2D multi-hole pitch packing. Paired controls catch key-presence shortcuts (0/6 controls, 11 false refusals) with 0.0 shuffle drift. <a class="textlink" href="case-cad-repair.html#llm-frontier">7 T4 LLM runs →</a></p>
+        <div class="stack">Python · STEP AP214 · RLVR · McNemar · MCP</div>
+      </article>
+      <article id="euroc-vio">
+        <a class="preview chart" href="case-tracking.html#adaptive-ekf">
+          <svg viewBox="0 0 560 340" role="img" aria-label="C++17 adaptive-Q EKF ablation: clean false rejects drop from 83.6 percent static to 0.91 percent adaptive while keeping 100 percent spoof rejection at 0.166 microseconds.">
+            <text x="32" y="40" font-size="18" font-weight="500">C++17 Adaptive-Q EKF · 600 steps @ 20 Hz</text>
+            <text x="32" y="72" fill="#9db9cc" font-size="13">Clean false rejects during unmodeled 5.5–7.2 m/s² bursts</text>
+            <text x="32" y="122" fill="#b5c5d5" font-size="14">Static χ² gate</text>
+            <rect x="166" y="106" width="286" height="22" rx="3" fill="#0d2233"/>
+            <rect x="166" y="106" width="239" height="22" rx="3" fill="#ff7038"/>
+            <text x="462" y="122" fill="#ff9265" font-size="15" font-weight="600">83.6%</text>
+            <text x="32" y="166" fill="#eff6ff" font-size="14" font-weight="550">Adaptive-Q</text>
+            <rect x="166" y="150" width="286" height="22" rx="3" fill="#0d2233"/>
+            <rect x="166" y="150" width="5" height="22" rx="2" fill="#60f5ff"/>
+            <text x="462" y="166" fill="#60f5ff" font-size="15" font-weight="600">0.91%</text>
+            <path d="M32 204H528" stroke="#1e3a4e" stroke-dasharray="3 4"/>
+            <g>
+              <rect x="32" y="226" width="152" height="72" rx="6" fill="#0b1d2c" stroke="#1d3d52"/>
+              <text x="108" y="256" fill="#60f5ff" font-size="22" font-weight="600" text-anchor="middle">100%</text>
+              <text x="108" y="280" fill="#9db9cc" font-size="12" text-anchor="middle">Spoof rej. (160/160)</text>
+              <rect x="204" y="226" width="152" height="72" rx="6" fill="#0b1d2c" stroke="#1d3d52"/>
+              <text x="280" y="256" fill="#eff6ff" font-size="22" font-weight="600" text-anchor="middle">0.71 m</text>
+              <text x="280" y="280" fill="#9db9cc" font-size="12" text-anchor="middle">vs 348.6 m static</text>
+              <rect x="376" y="226" width="152" height="72" rx="6" fill="#0b1d2c" stroke="#1d3d52"/>
+              <text x="452" y="256" fill="#2df598" font-size="22" font-weight="600" text-anchor="middle">0.166 µs</text>
+              <text x="452" y="280" fill="#9db9cc" font-size="12" text-anchor="middle">p50 C++17 step</text>
+            </g>
+          </svg>
+        </a>
+        <h3><a href="case-tracking.html#euroc-mav">EuRoC MAV VIO &amp; Adaptive C++17 EKF <span aria-hidden="true">↗</span></a></h3>
+        <p>Two-band Joseph-form GNSS gate freezes Q on spoofing and adapts σ_a during maneuvers, cutting clean FP from 83.6% → 0.91% at 0.166 µs p50 — motivated by 6 real EuRoC MAV flights (19–21% static FP). <a class="textlink" href="https://github.com/lyftium/edge-uav-tracker-rt">Source ↗</a></p>
+        <div class="stack">C++17 · Rust · EuRoC MAV · Joseph-Form EKF</div>
       </article>
     </div>
   </section>

@@ -65,7 +65,7 @@ addEventListener('hashchange',followStudyLink);
     <span class="flight-status" id="flight-status">TORONTO / 2023</span>
   </div>
   <div class="flight-feed">
-    <video id="formation" width="1152" height="648" muted playsinline preload="auto" loop controls aria-label="Quatre avions en formation serrée au meeting de Toronto">
+    <video id="formation" width="1152" height="648" muted playsinline preload="metadata" loop controls aria-label="Quatre avions en formation serrée au meeting de Toronto">
       <source src="assets/formation.mp4" type="video/mp4">
       <source src="assets/formation.webm" type="video/webm">
       <a href="assets/formation.mp4">Ouvrir la vidéo</a>
@@ -133,19 +133,19 @@ addEventListener('hashchange',followStudyLink);
         <div class="view-switch" role="group" aria-label="Captures de VERICAD" hidden><button type="button" aria-controls="shot-0" aria-pressed="true">GD&amp;T &amp; CATIA</button><button type="button" aria-controls="shot-1" aria-pressed="false">3D B-Rep</button><button type="button" aria-controls="shot-2" aria-pressed="false">Plan</button><button type="button" aria-controls="shot-3" aria-pressed="false">Nomenclature</button></div>
         <div aria-live="polite">
           <figure id="shot-0">
-            <a href="vericad.html#aero-ml"><img src="assets/vericad-aero-ml.png" alt="Revue unifiée GD&amp;T et assistant CATIA V5 côte à côte en mode sombre VERICAD"></a>
+            <a href="vericad.html#aero-ml"><picture><source srcset="assets/vericad-aero-ml.webp" type="image/webp"><img src="assets/vericad-aero-ml.png" width="1440" height="900" decoding="async" alt="Revue unifiée GD&amp;T et assistant CATIA V5 côte à côte en mode sombre VERICAD"></picture></a>
             <figcaption>Contrôle GD&amp;T ASME Y14.5 + liaison 2D↔3D STEP à côté de la génération de macros CATIA V5 <code>.CATScript</code>.</figcaption>
           </figure>
           <figure id="shot-1" hidden>
-            <a href="vericad.html#model"><img loading="lazy" src="assets/vericad-3d.png" alt="Un autre exemple, un boîtier STEP dans la visionneuse SolidCraft en mode sombre"></a>
+            <a href="vericad.html#model"><picture><source srcset="assets/vericad-3d.webp" type="image/webp"><img loading="lazy" decoding="async" width="1440" height="900" src="assets/vericad-3d.png" alt="Un autre exemple, un boîtier STEP dans la visionneuse SolidCraft en mode sombre"></picture></a>
             <figcaption>Examiner un boîtier STEP dans SolidCraft B-Rep Studio avec estimation de masse sur six alliages.</figcaption>
           </figure>
           <figure id="shot-2" hidden>
-            <a href="vericad.html#evidence"><img loading="lazy" src="assets/vericad-evidence.png" alt="Vue éclatée et détail agrandi dans VERICAD"></a>
+            <a href="vericad.html#evidence"><picture><source srcset="assets/vericad-evidence.webp" type="image/webp"><img loading="lazy" decoding="async" width="1440" height="800" src="assets/vericad-evidence.png" alt="Vue éclatée et détail agrandi dans VERICAD"></picture></a>
             <figcaption>Vérifier la zone proposée sur le plan d’origine.</figcaption>
           </figure>
           <figure id="shot-3" hidden>
-            <a href="vericad.html#checklist"><img loading="lazy" src="assets/vericad-checklist.png" alt="Repère 13 avec deux étiquettes pour quatre écrous"></a>
+            <a href="vericad.html#checklist"><picture><source srcset="assets/vericad-checklist.webp" type="image/webp"><img loading="lazy" decoding="async" width="1200" height="754" src="assets/vericad-checklist.png" alt="Repère 13 avec deux étiquettes pour quatre écrous"></picture></a>
             <figcaption>Le repère 13 apparaît deux fois pour quatre écrous à monter.</figcaption>
           </figure>
         </div>
@@ -166,7 +166,7 @@ addEventListener('hashchange',followStudyLink);
     <div class="work-grid">
       <article id="vision">
         <a class="preview airport" href="experiments.html#aerial-imint">
-          <img alt="Voiture devant un avion au coucher du soleil" width="2000" height="1333" src="assets/munich.jpg">
+          <picture><source srcset="assets/munich.webp" type="image/webp"><img loading="lazy" decoding="async" alt="Voiture devant un avion au coucher du soleil" width="1200" height="800" src="assets/munich.jpg"></picture>
           <span class="box"><span>auto 0,31</span></span>
           <span class="film">NWPU 0,965 · VisDrone +13,3 pts</span>
         </a>
@@ -235,6 +235,68 @@ addEventListener('hashchange',followStudyLink);
         <h3><a href="case-cad-repair.html?lang=fr#llm-frontier">Post-entraînement LoRA &amp; QLoRA 7B <span aria-hidden="true">↗</span></a></h3>
         <p>0,5B JSON (3 ex.) passe de 80 % → 96 % (n=100). QLoRA 7B NF4 porte les tâches CAO STEP AP214 inédites au tour 1 de 8,3 % → 97,2 % (35/36, p &lt; 1e-9). <a class="textlink" href="demos/lora-explorer/index.html">Explorateur 0,5B →</a></p>
         <div class="stack">PyTorch · LoRA · QLoRA 7B · <a class="textlink" href="https://github.com/lyftium/lora-finetune-recipe/blob/main/BENCHMARK.md">Protocole ↗</a></div>
+      </article>
+      <article id="cad-evals">
+        <a class="preview chart" href="case-cad-repair.html?lang=fr#hard-horizon">
+          <svg viewBox="0 0 560 340" role="img" aria-label="Benchmark Hard-Horizon v2 : schéma de trou borgne 118 degrés et barres de réussite 24 sur 24 contre 13 sur 24 et 6 sur 24.">
+            <defs><pattern id="hh-card-h-fr" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#36576d" stroke-width="1"/></pattern></defs>
+            <text x="32" y="40" font-size="18" font-weight="500">Hard-Horizon v2 · cône 118° &amp; entraxe</text>
+            <polygon points="34,110 88,110 88,166 116,184 144,166 144,110 198,110 198,224 34,224" fill="url(#hh-card-h-fr)" stroke="#a9bfd2" stroke-width="1.6"/>
+            <polyline points="88,110 88,166 116,184 144,166 144,110" fill="none" stroke="#60f5ff" stroke-width="2.2"/>
+            <text x="116" y="158" fill="#60f5ff" font-size="12" font-weight="600" text-anchor="middle">118°</text>
+            <line x1="120" y1="184" x2="216" y2="184" stroke="#60f5ff" stroke-width="1"/>
+            <line x1="202" y1="224" x2="216" y2="224" stroke="#60f5ff" stroke-width="1"/>
+            <line x1="210" y1="184" x2="210" y2="224" stroke="#60f5ff" stroke-width="1.5"/>
+            <text x="116" y="252" fill="#9db9cc" font-size="12" text-anchor="middle">H − (d + 0,3004·Ø) ≥ 2 mm</text>
+            <text x="256" y="114" fill="#9db9cc" font-size="13">Solveur couplé</text>
+            <rect x="256" y="124" width="268" height="16" rx="3" fill="#0d2233"/>
+            <rect x="256" y="124" width="268" height="16" rx="3" fill="#60f5ff"/>
+            <text x="524" y="114" fill="#60f5ff" font-size="14" font-weight="600" text-anchor="end">24 / 24</text>
+            <text x="256" y="170" fill="#9db9cc" font-size="13">Raccourci clés</text>
+            <rect x="256" y="180" width="268" height="16" rx="3" fill="#0d2233"/>
+            <rect x="256" y="180" width="145" height="16" rx="3" fill="#ff7038"/>
+            <text x="524" y="170" fill="#ff9265" font-size="14" font-weight="600" text-anchor="end">13 / 24</text>
+            <text x="256" y="226" fill="#9db9cc" font-size="13">Cylindre naïf / glouton</text>
+            <rect x="256" y="236" width="268" height="16" rx="3" fill="#0d2233"/>
+            <rect x="256" y="236" width="67" height="16" rx="3" fill="#5e7f96"/>
+            <text x="524" y="226" fill="#b5c5d5" font-size="14" font-weight="600" text-anchor="end">6 / 24</text>
+            <text x="524" y="294" fill="#9db9cc" font-size="11.5" text-anchor="end">Témoins 8 clés · McNemar p = 0,000977</text>
+          </svg>
+        </a>
+        <h3><a href="case-cad-repair.html?lang=fr#hard-horizon">Évals CAO Hard-Horizon &amp; DFM 118° <span aria-hidden="true">↗</span></a></h3>
+        <p>24 tâches couplées associant cône de foret à 118° et entraxe 2D multi-trous. Les témoins appariés démasquent les raccourcis (0/6 témoins, 11 faux refus) avec dérive nulle sur 5 mélanges. <a class="textlink" href="case-cad-repair.html?lang=fr#llm-frontier">7 runs T4 →</a></p>
+        <div class="stack">Python · STEP AP214 · RLVR · McNemar · MCP</div>
+      </article>
+      <article id="euroc-vio">
+        <a class="preview chart" href="case-tracking.html?lang=fr#adaptive-ekf">
+          <svg viewBox="0 0 560 340" role="img" aria-label="Ablation EKF adaptatif C++17 : faux rejets propres réduits de 83,6 % à 0,91 % en conservant 100 % de rejet de leurrage à 0,166 microseconde.">
+            <text x="32" y="40" font-size="18" font-weight="500">EKF adaptatif C++17 · 600 pas à 20 Hz</text>
+            <text x="32" y="72" fill="#9db9cc" font-size="13">Faux rejets propres sur rafales 5,5–7,2 m/s² non modélisées</text>
+            <text x="32" y="122" fill="#b5c5d5" font-size="14">Porte χ² fixe</text>
+            <rect x="166" y="106" width="286" height="22" rx="3" fill="#0d2233"/>
+            <rect x="166" y="106" width="239" height="22" rx="3" fill="#ff7038"/>
+            <text x="462" y="122" fill="#ff9265" font-size="15" font-weight="600">83,6 %</text>
+            <text x="32" y="166" fill="#eff6ff" font-size="14" font-weight="550">EKF adaptatif Q</text>
+            <rect x="166" y="150" width="286" height="22" rx="3" fill="#0d2233"/>
+            <rect x="166" y="150" width="5" height="22" rx="2" fill="#60f5ff"/>
+            <text x="462" y="166" fill="#60f5ff" font-size="15" font-weight="600">0,91 %</text>
+            <path d="M32 204H528" stroke="#1e3a4e" stroke-dasharray="3 4"/>
+            <g>
+              <rect x="32" y="226" width="152" height="72" rx="6" fill="#0b1d2c" stroke="#1d3d52"/>
+              <text x="108" y="256" fill="#60f5ff" font-size="22" font-weight="600" text-anchor="middle">100 %</text>
+              <text x="108" y="280" fill="#9db9cc" font-size="12" text-anchor="middle">Rejet spoof (160/160)</text>
+              <rect x="204" y="226" width="152" height="72" rx="6" fill="#0b1d2c" stroke="#1d3d52"/>
+              <text x="280" y="256" fill="#eff6ff" font-size="22" font-weight="600" text-anchor="middle">0,71 m</text>
+              <text x="280" y="280" fill="#9db9cc" font-size="12" text-anchor="middle">vs 348,6 m fixe</text>
+              <rect x="376" y="226" width="152" height="72" rx="6" fill="#0b1d2c" stroke="#1d3d52"/>
+              <text x="452" y="256" fill="#2df598" font-size="22" font-weight="600" text-anchor="middle">0,166 µs</text>
+              <text x="452" y="280" fill="#9db9cc" font-size="12" text-anchor="middle">p50 pas C++17</text>
+            </g>
+          </svg>
+        </a>
+        <h3><a href="case-tracking.html?lang=fr#euroc-mav">VIO EuRoC MAV &amp; EKF adaptatif C++17 <span aria-hidden="true">↗</span></a></h3>
+        <p>La porte GNSS Joseph à deux bandes gèle Q sur leurrage et adapte σ_a en manœuvre (FP propre 83,6 % → 0,91 % à 0,166 µs p50), suite aux 6 vols réels EuRoC MAV. <a class="textlink" href="https://github.com/lyftium/edge-uav-tracker-rt">Code ↗</a></p>
+        <div class="stack">C++17 · Rust · EuRoC MAV · EKF Joseph</div>
       </article>
     </div>
   </section>
