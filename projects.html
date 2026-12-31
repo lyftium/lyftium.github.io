@@ -48,6 +48,7 @@ h2{font-size:clamp(32px,4vw,48px);line-height:1.08;letter-spacing:-.045em;font-w
 .featured{display:grid;grid-template-columns:1fr 1fr;gap:0;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-bottom:24px}
 .featured:nth-child(even) .visual{order:2}
 .visual{min-height:360px;background:var(--soft);padding:30px;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}
+.visual picture{display:block;width:100%}
 .visual img{width:100%;height:100%;max-height:390px;object-fit:contain;border-radius:8px;box-shadow:0 12px 30px #0002}
 .visual.dark{background:#17372c;color:#eef2e7;flex-direction:column;align-items:stretch;justify-content:center}
 .visual.orange{background:#ead8c8;color:#30251d}
@@ -176,7 +177,7 @@ footer{padding:28px 0;display:flex;justify-content:space-between;gap:20px;flex-w
 <div class="section-head"><div><div class="eyebrow">01 / <span data-fr="Sélection">Selected work</span></div><h2 id="projects-title"><span data-fr="Des projets à essayer.">Projects you can try.</span></h2></div><p><span data-fr="Ouvrez une démo directement dans votre navigateur, puis consultez le code source.">Open a demo directly in your browser, then follow the links to the implementation.</span></p></div>
 
 <article class="featured" data-category="engineering agents">
-<div class="visual dark"><img src="assets/vericad-aero-ml.png" width="2880" height="1800" alt="VERICAD Dark Precision Mode showing ASME Y14.5 GD&amp;T, 2D-to-3D STEP matching, and CATIA V5 .CATScript drafting audit side by side"></div>
+<div class="visual dark"><picture><source srcset="assets/vericad-aero-ml.webp" type="image/webp"><img src="assets/vericad-aero-ml.png" width="2880" height="1800" decoding="async" alt="VERICAD Dark Precision Mode showing ASME Y14.5 GD&amp;T, 2D-to-3D STEP matching, and CATIA V5 .CATScript drafting audit side by side"></picture></div>
 <div class="feature-copy"><div class="eyebrow"><span data-fr="IA pour l’ingénierie">Engineering AI</span> / VERICAD</div>
 <h3><span data-fr="Atelier CAO &amp; mise en plan aéronautique.">Aerospace CAD &amp; drawing studio.</span></h3>
 <p><span data-fr="VERICAD transforme plans, nomenclatures et modèles STEP AP242 en livrables prêts à l’emploi : rapprochement bulles/BOM, validation GD&amp;T ASME Y14.5, audit PMI sémantique AP242, export XML QIF 3.0 (ISO 23952), macros CATIA V5 .CATScript et dossiers AS9102 Form 3 — 100 % en local. Sur découpes synthétiques (Tesla T4), TrOCR affiné atteint 83,3 % de correspondance exacte (v2 ; 95,8 % EM, 0,0059 CER sur découpes multi-polices inclinées Stage-2.6) contre 4,2–20,0 % pour Tesseract.">VERICAD turns engineering drawings, BOMs, and STEP AP242 models into ready-to-use deliverables: balloon-to-BOM reconciliation, ASME Y14.5 GD&amp;T validation, AP242 semantic PMI audit, QIF 3.0 (ISO 23952) XML export, CATIA V5 .CATScript macros, and AS9102 Form 3 packages — 100% locally. On synthetic degraded crops (Tesla T4), fine-tuned TrOCR reaches 83.3% exact match (v2; 95.8% EM, 0.0059 CER on hard multi-font skewed Stage-2.6 crops) versus 4.2–20.0% for Tesseract.</span></p>

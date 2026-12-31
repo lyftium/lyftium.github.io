@@ -19,6 +19,7 @@ main .action,main .action:hover,main button[aria-pressed=true]{background:var(--
 #airport{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:2rem;margin:1rem 0 3rem}
 #airport h3{font-size:1.65rem;letter-spacing:-.03em;font-weight:550;line-height:1.2}
 #airport .air{position:relative;display:block}
+.air picture,.apron-pair picture{display:block}
 .air img{width:100%;height:auto;display:block;border-radius:.5rem}
 .air span{position:absolute;left:43.159%;top:70.362%;width:4.34%;height:5.08%;border:2px solid #ff6526}
 .air span:before{content:"car 0.31";position:absolute;bottom:100%;left:-2px;background:#ff6526;white-space:nowrap;padding:2px 5px;color:#171817;font:600 12px monospace}
