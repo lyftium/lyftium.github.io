@@ -304,13 +304,7 @@ addEventListener('hashchange',followStudyLink);
     <div class="about-rail">
       <h2>À propos</h2>
       <span class="about-rule" aria-hidden="true"></span>
-      <p class="about-role">Conception avion sous CATIA V5, IA appliquée, vision par ordinateur et logiciels de vérification.</p>
-      <div class="about-audit-label">Limites mesurées publiques</div>
-      <ul class="about-audit" aria-label="Limites mesurées et résultats négatifs">
-        <li><b>vLLM AWQ (T4)</b><span>1,61× FP16 à 1 séquence → 0,50× à 128 séquences (inversion confirmée sur essais répétés).</span></li>
-        <li><b>DeepSeek-R1-7B</b><span>16,7 % en CAO : 27/36 saturent le plafond de 768 jetons &lt;think&gt; (16,5× tok/résolu).</span></li>
-        <li><b>EKF EuRoC MAV</b><span>100 % de rejet spoof sur 6 vols ; 19 à 21 % de faux positifs sur manœuvres agressives.</span></li>
-      </ul>
+      <p class="about-role">Conception aéronautique sous CATIA V5, alliée à l’IA appliquée, la vision par ordinateur et les logiciels d’ingénierie.</p>
       <div class="about-rail-links">
         <a href="lyftium.pdf">Résumé PDF ↓</a>
         <a href="https://github.com/lyftium">GitHub ↗</a>
@@ -318,31 +312,30 @@ addEventListener('hashchange',followStudyLink);
       </div>
     </div>
     <div class="about-dossier">
-      <p class="lead">Je conçois des ensembles avion sous CATIA V5 et je développe les bancs d’évaluation, pipelines de vision et outils d’IA locaux que les équipes peuvent auditer.</p>
-      <p>Je relie l’ingénierie produit au ML vérifiable : contrôles de plans CAO déterministes (VERICAD), évaluations d’agents STEP AP214 multi-tours et QLoRA 7B, IMINT aérien et satellite, VIO/EKF en C++17 et passerelles FastAPI + React/TypeScript. Chaque dépôt tourne en local avec CI, découpages groupés sans fuite, intervalles de confiance exacts et reçus JSON bruts.</p>
-      <div class="about-subhead">Accès direct par parcours</div>
-      <ul class="about-tracks" aria-label="Accès rapides pour recruteurs">
+      <p class="lead">Je conçois des ensembles avion sous CATIA V5 et je développe des outils pratiques d’IA, de vision par ordinateur et de vérification pour les équipes d’ingénierie.</p>
+      <p>Mon travail relie l’ingénierie aéronautique au logiciel de production : contrôle automatique de plans CAO, évaluations de LLM, suivi visuel temps réel et applications d’IA gouvernées. Chaque projet public tourne en local avec tests automatisés et benchmarks reproductibles.</p>
+      <div class="about-subhead">Ce que je construis</div>
+      <ul class="about-tracks" aria-label="Ce que je construis">
         <li>
-          <strong>Évals &amp; Post-entraînement</strong>
-          <span>Suite STEP AP214 (36 tâches), éval 6 modèles T4 (Phi-3.5 88,9 %), QLoRA 7B (8,3 % → 97,2 % tour 1, p &lt; 1e-9), Hard-Horizon v2 (24 tâches couplées).</span>
-          <div class="about-track-links"><a href="case-cad-repair.html?lang=fr#llm-frontier">7 runs →</a><a href="https://github.com/lyftium/agentic-cad-verifier">Dépôt ↗</a></div>
+          <strong>CAO &amp; Évaluations IA</strong>
+          <span>Revue de plans 2D/3D (VERICAD), bancs d’essai d’agents CAO 3D et fine-tuning de modèles 7B.</span>
+          <div class="about-track-links"><a href="case-cad-repair.html?lang=fr#llm-frontier">Évals CAO →</a><a href="vericad.html">VERICAD ↗</a></div>
         </li>
         <li>
-          <strong>Vision, IMINT &amp; Embarqué</strong>
-          <span>NWPU VHR-10 0,965 mAP@50, VisDrone2019-DET +13,3 pts, 6 vols réels EuRoC MAV, EKF C++17 0,417 µs.</span>
-          <div class="about-track-links"><a href="experiments.html#aerial-imint">IMINT →</a><a href="case-tracking.html?lang=fr#euroc-mav">EuRoC ↗</a></div>
+          <strong>Vision &amp; Suivi temps réel</strong>
+          <span>Détection aérienne et satellite, suivi temps réel en C++17 / Rust et optimisation embarquée.</span>
+          <div class="about-track-links"><a href="experiments.html#aerial-imint">Benchmarks →</a><a href="case-tracking.html?lang=fr#euroc-mav">Suivi ↗</a></div>
         </li>
         <li>
           <strong>IA appliquée &amp; Systèmes</strong>
-          <span>Studio d’approbation FastAPI + React 19/TS, RAG hybride (0,6561 nDCG@10), RBAC, audit SHA-256, Postgres HA &amp; Helm.</span>
-          <div class="about-track-links"><a href="demos/agent-studio/index.html">Studio →</a><a href="https://github.com/lyftium/agent-gateway-stack">Dépôt ↗</a></div>
+          <span>Agents à outils avec validation humaine, recherche documentaire (RAG) et applications FastAPI / React.</span>
+          <div class="about-track-links"><a href="demos/agent-studio/index.html">Studio →</a><a href="https://github.com/lyftium/agent-gateway-stack">GitHub ↗</a></div>
         </li>
       </ul>
-      <dl class="about-spec" aria-label="Spécification technique">
-        <div class="about-spec-row"><dt>CAO &amp; Géométrie</dt><dd>CATIA V5 · Build123d · STEP AP214/AP242 · QIF 3.0 · DXF · ASME Y14.5 · AS9102</dd></div>
-        <div class="about-spec-row"><dt>LLM &amp; Évals</dt><dd>PyTorch · LoRA / QLoRA · vLLM · MCP · RLVR / GRPO · RAG hybride</dd></div>
-        <div class="about-spec-row"><dt>Vision &amp; Embarqué</dt><dd>C++17 · Rust · ONNX Runtime · TensorRT · YOLO / RT-DETR · VIO / EKF</dd></div>
-        <div class="about-spec-row"><dt>Systèmes &amp; Infra</dt><dd>Python · FastAPI · TypeScript · React 19 · PostgreSQL · Docker · Helm / Argo CD · Prometheus</dd></div>
+      <dl class="about-spec" aria-label="Compétences techniques">
+        <div class="about-spec-row"><dt>IA &amp; Vision</dt><dd>Python · PyTorch · Fine-tuning (LoRA) · RAG · Agents · YOLO · ONNX / TensorRT</dd></div>
+        <div class="about-spec-row"><dt>Ingénierie &amp; CAO</dt><dd>CATIA V5 · STEP 3D · ASME Y14.5 GD&amp;T · Revue de plans · Build123d</dd></div>
+        <div class="about-spec-row"><dt>Logiciel &amp; Systèmes</dt><dd>C++17 · Rust · FastAPI · TypeScript · React · PostgreSQL · Docker · CI/CD</dd></div>
       </dl>
       <div class="about-actions">
         <details>
